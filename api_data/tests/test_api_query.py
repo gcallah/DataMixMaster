@@ -12,31 +12,25 @@ import api_data.api_query as aqry
 
 
 GARBAGE_API_ID = 'an api id we would never use'
-GARBAGE_API_NM = 'You dont have to be a prostitute, Jemaine!'
+GARBAGE_API_NM = 'not a real API name'
 VERY_BIG_NUM = 10000000000
 
 
-@patch('api_data.cat_query.cat_exists', return_value=True)
-def create_test_api(mock_cat_exists) -> str:
+@patch('api_data.cat_query.exists', return_value=True)
+def create_test_api(mock_exists) -> str:
     """
     Inserts an API into our database. Returns the API's id.
     """
     try:
         aqry.delete(aqry.TEST_API_ID)
     except ValueError:
-        print(f'{aqry.TEST_API_ID} waas not in DB')
-    print('Creating a test api')
+        print(f'{aqry.TEST_API_ID} was not in DB')
     ret = aqry.add(aqry.TEST_API_FLDS)
     # If we try to insert an API that already exists while testing,
     # that is definitly an error that should break the test.
     if ret == aqry.API_EXISTS:
         raise ValueError(f"An API ({aqry.TEST_API_FLDS}) already exists!")
-    print('Creating a test api 2')
     return aqry.TEST_API_ID
-
-
-def gen_api_id():
-    return str(random.randint(0, VERY_BIG_NUM) + VERY_BIG_NUM)
 
 
 @pytest.fixture(scope='function')
@@ -44,20 +38,18 @@ def api():
     """
     Creates an active API for the tests. Deletes it after the test is finished.
     """
-    aqry.clear_cache()
-    DataCollection.clear_collections()
     create_test_api()
     yield
     aqry.delete(aqry.TEST_API_ID)
 
 
-@patch('api_data.cat_query.cat_exists', return_value=True)
-def test_fetch_API(mock_cat_exists, api):
+@patch('api_data.cat_query.exists', return_value=True)
+def test_fetch_API(mock_exists, api):
     assert aqry.fetch_API(aqry.TEST_API_ID) is not None
 
 
-@patch('api_data.cat_query.cat_exists', return_value=True)
-def test_add(mock_cat_exists):
+@patch('api_data.cat_query.exists', return_value=True)
+def test_add(mock_exists):
     """
     Test creating an API with everything OK.
     """
@@ -65,8 +57,8 @@ def test_add(mock_cat_exists):
     assert aqry.exists(aqry.TEST_API_ID)
 
 
-@patch('api_data.cat_query.cat_exists', return_value=False)
-def test_add_bad_cat(mock_cat_exists):
+@patch('api_data.cat_query.exists', return_value=False)
+def test_add_bad_cat(mock_exists):
     """
     Test creating an API with a bad cat code.
     """
@@ -74,16 +66,16 @@ def test_add_bad_cat(mock_cat_exists):
         aqry.add(aqry.TEST_API_FLDS)
 
 
-@patch('api_data.cat_query.cat_exists', return_value=True)
-def test_add_dup_cat2(mock_cat_exists):
+@patch('api_data.cat_query.exists', return_value=True)
+def test_add_dup_cat2(mock_exists):
     """
     Test creating an API with a 2nd cat code the same as the 1st.
     """
     with pytest.raises(ValueError):
-        aqry.add({aqry.API_ID: gen_api_id(),
+        aqry.add({aqry.API_ID: aqry.TEST_API_ID,
                  aqry.STYPE: frq.DAILY,
-                 aqry.CAT_CODE: aqry.A_KNOWN_CAT_CODE,
-                 aqry.CAT_CODE2: aqry.A_KNOWN_CAT_CODE})
+                 aqry.CAT_CODE: 'Some cat code',
+                 aqry.CAT_CODE2: 'Some cat code'})
 
 
 def test_exists(api):

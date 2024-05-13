@@ -40,7 +40,6 @@ import datasource.sources.dmm_source as dmsrc
 
 import api_data.api_stats as astats
 import api_data.cat_query as cqry
-from api_data.cat_query import A_KNOWN_CAT_CODE  # noqa F401
 
 API_DB = dbc.API_DB
 API_EXISTS = -1
