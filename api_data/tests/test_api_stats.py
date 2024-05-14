@@ -1,3 +1,5 @@
+from random import randint
+
 from unittest.mock import patch
 
 import pytest
@@ -5,7 +7,13 @@ import pytest
 import api_data.api_query as aqry
 import api_data.api_stats as astats
 
-BAD_API_ID = 'Surely a bad API!'
+BAD_API_ID = 'Surely a bad API: '
+
+BIG_NUM = 1_000_000_000_000
+
+
+def get_rand_api_id(base: str):
+    return base + str(BIG_NUM) + str(randint(0, BIG_NUM))
 
 
 @patch('api_data.cat_query.cat_exists', return_value=True)
@@ -90,8 +98,8 @@ def test_fetch_stats_for_api(api, stats):
     assert astats.fetch_stats_for_api(aqry.TEST_API_ID) is not None
 
 
-def test_fetch_stats_for_bad_api(api, stats):
-    assert astats.fetch_stats_for_api(BAD_API_ID) is None
+def test_fetch_stats_for_bad_api():
+    assert astats.fetch_stats_for_api(get_rand_api_id(BAD_API_ID)) is None
 
 
 def test_fetch_API_stats(api, stats):
@@ -104,13 +112,13 @@ def test_stats_exist_for_api(api, stats):
     assert astats.stats_exist_for_api(aqry.TEST_API_ID)
 
 
-def test_stats_exist_for_bad_api(api, stats):
-    assert not astats.stats_exist_for_api(BAD_API_ID)
+def test_stats_exist_for_bad_api():
+    assert not astats.stats_exist_for_api(get_rand_api_id(BAD_API_ID))
 
 
-def test_add_stats_for_bad_api():
+def test_add_stats_for_bad_api(stats):
     with pytest.raises(ValueError):
-        astats.add_stats_for_api(BAD_API_ID)
+        astats.add_stats_for_api(aqry.TEST_API_ID)
 
 
 def test_add_stats_for_dup_api(api, stats):

@@ -38,8 +38,8 @@ import datasource.sources.csv_file as csrc
 import datasource.sources.csv_url as cusrc
 import datasource.sources.dmm_source as dmsrc
 
+import api_data.api_stats as astats
 import api_data.cat_query as cqry
-from api_data.cat_query import A_KNOWN_CAT_CODE  # noqa F401
 
 API_DB = dbc.API_DB
 API_EXISTS = -1
@@ -108,6 +108,9 @@ class APICollection(DataCollection):
         self.dsrcs[api_id] = new_dsrc
         return new_dsrc
 
+    def fetch_obj_by_key(self, api_id):
+        return self.dsrcs.get(api_id, None)
+
 
 def needs_api_cache(fn):
     """
@@ -173,6 +176,15 @@ def fetch_by_key(api_id: str):
     """
     global api_cache
     return api_cache.fetch_by_key(api_id)
+
+
+@needs_api_cache
+def fetch_obj_by_key(api_id: str):
+    """
+    Fetch the info for one API by id.
+    """
+    global api_cache
+    return api_cache.fetch_obj_by_key(api_id)
 
 
 @needs_api_cache
@@ -252,6 +264,51 @@ def delete(api_id: str):
     """
     global api_cache
     return api_cache.delete(api_id)
+
+
+@needs_api_cache
+def get_ds_freq(dsrc_id: str) -> dict:
+    global api_cache
+    data_src = api_cache.fetch_obj_by_key(dsrc_id)
+    if data_src:
+        return data_src.get_freq()
+    else:
+        return None
+
+
+@needs_api_cache
+def get_ds_start_date(dsrc_id: str) -> dict:
+    global api_cache
+    data_src = api_cache.fetch_obj_by_key(dsrc_id)
+    if data_src:
+        return data_src.get_start_date()
+    else:
+        return None
+
+
+@needs_api_cache
+def get_ds_end_date(dsrc_id: str) -> dict:
+    global api_cache
+    data_src = api_cache.fetch_obj_by_key(dsrc_id)
+    if data_src:
+        return data_src.get_end_date()
+    else:
+        return None
+
+
+@needs_api_cache
+def get_data_source_data(dsrc_id: str) -> dict:
+    data_src = api_cache.fetch_obj_by_key(dsrc_id)
+    print(f'{data_src=}')
+    if not data_src:
+        return None
+    else:
+        print(f'{data_src=}')
+        data = data_src.get_data()
+        error = not data
+        if not data_src.is_temp_data():
+            astats.update_stats_for_api(dsrc_id, error=error)
+        return data
 
 
 def main():

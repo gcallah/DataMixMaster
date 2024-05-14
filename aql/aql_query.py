@@ -3,7 +3,7 @@
 Holds AQL classes related to the query section.
 """
 
-import datasource.api_query as aqry
+import api_data.api_query as aqry
 
 import report.data_set as ds
 
@@ -30,10 +30,10 @@ class SourceID(aent.AQLField):
         dset = None
         try:
             api_id = self.value
-            dsrc = aqry.get_data_source(api_id)
+            dsrc = aqry.fetch_obj_by_key(api_id)
             if not dsrc:
                 raise ValueError(f"No API found with {api_id=}.")
-            api_data = dsrc.get_data()
+            api_data = aqry.get_data_source_data(api_id)
             if not api_data:
                 raise ValueError(f"No data found for {api_id=}.")
             dset = ds.dset_from_raw_data(api_id, api_data, datasource=dsrc)

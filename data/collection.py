@@ -22,12 +22,15 @@ class DataCollection(object):
         """
         For tests to clear previous instantiations.
         """
+        print('Clearing collections in use.')
         cls.collections_in_use: dict = {}
 
     def __init__(self, db_nm: str, collect_nm: str, key_fld: str = CODE,
                  sort_fld: str = NAME, sort_order=dbc.ASC, no_id=True):
         # db_nm might be adjusted when testing.
+        print(f'{self.collections_in_use=}')
         if collect_nm in self.collections_in_use:
+            print(f'{self.collections_in_use=}')
             raise ValueError('Attempt to instantiate multiple instances of '
                              + f'{collect_nm=}')
         else:

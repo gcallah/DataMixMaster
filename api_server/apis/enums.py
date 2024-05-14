@@ -6,6 +6,7 @@ from flask_restx import Namespace, Resource
 
 import common.api_common as acmn
 
+import api_data.api_query as aqry
 import api_data.cat_query as cqry
 import api_data.factor_query as fqry
 
@@ -14,7 +15,6 @@ import data.freq as frq
 
 import datasource.missing_data as md
 import datasource.primary_key as pk
-import datasource.api_query as aqry
 
 from api_server.consts import (
     API_IDS,

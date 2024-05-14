@@ -12,10 +12,7 @@ from common.constants import START_DATE, END_DATE
 
 import api_data.utils.api_summary as apisum
 
-import api_data.api_query as aqry2
-import datasource.api_query as aqry
-
-import data_utils.api_vector_search as avsrch
+import api_data.api_query as aqry
 
 from api_server.consts import (
     API_DATA,
@@ -24,7 +21,6 @@ from api_server.consts import (
     DATA,
     DATE_RANGE,
     LIST,
-    SEM_SRCH_APIS,
 )
 
 api = Namespace(API_DATA, 'Getting data about our stored APIs.')
@@ -52,7 +48,7 @@ class APIs(Resource):
         """
         args = acmn.get_args_from_req(request)
         limit = args.get(NUM_RESULTS)
-        dsrc = aqry2.fetch_dict()
+        dsrc = aqry.fetch_dict()
         if limit:
             return {k: dsrc[k] for k in list(dsrc)[:int(limit)]}
         else:
@@ -82,7 +78,7 @@ class APIInfo(Resource):
         """
         Fetch our info about a data source.
         """
-        data_src_json = aqry.get_data_source_json(api_id)
+        data_src_json = aqry.fetch_by_key(api_id)
         if data_src_json:
             return {"API info": data_src_json}
         else:

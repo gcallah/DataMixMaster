@@ -1,5 +1,3 @@
-# Copyright 2020, 2021, 2022 API MixMaster LLC. All rights reserved.
-
 """
 This file contains the tests for csv_file.py.
 """
@@ -15,19 +13,19 @@ from common.utils import is_valid_json
 import datasource.sources.csv_file as csvf
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def get_csv_file_src(csv_json, mock_cat_exists):
-    return csvf.CsvFileSource(csv_json)
-
-
 @pytest.fixture(scope='function')
 def good_csv():
     return deepcopy(csvf.GOOD_CSV_JSON)
 
 
+@patch('api_data.cat_query.exists', return_value=True)
+def get_csv_file_src(mock_cat_exists):
+    return csvf.CsvFileSource(csvf.GOOD_CSV_JSON)
+
+
 @pytest.fixture(scope='function')
 def a_csv_file():
-    return get_csv_file_src(csvf.GOOD_CSV_JSON)
+    return get_csv_file_src()
 
 
 @patch('api_data.cat_query.exists', return_value=True)
@@ -52,13 +50,11 @@ def test_bad_line_no_init_csv_file(mock_cat_exists, good_csv):
         new_csvf = csvf.CsvFileSource(bad_csv_json)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def test_csv_file_to_json(mock_cat_exists, a_csv_file):
+def test_csv_file_to_json(a_csv_file):
     assert is_valid_json(a_csv_file.to_json())
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def test_csv_file_to_db_no_permission(mock_cat_exists, a_csv_file):
+def test_csv_file_to_db_no_permission(a_csv_file):
     with pytest.raises(ValueError):
         a_csv_file.to_db('A bad passphrase', 'Some user')
 

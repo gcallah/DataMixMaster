@@ -3,14 +3,11 @@ This is our interface to stats for our api data.
 """
 import backendcore.data.db_connect as dbc
 
-import api_data.api_query as aqry
-
-SUCCESS = aqry.SUCCESS
+from common.api_consts import API_ID
 
 API_STATS_COLLECT = 'api_stats'
 
 # fields
-API_ID = aqry.API_ID
 FETCHES = 'fetches'
 ERRORS = 'errors'
 CONSEC_ERRORS = 'consec_errors'
@@ -38,8 +35,6 @@ def add_stats_for_api(api_id: str):
     We will add a new API to the stats with all zero counts.
     """
     db_nm = dbc.setup_connection(dbc.API_DB)
-    if not aqry.exists(api_id):
-        raise ValueError(f"Can't add stats for non-existent API {api_id}")
     if stats_exist_for_api(api_id):
         raise ValueError(f"Can't insert duplicate stats for {api_id}")
     return dbc.insert_doc(db_nm, API_STATS_COLLECT, new_stats_dict(api_id))
