@@ -62,7 +62,6 @@ BIBLIO_FIELDS = {
     },
     ABSTRACT: {
         DISP_NAME: 'Abstract',
-        MARKDOWN: True,
         WIDTH: 70,
     },
     URL: {
