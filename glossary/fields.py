@@ -33,7 +33,6 @@ GLOSSARY_FIELDS = {
     },
     DEFINITION: {
         DISP_NAME: 'Definition',
-        MARKDOWN: 1,
     },
     SOURCE: {
         DISP_NAME: 'Source',
