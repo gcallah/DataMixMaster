@@ -1,0 +1,13 @@
+{"_id":{"$oid":"6644f227e262bfc72904aff4"},"name":"Alberta","code":"AB","type":"Province"}
+{"_id":{"$oid":"6644f227e262bfc72904aff5"},"name":"British Columbia","code":"BC","type":"Province"}
+{"_id":{"$oid":"6644f227e262bfc72904aff6"},"name":"Manitoba","code":"MB","type":"Province"}
+{"_id":{"$oid":"6644f227e262bfc72904aff7"},"name":"New Brunswick","code":"NB","type":"Province"}
+{"_id":{"$oid":"6644f227e262bfc72904aff8"},"name":"Newfoundland and Labrador ","code":"NL","type":"Province"}
+{"_id":{"$oid":"6644f228e262bfc72904aff9"},"name":"Northwest Territories","code":"NT","type":"Territory"}
+{"_id":{"$oid":"6644f228e262bfc72904affa"},"name":"Nova Scotia","code":"NS","type":"Province"}
+{"_id":{"$oid":"6644f228e262bfc72904affb"},"name":"Nunavut","code":"NU","type":"Territory"}
+{"_id":{"$oid":"6644f228e262bfc72904affc"},"name":"Ontario","code":"ON","type":"Province"}
+{"_id":{"$oid":"6644f228e262bfc72904affd"},"name":"Prince Edward Island","code":"PE","type":"Province"}
+{"_id":{"$oid":"6644f228e262bfc72904affe"},"name":"Quebec","code":"QC","type":"Province"}
+{"_id":{"$oid":"6644f228e262bfc72904afff"},"name":"Saskatchewan","code":"SK","type":"Province"}
+{"_id":{"$oid":"6644f228e262bfc72904b000"},"name":"Yukon ","code":"YT","type":"Territory"}
