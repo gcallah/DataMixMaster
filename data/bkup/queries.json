@@ -1783,3 +1783,8 @@
 {"_id":{"$oid":"66445c6f127ba71af1bd6ce3"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"}}
 {"_id":{"$oid":"66445df48a78dd8cf0bd6ce4"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"}}
 {"_id":{"$oid":"66445fb0d891b6fb2faa43c1"},"query":{"api_ids":"201"}}
+{"_id":{"$oid":"66457a3331762c206524b5cf"},"query":{"api_ids":"DTB3,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"}}
+{"_id":{"$oid":"664587830bad5c8be924b5cf"},"query":{}}
+{"_id":{"$oid":"6645887831762c206524b5d1"},"query":{"api_ids":"DTB3,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"}}
+{"_id":{"$oid":"664588c80bad5c8be924b5d0"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS,AFG.EG.ELC.ACCS.ZS","freq":"1Y","missing-data":"REMOVE"}}
+{"_id":{"$oid":"6645fd70abf035eec80245b1"},"query":{"api_ids":"AFG.EG.ELC.ACCS.ZS,AFG.AG.LND.AGRI.ZS","freq":"1Y","missing-data":"REMOVE"}}
