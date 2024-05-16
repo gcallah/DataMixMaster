@@ -149,11 +149,13 @@ def is_valid_user(prot_name: str, action: str, user: str):
     return valid
 
 
-valid_lib_users = ['gcallah@mac.com',
-                   'vincentlaran@gmail.com',
-                   'abalohubert25@gmail.com',
-                   'abalo.hubert87@yahoo.com',
-                   'Elen.Callahan@StructuredFinance.org']
+valid_lib_users = [
+    'gcallah@mac.com',
+    'vincentlaran@gmail.com',
+    'abalohubert25@gmail.com',
+    'abalo.hubert87@yahoo.com',
+    'Elen.Callahan@StructuredFinance.org',
+]
 library_checks = SecChecks(valid_users=valid_lib_users,
                            auth_key=True,
                            pass_phrase=True)
@@ -168,12 +170,14 @@ bibliography_protocol = SecProtocol('Bibliography',
                                     update=library_checks)
 add(bibliography_protocol)
 
-valid_adddsrc_users = ['gcallah@mac.com',
-                       'vincentlaran@gmail.com',
-                       'abalohubert25@gmail.com',
-                       'abalo.hubert87@yahoo.com',
-                       'kristian.d.nikolov@gmail.com',
-                       'Elen.Callahan@StructuredFinance.org']
+valid_adddsrc_users = [
+    'gcallah@mac.com',
+    'vincentlaran@gmail.com',
+    'abalohubert25@gmail.com',
+    'abalo.hubert87@yahoo.com',
+    'kristian.d.nikolov@gmail.com',
+    'Elen.Callahan@StructuredFinance.org',
+]
 adddsrc_checks = SecChecks(valid_users=valid_adddsrc_users,
                            auth_key=True,
                            pass_phrase=True)
@@ -182,6 +186,25 @@ adddsrc_protocol = SecProtocol('Add a Data Source',
                                delete=adddsrc_checks,
                                update=adddsrc_checks)
 add(adddsrc_protocol)
+
+valid_infra_users = [
+    'gcallah@mac.com',
+    'vincentlaran@gmail.com',
+    'abalohubert25@gmail.com',
+    'abalo.hubert87@yahoo.com',
+    'kristian.d.nikolov@gmail.com',
+    'samuelmebersole@gmail.com',
+    'bk1nyc@gmail.com',
+]
+infra_checks = SecChecks(valid_users=valid_infra_users,
+                         auth_key=True,
+                         pass_phrase=True)
+infra_protocol = SecProtocol('Infrastructure',
+                             create=infra_checks,
+                             delete=infra_checks,
+                             read=infra_checks,
+                             update=infra_checks)
+add(infra_protocol)
 
 
 # for API testing:
