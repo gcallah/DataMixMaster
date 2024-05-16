@@ -20,6 +20,7 @@ from report.rpt_form import (  # noqa F401
 # and bubble up from there through apis/__init__.py to
 # endpoints, if needed.
 ACCESS_TOKEN = 'accessToken'
+ACCESS = 'access'
 ADD = 'add'
 AMI = 'AMI'
 AMIS = 'Area Median Incomes'
@@ -58,6 +59,7 @@ SAVE = 'save'
 SEC_MANAGER = 'SecurityManager'
 SEC_MANAGER_KEY = 'Security Manager'
 SEM_SRCH_APIS = 'SemanticSearchAPIs'
+SERVER = 'server'
 SERVERS = 'Servers'
 SERVERS_KEY = SERVERS
 SIGNUP = 'signup'
