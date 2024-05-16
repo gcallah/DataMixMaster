@@ -548,9 +548,14 @@ def test_rpt_dest_list_w_auth():
 
 
 def test_servers_map():
-    resp_json = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}').get_json()
+    resp_json = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=gcallah@mac.com').get_json()
     for server in resp_json[ep.SERVERS_KEY]:
         assert svr.is_valid_server(server)
+
+
+def test_servers_map_forbidden():
+    resp = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=BADMAIL')
+    assert resp.status_code == FORBIDDEN
 
 
 STYPE_MAP_EP = f'{ep.STYPES_W_NS}/{ep.MAP}'

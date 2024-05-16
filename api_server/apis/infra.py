@@ -3,7 +3,16 @@ Endpoints describing our infrastructure.
 """
 import subprocess
 
+from http import HTTPStatus
+
+from flask import request
 from flask_restx import Namespace, Resource
+
+import werkzeug.exceptions as wz
+
+import common.api_common as acmn
+
+import security.sec_manager as secm
 
 import data.servers as srv
 
@@ -17,6 +26,8 @@ from api_server.consts import (
     SERVERS,
     SERVERS_KEY,
 )
+
+EMAIL = 'email'
 
 LOG_DIR = '/var/log'
 ACCESS_WILDCARD = f'*.{ACCESS}.log'
@@ -38,12 +49,23 @@ def format_output(result: bytes):
     return stripped.split('\n')
 
 
+def is_authorized(args: dict):
+    email = args.get(EMAIL, '')
+    if not secm.is_valid_user(secm.INFRASTRUCTURE, secm.READ, email):
+        raise wz.Forbidden(f'Invalid email: {email}')
+
+
 @api.route(f'/{SERVERS}/{MAP}')
 class ServerMap(Resource):
     """
     Get a map of our servers.
     """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
+    @api.doc(params={EMAIL: 'Email address'})
     def get(self):
+        args = acmn.get_args_from_req(request)
+        is_authorized(args)
         servers = srv.get_servers_map()
         return {SERVERS_KEY: servers}
 
@@ -53,7 +75,12 @@ class AccessLog(Resource):
     """
     See the end of the access log.
     """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
+    @api.doc(params={EMAIL: 'Email address'})
     def get(self):
+        args = acmn.get_args_from_req(request)
+        is_authorized(args)
         result = subprocess.run(f'tail {ALOG_LOC}', shell=True,
                                 stdout=subprocess.PIPE)
         return {ALOG_KEY: format_output(result)}
@@ -64,7 +91,12 @@ class ErrorLog(Resource):
     """
     See the end of our error log.
     """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
+    @api.doc(params={EMAIL: 'Email address'})
     def get(self):
+        args = acmn.get_args_from_req(request)
+        is_authorized(args)
         result = subprocess.run(f'tail {ELOG_LOC}', shell=True,
                                 stdout=subprocess.PIPE)
         return {ELOG_KEY: format_output(result)}
@@ -75,7 +107,12 @@ class ServerLog(Resource):
     """
     See the end of our server log.
     """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
+    @api.doc(params={EMAIL: 'Email address'})
     def get(self):
+        args = acmn.get_args_from_req(request)
+        is_authorized(args)
         result = subprocess.run(f'tail {SLOG_LOC}', shell=True,
                                 stdout=subprocess.PIPE)
         return {SLOG_KEY: format_output(result)}

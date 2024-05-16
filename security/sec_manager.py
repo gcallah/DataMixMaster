@@ -10,6 +10,8 @@ from common.api_consts import (
     PASS_PHRASE,
 )
 
+INFRASTRUCTURE = 'Infrastructure'
+
 IP_ADDRESS = 'ipAddress'
 VALID_USERS = 'validUsers'
 VALIDATE_USER = 'validateUser'
@@ -199,7 +201,7 @@ valid_infra_users = [
 infra_checks = SecChecks(valid_users=valid_infra_users,
                          auth_key=True,
                          pass_phrase=True)
-infra_protocol = SecProtocol('Infrastructure',
+infra_protocol = SecProtocol(INFRASTRUCTURE,
                              create=infra_checks,
                              delete=infra_checks,
                              read=infra_checks,
