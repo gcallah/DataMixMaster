@@ -226,8 +226,11 @@ class CountryMap(Resource):
         Returns country data.
         """
         args = acmn.get_args_from_req(request)
-        reg = args.get(unsregflds.UN_SUBREGION, None)
-        countries = ctrqry.fetch_by_code(reg)
+        subreg = args.get(unsregflds.UN_SUBREGION, None)
+        if not subreg:
+            countries = ctrqry.fetch_dict()
+        else:
+            countries = ctrqry.fetch_by_subregion(subreg)
         countries = fill_in_origin(request.headers.get(REQ_ORIGIN),
                                    countries)
         return {COUNTRIES: countries}

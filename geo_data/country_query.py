@@ -16,11 +16,13 @@ CNTRY_DB = dbc.GEO_DB
 CNTRY_COLLECT = 'UNCountries'
 
 TEST_CNTRY_CODE = 'FDN'
+TEST_SUBREGION = 'EEUROPE'
 
 TEST_COUNTRY = {
     CNTRY_CODE: TEST_CNTRY_CODE,
     CNTRY_NM: 'Freedonia',
     CNTRY_CODE2: 'FD',
+    unsrflds.UN_SUBREGION: TEST_SUBREGION,
 }
 
 cntry_cache = None
@@ -55,9 +57,9 @@ def fetch_dict():
 
 
 @needs_cntry_cache
-def fetch_by_code(code: str) -> dict:
+def fetch_by_subregion(subreg: str) -> dict:
     global cntry_cache
-    return cntry_cache.fetch_by_fld_val(unsrflds.UN_SUBREGION, code)
+    return cntry_cache.fetch_by_fld_val(unsrflds.UN_SUBREGION, subreg)
 
 
 @needs_cntry_cache

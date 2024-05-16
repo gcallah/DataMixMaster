@@ -6,6 +6,13 @@ import pytest
 import geo_data.country_query as cqry
 
 
+def is_valid_country_dict(countries):
+    assert(isinstance(countries, dict))
+    assert(len(countries) > 0)
+    for country in countries:
+        assert isinstance(countries[country], dict)
+
+
 @pytest.fixture(scope='function')
 def temp_country():
     """
@@ -34,10 +41,7 @@ def test_fetch_list(temp_country):
 
 def test_fetch_dict(temp_country):
     countries = cqry.fetch_dict()
-    assert(isinstance(countries, dict))
-    assert(len(countries) > 0)
-    for country in countries:
-        assert isinstance(countries[country], dict)
+    is_valid_country_dict(countries)
 
 
 def test_get_choices(temp_country):
@@ -46,3 +50,13 @@ def test_get_choices(temp_country):
     assert(len(choices) > 0)
     for choice in choices:
         assert isinstance(choices[choice], str)
+
+
+def test_fetch_by_subregion(temp_country):
+    countries = cqry.fetch_by_subregion(cqry.TEST_SUBREGION)
+    is_valid_country_dict(countries)
+
+
+def test_fetch_by_subregion_not_there(temp_country):
+    countries = cqry.fetch_by_subregion('Not a subregion!')
+    assert len(countries) == 0
