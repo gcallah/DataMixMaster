@@ -42,4 +42,7 @@ class ErrorLog(Resource):
     def get(self):
         result = subprocess.run(f'tail {LOG_LOC}', shell=True,
                                 stdout=subprocess.PIPE)
-        return {ELOG_KEY: result.stdout.decode('utf-8')}
+        decoded = result.stdout.decode('utf-8')
+        stripped = decoded.strip()
+        lines = stripped.split('\n')
+        return {ELOG_KEY: lines}
