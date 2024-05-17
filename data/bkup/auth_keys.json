@@ -3,5 +3,5 @@
 {"_id":{"$oid":"64114b574f12821944cb9c68"},"key":"Etti is the best!","user":"elen.callahan@structuredfinance.org","create_date":"2023/03/15","feature":"Add DataSet"}
 {"_id":{"$oid":"641f070e66d6cbe9672debde"},"key":"You can always change this later!","user":"samuelmebersole@gmail.com","create_date":"2023/03/25","expire_date":null,"feature":"Add DataSet"}
 {"_id":{"$oid":"641f073e66d6cbe9672debdf"},"key":"Crucial Decision","user":"kristian.d.nikolov@gmail.com","create_date":"2023/03/25","expire_date":null,"feature":"Add DataSet"}
-{"_id":{"$oid":"64652ea2677ca04aa81955af"},"key":"You can always change this later!","user":"aman.chughtai@gmail.com","create_date":"2023/05/17","expire_date":null,"feature":"Add DataSet"}
-{"_id":{"$oid":"65fcca4dc0b5baededfbe012"},"key":"SFAJessicaTemp","user":"jessica.steele@structuredfinance.org","create_date":"2024/03/21","expire_date":null,"feature":"Add DataSet"}
+{"_id":{"$oid":"6646f9a9498f87e92b282930"},"key":"Come on, Beanie!","user":"eugene@gmail.com","feature":"Add DataSet","create_date":"2024/05/17","expire_date":null}
+{"_id":{"$oid":"6646f9d6498f87e92b282931"},"key":"Come on, Beanie!","user":"vincentlaran@gmail.com","feature":"Add DataSet","create_date":"2024/05/17","expire_date":null}
