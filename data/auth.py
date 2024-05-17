@@ -28,6 +28,7 @@ def fetch_by_auth_key(auth_key: str, user: str):
     """
     Fetch a record based upon a unique auth key.
     """
+    print(f'Fetching auth_key for {user}')
     db_nm = dbc.setup_connection(AUTH_DB)
     return dbc.fetch_one(db_nm, AUTH_COLLECTION,
                          filters={KEY: auth_key, USER: user})

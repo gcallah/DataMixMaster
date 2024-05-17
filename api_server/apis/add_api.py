@@ -61,9 +61,10 @@ class AddNewDataSource(Resource):
         except Exception as err:
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
         try:
-            ret = new_dsrc.to_db(pass_phrase=jdata[PASS_PHRASE],
+            ret = new_dsrc.to_db(pass_phrase=jdata.get(PASS_PHRASE, ''),
                                  user=jdata.get(USER, ''))
             if ret is None:
+                print('Raising error cause ret is None')
                 raise wz.NotAcceptable(f'Data for {source} was not accepted.')
         except ValueError as e:
             raise wz.NotAcceptable(str(e))
