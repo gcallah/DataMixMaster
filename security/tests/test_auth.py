@@ -35,7 +35,7 @@ def test_is_not_valid_auth_key_bad_type():
 
 
 def test_is_valid_feature():
-    assert auth.is_valid_feature(auth.ADD_DATASET)
+    assert auth.is_valid_feature(auth.ADD_DSRC)
 
 
 def test_is_not_valid_feature():
@@ -43,11 +43,11 @@ def test_is_not_valid_feature():
 
 
 def test_good_phrase(temp_key):
-    assert auth.phrase_ok(auth.ADD_DATASET, TEST_GOOD_KEY, TEST_GOOD_USER)
+    assert auth.phrase_ok(auth.ADD_DSRC, TEST_GOOD_KEY, TEST_GOOD_USER)
 
 
 def test_bad_phrase():
-    assert not auth.phrase_ok(auth.ADD_DATASET, TEST_BAD_KEY, TEST_GOOD_USER)
+    assert not auth.phrase_ok(auth.ADD_DSRC, TEST_BAD_KEY, TEST_GOOD_USER)
 
 
 def test_add_auth_key():

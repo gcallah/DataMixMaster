@@ -8,6 +8,8 @@ import common.time_fmts as tfmt
 
 import backendcore.data.db_connect as dbc
 
+import security.sec_manager as scm
+
 MIN_PHRASE_LEN = 12
 TEST_GOOD_PHRASE = 'Come on, Beanie!'
 AUTH_COLLECTION = 'auth_keys'
@@ -17,9 +19,9 @@ CREATE_DATE = 'create_date'
 EXPIRE_DATE = 'expire_date'
 FEATURE = 'feature'
 
-ADD_DATASET = 'Add DataSet'
+ADD_DSRC = scm.ADD_DSRC
 
-FEATURES = [ADD_DATASET]  # just one as of now
+FEATURES = [ADD_DSRC]  # just one as of now
 
 AUTH_DB = dbc.USER_DB  # in case we ever move it!
 
@@ -55,7 +57,7 @@ def del_auth_key_by_id(_id: str):
 
 
 def add_auth_key(auth_key: str, user: str,
-                 expire_date=None, feature=ADD_DATASET):
+                 expire_date=None, feature=ADD_DSRC):
     """
     Add an auth key and return the object id, or
     None if we fail.

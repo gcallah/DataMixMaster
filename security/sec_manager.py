@@ -10,6 +10,7 @@ from common.api_consts import (
     PASS_PHRASE,
 )
 
+ADD_DSRC = 'Add a Data Source'
 INFRASTRUCTURE = 'Infrastructure'
 
 IP_ADDRESS = 'ipAddress'
@@ -180,13 +181,17 @@ valid_adddsrc_users = [
     'kristian.d.nikolov@gmail.com',
     'Elen.Callahan@StructuredFinance.org',
 ]
-adddsrc_checks = SecChecks(valid_users=valid_adddsrc_users,
-                           auth_key=True,
-                           pass_phrase=True)
-adddsrc_protocol = SecProtocol('Add a Data Source',
-                               create=adddsrc_checks,
-                               delete=adddsrc_checks,
-                               update=adddsrc_checks)
+adddsrc_checks = SecChecks(
+    valid_users=valid_adddsrc_users,
+    auth_key=True,
+    pass_phrase=True
+)
+adddsrc_protocol = SecProtocol(
+    ADD_DSRC,
+    create=adddsrc_checks,
+    delete=adddsrc_checks,
+    update=adddsrc_checks
+)
 add(adddsrc_protocol)
 
 valid_infra_users = [
