@@ -1,5 +1,5 @@
 import pytest
-import data.auth as auth
+import security.auth as auth
 
 TEST_GOOD_KEY = 'This should be a fine key 2day!'
 TEST_BAD_KEY = '2short'

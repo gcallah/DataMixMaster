@@ -1187,7 +1187,7 @@ TEST_API_DATA = {
 
 
 @patch('api_data.cat_query.exists', return_value=True)
-@patch('data.auth.phrase_ok', return_value=True)
+@patch('security.auth.phrase_ok', return_value=True)
 def test_add_api(mock_exists, mock_phrase_ok):
     """
     """

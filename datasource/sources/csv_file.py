@@ -11,11 +11,12 @@ from common.api_consts import (
     CREATOR, DATA, HDR_LINE_NO, USER
 )
 from common.constants import SUCCESS
-import data.auth as auth
 
 import datasource.data_source as dsrc
 import datasource.file_loader as fldr
 import datasource.sources.csv_source as csvsrc
+
+import security.auth as auth
 
 # Constants for importing CSV files.
 BIG_NUM = 1000000000000

@@ -5,8 +5,9 @@ This module assumes that there is only one entry per term.
 import backendcore.data.db_connect as dbc
 
 import data.query as qry
-from data.auth import TEST_GOOD_PHRASE
 from data.collection import needs_collection
+
+from security.auth import TEST_GOOD_PHRASE
 
 from glossary.fields import (  # noqa 401
     ACRONYM,

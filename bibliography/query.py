@@ -5,8 +5,9 @@ We are using the mongodb is as our unique key.
 import backendcore.data.db_connect as dbc
 
 import data.query as qry
-from data.auth import TEST_GOOD_PHRASE
 from data.collection import needs_collection
+
+from security.auth import TEST_GOOD_PHRASE
 
 from bibliography.fields import (
     AUTHORS,

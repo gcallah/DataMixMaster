@@ -50,7 +50,6 @@ import common.time_fmts as tfmt
 
 import api_data.cat_query as cat_qry
 
-import data.auth as auth
 import data.data_fmts as dfmts
 import data.domain as dom
 import data.freq as frq
@@ -60,6 +59,8 @@ import geo_data.country_query as cqry
 import datasource.dtype as dtyp
 import datasource.url_loader as uldr
 from datasource.repo_obj import RepoObj
+
+import security.auth as auth
 
 RAND_ID_LEN = 12
 # guide number for front end forms:
