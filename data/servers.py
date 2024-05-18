@@ -22,8 +22,8 @@ SERVERS = {
         TYPE: FRONTEND,
         USE: PROD,
     },
-    'SFA': {
-        URL: 'https://sfa-frontend.herokuapp.com/',
+    'FE_SFA': {
+        URL: 'https://www.sfaknowledgehub.org/Home',
         TYPE: FRONTEND,
         USE: PROD,
     },
@@ -37,8 +37,13 @@ SERVERS = {
         TYPE: BACKEND,
         USE: PROD,
     },
+    'BE_SFA': {
+        URL: 'http://sfaknowledgehub.pythonanywhere.com/',
+        TYPE: BACKEND,
+        USE: PROD,
+    },
     'BE_STAGING': {
-        URL: 'https://athenakoukou.pythonanywhere.com/',
+        URL: 'https://dmmstaging.pythonanywhere.com',
         TYPE: BACKEND,
         USE: DEV,
     },
