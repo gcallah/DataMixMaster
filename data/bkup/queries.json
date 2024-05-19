@@ -1803,3 +1803,16 @@
 {"_id":{"$oid":"66464b12309d5d0d79127346"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"}}
 {"_id":{"$oid":"66464b12309d5d0d79127347"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"}}
 {"_id":{"$oid":"664753adcaad93222a3bbf4e"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS,IntrinioMMM","freq":"1Y","missing-data":"REMOVE"}}
+{"_id":{"$oid":"6647ff3a82547684ac579434"},"query":{"api_ids":"ALGOVT","freq":"1M","missing-data":"REMOVE"}}
+{"_id":{"$oid":"6647ff5982547684ac579435"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"}}
+{"_id":{"$oid":"6647ff924574c6fdc1579434"},"query":{"api_ids":"SOFR30DAYAVG,IntrinioMMM","freq":"1D","missing-data":"REMOVE"}}
+{"_id":{"$oid":"664816234574c6fdc1579435"},"query":{"api_ids":"DTB3,SOFR30DAYAVG","freq":"1D","missing-data":"REMOVE"}}
+{"_id":{"$oid":"664816334574c6fdc1579436"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS,AFG.EG.ELC.ACCS.ZS","freq":"1Y","missing-data":"REMOVE"}}
+{"_id":{"$oid":"6648b14b27e36b2d4d1f5f4e"},"query":{}}
+{"_id":{"$oid":"6648b1521a6a61f9b41f5f4f"},"query":{"api_ids":"AFG.NY.ADJ.DFOR.GN.ZS,AFG.NY.ADJ.DMIN.GN.ZS","freq":"1Y","missing-data":"REMOVE"}}
+{"_id":{"$oid":"6648baf127e36b2d4d1f5f4f"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS,AFG.EG.ELC.ACCS.ZS","freq":"1Y","missing-data":"REMOVE"}}
+{"_id":{"$oid":"6648cde235674b81d29fc88d"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS","freq":"1Y","missing-data":"REMOVE"}}
+{"_id":{"$oid":"6648cde235674b81d29fc88e"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS","freq":"1Y","missing-data":"REMOVE"}}
+{"_id":{"$oid":"6648cdf535674b81d29fc88f"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS,AFG.EG.ELC.ACCS.ZS,AFG.NY.ADJ.DMIN.GN.ZS","freq":"1Y","missing-data":"REMOVE"}}
+{"_id":{"$oid":"6648cdf535674b81d29fc890"},"query":{"api_ids":"AFG.AG.LND.AGRI.ZS,AFG.EG.ELC.ACCS.ZS,AFG.NY.ADJ.DMIN.GN.ZS","freq":"1Y","missing-data":"REMOVE"}}
+{"_id":{"$oid":"6648cf4efe4a444841baae0b"},"query":{"api_ids":"CAN.EG.ELC.ACCS.ZS","freq":"1Y","missing-data":"REMOVE"}}
