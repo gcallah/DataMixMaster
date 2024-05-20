@@ -22,6 +22,7 @@ HEADERS = 'headers'
 PAYLOAD = 'payload'
 PARAMS = 'params'
 GET = 'GET'
+POST = 'POST'
 URL = 'url'
 VAR_PARAMS = 'variable_params'
 

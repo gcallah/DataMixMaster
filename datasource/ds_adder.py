@@ -6,17 +6,19 @@ This module supports adders outside this package adding APIs.
 import backendcore.data.form_filler as ff
 
 import datasource.data_source as dsrc
+import datasource.sources.csv_file as cfsrc
+import datasource.sources.csv_url as cusrc
 import datasource.sources.fred_source as fsrc
 import datasource.sources.intrinio_source as isrc
 import datasource.sources.ncei_source as nsrc
+import datasource.sources.statcan_source as scsrc
 import datasource.sources.wbank_source as wsrc
-import datasource.sources.csv_file as cfsrc
-import datasource.sources.csv_url as cusrc
 
 
 WBANK = wsrc.WBANK
 FRED = fsrc.FRED
 NCEI = nsrc.NCEI
+STATCAN = scsrc.STATCAN
 INTRIN = isrc.INTRIN
 CSVFILE = cfsrc.CSVFILE
 CSVURL = cusrc.CSVURL
@@ -28,6 +30,7 @@ SOURCE_MAP = {
     CSVURL: 'Fetch CSV from a URL',
     WBANK: 'The World Bank',
     FRED: 'St. Louis Fed',
+    STATCAN: 'Statistics Canada',
 }
 
 FORM_FLDS = 'form fields'
@@ -59,6 +62,10 @@ SOURCE_FUNCS = {
     CSVURL: {
         FORM_FLDS: cusrc.get_form_flds,
         FROM_JSON: cusrc.CsvUrlSource.from_json,
+    },
+    STATCAN: {
+        FORM_FLDS: scsrc.get_form_flds,
+        FROM_JSON: scsrc.StatCanSource.from_json,
     },
 }
 
