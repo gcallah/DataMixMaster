@@ -1,0 +1,132 @@
+"""
+This is our class that describes Statistics Canada data sources.
+"""
+from copy import deepcopy
+
+import backendcore.data.form_filler as ff
+
+from common.api_consts import (
+    API_ID, API_SUBSET, BY_COL_NM, CREATOR,
+    CITE, COL_HDR_PATH,
+    DATA_PATH, DEF_PK_NM, DOMAIN, KEY_TYPE,
+    PARAMS, PK_NM, URL, PATHING_LEGACY, STRUCT,
+    DATA_COL_LEGACY, DATA_COL,
+    POS_TYPE, DICT_TYPE, POS, VAL, KEY,
+    ALL, POS_SINGLE, ANY, DICT, LIST, LEGACY,
+)
+import datasource.data_source as dsrc
+import datasource.sources.json_source as jsrc
+
+# A bunch o' constants for STATCAN:
+STATCAN = 'STATCAN'
+LATESTN = 'latestN'
+OBJ = 'object'
+VEC_DATA = 'vectorDataPoint'
+STATCAN_DATA_PATH = [
+    {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: OBJ},
+    {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: VEC_DATA},
+    {STRUCT: LIST, POS_TYPE: ALL},
+    {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: ALL}
+  ]
+STATCAN_COL_HDR_PATH = [
+    {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: OBJ},
+    {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: VEC_DATA},
+    {STRUCT: LIST, POS_TYPE: ANY},
+    {STRUCT: DICT, DICT_TYPE: KEY, POS_TYPE: ALL}
+  ]
+STATCAN_DATA_COL = 'value'
+STATCAN_URL = ("https://www150.statcan.gc.ca/t1/wds/rest/"
+               "getDataFromVectorsAndLatestNPeriods")
+STATCAN_LEGACY = {PATHING_LEGACY: False, DATA_COL_LEGACY: False}
+VECTOR_ID = 'vectorId'
+VECTOR_ID_LEN = 9
+
+RECORD_LIMIT = 10000  # so we dunna try to fetch tae much data
+
+
+class StatCanSource(jsrc.JsonSource):
+    """
+    Used for adding data sources from STATCAN
+    """
+    def _get_vector_id(self, flds):
+        if VECTOR_ID in flds:
+            return flds[VECTOR_ID]
+        else:
+            return flds[PARAMS][VECTOR_ID]
+
+    def get_flds_to_remove(self):
+        # return [URL, LEGACY, COL_HDR_PATH, DATA_PATH]
+        return []
+
+    def _defaults(self, flds):
+        super()._defaults(flds)
+        self.flds[URL] = STATCAN_URL
+        self.flds[LEGACY] = deepcopy(STATCAN_LEGACY)
+        # COL_HDR_PATH is a list because some APIs require traversing levels:
+        self.flds[COL_HDR_PATH] = deepcopy(STATCAN_COL_HDR_PATH)
+        # DATA_PATH is a list because some APIs require traversing levels:
+        self.flds[DATA_PATH] = deepcopy(STATCAN_DATA_PATH)
+        self.flds[API_SUBSET] = dsrc.DEF_API_SUBSET
+        self.flds[PK_NM] = DEF_PK_NM
+        self.flds[KEY_TYPE] = BY_COL_NM
+
+    def _init_cols(self, flds, **kwargs):
+        self.flds[DATA_COL] = STATCAN_DATA_COL
+
+    def _dsrc_specific(self, flds):
+        # API specific fields:
+        self.flds[API_ID] = self._get_vector_id(flds)
+        self.flds[PARAMS] = {VECTOR_ID: self.flds[VECTOR_ID],
+                             LATESTN: RECORD_LIMIT}
+
+    def __init__(self, flds):
+        """
+        No series id will raise key error.
+        """
+        super().__init__(flds)
+
+
+FAKE_VECTOR_ID = 'YEEGADS67'
+BAD_STATCAN_JSON = {
+    CREATOR: STATCAN,
+    dsrc.NAME: 'A fine STATCAN name',
+    dsrc.CAT_CODE: 'ANY_CODE',
+    dsrc.STYPE: dsrc.DAILY,
+    DOMAIN: 'total',
+}
+GOOD_STATCAN_JSON = BAD_STATCAN_JSON.copy()
+# Add necessary field:
+GOOD_STATCAN_JSON[VECTOR_ID] = FAKE_VECTOR_ID
+
+STATCAN_FORM = (dsrc.DSRC_COMMON_FLDS
+                +
+                [
+                 {
+                     ff.FLD_NM: CREATOR,
+                     ff.DEFAULT: STATCAN,
+                 },
+                 {
+                     ff.FLD_NM: VECTOR_ID,
+                     ff.FLD_LEN: VECTOR_ID_LEN,
+                     ff.QSTN: 'What is the vector ID',
+                 },
+                 {
+                     ff.FLD_NM: CITE,
+                     ff.FLD_LEN: dsrc.DESCR_LEN,
+                     ff.QSTN: 'How should we cite this API',
+                     ff.DEFAULT: 'Statistics Canada'
+                 },
+                ])
+
+
+def get_form_flds():
+    return STATCAN_FORM
+
+
+def main():
+    new_fsrc = StatCanSource(GOOD_STATCAN_JSON)
+    print(new_fsrc)
+
+
+if __name__ == "__main__":
+    main()
