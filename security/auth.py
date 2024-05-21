@@ -4,6 +4,7 @@ Will connect to our db to authenticate...
 for now we just have a single OK phrase,
 since we just have a single use case.
 """
+from common.constants import CREATE_DATE
 import common.time_fmts as tfmt
 
 import backendcore.data.db_connect as dbc
@@ -15,7 +16,6 @@ TEST_GOOD_PHRASE = 'Come on, Beanie!'
 AUTH_COLLECTION = 'auth_keys'
 KEY = 'key'
 USER = 'user'
-CREATE_DATE = 'create_date'
 EXPIRE_DATE = 'expire_date'
 FEATURE = 'feature'
 

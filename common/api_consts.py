@@ -3,6 +3,7 @@ This file should contain all constants for dealing with APIs that need to
 be shared amongst multiple modules.
 """
 from common.constants import (  # noqa F401
+    CREATE_DATE,
     END_DATE,
     NAME,
     OBJ_ID_NM,
@@ -28,7 +29,6 @@ CNTRY_CODE2 = 'two_char_code'  # but store these as well
 CNTRY_NM = 'name'
 COL_HDR_PATH = 'col_hdr_path'
 COLS = 'cols'
-CREATE_DATE = 'create_date'
 CREATOR = 'creator'
 DATA = 'data'
 # I think we can eliminate this next one:

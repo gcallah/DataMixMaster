@@ -30,7 +30,7 @@ SAMPLE_SECT_W_EXTRA = {rqry.NAME: rqry.GRAPH, rqry.TEXT: 'Yo graph!',
 SAMPLE_SECTS_W_EXTRA = [SAMPLE_SECT_W_EXTRA]
 
 TEST_TITLE = 'Test report'
-TEST_EXP_DATE = '2030/01/01'
+TEST_EXP_DATE = '2030-01-01'
 TEST_RPT_DEST = 'TestDest'
 
 TEST_RPT = {
@@ -38,7 +38,7 @@ TEST_RPT = {
     rqry.RPT_TITLE: TEST_TITLE,
     rqry.USER: GOOD_USER,
     rqry.EDIT_GRP: GOOD_GRP,
-    rqry.CREATE_DATE: '2022/10/10',
+    rqry.CREATE_DATE: '2022-10-10',
     rqry.EXPIRE_DATE: None,
     rqry.SECTIONS: deepcopy(SAMPLE_SECTS),
     rqry.RPT_DEST: TEST_RPT_DEST,

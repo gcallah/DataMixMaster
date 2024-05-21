@@ -117,7 +117,7 @@ YRLY_TEMPLATE = {
     DTYPE: 'time series',
     'format': 'json',
     'loader': 'UrlLoader',
-    CREATE_DATE: '2024/3/22'
+    CREATE_DATE: '2024-03-22'
   }
 
 BASE_URL = ('https://api.datamixmaster.com/GeoData/USStateYearly/Reports/')
