@@ -215,7 +215,6 @@ def fetch_IDs():
 
 def select(filters, proj=[], active_only=True):
     db_nm = dbc.setup_connection(API_DB)
-    print(f'{db_nm=}')
     filters = _get_filters(active_only, None, other_filts=filters)
     return dbc.select(db_nm, API_COLLECT, filters=filters,
                       proj=proj, no_id=True)
