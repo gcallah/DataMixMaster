@@ -16,6 +16,10 @@ from common.api_consts import TITLE
 
 import geo_data.geo_entities as gent
 
+import geo_data.can_prov_fields as cpflds
+import geo_data.can_prov_form as cpform
+import geo_data.can_prov_query as cpqry
+
 import geo_data.census_tract_fields as ctflds
 import geo_data.census_tract_form as ctform
 import geo_data.census_tract_query as ctqry
@@ -57,6 +61,8 @@ import geo_data.un_subregion_form as unsregform
 import geo_data.un_subregion_query as unsregqry
 
 from api_server.consts import (
+    CAN_PROV,
+    CAN_PROVS,
     CENSUS_TRACTS,
     CHOICES,
     COUNTRIES,
@@ -108,6 +114,54 @@ def fill_in_origin(origin: str, data: dict) -> dict:
                 if isinstance(flds[fld], str) and ORIGIN in flds[fld]:
                     flds[fld] = flds[fld].replace(ORIGIN, origin)
     return data
+
+
+CAN_PROV_FIELDS = 'Candian province fields'
+
+
+@api.route(f'/{CAN_PROV}/{FIELDS}')
+class CanProvinceFields(Resource):
+    """
+    Get the CanProvince fields.
+    """
+    def get(self):
+        """
+        Get the CanProvince fields.
+        """
+        return {CAN_PROV_FIELDS: cpflds.get_flds()}
+
+
+CAN_PROV_FORM = 'Candian province query form'
+
+
+@api.route(f'/{CAN_PROV}/{FORM}')
+class CanProvinceForm(Resource):
+    """
+    Get the form for querying the CanProvince data.
+    """
+    def get(self):
+        """
+        Get the form for querying the CanProvince data.
+        """
+        return {CAN_PROV_FORM: cpform.get_form()}
+
+
+@api.route(f'/{CAN_PROV}/{MAP}')
+class CanProvinceMap(Resource):
+    """
+    This endpoint serves CanProvince data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=cpform.get_form_descr())
+    def get(self):
+        """
+        Returns Canadian Province data.
+        """
+        cps = cpqry.fetch_dict()
+        cps = fill_in_origin(request.headers.get(REQ_ORIGIN), cps)
+        return {CAN_PROVS: cps}
 
 
 CENSUS_TRACT_FIELDS = 'Census tract fields'
