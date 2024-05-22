@@ -9,13 +9,14 @@ from common.api_consts import (
     API_ID, API_SUBSET, BY_COL_NM, CREATOR,
     CITE, COL_HDR_PATH,
     DATA_PATH, DEF_PK_NM, DOMAIN, KEY_TYPE,
-    PARAMS, PK_NM, URL, PATHING_LEGACY, STRUCT,
+    PK_NM, URL, PATHING_LEGACY, STRUCT,
     DATA_COL_LEGACY, DATA_COL,
     POS_TYPE, DICT_TYPE, POS, VAL, KEY,
     ALL, POS_SINGLE, ANY, DICT, LIST, LEGACY,
 )
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
+from datasource.url_loader import (METHOD, POST, JSON)
 
 # A bunch o' constants for STATCAN:
 STATCAN = 'STATCAN'
@@ -49,10 +50,7 @@ class StatCanSource(jsrc.JsonSource):
     Used for adding data sources from STATCAN
     """
     def _get_vector_id(self, flds):
-        if VECTOR_ID in flds:
-            return flds[VECTOR_ID]
-        else:
-            return flds[PARAMS][VECTOR_ID]
+        return flds[VECTOR_ID]
 
     def get_flds_to_remove(self):
         # return [URL, LEGACY, COL_HDR_PATH, DATA_PATH]
@@ -69,6 +67,7 @@ class StatCanSource(jsrc.JsonSource):
         self.flds[API_SUBSET] = dsrc.DEF_API_SUBSET
         self.flds[PK_NM] = DEF_PK_NM
         self.flds[KEY_TYPE] = BY_COL_NM
+        self.flds[METHOD] = POST
 
     def _init_cols(self, flds, **kwargs):
         self.flds[DATA_COL] = STATCAN_DATA_COL
@@ -76,8 +75,8 @@ class StatCanSource(jsrc.JsonSource):
     def _dsrc_specific(self, flds):
         # API specific fields:
         self.flds[API_ID] = self._get_vector_id(flds)
-        self.flds[PARAMS] = {VECTOR_ID: self.flds[VECTOR_ID],
-                             LATESTN: RECORD_LIMIT}
+        self.flds[JSON] = [{VECTOR_ID: int(self.flds[VECTOR_ID]),
+                            LATESTN: RECORD_LIMIT}]
 
     def __init__(self, flds):
         """
@@ -86,7 +85,7 @@ class StatCanSource(jsrc.JsonSource):
         super().__init__(flds)
 
 
-FAKE_VECTOR_ID = 'YEEGADS67'
+FAKE_VECTOR_ID = '124512'
 BAD_STATCAN_JSON = {
     CREATOR: STATCAN,
     dsrc.NAME: 'A fine STATCAN name',
@@ -109,6 +108,7 @@ STATCAN_FORM = (dsrc.DSRC_COMMON_FLDS
                      ff.FLD_NM: VECTOR_ID,
                      ff.FLD_LEN: VECTOR_ID_LEN,
                      ff.QSTN: 'What is the vector ID',
+                     ff.TYPECAST: ff.INT,
                  },
                  {
                      ff.FLD_NM: CITE,

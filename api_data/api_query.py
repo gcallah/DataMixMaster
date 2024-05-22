@@ -298,11 +298,9 @@ def get_ds_end_date(dsrc_id: str) -> dict:
 @needs_api_cache
 def get_data_source_data(dsrc_id: str) -> dict:
     data_src = api_cache.fetch_obj_by_key(dsrc_id)
-    print(f'{data_src=}')
     if not data_src:
         return None
     else:
-        print(f'{data_src=}')
         data = data_src.get_data()
         error = not data
         if not data_src.is_temp_data():

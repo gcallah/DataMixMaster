@@ -74,13 +74,15 @@ def make_data_req(datasource, mock=False) -> Response:
         return custom_resp(MOCK_RESP_DATA)
     url = build_full_url(datasource)
     payload = _get_payload(datasource)
+    load_json = datasource.get_json()
     headers = datasource.get_headers()
     method = datasource.get_method()
     return requests.request(
         method=method,
         url=url,
         headers=headers,
-        data=payload)
+        data=payload,
+        json=load_json)
 
 
 def _get_payload(datasource):

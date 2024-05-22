@@ -359,6 +359,9 @@ class DataSource(RepoObj):
     def get_payload(self):
         return self.flds.get(uldr.PAYLOAD, None)
 
+    def get_json(self):
+        return self.flds.get(uldr.JSON, None)
+
     def get_data(self):
         """
         Return the data for this data source.
