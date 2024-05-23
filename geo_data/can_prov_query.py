@@ -3,7 +3,7 @@ This is our interface to our us can_prov data.
 We never expect our users to add or delete can_provs,
 so we make no provisions for that.
 """
-import backendcore.data.db_connect as dbc
+from backendcore.data.db_connect import GEO_DB
 
 from data.collection import needs_collection
 
@@ -13,7 +13,7 @@ from geo_data.can_prov_fields import (
     CAN_PROV_TYPE,
 )
 
-CAN_PROV_DB = dbc.GEO_DB
+CAN_PROV_DB = GEO_DB
 CAN_PROV_COLLECT = 'CanProvinces'
 
 can_prov_cache = None
@@ -62,21 +62,23 @@ TEST_CAN_PROV = {
 }
 
 
+@needs_can_prov_cache
 def add(can_prov_dict):
-    db_nm = dbc.setup_connection(CAN_PROV_DB)
-    return dbc.insert_doc(db_nm, CAN_PROV_COLLECT, can_prov_dict)
+    global can_prov_cache
+    return can_prov_cache.add(can_prov_dict)
 
 
+@needs_can_prov_cache
 def delete(code):
-    db_nm = dbc.setup_connection(CAN_PROV_DB)
-    return dbc.del_one(db_nm, CAN_PROV_COLLECT, {CAN_PROV_CODE: code})
+    global can_prov_cache
+    return can_prov_cache.delete(code)
 
 
 def main():
     """
     Run this as a program to see the output formats!
     """
-    print("Interactive test of us can_prov data module.")
+    print("Interactive test of Canadian province data module.")
     print(f'{get_choices()=}')
     print(f'{fetch_list()=}')
 
