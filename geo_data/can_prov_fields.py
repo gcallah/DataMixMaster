@@ -1,5 +1,5 @@
 from backendcore.data.form_filler import (
-    DESCR, DISP_NAME
+    DISP_NAME
 )
 import backendcore.data.fields as cflds
 
@@ -11,6 +11,10 @@ from geo_data.consts import (  # noqa F401
 CAN_PROV_NM = 'name'
 CAN_PROV_CODE = 'code'
 CAN_PROV_TYPE = 'type'
+PROV_NM = 'Province Name'
+
+TEST_FLD_NM = CAN_PROV_NM
+TEST_FLD_DISP_NM = PROV_NM
 
 CAN_PROV_FIELDS = {
     CAN_PROV_CODE: {
@@ -18,7 +22,7 @@ CAN_PROV_FIELDS = {
         cflds.IS_KEY_FLD: 1,
     },
     CAN_PROV_NM: {
-        DISP_NAME: 'Province Name',
+        DISP_NAME: PROV_NM,
     },
     CAN_PROV_TYPE: {
         DISP_NAME: 'Type',
