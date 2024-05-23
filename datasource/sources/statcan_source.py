@@ -8,7 +8,7 @@ import backendcore.data.form_filler as ff
 from common.api_consts import (
     API_ID, API_SUBSET, BY_COL_NM, CREATOR,
     CITE, COL_HDR_PATH,
-    DATA_PATH, DEF_PK_NM, DOMAIN, KEY_TYPE,
+    DATA_PATH, DOMAIN, KEY_TYPE,
     PK_NM, URL, PATHING_LEGACY, STRUCT,
     DATA_COL_LEGACY, DATA_COL,
     POS_TYPE, DICT_TYPE, POS, VAL, KEY,
@@ -24,12 +24,14 @@ LATESTN = 'latestN'
 OBJ = 'object'
 VEC_DATA = 'vectorDataPoint'
 STATCAN_DATA_PATH = [
+    {STRUCT: LIST, POS_TYPE: POS_SINGLE, POS: 0},
     {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: OBJ},
     {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: VEC_DATA},
     {STRUCT: LIST, POS_TYPE: ALL},
     {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: ALL}
   ]
 STATCAN_COL_HDR_PATH = [
+    {STRUCT: LIST, POS_TYPE: POS_SINGLE, POS: 0},
     {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: OBJ},
     {STRUCT: DICT, DICT_TYPE: VAL, POS_TYPE: POS_SINGLE, POS: VEC_DATA},
     {STRUCT: LIST, POS_TYPE: ANY},
@@ -50,7 +52,11 @@ class StatCanSource(jsrc.JsonSource):
     Used for adding data sources from STATCAN
     """
     def _get_vector_id(self, flds):
-        return flds[VECTOR_ID]
+        vec_val = flds[VECTOR_ID]
+        if type(vec_val) is str:
+            return int(vec_val)
+        else:
+            return vec_val
 
     def get_flds_to_remove(self):
         # return [URL, LEGACY, COL_HDR_PATH, DATA_PATH]
@@ -65,7 +71,7 @@ class StatCanSource(jsrc.JsonSource):
         # DATA_PATH is a list because some APIs require traversing levels:
         self.flds[DATA_PATH] = deepcopy(STATCAN_DATA_PATH)
         self.flds[API_SUBSET] = dsrc.DEF_API_SUBSET
-        self.flds[PK_NM] = DEF_PK_NM
+        self.flds[PK_NM] = 'refPerRaw'
         self.flds[KEY_TYPE] = BY_COL_NM
         self.flds[METHOD] = POST
 
@@ -74,8 +80,9 @@ class StatCanSource(jsrc.JsonSource):
 
     def _dsrc_specific(self, flds):
         # API specific fields:
-        self.flds[API_ID] = self._get_vector_id(flds)
-        self.flds[JSON] = [{VECTOR_ID: int(self.flds[VECTOR_ID]),
+        vec_id = self._get_vector_id(flds)
+        self.flds[API_ID] = "STCN" + str(vec_id)
+        self.flds[JSON] = [{VECTOR_ID: vec_id,
                             LATESTN: RECORD_LIMIT}]
 
     def __init__(self, flds):
