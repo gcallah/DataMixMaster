@@ -10,6 +10,8 @@ from flask_restx import Namespace, Resource
 from api_server.consts import (  # noqa F401
     AMI,
     AMIS,
+    CAN_PROV,
+    CAN_PROVS,
     CENSUS_TRACTS,
     COUNTRIES,
     DMM_DATA,
@@ -73,6 +75,7 @@ class Menu():
 GEO_TITLE = 'Geographical Data'
 NOT_FOUND = -1
 AMI_BASE = f'/{DMM_DATA}/{AMI}'
+CAN_PROV_BASE = f'/{GEO_DATA}/{CAN_PROV}'
 CENSUS_TRACT_BASE = f'/{GEO_DATA}/{CENSUS_TRACTS}'
 COUNTY_BASE = f'/{GEO_DATA}/{USCNT}'
 COUNTRY_BASE = f'/{GEO_DATA}/{COUNTRIES}'
@@ -117,6 +120,11 @@ GEO_ITEMS = [
     {
         URL: REGION_BASE,
         KEY: USREGIONS,
+        RETURN: MAP,
+    },
+    {
+        URL: CAN_PROV_BASE,
+        KEY: CAN_PROVS,
         RETURN: MAP,
     },
     {
