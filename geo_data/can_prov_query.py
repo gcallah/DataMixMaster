@@ -4,7 +4,8 @@ We never expect our users to add or delete can_provs,
 so we make no provisions for that.
 """
 import backendcore.data.db_connect as dbc
-import data.query as qry
+
+from data.collection import needs_collection
 
 from geo_data.can_prov_fields import (
     CAN_PROV_CODE,
@@ -15,48 +16,41 @@ from geo_data.can_prov_fields import (
 CAN_PROV_DB = dbc.GEO_DB
 CAN_PROV_COLLECT = 'CanProvinces'
 
-
-def is_valid(code):
-    can_provs = fetch_dict()
-    return code in can_provs
+can_prov_cache = None
+CAN_PROV_CACHE_NM = 'can_prov_cache'
 
 
+def needs_can_prov_cache(fn):
+    """
+    Should be used to decorate any function that uses datacollection methods.
+    """
+    return needs_collection(fn, globals(), CAN_PROV_CACHE_NM, CAN_PROV_DB,
+                            CAN_PROV_COLLECT, key_fld=CAN_PROV_CODE)
+
+
+@needs_can_prov_cache
 def fetch_list():
     """
-    Fetch all can_provs: returns a list
+    Fetch all Canadian provinces: returns a list
     """
-    db_nm = dbc.setup_connection(CAN_PROV_DB)
-    print(f'{db_nm=}')
-    return dbc.fetch_all(db_nm, CAN_PROV_COLLECT, no_id=True,
-                         sort=dbc.ASC, sort_fld=CAN_PROV_NM)
+    global can_prov_cache
+    return can_prov_cache.fetch_list()
 
 
-def fetch_can_provs():
-    """
-    For backwards compatibility: eliminate when safe.
-    """
-    return fetch_list()
-
-
+@needs_can_prov_cache
 def fetch_dict():
-    can_provs = fetch_list()
-    return qry.list_to_dict(CAN_PROV_CODE, can_provs)
+    global can_prov_cache
+    return can_prov_cache.fetch_dict()
 
 
+@needs_can_prov_cache
 def get_choices():
-    return qry.get_choices(fetch_list(), CAN_PROV_CODE, CAN_PROV_NM)
-
-
-def fetch_codes():
-    """
-    Fetch all can_prov codes
-    """
-    choices = get_choices()
-    return list(choices.keys())
+    global can_prov_cache
+    return can_prov_cache.get_choices()
 
 
 """
-Right now add and del can_provs are only used by tests, and
+Right now add and del provinces are only used by tests, and
 so don't need tests themselves.
 """
 TEST_CAN_PROV_CODE = 'GC'

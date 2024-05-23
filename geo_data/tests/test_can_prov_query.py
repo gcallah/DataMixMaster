@@ -13,14 +13,8 @@ def temp_reg():
     cpqry.delete(cpqry.TEST_CAN_PROV_CODE)
 
 
-def test_fetch_codes(temp_reg):
-    codes = cpqry.fetch_codes()
-    assert isinstance(codes, list)
-    assert cpqry.TEST_CAN_PROV_CODE in codes
-
-
-def test_fetch_can_provs(temp_reg):
-    regs = cpqry.fetch_can_provs()
+def test_fetch_list(temp_reg):
+    regs = cpqry.fetch_list()
     assert isinstance(regs, list)
     assert len(regs) > 0
 
