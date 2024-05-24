@@ -26,6 +26,7 @@ COL_TYPE = 'type'
 COUNTRY = 'country'
 CNTRY_CODE = 'three_char_code'  # we default to using the 3-char codes
 CNTRY_CODE2 = 'two_char_code'  # but store these as well
+PROVINCE = 'province'
 CNTRY_NM = 'name'
 COL_HDR_PATH = 'col_hdr_path'
 COLS = 'cols'

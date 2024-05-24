@@ -13,10 +13,12 @@ from common.api_consts import (
     DATA_COL_LEGACY, DATA_COL,
     POS_TYPE, DICT_TYPE, POS, VAL, KEY,
     ALL, POS_SINGLE, ANY, DICT, LIST, LEGACY,
+    PROVINCE,
 )
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
 from datasource.url_loader import (METHOD, POST, JSON)
+import geo_data.can_prov_query as cpq
 
 # A bunch o' constants for STATCAN:
 STATCAN = 'STATCAN'
@@ -74,6 +76,7 @@ class StatCanSource(jsrc.JsonSource):
         self.flds[PK_NM] = 'refPerRaw'
         self.flds[KEY_TYPE] = BY_COL_NM
         self.flds[METHOD] = POST
+        self.flds[dsrc.COUNTRY] = 'CAN'
 
     def _init_cols(self, flds, **kwargs):
         self.flds[DATA_COL] = STATCAN_DATA_COL
@@ -123,6 +126,13 @@ STATCAN_FORM = (dsrc.DSRC_COMMON_FLDS
                      ff.QSTN: 'How should we cite this API',
                      ff.DEFAULT: 'Statistics Canada'
                  },
+                 {
+                     ff.FLD_NM: PROVINCE,
+                     ff.QSTN: 'What province is this data from?',
+                     ff.CHOICES: cpq.get_choices(),
+                     ff.OPT: True,
+                     ff.DEFAULT: ''
+                 }
                 ])
 
 
