@@ -19,8 +19,8 @@ def test_fetch_codes(temp_reg):
     assert rqry.TEST_REGION_CODE in codes
 
 
-def test_fetch_regions(temp_reg):
-    regs = rqry.fetch_regions()
+def test_fetch_list(temp_reg):
+    regs = rqry.fetch_list()
     assert isinstance(regs, list)
     assert len(regs) > 0
 

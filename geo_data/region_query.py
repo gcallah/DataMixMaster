@@ -4,7 +4,8 @@ We never expect our users to add or delete regions,
 so we make no provisions for that.
 """
 import backendcore.data.db_connect as dbc
-import data.query as qry
+
+from data.collection import needs_collection
 
 from geo_data.region_fields import (
     DIV_LINK,
@@ -18,35 +19,42 @@ REGION_DOESNT_EXIST = -2
 REGION_DB = dbc.GEO_DB
 REGION_COLLECT = 'USRegions'
 
+region_cache = None
+REGION_CACHE_NM = 'region_cache'
+
+
+def needs_region_cache(fn):
+    """
+    Should be used to decorate any function that uses datacollection methods.
+    """
+    return needs_collection(fn, globals(), REGION_CACHE_NM, REGION_DB,
+                            REGION_COLLECT, key_fld=REGION_CODE)
+
 
 def is_valid(code):
     regions = fetch_dict()
     return code in regions
 
 
+@needs_region_cache
 def fetch_list():
     """
     Fetch all regions: returns a list
     """
-    db_nm = dbc.setup_connection(REGION_DB)
-    return dbc.fetch_all(db_nm, REGION_COLLECT, no_id=True,
-                         sort=dbc.ASC, sort_fld=REGION_NM)
+    global region_cache
+    return region_cache.fetch_list()
 
 
-def fetch_regions():
-    """
-    For backwards compatibility: eliminate when safe.
-    """
-    return fetch_list()
-
-
+@needs_region_cache
 def fetch_dict():
-    regions = fetch_list()
-    return qry.list_to_dict(REGION_CODE, regions)
+    global region_cache
+    return region_cache.fetch_dict()
 
 
+@needs_region_cache
 def get_choices():
-    return qry.get_choices(fetch_list(), REGION_CODE, REGION_NM)
+    global region_cache
+    return region_cache.get_choices()
 
 
 def fetch_codes():
@@ -70,14 +78,16 @@ TEST_REGION = {
 }
 
 
+@needs_region_cache
 def add(region_dict):
-    db_nm = dbc.setup_connection(REGION_DB)
-    return dbc.insert_doc(db_nm, REGION_COLLECT, region_dict)
+    global region_cache
+    return region_cache.add(region_dict)
 
 
+@needs_region_cache
 def delete(reg_code):
-    db_nm = dbc.setup_connection(REGION_DB)
-    return dbc.del_one(db_nm, REGION_COLLECT, {REGION_CODE: reg_code})
+    global region_cache
+    return region_cache.delete(reg_code)
 
 
 def main():
