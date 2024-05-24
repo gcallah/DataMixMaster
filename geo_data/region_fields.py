@@ -11,12 +11,15 @@ from geo_data.consts import (
 REGION_NM = 'name'
 REGION_CODE = 'code'
 
+TEST_FLD_NM = REGION_CODE
+TEST_FLD_DISP_NM = 'Region Code'
+
 DIV_LINK = 'division_link'
 DIVISIONS = 'Divisions'
 
 REGION_FIELDS = {
     REGION_CODE: {
-        DISP_NAME: 'Region Code',
+        DISP_NAME: TEST_FLD_DISP_NM,
         DESCR: 'The code for the region',
         cflds.IS_KEY_FLD: 1,
     },

@@ -7,8 +7,13 @@ import geo_data.census_tract_query as ctqry
 
 @pytest.fixture(scope='function')
 def temp_ct():
-    div_dict = deepcopy(ctqry.TEST_CTRACT)
-    ret = ctqry.add(div_dict)
+    print(f'{ctqry.TEST_CTRACT_CODE=}')
+    try:
+        ctqry.delete(ctqry.TEST_CTRACT_CODE)
+    except ValueError:
+        print(f'{ctqry.TEST_CTRACT_CODE} was not in db.')
+    ct_dict = deepcopy(ctqry.TEST_CTRACT)
+    ret = ctqry.add(ct_dict)
     yield ret
     ctqry.delete(ctqry.TEST_CTRACT_CODE)
 
