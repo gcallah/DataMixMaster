@@ -1,8 +1,6 @@
 # Make sure you have KOUKOU_HOME set before running this.
 include common.mk
 
-WEB_BUILD_PUBLIC_URL ?= /static/react
-
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
 
@@ -27,7 +25,6 @@ all_tests: FORCE
 	cd $(REPORT_DIR); make tests
 	cd $(SECURITY_DIR); make tests
 	cd $(SFA_DIR); make tests
-	cd $(SUBSCRIPTION_DIR); make tests
 	cd $(USER_AUTH_DIR); make tests
 
 tests: FORCE

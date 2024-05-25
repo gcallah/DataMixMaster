@@ -12,6 +12,8 @@ from api_server.consts import (  # noqa F401
     AMIS,
     CAN_PROV,
     CAN_PROVS,
+    CAN_REGION,
+    CAN_REGIONS,
     CENSUS_TRACTS,
     COUNTRIES,
     DMM_DATA,
@@ -76,6 +78,7 @@ GEO_TITLE = 'Geographical Data'
 NOT_FOUND = -1
 AMI_BASE = f'/{DMM_DATA}/{AMI}'
 CAN_PROV_BASE = f'/{GEO_DATA}/{CAN_PROV}'
+CAN_REGION_BASE = f'/{GEO_DATA}/{CAN_REGION}'
 CENSUS_TRACT_BASE = f'/{GEO_DATA}/{CENSUS_TRACTS}'
 COUNTY_BASE = f'/{GEO_DATA}/{USCNT}'
 COUNTRY_BASE = f'/{GEO_DATA}/{COUNTRIES}'
@@ -125,6 +128,11 @@ GEO_ITEMS = [
     {
         URL: CAN_PROV_BASE,
         KEY: CAN_PROVS,
+        RETURN: MAP,
+    },
+    {
+        URL: CAN_REGION_BASE,
+        KEY: CAN_REGIONS,
         RETURN: MAP,
     },
     {
