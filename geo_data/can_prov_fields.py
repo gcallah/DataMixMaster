@@ -11,6 +11,7 @@ from geo_data.consts import (  # noqa F401
 CAN_PROV_NM = 'name'
 CAN_PROV_CODE = 'code'
 CAN_PROV_TYPE = 'type'
+REGION = 'region_code'
 PROV_NM = 'Province Name'
 
 TEST_FLD_NM = CAN_PROV_NM
@@ -23,6 +24,9 @@ CAN_PROV_FIELDS = {
     },
     CAN_PROV_NM: {
         DISP_NAME: PROV_NM,
+    },
+    REGION: {
+        DISP_NAME: 'Region',
     },
     CAN_PROV_TYPE: {
         DISP_NAME: 'Type',

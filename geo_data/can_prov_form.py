@@ -4,8 +4,20 @@ This module provides the Canada province state query form.
 
 import backendcore.data.form_filler as ff
 
-# Nothing to pick here!
+import geo_data.can_region_query as crqry
+
+from geo_data.can_prov_fields import REGION
+
+
 CAN_PROV_FORM_FLDS = [
+    {
+        ff.FLD_NM: REGION,
+        ff.QSTN: 'Canadian Region:',
+        ff.CHOICES: crqry.get_choices(),
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.DEFAULT: ff.ALL,
+        ff.OPT: True,
+    },
 ]
 
 
