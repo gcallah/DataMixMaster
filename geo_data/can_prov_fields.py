@@ -4,6 +4,7 @@ from backendcore.data.form_filler import (
 import backendcore.data.fields as cflds
 
 from geo_data.consts import (  # noqa F401
+    CAPITAL,
     POP2020,
     POP2020_DESCR,
     POP2020_DISP_NAME,
@@ -24,6 +25,9 @@ CAN_PROV_FIELDS = {
     },
     CAN_PROV_NM: {
         DISP_NAME: PROV_NM,
+    },
+    CAPITAL: {
+        DISP_NAME: 'Capital',
     },
     REGION: {
         DISP_NAME: 'Region',
