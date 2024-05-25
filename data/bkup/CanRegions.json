@@ -1,0 +1,5 @@
+{"_id":{"$oid":"665158108951294c4bec7014"},"code":"ATL","name":"Atlantic Region"}
+{"_id":{"$oid":"6651581e8951294c4bec7015"},"code":"QUE","name":"Quebec"}
+{"_id":{"$oid":"6651582e8951294c4bec7016"},"code":"ONT","name":"Ontario"}
+{"_id":{"$oid":"6651584e8951294c4bec7017"},"code":"PRA","name":"Prairie Region"}
+{"_id":{"$oid":"66515dd88951294c4bec7019"},"code":"BCT","name":"British Columbia and Territories"}
