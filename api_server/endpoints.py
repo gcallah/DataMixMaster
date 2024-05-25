@@ -26,6 +26,8 @@ from api_server.consts import (  # noqa F401
     BIBLIO,
     CAN_PROV,
     CAN_PROVS,
+    CAN_REGION,
+    CAN_REGIONS,
     CENSUS_TRACTS,
     CHAT,
     CHOICES,
@@ -97,6 +99,8 @@ from api_server.apis import (  # noqa F401
     BIBLIO_MAP,
     CAN_PROV_FIELDS,
     CAN_PROV_FORM,
+    CAN_REGION_FIELDS,
+    CAN_REGION_FORM,
     CATS,
     CENSUS_TRACT_FIELDS,
     CENSUS_TRACT_FORM,
@@ -249,6 +253,11 @@ CAN_PROV_FORM_W_NS = f'/{GEO_DATA}/{CAN_PROV}/{FORM}'
 CAN_PROV_FIELDS_W_NS = f'/{GEO_DATA}/{CAN_PROV}/{FIELDS}'
 CAN_PROV_MAP_W_NS = f'/{GEO_DATA}/{CAN_PROV}/{MAP}'
 
+# Canadian Regions
+CAN_REGION_FORM_W_NS = f'/{GEO_DATA}/{CAN_REGION}/{FORM}'
+CAN_REGION_FIELDS_W_NS = f'/{GEO_DATA}/{CAN_REGION}/{FIELDS}'
+CAN_REGION_MAP_W_NS = f'/{GEO_DATA}/{CAN_REGION}/{MAP}'
+
 # US Census Tracts
 CENSUS_TRACT_FIELDS_W_NS = f'/{GEO_DATA}/{CENSUS_TRACTS}/{FIELDS}'
 CENSUS_TRACT_FORM_W_NS = f'/{GEO_DATA}/{CENSUS_TRACTS}/{FORM}'
@@ -354,7 +363,10 @@ ENDPOINTS_MAP = {
     'Categories': CATS_W_NS,
     'CanProvinceFields': CAN_PROV_FIELDS_W_NS,
     'CanProvinceForm': CAN_PROV_FORM_W_NS,
-    'CanProvMap': CAN_PROV_MAP_W_NS,
+    'CanProvinceMap': CAN_PROV_MAP_W_NS,
+    'CanRegionFields': CAN_REGION_FIELDS_W_NS,
+    'CanRegionForm': CAN_REGION_FORM_W_NS,
+    'CanRegionMap': CAN_REGION_MAP_W_NS,
     'CensusTractFields': CENSUS_TRACT_FIELDS_W_NS,
     'CensusTractForm': CENSUS_TRACT_FORM_W_NS,
     'CensusTractRetrieve': CENSUS_TRACT_RETRIEVE_W_NS,

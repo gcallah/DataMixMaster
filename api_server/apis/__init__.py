@@ -53,6 +53,8 @@ from api_server.apis.geodata import (  # noqa F401
     BALANCE,
     CAN_PROV_FIELDS,
     CAN_PROV_FORM,
+    CAN_REGION_FIELDS,
+    CAN_REGION_FORM,
     COUNTRIES,
     CENSUS_TRACT_FIELDS,
     CENSUS_TRACT_FORM,

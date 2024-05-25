@@ -16,6 +16,10 @@ from common.api_consts import TITLE
 
 import geo_data.geo_entities as gent
 
+import geo_data.can_region_fields as crflds
+import geo_data.can_region_form as crform
+import geo_data.can_region_query as crqry
+
 import geo_data.can_prov_fields as cpflds
 import geo_data.can_prov_form as cpform
 import geo_data.can_prov_query as cpqry
@@ -63,6 +67,8 @@ import geo_data.un_subregion_query as unsregqry
 from api_server.consts import (
     CAN_PROV,
     CAN_PROVS,
+    CAN_REGION,
+    CAN_REGIONS,
     CENSUS_TRACTS,
     CHOICES,
     COUNTRIES,
@@ -162,6 +168,54 @@ class CanProvinceMap(Resource):
         cps = cpqry.fetch_dict()
         cps = fill_in_origin(request.headers.get(REQ_ORIGIN), cps)
         return {CAN_PROVS: cps}
+
+
+CAN_REGION_FIELDS = 'Candian region fields'
+
+
+@api.route(f'/{CAN_REGION}/{FIELDS}')
+class CanRegionFields(Resource):
+    """
+    Get the CanRegion fields.
+    """
+    def get(self):
+        """
+        Get the CanRegion fields.
+        """
+        return {CAN_REGION_FIELDS: crflds.get_flds()}
+
+
+CAN_REGION_FORM = 'Candian region query form'
+
+
+@api.route(f'/{CAN_REGION}/{FORM}')
+class CanRegionForm(Resource):
+    """
+    Get the form for querying the CanRegion data.
+    """
+    def get(self):
+        """
+        Get the form for querying the CanRegion data.
+        """
+        return {CAN_REGION_FORM: crform.get_form()}
+
+
+@api.route(f'/{CAN_REGION}/{MAP}')
+class CanRegionMap(Resource):
+    """
+    This endpoint serves CanRegion data as a dict.
+    """
+
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=crform.get_form_descr())
+    def get(self):
+        """
+        Returns Canadian Region data.
+        """
+        cps = crqry.fetch_dict()
+        cps = fill_in_origin(request.headers.get(REQ_ORIGIN), cps)
+        return {CAN_REGIONS: cps}
 
 
 CENSUS_TRACT_FIELDS = 'Census tract fields'
