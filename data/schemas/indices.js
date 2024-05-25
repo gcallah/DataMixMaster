@@ -11,6 +11,7 @@ db.USStates.createIndex({code: 1}, {unique: 1})
 db.UNCountries.createIndex({three_char_code: 1}, {unique: 1})
 db.UNCountries.createIndex({two_char_code: 1}, {unique: 1})
 db.CanProvinces.createIndex({code: 1}, {unique: 1})
+db.CanRegions.createIndex({code: 1}, {unique: 1})
 
 use hmdaDB
 db.AK.createIndex({activity_year: 1})
