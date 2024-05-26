@@ -157,7 +157,6 @@ class CanProvinceMap(Resource):
     """
     This endpoint serves CanProvince data as a dict.
     """
-
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     @api.doc(params=cpform.get_form_descr())
@@ -165,7 +164,12 @@ class CanProvinceMap(Resource):
         """
         Returns Canadian Province data.
         """
-        cps = cpqry.fetch_dict()
+        args = acmn.get_args_from_req(request)
+        region = args.get(cpflds.REGION, None)
+        if region:
+            cps = cpqry.fetch_by_region(region)
+        else:
+            cps = cpqry.fetch_dict()
         cps = fill_in_origin(request.headers.get(REQ_ORIGIN), cps)
         return {CAN_PROVS: cps}
 

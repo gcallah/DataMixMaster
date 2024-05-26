@@ -11,6 +11,7 @@ from geo_data.can_prov_fields import (
     CAN_PROV_CODE,
     CAN_PROV_NM,
     CAN_PROV_TYPE,
+    REGION,
 )
 
 CAN_PROV_DB = GEO_DB
@@ -41,6 +42,12 @@ def fetch_list():
 def fetch_dict():
     global can_prov_cache
     return can_prov_cache.fetch_dict()
+
+
+@needs_can_prov_cache
+def fetch_by_region(region_code: str) -> dict:
+    global can_prov_cache
+    return can_prov_cache.fetch_by_fld_val(REGION, region_code)
 
 
 @needs_can_prov_cache
