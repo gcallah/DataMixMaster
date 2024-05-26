@@ -44,7 +44,6 @@ STATCAN_URL = ("https://www150.statcan.gc.ca/t1/wds/rest/"
                "getDataFromVectorsAndLatestNPeriods")
 STATCAN_LEGACY = {PATHING_LEGACY: False, DATA_COL_LEGACY: False}
 VECTOR_ID = 'vectorId'
-VECTOR_ID_LEN = 9
 
 RECORD_LIMIT = 10000  # so we dunna try to fetch tae much data
 
@@ -116,7 +115,7 @@ STATCAN_FORM = (dsrc.DSRC_COMMON_FLDS
                  },
                  {
                      ff.FLD_NM: VECTOR_ID,
-                     ff.FLD_LEN: VECTOR_ID_LEN,
+                     ff.FLD_LEN: 12,
                      ff.QSTN: 'What is the vector ID',
                      ff.TYPECAST: ff.INT,
                  },
