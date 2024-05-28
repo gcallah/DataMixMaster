@@ -106,15 +106,12 @@ GOOD_STATCAN_JSON = BAD_STATCAN_JSON.copy()
 # Add necessary field:
 GOOD_STATCAN_JSON[VECTOR_ID] = FAKE_VECTOR_ID
 
-VEC_QST_STR = ("What is the vector ID?"
-               "\nTo find the Vector ID, click "
-               "Add/Remove data. In the pop-up that appears navigate to "
-               "customize layout tab, and finally check 'Display Vector "
-               "identifier and coordinate' before clicking Apply. The "
-               "Vector ID for each time series will now be displayed "
-               "in the data set's row. It is in the format of a v "
-               "followed by a string of numbers. IE: 'v52673496' or "
-               "'v121820'.")
+VEC_HELP = ("To find the Vector ID, click Add/Remove data. In the pop-up that "
+            "appears navigate to customize layout tab, and finally check "
+            "'Display Vector identifier and coordinate' before clicking "
+            "Apply. The Vector ID for each time series will now be displayed "
+            "in the data set's row. It is in the format of a v followed by a "
+            "string of numbers. IE: 'v52673496' or 'v121820'.")
 
 STATCAN_FORM = (dsrc.DSRC_COMMON_FLDS
                 +
@@ -126,8 +123,8 @@ STATCAN_FORM = (dsrc.DSRC_COMMON_FLDS
                  {
                      ff.FLD_NM: VECTOR_ID,
                      ff.FLD_LEN: 12,
-                     ff.QSTN: VEC_QST_STR,
-                     ff.TYPECAST: ff.INT,
+                     ff.QSTN: "What is the vector ID?",
+                     ff.HELPER: VEC_HELP,
                  },
                  {
                      ff.FLD_NM: CITE,
