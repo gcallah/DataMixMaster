@@ -3,6 +3,8 @@ This is our class that describes Statistics Canada data sources.
 """
 from copy import deepcopy
 
+import re
+
 import backendcore.data.form_filler as ff
 
 from common.api_consts import (
@@ -53,11 +55,11 @@ class StatCanSource(jsrc.JsonSource):
     Used for adding data sources from STATCAN
     """
     def _get_vector_id(self, flds):
-        vec_val = flds[VECTOR_ID]
-        if type(vec_val) is str:
-            return int(vec_val)
-        else:
-            return vec_val
+        vec_str = flds[VECTOR_ID]
+        vec_id = re.sub(r'^[Vv]', '', vec_str)
+        if re.search(r'[A-Za-z]', vec_id):
+            raise ValueError("Make sure the vectorID is in the correct format")
+        return int(vec_id)
 
     def get_flds_to_remove(self):
         # return [URL, LEGACY, COL_HDR_PATH, DATA_PATH]
