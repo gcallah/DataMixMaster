@@ -7,6 +7,8 @@ from flask import request
 
 from flask_restx import fields, Namespace, Resource
 
+import pymongo as pm
+
 import werkzeug.exceptions as wz
 
 import datasource.ds_adder as adder
@@ -68,6 +70,8 @@ class AddNewDataSource(Resource):
                 raise wz.NotAcceptable(f'Data for {source} was not accepted.')
         except ValueError as e:
             raise wz.NotAcceptable(str(e))
+        except pm.errors.DuplicateKeyError:
+            raise wz.NotAcceptable('Trying to create duplicate datasource.')
         # must write code to refresh memory!
         # aqry.add(new_dsrc.to_json())
         return {MESSAGE: 'Data source added!'}
