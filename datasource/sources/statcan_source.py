@@ -3,6 +3,8 @@ This is our class that describes Statistics Canada data sources.
 """
 from copy import deepcopy
 
+import re
+
 import backendcore.data.form_filler as ff
 
 from common.api_consts import (
@@ -44,7 +46,6 @@ STATCAN_URL = ("https://www150.statcan.gc.ca/t1/wds/rest/"
                "getDataFromVectorsAndLatestNPeriods")
 STATCAN_LEGACY = {PATHING_LEGACY: False, DATA_COL_LEGACY: False}
 VECTOR_ID = 'vectorId'
-VECTOR_ID_LEN = 9
 
 RECORD_LIMIT = 10000  # so we dunna try to fetch tae much data
 
@@ -54,11 +55,11 @@ class StatCanSource(jsrc.JsonSource):
     Used for adding data sources from STATCAN
     """
     def _get_vector_id(self, flds):
-        vec_val = flds[VECTOR_ID]
-        if type(vec_val) is str:
-            return int(vec_val)
-        else:
-            return vec_val
+        vec_str = flds[VECTOR_ID]
+        vec_id = re.sub(r'^[Vv]', '', vec_str)
+        if re.search(r'[A-Za-z]', vec_id):
+            raise ValueError("Make sure the vectorID is in the correct format")
+        return int(vec_id)
 
     def get_flds_to_remove(self):
         # return [URL, LEGACY, COL_HDR_PATH, DATA_PATH]
@@ -87,6 +88,7 @@ class StatCanSource(jsrc.JsonSource):
         self.flds[API_ID] = "STCN" + str(vec_id)
         self.flds[JSON] = [{VECTOR_ID: vec_id,
                             LATESTN: RECORD_LIMIT}]
+        del self.flds[VECTOR_ID]
 
     def __init__(self, flds):
         """
@@ -107,6 +109,13 @@ GOOD_STATCAN_JSON = BAD_STATCAN_JSON.copy()
 # Add necessary field:
 GOOD_STATCAN_JSON[VECTOR_ID] = FAKE_VECTOR_ID
 
+VEC_HELP = ("To find the Vector ID, click Add/Remove data. In the pop-up that "
+            "appears navigate to customize layout tab, and finally check "
+            "'Display Vector identifier and coordinate' before clicking "
+            "Apply. The Vector ID for each time series will now be displayed "
+            "in the data set's row. It is in the format of a v followed by a "
+            "string of numbers. IE: 'v52673496' or 'v121820'.")
+
 STATCAN_FORM = (dsrc.DSRC_COMMON_FLDS
                 +
                 [
@@ -116,9 +125,9 @@ STATCAN_FORM = (dsrc.DSRC_COMMON_FLDS
                  },
                  {
                      ff.FLD_NM: VECTOR_ID,
-                     ff.FLD_LEN: VECTOR_ID_LEN,
-                     ff.QSTN: 'What is the vector ID',
-                     ff.TYPECAST: ff.INT,
+                     ff.FLD_LEN: 12,
+                     ff.QSTN: "What is the vector ID?",
+                     ff.HELPER: VEC_HELP,
                  },
                  {
                      ff.FLD_NM: CITE,
