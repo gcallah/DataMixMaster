@@ -48,6 +48,9 @@ class DataCollection(object):
     def __str__(self):
         return str(self.data_list)
 
+    def __len__(self):
+        return len(self.data_list)
+
     def fetch_list(self, filters=None):
         if self.data_list is None:
             if filters is None:
@@ -111,16 +114,36 @@ class DataCollection(object):
         self.data_list = []
         self.data_dict = {}
 
-    def add(self, rec: dict):
+    def _add_to_cache(self, rec: dict):
+        """
+        For cases where it is expensive to update the entire cache.
+        """
+        key_val = rec.get(self.key_fld, None)
+        if not key_val:
+            raise ValueError('Attempt to add rec with missing key to cache')
+        if self.data_dict:
+            if key_val in self.data_dict:
+                raise ValueError(f'Attempt to add dup {key_val} to cache')
+        if not self.data_list:
+            self.data_list = []
+        self.data_list.append(rec)
+        if not self.data_dict:
+            self.data_dict = {}
+        self.data_dict[key_val] = rec
+
+    def add(self, rec: dict, clear_cache=True):
         """
         Creates a new record.
         If a record already has the given key_val, raise ValueError.
+        By default we just clear the cache but if it is large we might not
+        want to do that.
         """
         key_val = rec.get(self.key_fld, None)
         if self.exists(key_val):
             raise ValueError(f'Attempt to add an existing {key_val=}')
         ret = dbc.insert_doc(self.db_nm, self.collect_nm, rec)
-        self.clear_cache()
+        if clear_cache:
+            self.clear_cache()
         return ret
 
     def update(self, key_val: str, update_dict: dict, by_id: bool = False):
@@ -161,7 +184,7 @@ class DataCollection(object):
 def needs_collection(fn, glob_dict, cache_nm, db_nm, collect_nm,
                      key_fld=CODE, sort_fld=NAME, no_id=True):
     """
-    Should be used to decorate any function that uses datacollection methods.
+    Should be used to decorate any function that uses data.collection methods.
     """
     @wraps(fn)
     def wrapper(*args, **kwargs):

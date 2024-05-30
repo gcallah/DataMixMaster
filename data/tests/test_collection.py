@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from unittest.mock import patch
 
 import pytest
@@ -42,7 +44,7 @@ TEST_DCOLLECT = clct.DataCollection(TEMP_DB,
 
 @pytest.fixture(scope='function')
 def new_dcollect():
-    return TEST_DCOLLECT
+    return deepcopy(TEST_DCOLLECT)
 
 
 def test_init():
@@ -66,9 +68,19 @@ def test_fetch_list(mock_fetch, new_dcollect):
 
 
 @patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=deepcopy(TEST_LIST))
+def test_add_to_cache(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_list()
+    new_dcollect._add_to_cache(DIFF_REC)
+    assert len(new_dcollect) > len(ret)
+    new_dcollect.clear_cache()
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
        return_value=TEST_LIST)
 def test_fetch_dict(mock_fetch, new_dcollect):
     ret = new_dcollect.fetch_dict()
+    print(f'{ret=}')
     assert isinstance(ret, dict)
     # make sure we are returning a new list, not the cache:
     assert id(ret) != id(new_dcollect.data_dict)
@@ -105,6 +117,7 @@ def test_fetch_by_key_not_there(mock_fetch, new_dcollect):
        return_value=TEST_LIST)
 def test_fetch_by_fld_val(mock_fetch, new_dcollect):
     ret = new_dcollect.fetch_by_fld_val(FLD2, VAL2)
+    print(f'{ret=}')
     assert(len(ret) == 1)
 
 
