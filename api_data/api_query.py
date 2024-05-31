@@ -92,13 +92,13 @@ class APICollection(DataCollection):
     """
     def __init__(self):
         super().__init__(API_DB, API_COLLECT, key_fld=API_ID, sort_fld=API_NM)
-        # add cache of DataSource objs!
         self.dsrcs = {}
         self.fetch_dict()
+        # add cache of DataSource objs!
         for api_id, api_info in self.data_dict.items():
-            self.dsrcs[api_id] = self.create_dsrc(api_id, api_info)
+            self.dsrcs[api_id] = self._create_dsrc(api_id, api_info)
 
-    def create_dsrc(self, api_id, api_info):
+    def _create_dsrc(self, api_id, api_info):
         """
         If API_ID not present, KeyError will be raised.
         We use the factory from above to determine which type
@@ -107,6 +107,14 @@ class APICollection(DataCollection):
         new_dsrc = dsrc_factory(api_info)
         self.dsrcs[api_id] = new_dsrc
         return new_dsrc
+
+    def add(self, api_info: dict):
+        api_id = api_info.get(API_ID)
+        if not api_id:
+            raise ValueError('Attempt to add an API without an API_ID.')
+        super().add(api_info, clear_cache=False)
+        self._add_to_cache(api_info)
+        self._create_dsrc(api_id, api_info)
 
     def fetch_obj_by_key(self, api_id):
         return self.dsrcs.get(api_id, None)
@@ -223,7 +231,7 @@ def select(filters, proj=[], active_only=True):
 @needs_api_cache
 def add(api_flds):
     """
-    Creates a new API doc in the db.
+    Creates a new API doc in the cache.
     Freq errors should be checked before calling this!
     """
     print(f'{api_flds=}')

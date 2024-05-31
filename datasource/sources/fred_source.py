@@ -4,18 +4,37 @@ This is our class that describes FRED data sources.
 """
 from copy import deepcopy
 
-import backendcore.data.form_filler as ff
-
 from common.api_consts import (
-    API_ID, API_KEY_FLD, API_SUBSET, BY_COL_NM, CREATOR,
-    CITE, COL_HDR_PATH,
-    DATA_PATH, DEF_PK_NM, DOMAIN, KEY_TYPE,
-    PARAMS, PK_NM, URL, PATHING_LEGACY, STRUCT,
-    DATA_COL_LEGACY, DATA_COL,
-    POS_TYPE, DICT_TYPE, POS, VAL, KEY,
-    ALL, POS_SINGLE, ANY, DICT, LIST, LEGACY,
+    ALL,
+    ANY,
+    API_ID,
+    API_KEY_FLD,
+    API_SUBSET,
+    BY_COL_NM,
+    CREATOR,
+    COL_HDR_PATH,
+    DATA_COL,
+    DATA_COL_LEGACY,
+    DATA_PATH,
+    DEF_PK_NM,
+    DICT,
+    DICT_TYPE,
+    DOMAIN,
+    KEY,
+    KEY_TYPE,
+    LEGACY,
+    LIST,
+    PARAMS,
+    PATHING_LEGACY,
+    PK_NM,
+    POS,
+    POS_SINGLE,
+    POS_TYPE,
+    STRUCT,
+    URL,
+    VAL,
 )
-import geo_data.country_query as cqry
+
 import datasource.data_source as dsrc
 import datasource.sources.json_source as jsrc
 
@@ -103,43 +122,6 @@ BAD_FRED_JSON = {
 GOOD_FRED_JSON = BAD_FRED_JSON.copy()
 # Add necessary field:
 GOOD_FRED_JSON[SERIES_ID] = FAKE_FRED_ID
-
-FRED_FORM = (dsrc.DSRC_COMMON_FLDS
-             +
-             [
-                 {
-                     ff.FLD_NM: CREATOR,
-                     ff.DEFAULT: FRED,
-                 },
-                 {
-                     ff.FLD_NM: SERIES_ID,
-                     ff.FLD_LEN: SERIES_ID_LEN,
-                     ff.QSTN: 'What is the series ID',
-                 },
-                 {
-                     ff.FLD_NM: CITE,
-                     ff.FLD_LEN: dsrc.DESCR_LEN,
-                     ff.QSTN: 'How should we cite this API',
-                     ff.DEFAULT: 'St. Louis Federal Reserve Economic Data'
-                 },
-                 {
-                     ff.FLD_NM: dsrc.COUNTRY,
-                     ff.QSTN: 'Do you want to add a country (opt.)',
-                     ff.CHOICES: cqry.get_choices(),
-                     ff.OPT: True,
-                     ff.DEFAULT: ''
-                 },
-                 {
-                     ff.FLD_NM: ANALYZER,
-                     ff.QSTN: 'Do you want to add a series analyzer (opt.)',
-                     ff.OPT: True,
-                     ff.DEFAULT: ''
-                 },
-             ])
-
-
-def get_form_flds():
-    return FRED_FORM
 
 
 def main():

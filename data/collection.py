@@ -188,7 +188,9 @@ def needs_collection(fn, glob_dict, cache_nm, db_nm, collect_nm,
     """
     @wraps(fn)
     def wrapper(*args, **kwargs):
-        if not glob_dict.get(cache_nm):
+        print(f'{cache_nm=}')
+        print(f'{glob_dict.get(cache_nm)=}')
+        if glob_dict.get(cache_nm) is None:
             glob_dict[cache_nm] = DataCollection(db_nm,
                                                  collect_nm,
                                                  key_fld=key_fld,

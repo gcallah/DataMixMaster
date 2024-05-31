@@ -9,6 +9,7 @@ import datasource.data_source as dsrc
 import datasource.sources.csv_file as cfsrc
 import datasource.sources.csv_url as cusrc
 import datasource.sources.fred_source as fsrc
+import datasource.sources.fred_form as fform
 import datasource.sources.intrinio_source as isrc
 import datasource.sources.ncei_source as nsrc
 import datasource.sources.statcan_source as scsrc
@@ -40,7 +41,7 @@ PASS_PHRASE = dsrc.PASS_PHRASE
 
 SOURCE_FUNCS = {
     FRED: {
-        FORM_FLDS: fsrc.get_form_flds,
+        FORM_FLDS: fform.get_form_flds,
         FROM_JSON: fsrc.FredSource.from_json,
     },
     INTRIN: {
