@@ -5,7 +5,7 @@ import backendcore.data.db_connect as dbc
 
 import common.api_consts as apic
 
-from data.collection import needs_collection, get_cache
+from data.caching import needs_cache, get_cache
 
 API_DB = dbc.API_DB
 
@@ -22,7 +22,7 @@ FACTORS = 'factors'
 # an empty DB, we should gradually eliminate A_KNOWN_CAT_CODE.
 A_KNOWN_CAT_CODE = 'MACRO'
 
-CAT_CACHE_NM = 'cat_cache'
+CACHE_NM = 'categories'
 
 # A special global for this query.
 choices_by_fact = None
@@ -32,14 +32,13 @@ def needs_cat_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_collection(fn, CAT_CACHE_NM, API_DB, CAT_COLLECT,
-                            key_fld=CAT_CODE, sort_fld=CAT_NM)
+    return needs_cache(fn, CACHE_NM, API_DB, CAT_COLLECT,
+                       key_fld=CAT_CODE, sort_fld=CAT_NM)
 
 
 @needs_cat_cache
 def clear_cache():
-    global cat_cache
-    return cat_cache.clear_cache()
+    return get_cache(CACHE_NM).clear_cache()
 
 
 @needs_cat_cache
@@ -47,8 +46,7 @@ def fetch_list():
     """
     Fetch all categories: returns a list.
     """
-    global cat_cache
-    return cat_cache.fetch_list()
+    return get_cache(CACHE_NM).fetch_list()
 
 
 @needs_cat_cache
@@ -56,8 +54,7 @@ def fetch_dict():
     """
     Sometimes it is more convenient to have a dictionary than a list!
     """
-    global cat_cache
-    return cat_cache.fetch_dict()
+    return get_cache(CACHE_NM).fetch_dict()
 
 
 @needs_cat_cache
@@ -65,14 +62,13 @@ def get_choices() -> dict:
     """
     For pick lists.
     """
-    global cat_cache
-    return cat_cache.get_choices()
+    return get_cache(CACHE_NM).get_choices()
 
 
 def get_choices_by_fact() -> dict:
     """
     This one is a little different than most get_choices, since
-    it is organized by factor. So we can't use query.py's get_choices.
+    it is organized by factor. So we can't use caching's get_choices.
     """
     global choices_by_fact
     if not choices_by_fact:
@@ -92,8 +88,7 @@ def fetch_by_key(cat_code: str):
     """
     Get a single entry by cat_code.
     """
-    global cat_cache
-    return cat_cache.fetch_by_key(cat_code)
+    return get_cache(CACHE_NM).fetch_by_key(cat_code)
 
 
 def fetch_by_code(cat_code: str):
@@ -109,8 +104,7 @@ def exists(cat_code: str):
     Is a category with this code already in the category DB?
     Returns True if so, else False.
     """
-    global cat_cache
-    return cat_cache.exists(cat_code)
+    return get_cache(CACHE_NM).exists(cat_code)
 
 
 def cat_exists(code: str):
@@ -125,11 +119,10 @@ def add(code: str, nm: str, factors: list):
     """
     Creates a new category.
     """
-    global cat_cache
     new_cat = {CAT_CODE: code,
                CAT_NM: nm,
                FACTORS: factors}
-    return cat_cache.add(new_cat)
+    return get_cache(CACHE_NM).add(new_cat)
 
 
 @needs_cat_cache
@@ -137,8 +130,7 @@ def delete(code: str):
     """
     Deletes a category.
     """
-    global cat_cache
-    return cat_cache.delete(code)
+    return get_cache(CACHE_NM).delete(code)
 
 
 def main():
