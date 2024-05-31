@@ -7,9 +7,9 @@ import backendcore.data.db_connect as dbc
 
 from common.api_consts import CNTRY_CODE, CNTRY_CODE2, CNTRY_NM
 
-from data.collection import needs_collection
+from data.caching import needs_cache, get_cache
 
-import geo_data.un_subregion_fields as unsrflds
+import geo_data.un_subregion_fields as usf
 
 SUCCESS = 0
 CNTRY_DOESNT_EXIST = -2
@@ -24,19 +24,16 @@ TEST_COUNTRY = {
     CNTRY_CODE: TEST_CNTRY_CODE,
     CNTRY_NM: 'Freedonia',
     CNTRY_CODE2: 'FD',
-    unsrflds.UN_SUBREGION: TEST_SUBREGION,
+    usf.UN_SUBREGION: TEST_SUBREGION,
 }
-
-cntry_cache = None
-CNTRY_CACHE_NM = 'cntry_cache'
 
 
 def needs_cntry_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_collection(fn, globals(), CNTRY_CACHE_NM, CNTRY_DB,
-                            CNTRY_COLLECT, key_fld=CNTRY_CODE)
+    return needs_cache(fn, CNTRY_COLLECT, CNTRY_DB, CNTRY_COLLECT,
+                       key_fld=CNTRY_CODE)
 
 
 @needs_cntry_cache
@@ -44,8 +41,7 @@ def fetch_list():
     """
     Fetch all countries: returns a list.
     """
-    global cntry_cache
-    return cntry_cache.fetch_list()
+    return get_cache(CNTRY_COLLECT).fetch_list()
 
 
 @needs_cntry_cache
@@ -54,26 +50,22 @@ def fetch_dict():
     Sometimes it is more convenient to have a dictionary
     than a list!
     """
-    global cntry_cache
-    return cntry_cache.fetch_dict()
+    return get_cache(CNTRY_COLLECT).fetch_dict()
 
 
 @needs_cntry_cache
 def fetch_by_subregion(subreg: str) -> dict:
-    global cntry_cache
-    return cntry_cache.fetch_by_fld_val(unsrflds.UN_SUBREGION, subreg)
+    return get_cache(CNTRY_COLLECT).fetch_by_fld_val(usf.UN_SUBREGION, subreg)
 
 
 @needs_cntry_cache
 def get_choices() -> dict:
-    global cntry_cache
-    return cntry_cache.get_choices()
+    return get_cache(CNTRY_COLLECT).get_choices()
 
 
 @needs_cntry_cache
 def exists(code: str) -> bool:
-    global cntry_cache
-    return cntry_cache.exists(code)
+    return get_cache(CNTRY_COLLECT).exists(code)
 
 
 """
@@ -84,14 +76,12 @@ so don't need tests themselves.
 
 @needs_cntry_cache
 def add(cntry):
-    global cntry_cache
-    return cntry_cache.add(cntry)
+    return get_cache(CNTRY_COLLECT).add(cntry)
 
 
 @needs_cntry_cache
 def delete(cntry):
-    global cntry_cache
-    return cntry_cache.delete(cntry)
+    return get_cache(CNTRY_COLLECT).delete(cntry)
 
 
 def main():

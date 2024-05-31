@@ -26,7 +26,7 @@ from common.api_consts import (
 
 import backendcore.data.db_connect as dbc
 
-from data.collection import DataCollection
+from data.caching import DataCollection
 from data.domain import TOTAL
 
 import datasource.data_source as dsrc
