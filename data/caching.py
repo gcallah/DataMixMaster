@@ -193,8 +193,8 @@ def get_cache(cache_nm):
     return DataCollection.get_cache(cache_nm)
 
 
-def needs_collection(fn, cache_nm, db_nm, collect_nm,
-                     key_fld=CODE, sort_fld=NAME, no_id=True):
+def needs_cache(fn, cache_nm, db_nm, collect_nm,
+                key_fld=CODE, sort_fld=NAME, no_id=True):
     """
     Should be used to decorate any function that uses data.collection methods.
     """
