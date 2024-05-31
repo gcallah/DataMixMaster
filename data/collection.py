@@ -18,6 +18,10 @@ class DataCollection(object):
     collections_in_use: dict = {}
 
     @classmethod
+    def is_registered(cls, cache_name):
+        return cache_name in cls.collections_in_use
+
+    @classmethod
     def clear_collections(cls):
         """
         For tests to clear previous instantiations.
@@ -188,9 +192,9 @@ def needs_collection(fn, glob_dict, cache_nm, db_nm, collect_nm,
     """
     @wraps(fn)
     def wrapper(*args, **kwargs):
-        print(f'{cache_nm=}')
-        print(f'{glob_dict.get(cache_nm)=}')
-        if glob_dict.get(cache_nm) is None:
+        # print(f'{cache_nm=}')
+        # print(f'{glob_dict.get(cache_nm)=}')
+        if not DataCollection.is_registered(cache_nm):
             glob_dict[cache_nm] = DataCollection(db_nm,
                                                  collect_nm,
                                                  key_fld=key_fld,
