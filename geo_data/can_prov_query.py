@@ -5,7 +5,7 @@ so we make no provisions for that.
 """
 from backendcore.data.db_connect import GEO_DB
 
-from data.collection import needs_collection
+from data.caching import needs_cache, get_cache
 
 from geo_data.can_prov_fields import (
     CAN_PROV_CODE,
@@ -17,16 +17,13 @@ from geo_data.can_prov_fields import (
 CAN_PROV_DB = GEO_DB
 CAN_PROV_COLLECT = 'CanProvinces'
 
-can_prov_cache = None
-CAN_PROV_CACHE_NM = 'can_prov_cache'
-
 
 def needs_can_prov_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_collection(fn, globals(), CAN_PROV_CACHE_NM, CAN_PROV_DB,
-                            CAN_PROV_COLLECT, key_fld=CAN_PROV_CODE)
+    return needs_cache(fn, CAN_PROV_COLLECT, CAN_PROV_DB,
+                       CAN_PROV_COLLECT, key_fld=CAN_PROV_CODE)
 
 
 @needs_can_prov_cache
@@ -34,26 +31,22 @@ def fetch_list():
     """
     Fetch all Canadian provinces: returns a list
     """
-    global can_prov_cache
-    return can_prov_cache.fetch_list()
+    return get_cache(CAN_PROV_COLLECT).fetch_list()
 
 
 @needs_can_prov_cache
 def fetch_dict():
-    global can_prov_cache
-    return can_prov_cache.fetch_dict()
+    return get_cache(CAN_PROV_COLLECT).fetch_dict()
 
 
 @needs_can_prov_cache
 def fetch_by_region(region_code: str) -> dict:
-    global can_prov_cache
-    return can_prov_cache.fetch_by_fld_val(REGION, region_code)
+    return get_cache(CAN_PROV_COLLECT).fetch_by_fld_val(REGION, region_code)
 
 
 @needs_can_prov_cache
 def get_choices():
-    global can_prov_cache
-    return can_prov_cache.get_choices()
+    return get_cache(CAN_PROV_COLLECT).get_choices()
 
 
 """
@@ -71,14 +64,12 @@ TEST_CAN_PROV = {
 
 @needs_can_prov_cache
 def add(can_prov_dict):
-    global can_prov_cache
-    return can_prov_cache.add(can_prov_dict)
+    return get_cache(CAN_PROV_COLLECT).add(can_prov_dict)
 
 
 @needs_can_prov_cache
 def delete(code):
-    global can_prov_cache
-    return can_prov_cache.delete(code)
+    return get_cache(CAN_PROV_COLLECT).delete(code)
 
 
 def main():

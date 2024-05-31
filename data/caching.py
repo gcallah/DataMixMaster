@@ -57,7 +57,10 @@ class DataCollection(object):
         return str(self.data_list)
 
     def __len__(self):
-        return len(self.data_list)
+        if self.data_list:
+            return len(self.data_list)
+        else:
+            return 0
 
     def fetch_list(self, filters=None):
         if self.data_list is None:

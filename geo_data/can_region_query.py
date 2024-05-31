@@ -5,7 +5,7 @@ so we make no provisions for that.
 """
 import backendcore.data.db_connect as dbc
 
-from data.collection import needs_collection
+from data.caching import needs_cache, get_cache
 
 from geo_data.can_region_fields import (
     PROV_LINK,
@@ -19,16 +19,13 @@ REGION_DOESNT_EXIST = -2
 REGION_DB = dbc.GEO_DB
 REGION_COLLECT = 'CanRegions'
 
-region_cache = None
-REGION_CACHE_NM = 'region_cache'
-
 
 def needs_region_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_collection(fn, globals(), REGION_CACHE_NM, REGION_DB,
-                            REGION_COLLECT, key_fld=REGION_CODE)
+    return needs_cache(fn, REGION_COLLECT, REGION_DB,
+                       REGION_COLLECT, key_fld=REGION_CODE)
 
 
 def is_valid(code):
@@ -41,20 +38,17 @@ def fetch_list():
     """
     Fetch all regions: returns a list
     """
-    global region_cache
-    return region_cache.fetch_list()
+    return get_cache(REGION_COLLECT).fetch_list()
 
 
 @needs_region_cache
 def fetch_dict():
-    global region_cache
-    return region_cache.fetch_dict()
+    return get_cache(REGION_COLLECT).fetch_dict()
 
 
 @needs_region_cache
 def get_choices():
-    global region_cache
-    return region_cache.get_choices()
+    return get_cache(REGION_COLLECT).get_choices()
 
 
 def fetch_codes():
@@ -80,14 +74,12 @@ TEST_REGION = {
 
 @needs_region_cache
 def add(region_dict):
-    global region_cache
-    return region_cache.add(region_dict)
+    return get_cache(REGION_COLLECT).add(region_dict)
 
 
 @needs_region_cache
 def delete(reg_code):
-    global region_cache
-    return region_cache.delete(reg_code)
+    return get_cache(REGION_COLLECT).delete(reg_code)
 
 
 def main():
