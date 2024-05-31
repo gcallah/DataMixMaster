@@ -189,6 +189,10 @@ class DataCollection(object):
         return dbc.aggregate(self.db_nm, self.collect_nm, pipeline)
 
 
+def get_cache(cache_nm):
+    return DataCollection.get_cache(cache_nm)
+
+
 def needs_collection(fn, cache_nm, db_nm, collect_nm,
                      key_fld=CODE, sort_fld=NAME, no_id=True):
     """

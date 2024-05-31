@@ -5,7 +5,7 @@ import backendcore.data.db_connect as dbc
 
 import common.api_consts as apic
 
-from data.collection import needs_collection
+from data.collection import needs_collection, get_cache
 
 API_DB = dbc.API_DB
 
@@ -22,7 +22,6 @@ FACTORS = 'factors'
 # an empty DB, we should gradually eliminate A_KNOWN_CAT_CODE.
 A_KNOWN_CAT_CODE = 'MACRO'
 
-cat_cache = None
 CAT_CACHE_NM = 'cat_cache'
 
 # A special global for this query.
@@ -33,7 +32,7 @@ def needs_cat_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_collection(fn, globals(), CAT_CACHE_NM, API_DB, CAT_COLLECT,
+    return needs_collection(fn, CAT_CACHE_NM, API_DB, CAT_COLLECT,
                             key_fld=CAT_CODE, sort_fld=CAT_NM)
 
 

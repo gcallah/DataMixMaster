@@ -55,13 +55,21 @@ def test_is_not_registered(new_dcollect):
     assert not cach.DataCollection.is_registered('Not registered!')
 
 
-def test_get_cache(new_dcollect):
+def test_class_get_cache(new_dcollect):
     assert isinstance(cach.DataCollection.get_cache(TEMP_COLLECT),
                       cach.DataCollection)
 
 
-def test_get_cache_not_there(new_dcollect):
+def test_class_get_cache_not_there(new_dcollect):
     assert cach.DataCollection.get_cache('Not registered!') is None
+
+
+def test_func_get_cache(new_dcollect):
+    assert isinstance(cach.get_cache(TEMP_COLLECT), cach.DataCollection)
+
+
+def test_func_get_cache_not_there(new_dcollect):
+    assert cach.get_cache('Not registered!') is None
 
 
 def test_init():
