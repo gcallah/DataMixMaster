@@ -5,7 +5,8 @@ We are using the mongodb is as our unique key.
 import backendcore.data.db_connect as dbc
 
 import data.query as qry
-from data.collection import needs_collection
+
+from data.caching import needs_cache, get_cache
 
 from security.auth import TEST_GOOD_PHRASE
 
@@ -18,19 +19,16 @@ from bibliography.fields import (
     URL,
 )
 
-SFA_DB = dbc.SFA_DB
+BIB_DB = dbc.SFA_DB
 BIB_COLLECT = 'bibliography'
-
-bib_cache = None
-BIB_CACHE_NM = 'bib_cache'
 
 
 def needs_bib_cache(fn):
     """
-    Should be used to decorate any function that uses matplotlib's pyplot.
+    Should be used to decorate any function that uses the biblio cache.
     """
-    return needs_collection(fn, globals(), BIB_CACHE_NM, SFA_DB, BIB_COLLECT,
-                            no_id=False, sort_fld=TITLE, key_fld=MONGO_ID)
+    return needs_cache(fn, BIB_COLLECT, BIB_DB, BIB_COLLECT,
+                       no_id=False, sort_fld=TITLE, key_fld=MONGO_ID)
 
 
 def is_valid_phrase(pass_phrase):
@@ -44,8 +42,7 @@ def check_phrase(pass_phrase):
 
 @needs_bib_cache
 def clear_cache():
-    global bib_cache
-    return bib_cache.clear_cache()
+    return get_cache(BIB_COLLECT).clear_cache()
 
 
 @needs_bib_cache
@@ -53,8 +50,7 @@ def empty_cache():
     """
     For testing only!
     """
-    global bib_cache
-    return bib_cache.empty_cache()
+    return get_cache(BIB_COLLECT).empty_cache()
 
 
 @needs_bib_cache
@@ -62,8 +58,7 @@ def fetch_list() -> list:
     """
     Fetch all biblio entries: returns a list.
     """
-    global bib_cache
-    return bib_cache.fetch_list()
+    return get_cache(BIB_COLLECT).fetch_list()
 
 
 @needs_bib_cache
@@ -72,8 +67,7 @@ def fetch_dict() -> dict:
     Sometimes it is more convenient to have a dictionary
     than a list!
     """
-    global bib_cache
-    return bib_cache.fetch_dict()
+    return get_cache(BIB_COLLECT).fetch_dict()
 
 
 def format_for_disp(curr_dict) -> dict:
@@ -95,8 +89,7 @@ def get_choices():
     """
     Needed for pick lists.
     """
-    global bib_cache
-    return bib_cache.get_choices()
+    return get_cache(BIB_COLLECT).get_choices()
 
 
 def search_by_authors_keywords_title(authors: str = '',
@@ -128,8 +121,7 @@ def fetch_by_key(mongo_id):
     Makes a search based on an exact MONGO_ID.
     Should only return a single entry.
     """
-    global bib_cache
-    return bib_cache.fetch_by_key(mongo_id)
+    return get_cache(BIB_COLLECT).fetch_by_key(mongo_id)
 
 
 def exists(title: str, authors: str):
@@ -146,28 +138,25 @@ def add(entry, pass_phrase):
     Add should be rare so we just refresh the list.
     We can make this more efficient later.
     """
-    global bib_cache
     check_phrase(pass_phrase)
     authors = entry.get(AUTHORS, None)
     title = entry.get(TITLE, None)
     if exists(title, authors):
         raise ValueError(f'Duplicate publication: {title=}; {authors=}')
-    return bib_cache.add(entry)
+    return get_cache(BIB_COLLECT).add(entry)
 
 
 @needs_bib_cache
 def delete(mongo_id, pass_phrase):
-    global bib_cache
     check_phrase(pass_phrase)
-    ret = bib_cache.delete(mongo_id, by_id=True)
+    ret = get_cache(BIB_COLLECT).delete(mongo_id, by_id=True)
     return ret
 
 
 @needs_bib_cache
 def update(_id, update_dict, pass_phrase):
-    global bib_cache
     check_phrase(pass_phrase)
-    return bib_cache.update(_id, update_dict, by_id=True)
+    return get_cache(BIB_COLLECT).update(_id, update_dict, by_id=True)
 
 
 def main():
