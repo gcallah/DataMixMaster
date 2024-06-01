@@ -40,7 +40,7 @@ def add_aggr_fld(aggr_fld):
     client = dbc.connectDB()
     print(client)
 
-    states = st.fetch_state_codes()
+    states = st.fetch_codes()
     years = fldsd.YEARS
     years = [2022]
 
@@ -90,7 +90,7 @@ def create_aggrs():
     client = dbc.connectDB()
     print(client)
 
-    states = st.fetch_state_codes()
+    states = st.fetch_codes()
     states = ['AL']
 
     years = fldsd.YEARS

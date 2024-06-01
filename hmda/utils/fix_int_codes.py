@@ -20,7 +20,7 @@ def fix_ints(states=None, years=None):
     dbc.connectDB()
 
     if (states is None):
-        states = st.fetch_state_codes()
+        states = st.fetch_codes()
 
     if (years is None):
         years = fldsd.YEARS

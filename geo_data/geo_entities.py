@@ -39,7 +39,7 @@ def get_all_sub_lvls(level=None, codes=None):
             divs = codes
         states = []
         for div in divs:
-            states.extend(stq.fetch_state_codes(div))
+            states.extend(stq.fetch_codes(div))
         return states
     else:
         print("Invalid level")

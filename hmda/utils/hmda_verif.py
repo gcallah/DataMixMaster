@@ -117,7 +117,7 @@ def main():
     year = int(year)
 
     YEARS = fldsd.YEARS
-    states = st.fetch_state_codes()
+    states = st.fetch_codes()
 
     for state in states:
         for year in YEARS:

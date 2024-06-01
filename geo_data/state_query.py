@@ -3,10 +3,9 @@ This is our interface to our state data.
 We never expect our users to add or delete state,
 so we make no provisions for that.
 """
-from copy import deepcopy
-
 import backendcore.data.db_connect as dbc
 
+from data.caching import needs_cache, get_cache
 import data.query as qry
 from geo_data.consts import (
     FIPS,
@@ -38,58 +37,50 @@ TEST_STATE = {
 }
 
 
-state_list = None
-state_dict = None
-choices = None
+def needs_state_cache(fn):
+    """
+    Should be used to decorate any function that uses datacollection methods.
+    """
+    return needs_cache(fn, STATE_COLLECT, STATE_DB, STATE_COLLECT,
+                       key_fld=STATE_CODE, sort_fld=STATE_NM)
 
 
+@needs_state_cache
 def is_valid(code):
-    states = fetch_dict()
-    return code in states
+    return get_cache(STATE_COLLECT).exists(code)
 
 
+@needs_state_cache
 def fetch_list():
     """
     Fetch all states: returns a list.
     """
-    global state_list
-    if not state_list:
-        state_list = []
-        db_nm = dbc.setup_connection(STATE_DB)
-        state_list = dbc.fetch_all(db_nm, STATE_COLLECT, no_id=True,
-                                   sort=dbc.ASC, sort_fld=STATE_NM)
-    return deepcopy(state_list)
+    return get_cache(STATE_COLLECT).fetch_list()
 
 
+@needs_state_cache
 def fetch_dict():
     """
     Sometimes it is more convenient to have a dictionary
     than a list!
     """
-    global state_dict
-    if not state_dict:
-        state_dict = qry.list_to_dict(STATE_CODE, fetch_list())
-    return deepcopy(state_dict)
+    return get_cache(STATE_COLLECT).fetch_dict()
 
 
+@needs_state_cache
 def fetch_by_div(div: str) -> dict:
-    return qry.fetch_by_fld_val(DIVISION, div, fetch_dict())
+    return get_cache(STATE_COLLECT).fetch_by_fld_val(DIVISION, div)
 
 
-def fetch_state_codes(div=None):
-    # exists to not break existing code
-    return fetch_codes(div=div)
-
-
-def fetch_codes(div=None):
+@needs_state_cache
+def fetch_codes(div=None) -> list:
     """
     Fetch all 2 letter states codes: returns a list.
     """
     if div is not None:
-        state_dict = fetch_by_div(div=div)
+        return list(fetch_by_div(div).keys())
     else:
-        state_dict = fetch_dict()
-    return list(state_dict.keys())
+        return get_cache(STATE_COLLECT).fetch_keys()
 
 
 def get_fips():
@@ -100,11 +91,9 @@ def get_fips():
     return fips
 
 
+@needs_state_cache
 def get_choices() -> dict:
-    global choices
-    if not choices:
-        choices = qry.get_choices(fetch_list(), STATE_CODE, STATE_NM)
-    return deepcopy(choices)
+    return get_cache(STATE_COLLECT).get_choices()
 
 
 def get_choices_by_fips() -> dict:
@@ -161,27 +150,19 @@ so don't need tests themselves.
 """
 
 
+@needs_state_cache
 def clear_cache():
-    global state_list
-    global state_dict
-    global choices
-    state_list = None
-    state_dict = None
-    choices = None
+    return get_cache(STATE_COLLECT).clear_collection()
 
 
+@needs_state_cache
 def add(state):
-    db_nm = dbc.setup_connection(STATE_DB)
-    ret = dbc.insert_doc(db_nm, STATE_COLLECT, state)
-    clear_cache()
-    return ret
+    return get_cache(STATE_COLLECT).add(state)
 
 
+@needs_state_cache
 def delete(code):
-    db_nm = dbc.setup_connection(STATE_DB)
-    ret = dbc.del_one(db_nm, STATE_COLLECT, {STATE_CODE: code})
-    clear_cache()
-    return ret
+    return get_cache(STATE_COLLECT).delete(code)
 
 
 def main():

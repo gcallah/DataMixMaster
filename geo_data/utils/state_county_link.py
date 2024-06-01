@@ -14,7 +14,7 @@ COUNTY_STR = 'Counties'
 
 
 def insert_county_link():
-    for state in sqry.fetch_state_codes():
+    for state in sqry.fetch_codes():
         county_link = f'{BASE_URL}{state}'
         print(f'{county_link=}')
         fld_val = f'[{COUNTY_STR}]({county_link})'

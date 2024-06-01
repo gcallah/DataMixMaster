@@ -73,7 +73,7 @@ def main():
                   " year (2018-2021): \n")
 
     if (states == ''):
-        states = st.fetch_state_codes()
+        states = st.fetch_codes()
     else:
         states = states.split(',')
 
