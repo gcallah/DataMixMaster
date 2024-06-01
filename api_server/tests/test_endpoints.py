@@ -342,7 +342,7 @@ def test_retrieve_ctract_by_code(mock_fetch_census_tract):
     assert resp.status_code == OK
 
 
-@patch('geo_data.county_query.fetch_by_fips',
+@patch('geo_data.county_query.fetch_by_code',
        autospec=True,
        return_value={'fips': '99999', 'state': 'CT'})
 def test_retrieve_county_by_fips(mock_fetch_county):
@@ -350,7 +350,7 @@ def test_retrieve_county_by_fips(mock_fetch_county):
     assert resp.status_code == OK
 
 
-@patch('geo_data.county_query.fetch_by_fips',
+@patch('geo_data.county_query.fetch_by_code',
        autospec=True,
        return_value=None)
 def test_retrieve_county_by_bad_fips(mock_fetch_county):

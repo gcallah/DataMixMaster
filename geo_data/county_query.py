@@ -3,10 +3,8 @@ This is our interface to our county data.
 We never expect our users to add or delete county,
 so we make no provisions for that.
 """
-from copy import deepcopy
-
 import backendcore.data.db_connect as dbc
-import data.query as qry
+from data.caching import needs_cache, get_cache
 
 from geo_data.county_fields import (
     AREA,
@@ -30,57 +28,38 @@ STATE_LEN = 2
 
 TEST_STATE = 'CT'
 
-county_dict = None
-county_list = None
-choices = None
+choices = {}
 
 
+def needs_county_cache(fn):
+    """
+    Should be used to decorate any function that uses datacollection methods.
+    """
+    return needs_cache(fn, COUNTY_COLLECT, COUNTY_DB, COUNTY_COLLECT,
+                       key_fld=FIPS_CODE, sort_fld=COUNTY_NM)
+
+
+@needs_county_cache
 def fetch_list():
     """
     Fetch all counties: returns a list
     """
-    global county_list
-    if not county_list:
-        db_nm = dbc.setup_connection(COUNTY_DB)
-        county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
-                                 sort=dbc.ASC, sort_fld=COUNTY_NM)
-    return deepcopy(county_list)
+    return get_cache(COUNTY_COLLECT).fetch_list()
 
 
+@needs_county_cache
 def fetch_dict():
-    global county_dict
-    if not county_dict:
-        counties = fetch_list()
-        county_dict = qry.list_to_dict(FIPS, counties)
-    return deepcopy(county_dict)
+    return get_cache(COUNTY_COLLECT).fetch_dict()
 
 
+@needs_county_cache
 def fetch_by_state(state: str) -> dict:
-    counties = fetch_dict()
-    return qry.fetch_by_fld_val(STATE, state, counties)
+    return get_cache(COUNTY_COLLECT).fetch_by_fld_val(STATE, state)
 
 
+@needs_county_cache
 def fetch_by_code(code: str) -> dict:
-    counties = fetch_dict()
-    return counties.get(code, None)
-
-
-def fetch_by_fips(fips: str) -> dict:
-    """
-    This exists until we can eliminate this name everywhere.
-    """
-    return fetch_by_code(fips)
-
-
-def fetch_list_by_state(state: str) -> list:
-    """
-    This is only employed in one batch job, so...
-    until we need it elsewhere, no sense optimizing it.
-    """
-    db_nm = dbc.setup_connection(COUNTY_DB)
-    county_list = dbc.select(db_nm, COUNTY_COLLECT, no_id=True,
-                             filters={STATE: state})
-    return county_list
+    return get_cache(COUNTY_COLLECT).fetch_by_key(code)
 
 
 def get_fips() -> list:
@@ -109,15 +88,17 @@ def get_choices() -> dict:
 
 
 def get_state_fips_list(state: str) -> list:
-    counties = fetch_list_by_state(state)
+    counties = fetch_by_state(state)
+    print(counties)
     fips_list = []
     for county in counties:
-        fips_list.append(county[FIPS])
+        print(county)
+        fips_list.append(counties[county][FIPS])
     return fips_list
 
 
 def get_county_nm(fips: str):
-    county = fetch_by_fips(fips)
+    county = fetch_by_code(fips)
     if county:
         return county[COUNTY_NM]
     else:
@@ -142,14 +123,14 @@ TEST_COUNTY = {
 }
 
 
+@needs_county_cache
 def add(county_dict):
-    db_nm = dbc.setup_connection(COUNTY_DB)
-    return dbc.insert_doc(db_nm, COUNTY_COLLECT, county_dict)
+    return get_cache(COUNTY_COLLECT).add(county_dict)
 
 
+@needs_county_cache
 def delete(fips):
-    db_nm = dbc.setup_connection(COUNTY_DB)
-    return dbc.del_one(db_nm, COUNTY_COLLECT, {FIPS: fips})
+    return get_cache(COUNTY_COLLECT).delete(fips)
 
 
 def main():
