@@ -3,7 +3,7 @@ This is our interface to our census tract data.
 """
 
 import backendcore.data.db_connect as dbc
-from data.collection import needs_collection
+from data.caching import needs_cache, get_cache
 
 from geo_data.census_tract_fields import (
     CENSUS_TRACT,
@@ -24,8 +24,8 @@ def needs_ctract_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_collection(fn, globals(), CTRACT_CACHE_NM, CTRACT_DB,
-                            CTRACT_COLLECT, key_fld=CENSUS_TRACT)
+    return needs_cache(fn, CTRACT_COLLECT, CTRACT_DB,
+                       CTRACT_COLLECT, key_fld=CENSUS_TRACT)
 
 
 @needs_ctract_cache
@@ -33,31 +33,27 @@ def fetch_list():
     """
     Fetch all census tracts: returns a list
     """
-    global ctract_cache
-    return ctract_cache.fetch_list()
+    return get_cache(CTRACT_COLLECT).fetch_list()
 
 
 @needs_ctract_cache
 def fetch_dict():
-    global ctract_cache
-    return ctract_cache.fetch_dict()
+    return get_cache(CTRACT_COLLECT).fetch_dict()
 
 
 @needs_ctract_cache
 def fetch_by_county(county_code):
-    global ctract_cache
-    return ctract_cache.fetch_by_fld_val(COUNTY_CODE, county_code)
+    return get_cache(CTRACT_COLLECT).fetch_by_fld_val(COUNTY_CODE, county_code)
 
 
 @needs_ctract_cache
 def fetch_by_code(code):
-    global ctract_cache
-    return ctract_cache.fetch_by_key(code)
+    return get_cache(CTRACT_COLLECT).fetch_by_key(code)
 
 
+@needs_ctract_cache
 def get_codes():
-    ctracts = fetch_dict()
-    return list(ctracts.keys())
+    return get_cache(CTRACT_COLLECT).fetch_keys()
 
 
 """
@@ -75,14 +71,12 @@ TEST_CTRACT = {
 
 @needs_ctract_cache
 def add(ctract_dict):
-    global ctract_cache
-    return ctract_cache.add(ctract_dict)
+    return get_cache(CTRACT_COLLECT).add(ctract_dict)
 
 
 @needs_ctract_cache
 def delete(ctract):
-    global ctract_cache
-    return ctract_cache.delete(ctract)
+    return get_cache(CTRACT_COLLECT).delete(ctract)
 
 
 def main():
