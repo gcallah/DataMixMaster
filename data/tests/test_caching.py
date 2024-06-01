@@ -47,12 +47,20 @@ def new_dcollect():
     return deepcopy(TEST_DCOLLECT)
 
 
-def test_is_registered(new_dcollect):
+def test_class_is_registered(new_dcollect):
     assert cach.DataCollection.is_registered(TEMP_COLLECT)
 
 
-def test_is_not_registered(new_dcollect):
+def test_class_is_not_registered(new_dcollect):
     assert not cach.DataCollection.is_registered('Not registered!')
+
+
+def test_func_is_registered(new_dcollect):
+    assert cach.is_registered(TEMP_COLLECT)
+
+
+def test_func_is_not_registered(new_dcollect):
+    assert not cach.is_registered('Not registered!')
 
 
 def test_class_get_cache(new_dcollect):

@@ -200,7 +200,17 @@ class DataCollection(object):
 
 
 def get_cache(cache_nm):
+    """
+    Provide a functional interface to DataCollection.get_cache.
+    """
     return DataCollection.get_cache(cache_nm)
+
+
+def is_registered(cache_nm):
+    """
+    Provide a functional interface to DataCollection.is_registered.
+    """
+    return DataCollection.is_registered(cache_nm)
 
 
 def needs_cache(fn, cache_nm, db_nm, collect_nm,
