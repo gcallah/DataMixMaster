@@ -116,6 +116,16 @@ def test_fetch_dict(mock_fetch, new_dcollect):
 
 @patch('backendcore.data.db_connect.fetch_all', autospec=True,
        return_value=TEST_LIST)
+def test_fetch_keys(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_keys()
+    assert isinstance(ret, list)
+    assert len(ret) == len(TEST_LIST)
+    assert VAL1 in ret
+    assert VAL3 in ret
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
 def test_get_choices(mock_fetch, new_dcollect):
     ret = new_dcollect.get_choices()
     assert isinstance(ret, dict)

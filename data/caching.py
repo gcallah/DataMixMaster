@@ -96,6 +96,13 @@ class DataCollection(object):
         data_dict = self.fetch_dict()
         return data_dict.get(key_val)
 
+    def fetch_keys(self):
+        """
+        Fetches a list of the keys
+        """
+        data_dict = self.fetch_dict()
+        return list(data_dict.keys())
+
     def fetch_by_fld_val(self, fld, val):
         """
         Fetches records with a field that matches a specific value.

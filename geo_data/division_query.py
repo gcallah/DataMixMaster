@@ -3,10 +3,9 @@ This is our interface to our msa data.
 We never expect our users to add or delete msa,
 so we make no provisions for that.
 """
-from copy import deepcopy
-
 import backendcore.data.db_connect as dbc
-import data.query as qry
+
+from data.caching import needs_cache, get_cache
 
 from geo_data.division_fields import (
     DIV_CODE,
@@ -21,8 +20,13 @@ DIV_DOESNT_EXIST = -2
 DIV_DB = dbc.GEO_DB
 DIV_COLLECT = 'USDivisions'
 
-div_list = None
-div_dict = None
+
+def needs_div_cache(fn):
+    """
+    Should be used to decorate any function that uses datacollection methods.
+    """
+    return needs_cache(fn, DIV_COLLECT, DIV_DB,
+                       DIV_COLLECT, key_fld=DIV_CODE)
 
 
 def is_valid(code):
@@ -30,45 +34,43 @@ def is_valid(code):
     return code in divisions
 
 
+@needs_div_cache
 def fetch_list():
-    global div_list
-    if not div_list:
-        db_nm = dbc.setup_connection(DIV_DB)
-        return dbc.fetch_all(db_nm, DIV_COLLECT, no_id=True,
-                             sort=dbc.ASC, sort_fld=DIV_NM)
-    return deepcopy(div_list)
+    """
+    Fetch all US divisions: returns a list
+    """
+    return get_cache(DIV_COLLECT).fetch_list()
 
 
+@needs_div_cache
 def fetch_dict():
-    global div_dict
-    if not div_dict:
-        div_dict = qry.list_to_dict(DIV_CODE, fetch_list())
-    return deepcopy(div_dict)
+    return get_cache(DIV_COLLECT).fetch_dict()
 
 
+@needs_div_cache
 def fetch_by_region(region):
     """
     Fetch divisions: returns a list
     """
-    divs = fetch_dict()
-    return qry.fetch_by_fld_val(REGION, region, divs)
+    return get_cache(DIV_COLLECT).fetch_by_fld_val(REGION, region)
 
 
+@needs_div_cache
 def fetch_codes():
     """
     Fetch all division codes
     """
-    choices = fetch_dict()
-    return list(choices.keys())
+    return get_cache(DIV_COLLECT).fetch_keys()
 
 
-def fetch_by_code(code: str) -> dict:
-    divs = fetch_dict()
-    return divs.get(code, None)
+@needs_div_cache
+def fetch_by_code(div_code: str) -> dict:
+    return get_cache(DIV_COLLECT).fetch_by_key(div_code)
 
 
+@needs_div_cache
 def get_choices():
-    return qry.get_choices(fetch_list(), DIV_CODE, DIV_NM)
+    return get_cache(DIV_COLLECT).get_choices()
 
 
 """
@@ -87,14 +89,14 @@ TEST_DIV = {
 }
 
 
+@needs_div_cache
 def add_div(div_dict):
-    db_nm = dbc.setup_connection(DIV_DB)
-    return dbc.insert_doc(db_nm, DIV_COLLECT, div_dict)
+    return get_cache(DIV_COLLECT).add(div_dict)
 
 
-def del_div(reg_code):
-    db_nm = dbc.setup_connection(DIV_DB)
-    return dbc.del_one(db_nm, DIV_COLLECT, {DIV_CODE: reg_code})
+@needs_div_cache
+def del_div(div_code):
+    return get_cache(DIV_COLLECT).delete(div_code)
 
 
 def main():
