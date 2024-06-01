@@ -25,8 +25,8 @@ def needs_reg_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, UN_REGION_COLLECT, UN_REGION_DB,
-                       UN_REGION_COLLECT, key_fld=UN_REGION_CODE)
+    return needs_cache(fn, UN_REGION_COLLECT, UN_REGION_DB, UN_REGION_COLLECT,
+                       key_fld=UN_REGION_CODE, sort_fld=UN_REGION_NM)
 
 
 @needs_reg_cache
