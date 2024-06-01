@@ -26,7 +26,8 @@ from common.api_consts import (
 
 import backendcore.data.db_connect as dbc
 
-from data.caching import DataCollection
+from data.caching import is_registered, get_cache, DataCollection
+
 from data.domain import TOTAL
 
 import datasource.data_source as dsrc
@@ -48,8 +49,6 @@ INVALID_STYPE = -3
 INVALID_CAT_CODE = -4
 SUCCESS = True
 
-api_cache = None
-API_CACHE_NM = 'api_cache'
 
 # API fields
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
@@ -126,9 +125,8 @@ def needs_api_cache(fn):
     """
     @wraps(fn)
     def wrapper(*args, **kwargs):
-        global api_cache
-        if not api_cache:
-            api_cache = APICollection()
+        if not is_registered(API_COLLECT):
+            APICollection()  # self-registers
         return fn(*args, **kwargs)
     return wrapper
 
@@ -167,14 +165,12 @@ def fetch_list(
                If a string, returns APIs only belonging to the subset.
     """
     filters = _get_filters(active_only, subset_nm)
-    global api_cache
-    return api_cache.fetch_list(filters=filters)
+    return get_cache(API_COLLECT).fetch_list(filters=filters)
 
 
 @needs_api_cache
 def clear_cache():
-    global api_cache
-    return api_cache.clear_cache()
+    return get_cache(API_COLLECT).clear_cache()
 
 
 @needs_api_cache
@@ -182,8 +178,7 @@ def fetch_by_key(api_id: str):
     """
     Fetch the info for one API by id.
     """
-    global api_cache
-    return api_cache.fetch_by_key(api_id)
+    return get_cache(API_COLLECT).fetch_by_key(api_id)
 
 
 @needs_api_cache
@@ -191,11 +186,9 @@ def fetch_obj_by_key(api_id: str):
     """
     Fetch the info for one API by id.
     """
-    global api_cache
-    return api_cache.fetch_obj_by_key(api_id)
+    return get_cache(API_COLLECT).fetch_obj_by_key(api_id)
 
 
-@needs_api_cache
 def fetch_API(api_id: str):
     """
     Deprecated. Use the above func.
@@ -212,8 +205,7 @@ def fetch_dict(
     Sometimes it is better to get a dict than a list.
     """
     filters = _get_filters(active_only, subset_nm)
-    global api_cache
-    return api_cache.fetch_dict(filters=filters)
+    return get_cache(API_COLLECT).fetch_dict(filters=filters)
 
 
 def fetch_IDs():
@@ -222,6 +214,10 @@ def fetch_IDs():
 
 
 def select(filters, proj=[], active_only=True):
+    """
+    This one is used mostly (?) in batch jobs, so not sure if it
+    is worth bringing under the caching scheme.
+    """
     db_nm = dbc.setup_connection(API_DB)
     filters = _get_filters(active_only, None, other_filts=filters)
     return dbc.select(db_nm, API_COLLECT, filters=filters,
@@ -244,14 +240,12 @@ def add(api_flds):
             raise ValueError(f'Invalid category: {api_flds[CAT_CODE2]}')
         elif api_flds[CAT_CODE2] == api_flds[CAT_CODE]:
             raise ValueError('First category cannot be the same as second.')
-    global api_cache
-    return api_cache.add(api_flds)
+    return get_cache(API_COLLECT).add(api_flds)
 
 
 @needs_api_cache
 def update(api_id, api_flds):
-    global api_cache
-    return api_cache.update(api_id, api_flds)
+    return get_cache(API_COLLECT).update(api_id, api_flds)
 
 
 @needs_api_cache
@@ -260,8 +254,7 @@ def exists(api_id: str):
     Is an API with this id already in the DB?
     Returns True is so, else False.
     """
-    global api_cache
-    return api_cache.exists(api_id)
+    return get_cache(API_COLLECT).exists(api_id)
 
 
 @needs_api_cache
@@ -269,14 +262,12 @@ def delete(api_id: str):
     """
     Deletes an API.
     """
-    global api_cache
-    return api_cache.delete(api_id)
+    return get_cache(API_COLLECT).delete(api_id)
 
 
 @needs_api_cache
 def get_ds_freq(dsrc_id: str) -> dict:
-    global api_cache
-    data_src = api_cache.fetch_obj_by_key(dsrc_id)
+    data_src = get_cache(API_COLLECT).fetch_obj_by_key(dsrc_id)
     if data_src:
         return data_src.get_freq()
     else:
@@ -285,8 +276,7 @@ def get_ds_freq(dsrc_id: str) -> dict:
 
 @needs_api_cache
 def get_ds_start_date(dsrc_id: str) -> dict:
-    global api_cache
-    data_src = api_cache.fetch_obj_by_key(dsrc_id)
+    data_src = get_cache(API_COLLECT).fetch_obj_by_key(dsrc_id)
     if data_src:
         return data_src.get_start_date()
     else:
@@ -295,8 +285,7 @@ def get_ds_start_date(dsrc_id: str) -> dict:
 
 @needs_api_cache
 def get_ds_end_date(dsrc_id: str) -> dict:
-    global api_cache
-    data_src = api_cache.fetch_obj_by_key(dsrc_id)
+    data_src = get_cache(API_COLLECT).fetch_obj_by_key(dsrc_id)
     if data_src:
         return data_src.get_end_date()
     else:
@@ -305,7 +294,7 @@ def get_ds_end_date(dsrc_id: str) -> dict:
 
 @needs_api_cache
 def get_data_source_data(dsrc_id: str) -> dict:
-    data_src = api_cache.fetch_obj_by_key(dsrc_id)
+    data_src = get_cache(API_COLLECT).fetch_obj_by_key(dsrc_id)
     if not data_src:
         return None
     else:

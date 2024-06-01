@@ -5,7 +5,7 @@ This module assumes that there is only one entry per term.
 import backendcore.data.db_connect as dbc
 
 import data.query as qry
-from data.collection import needs_collection
+from data.caching import needs_cache, get_cache
 
 from security.auth import TEST_GOOD_PHRASE
 
@@ -19,16 +19,12 @@ from glossary.fields import (  # noqa 401
 SFA_DB = dbc.SFA_DB
 GLOSS_COLLECT = 'glossary'
 
-gloss_cache = None
-GLOSS_CACHE_NM = 'gloss_cache'
-
 
 def needs_gloss_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_collection(fn, globals(), GLOSS_CACHE_NM, SFA_DB,
-                            GLOSS_COLLECT, key_fld=TERM)
+    return needs_cache(fn, GLOSS_COLLECT, SFA_DB, GLOSS_COLLECT, key_fld=TERM)
 
 
 def is_valid_phrase(pass_phrase):
@@ -37,8 +33,7 @@ def is_valid_phrase(pass_phrase):
 
 @needs_gloss_cache
 def clear_cache():
-    global gloss_cache
-    return gloss_cache.clear_cache()
+    return get_cache(GLOSS_COLLECT).clear_cache()
 
 
 @needs_gloss_cache
@@ -46,8 +41,7 @@ def fetch_list():
     """
     Fetch all glossary entries: returns a list.
     """
-    global gloss_cache
-    return gloss_cache.fetch_list()
+    return get_cache(GLOSS_COLLECT).fetch_list()
 
 
 @needs_gloss_cache
@@ -56,32 +50,28 @@ def fetch_dict():
     Sometimes it is more convenient to have a dictionary
     than a list!
     """
-    global gloss_cache
-    return gloss_cache.fetch_dict()
+    return get_cache(GLOSS_COLLECT).fetch_dict()
 
 
 @needs_gloss_cache
 def add(entry, pass_phrase):
-    global gloss_cache
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
-    return gloss_cache.add(entry)
+    return get_cache(GLOSS_COLLECT).add(entry)
 
 
 @needs_gloss_cache
 def delete(term, pass_phrase):
-    global gloss_cache
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
-    return gloss_cache.delete(term)
+    return get_cache(GLOSS_COLLECT).delete(term)
 
 
 @needs_gloss_cache
 def update(term, update_dict, pass_phrase):
-    global gloss_cache
     if not is_valid_phrase(pass_phrase):
         raise ValueError('Bad pass phrase.')
-    return gloss_cache.update(term, update_dict)
+    return get_cache(GLOSS_COLLECT).update(term, update_dict)
 
 
 def search_by_acronym(acronym):
@@ -103,8 +93,7 @@ def fetch_by_key(term):
     """
     Get a single entry by term.
     """
-    global gloss_cache
-    return gloss_cache.fetch_by_key(term)
+    return get_cache(GLOSS_COLLECT).fetch_by_key(term)
 
 
 def main():
