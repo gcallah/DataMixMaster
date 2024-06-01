@@ -4,7 +4,7 @@ We never expect our users to add or delete regions,
 so we make no provisions for that.
 """
 import backendcore.data.db_connect as dbc
-from data.collection import needs_collection
+from data.caching import needs_cache, get_cache
 
 from geo_data.un_region_fields import (
     UN_REGION_CODE,
@@ -25,9 +25,8 @@ def needs_reg_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_collection(fn, globals(), REG_CACHE_NM, UN_REGION_DB,
-                            UN_REGION_COLLECT, key_fld=UN_REGION_CODE,
-                            sort_fld=UN_REGION_NM)
+    return needs_cache(fn, UN_REGION_COLLECT, UN_REGION_DB,
+                       UN_REGION_COLLECT, key_fld=UN_REGION_CODE)
 
 
 @needs_reg_cache
@@ -35,28 +34,25 @@ def fetch_list():
     """
     Fetch all regions: returns a list
     """
-    global reg_cache
-    return reg_cache.fetch_list()
+    return get_cache(UN_REGION_COLLECT).fetch_list()
 
 
 @needs_reg_cache
 def fetch_dict():
-    global reg_cache
-    return reg_cache.fetch_dict()
+    return get_cache(UN_REGION_COLLECT).fetch_dict()
 
 
 @needs_reg_cache
 def get_choices():
-    global reg_cache
-    return reg_cache.get_choices()
+    return get_cache(UN_REGION_COLLECT).get_choices()
 
 
+@needs_reg_cache
 def fetch_codes():
     """
     Fetch all region codes
     """
-    choices = get_choices()
-    return list(choices.keys())
+    return get_cache(UN_REGION_COLLECT).fetch_keys()
 
 
 """
@@ -71,15 +67,13 @@ TEST_REGION = {
 
 
 @needs_reg_cache
-def add(region_dict):
-    global reg_cache
-    return reg_cache.add(region_dict)
+def add(reg_dict):
+    return get_cache(UN_REGION_COLLECT).add(reg_dict)
 
 
 @needs_reg_cache
 def delete(reg_code):
-    global reg_cache
-    return reg_cache.delete(reg_code)
+    return get_cache(UN_REGION_COLLECT).delete(reg_code)
 
 
 def main():
