@@ -35,6 +35,7 @@ from api_server.apis.bibliography import ( # noqa F401
 
 from api_server.apis.dsrcs import (  # noqa F401
     DSRC_FIELDS,
+    DSRC_FORM,
 )
 
 from api_server.apis.enums import (  # noqa F401

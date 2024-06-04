@@ -1,7 +1,7 @@
 from flask_restx import Namespace, Resource
 
-import ETL.dsrc_fields as dflds
-import ETL.dsrc_form as dfrm
+import api_data.api_fields as aflds
+import api_data.api_form as afrm
 
 from api_server.consts import (
     DSRCS,
@@ -25,7 +25,7 @@ class DataSourceFields(Resource):
         """
         Get the data source fields.
         """
-        return {DSRC_FIELDS: dflds.get_flds()}
+        return {DSRC_FIELDS: aflds.get_flds()}
 
 
 DSRC_FORM = 'Data source form'
@@ -40,4 +40,4 @@ class DataSourceForm(Resource):
         """
         Get the data source search form.
         """
-        return {DSRC_FORM: dfrm.get_form()}
+        return {DSRC_FORM: afrm.get_form()}

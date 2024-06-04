@@ -831,6 +831,8 @@ def test_dsrc_fields():
 def test_dsrc_form():
     resp = TEST_CLIENT.get(f'{ep.DSRC_FORM_W_NS}')
     assert resp.status_code == OK
+    resp_json = resp.get_json()
+    assert isinstance(resp.json[ep.DSRC_FORM], list)
 
 
 recip_flds = {
