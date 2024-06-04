@@ -1,8 +1,12 @@
 """
 This file tests our API database code.
 """
+from copy import deepcopy
+
 import random
+
 from unittest.mock import patch
+
 import pytest
 
 import data.freq as frq
@@ -71,11 +75,10 @@ def test_add_dup_cat2(mock_exists):
     """
     Test creating an API with a 2nd cat code the same as the 1st.
     """
+    api_flds = deepcopy(aqry.TEST_API_FLDS)
+    api_flds[aqry.CAT_CODE2] = api_flds[aqry.CAT_CODE]
     with pytest.raises(ValueError):
-        aqry.add({aqry.API_ID: aqry.TEST_API_ID,
-                 aqry.STYPE: frq.DAILY,
-                 aqry.CAT_CODE: 'Some cat code',
-                 aqry.CAT_CODE2: 'Some cat code'})
+        aqry.add(api_flds)
 
 
 def test_exists(api):

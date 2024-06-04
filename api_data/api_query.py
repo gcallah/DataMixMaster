@@ -12,7 +12,6 @@ from common.api_consts import (
     API_NM,
     API_SUBSET,
     CAT_CODE,
-    CAT_CODE2,
     COL_HDR_PATH,
     CREATOR,
     DATA_PATH,
@@ -23,6 +22,7 @@ from common.api_consts import (
     STYPE,
     URL
 )
+from common.api_consts import CAT_CODE2  # noqa F401
 
 import backendcore.data.db_connect as dbc
 
@@ -40,7 +40,6 @@ import datasource.sources.csv_url as cusrc
 import datasource.sources.dmm_source as dmsrc
 
 import api_data.api_stats as astats
-import api_data.cat_query as cqry
 
 API_DB = dbc.API_DB
 API_EXISTS = -1
@@ -111,9 +110,11 @@ class APICollection(DataCollection):
         api_id = api_info.get(API_ID)
         if not api_id:
             raise ValueError('Attempt to add an API without an API_ID.')
+        # _create_dsrc has the data checking, so do that first
+        dsrc = self._create_dsrc(api_id, api_info)
         super().add(api_info, clear_cache=False)
         self._add_to_cache(api_info)
-        self._create_dsrc(api_id, api_info)
+        return dsrc
 
     def fetch_obj_by_key(self, api_id):
         return self.dsrcs.get(api_id, None)
@@ -231,16 +232,12 @@ def add(api_flds):
     Freq errors should be checked before calling this!
     """
     print(f'{api_flds=}')
-    if exists(api_flds[API_ID]):
-        raise ValueError(f'{dbc.DUP} API: {api_flds[API_ID]}')
-    elif not cqry.cat_exists(api_flds[CAT_CODE]):
-        raise ValueError(f'Invalid category: {api_flds[CAT_CODE]}')
-    elif CAT_CODE2 in api_flds:
-        if not cqry.cat_exists(api_flds[CAT_CODE2]):
-            raise ValueError(f'Invalid category: {api_flds[CAT_CODE2]}')
-        elif api_flds[CAT_CODE2] == api_flds[CAT_CODE]:
-            raise ValueError('First category cannot be the same as second.')
     return get_cache(API_COLLECT).add(api_flds)
+
+
+def add_w_src(source, api_flds):
+    api_flds[CREATOR] = source
+    return add(api_flds)
 
 
 @needs_api_cache
