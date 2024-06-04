@@ -103,13 +103,13 @@ class DataCollection(object):
         data_dict = self.fetch_dict()
         return list(data_dict.keys())
 
-    def fetch_by_fld_val(self, fld, val):
+    def fetch_by_fld_val(self, fld, val, test_membership=False):
         """
         Fetches records with a field that matches a specific value.
         Returns a dict.
         """
         data_dict = self.fetch_dict()
-        return qry.fetch_by_fld_val(fld, val, data_dict)
+        return qry.fetch_by_fld_val(fld, val, data_dict, test_membership)
 
     def exists(self, key_val: str):
         """
