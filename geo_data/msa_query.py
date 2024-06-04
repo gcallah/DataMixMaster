@@ -3,10 +3,9 @@ This is our interface to our msa data.
 We never expect our users to add or delete msa,
 so we make no provisions for that.
 """
-from copy import deepcopy
+from backendcore.data.db_connect import GEO_DB
 
-import backendcore.data.db_connect as dbc
-import data.query as qry
+from data.caching import needs_cache, get_cache
 
 from geo_data.msa_fields import (
     FIPS, FIPS_LEN, MSA_NM, STATES,
@@ -15,55 +14,43 @@ from geo_data.msa_fields import (
 SUCCESS = 0
 MSA_DOESNT_EXIST = -2
 
-MSA_DB = dbc.GEO_DB
+MSA_DB = GEO_DB
 MSA_COLLECT = 'MSAs'
 STATE_LEN = 2
 
 TEST_STATE = 'CT'
 
 
-msa_list = None
-msa_dict = None
+def needs_msa_cache(fn):
+    """
+    Should be used to decorate any function that uses datacollection methods.
+    """
+    return needs_cache(fn, MSA_COLLECT, MSA_DB, MSA_COLLECT,
+                       key_fld=FIPS, sort_fld=MSA_NM)
 
 
+@needs_msa_cache
 def fetch_list():
     """
     Fetch all msas: returns a list
     """
-    global msa_list
-    if not msa_list:
-        db_nm = dbc.setup_connection(MSA_DB)
-        msa_list = dbc.fetch_all(db_nm, MSA_COLLECT,
-                                 no_id=True,
-                                 sort=dbc.ASC,
-                                 sort_fld=MSA_NM)
-    return deepcopy(msa_list)
+    return get_cache(MSA_COLLECT).fetch_list()
 
 
+@needs_msa_cache
 def fetch_dict():
-    global msa_dict
-    if not msa_dict:
-        msas = fetch_list()
-        msa_dict = qry.list_to_dict(FIPS, msas)
-    return deepcopy(msa_dict)
+    return get_cache(MSA_COLLECT).fetch_dict()
 
 
+@needs_msa_cache
 def fetch_by_state(state: str) -> dict:
-    msas = fetch_dict()
-    return qry.fetch_by_fld_val(STATES, state, msas,
-                                test_membership=True)
+    return get_cache(MSA_COLLECT).fetch_by_fld_val(STATES, state,
+                                                   test_membership=True)
 
 
+@needs_msa_cache
 def fetch_by_code(fips: str) -> dict:
-    msas = fetch_dict()
-    return msas.get(fips, None)
-
-
-def fetch_msa_by_fips(fips: str) -> dict:
-    """
-    Exists for backwards compatibility.
-    """
-    return fetch_by_code(fips)
+    return get_cache(MSA_COLLECT).fetch_by_key(fips)
 
 
 """
@@ -79,25 +66,19 @@ TEST_MSA = {
 }
 
 
+@needs_msa_cache
 def clear_cache():
-    global msa_list
-    global msa_dict
-    msa_list = None
-    msa_dict = None
+    return get_cache(MSA_COLLECT).clear_collections()
 
 
+@needs_msa_cache
 def add(msa_dict):
-    db_nm = dbc.setup_connection(MSA_DB)
-    ret = dbc.insert_doc(db_nm, MSA_COLLECT, msa_dict)
-    clear_cache()
-    return ret
+    return get_cache(MSA_COLLECT).add(msa_dict)
 
 
+@needs_msa_cache
 def delete(fips):
-    db_nm = dbc.setup_connection(MSA_DB)
-    ret = dbc.del_one(db_nm, MSA_COLLECT, {FIPS: fips})
-    clear_cache()
-    return ret
+    return get_cache(MSA_COLLECT).delete(fips)
 
 
 def main():

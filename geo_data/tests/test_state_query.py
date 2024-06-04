@@ -89,7 +89,7 @@ def test_fetch_dict(temp_state):
 
 def test_fetch_codes(temp_state):
     states = sqry.fetch_codes()
-:   assert type(states) == list
+    assert type(states) == list
     assert len(states) > 0
 
 
