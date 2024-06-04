@@ -36,7 +36,11 @@ class DataCollection(object):
     def __init__(self, db_nm: str, collect_nm: str, key_fld: str = CODE,
                  sort_fld: str = NAME, sort_order=dbc.ASC, no_id=True):
         # db_nm might be adjusted when testing.
-        print(f'{self.caches=}')
+        caches = []
+        for cache in self.caches:
+            caches.append(str(cache))
+        print(f'{caches=}')
+
         if collect_nm in self.caches:
             print(f'{self.caches=}')
             raise ValueError('Attempt to instantiate multiple instances of '
