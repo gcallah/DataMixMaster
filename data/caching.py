@@ -136,6 +136,7 @@ class DataCollection(object):
         """
         For cases where it is expensive to update the entire cache.
         """
+        print(f'adding {rec=} to cache')
         key_val = rec.get(self.key_fld, None)
         if not key_val:
             raise ValueError('Attempt to add rec with missing key to cache')
@@ -157,9 +158,12 @@ class DataCollection(object):
         want to do that.
         """
         key_val = rec.get(self.key_fld, None)
+        print(f'{key_val=}')
         if self.exists(key_val):
+            print('key exists')
             raise ValueError(f'Attempt to add an existing {key_val=}')
         ret = dbc.insert_doc(self.db_nm, self.collect_nm, rec)
+        print(f'Inserted record: {ret=}')
         if clear_cache:
             self.clear_cache()
         return ret

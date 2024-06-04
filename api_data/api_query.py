@@ -9,6 +9,7 @@ from common.api_consts import (
     ACTIVE,
     API_COLLECT,
     API_ID,
+    API_KEY_FLD,
     API_NM,
     API_SUBSET,
     CAT_CODE,
@@ -18,6 +19,7 @@ from common.api_consts import (
     DESCR,
     DOMAIN,
     DTYPE,
+    KEY_TYPE,
     PARAMS,
     STYPE,
     URL
@@ -26,8 +28,8 @@ from common.api_consts import CAT_CODE2  # noqa F401
 
 import backendcore.data.db_connect as dbc
 
+from data.data_fmts import JSON
 from data.caching import is_registered, get_cache, DataCollection
-
 from data.domain import TOTAL
 
 import datasource.data_source as dsrc
@@ -94,25 +96,35 @@ class APICollection(DataCollection):
         self.fetch_dict()
         # add cache of DataSource objs!
         for api_id, api_info in self.data_dict.items():
-            self.dsrcs[api_id] = self._create_dsrc(api_id, api_info)
+            self.dsrcs[api_id] = self._create_dsrc(api_info)
 
-    def _create_dsrc(self, api_id, api_info):
+    def _create_dsrc(self, api_info):
         """
         If API_ID not present, KeyError will be raised.
         We use the factory from above to determine which type
         of DataSource we need.
         """
-        new_dsrc = dsrc_factory(api_info)
+        try:
+            new_dsrc = dsrc_factory(api_info)
+        except Exception as err:
+            print(f'Exception in dsrc_factory: {str(err)}')
+            return None
+        api_id = new_dsrc.get_id()
+        if not api_id:
+            print(f'{new_dsrc=}')
+            raise ValueError('Attempt to add an API without an API_ID.')
         self.dsrcs[api_id] = new_dsrc
         return new_dsrc
 
     def add(self, api_info: dict):
-        api_id = api_info.get(API_ID)
-        if not api_id:
-            raise ValueError('Attempt to add an API without an API_ID.')
+        print('Got past api id check')
         # _create_dsrc has the data checking, so do that first
-        dsrc = self._create_dsrc(api_id, api_info)
+        dsrc = self._create_dsrc(api_info)
+        api_info[API_ID] = dsrc.get_id()
+        api_info[KEY_TYPE] = dsrc.get(KEY_TYPE)
+        print(f'{api_info=}')
         super().add(api_info, clear_cache=False)
+        print('Past super add')
         self._add_to_cache(api_info)
         return dsrc
 
@@ -172,6 +184,11 @@ def fetch_list(
 @needs_api_cache
 def clear_cache():
     return get_cache(API_COLLECT).clear_cache()
+
+
+@needs_api_cache
+def empty_cache():
+    return get_cache(API_COLLECT).empty_cache()
 
 
 @needs_api_cache
@@ -237,6 +254,7 @@ def add(api_flds):
 
 def add_w_src(source, api_flds):
     api_flds[CREATOR] = source
+    print(f'{source=}')
     return add(api_flds)
 
 
@@ -312,6 +330,8 @@ if __name__ == '__main__':
 
 # For Testing:
 
+TEST_SERIES_ID = "PSAVERT"
+
 TEST_SUBSET = 'KouKou'
 TEST_API_ID = '9999999999999'
 TEST_API_NM = 'Personal Saving Rate'
@@ -322,9 +342,9 @@ TEST_COL_HDR_PATH = ['observations']
 TEST_DATA_PATH = ['observations']
 TEST_URL = 'https://api.stlouisfed.org/fred/series/observations'
 TEST_PARAMS = {
-    "series_id": "PSAVERT",
-    "api_key": "26892ccbc0c367e7cbd799c6181ee8d6",
-    "file_type": "json"
+    fsrc.SERIES_ID: TEST_SERIES_ID,
+    API_KEY_FLD: "26892ccbc0c367e7cbd799c6181ee8d6",
+    fsrc.FILE_TYPE_FLD: JSON
 }
 TEST_CAT_CODE = 'MACRO'
 
@@ -342,5 +362,6 @@ TEST_API_FLDS = {
     COL_HDR_PATH: TEST_COL_HDR_PATH,
     DATA_PATH: TEST_DATA_PATH,
     PARAMS: TEST_PARAMS,
+    fsrc.SERIES_ID: TEST_SERIES_ID,
     URL: TEST_URL,
 }

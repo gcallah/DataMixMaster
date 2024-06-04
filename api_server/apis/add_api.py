@@ -11,6 +11,8 @@ import pymongo as pm
 
 import werkzeug.exceptions as wz
 
+import api_data.api_query as aqry
+
 import datasource.ds_adder as adder
 
 from api_server.consts import (
@@ -19,8 +21,8 @@ from api_server.consts import (
     FORM,
     LIST,
     MESSAGE,
-    PASS_PHRASE,
-    USER,
+    # PASS_PHRASE,
+    # USER,
 )
 
 api = Namespace(ADD_API, 'Endpoints about adding an API.')
@@ -44,7 +46,7 @@ NEW_DS_FLDS = api.model('AddNewDataSource', {
 @api.route(f'/{CREATE}/<source>')
 class AddNewDataSource(Resource):
     """
-    Add a new data source to the db.
+    Add a new data source to the db and cache.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
@@ -56,24 +58,18 @@ class AddNewDataSource(Resource):
         The model offered is only a sample: other fields are possible.
         """
         new_dsrc = None
-        jdata = request.json
         try:
-            new_dsrc = adder.from_dict(source, jdata)
+            new_dsrc = aqry.add_w_src(source, request.json)
             print(f'{new_dsrc=}')
-        except Exception as err:
-            raise wz.NotAcceptable(f'Data source initialization error: {err=}')
-        try:
-            ret = new_dsrc.to_db(pass_phrase=jdata.get(PASS_PHRASE, ''),
-                                 user=jdata.get(USER, ''))
-            if ret is None:
-                print('Raising error cause ret is None')
+            if new_dsrc is None:
+                print('Raising error cause new_dsrc is None')
                 raise wz.NotAcceptable(f'Data for {source} was not accepted.')
         except ValueError as e:
             raise wz.NotAcceptable(str(e))
         except pm.errors.DuplicateKeyError:
             raise wz.NotAcceptable('Trying to create duplicate datasource.')
-        # must write code to refresh memory!
-        # aqry.add(new_dsrc.to_json())
+        except Exception as err:
+            raise wz.NotAcceptable(f'Data source initialization error: {err=}')
         return {MESSAGE: 'Data source added!'}
 
 
