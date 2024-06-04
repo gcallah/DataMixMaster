@@ -1230,8 +1230,8 @@ TEST_API_DATA = aqry.TEST_API_FLDS
 
 
 @patch('api_data.cat_query.exists', return_value=True)
-@patch('security.auth.phrase_ok', return_value=True)
-def test_add_api(mock_exists, mock_phrase_ok):
+@patch('api_server.apis.add_api.is_action_ok', return_value=True)
+def test_add_api(mock_exists, mock_is_action_ok):
     aqry.empty_cache()
     print()
     resp = TEST_CLIENT.put(f'{ep.ADD_API_W_NS}/FRED', json=TEST_API_DATA)

@@ -15,14 +15,17 @@ import api_data.api_query as aqry
 
 import datasource.ds_adder as adder
 
+from security.sec_manager import is_action_ok, ADD_DSRC, CREATE
+
+import api_server.consts as aconst
+
 from api_server.consts import (
     ADD_API,
-    CREATE,
     FORM,
     LIST,
     MESSAGE,
-    # PASS_PHRASE,
-    # USER,
+    PASS_PHRASE,
+    USER,
 )
 
 api = Namespace(ADD_API, 'Endpoints about adding an API.')
@@ -43,7 +46,7 @@ NEW_DS_FLDS = api.model('AddNewDataSource', {
 })
 
 
-@api.route(f'/{CREATE}/<source>')
+@api.route(f'/{aconst.CREATE}/<source>')
 class AddNewDataSource(Resource):
     """
     Add a new data source to the db and cache.
@@ -57,10 +60,16 @@ class AddNewDataSource(Resource):
         Should be idempotent!
         The model offered is only a sample: other fields are possible.
         """
+        jdata = request.json
+        phrase = jdata.get(PASS_PHRASE, '')
+        user = jdata.get(USER, '')
+        if phrase:
+            del jdata[PASS_PHRASE]
+        if not is_action_ok(ADD_DSRC, CREATE, user, phrase):
+            raise wz.Forbidden(f'{user} does not have access to this feature.')
         new_dsrc = None
         try:
-            new_dsrc = aqry.add_w_src(source, request.json)
-            print(f'{new_dsrc=}')
+            new_dsrc = aqry.add_w_src(source, jdata)
             if new_dsrc is None:
                 print('Raising error cause new_dsrc is None')
                 raise wz.NotAcceptable(f'Data for {source} was not accepted.')

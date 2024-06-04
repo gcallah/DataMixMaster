@@ -10,6 +10,8 @@ from common.api_consts import (
     PASS_PHRASE,
 )
 
+import security.auth as auth
+
 ADD_DSRC = 'Add a Data Source'
 INFRASTRUCTURE = 'Infrastructure'
 
@@ -152,6 +154,16 @@ def is_valid_user(prot_name: str, action: str, user: str):
     return valid
 
 
+def is_valid_phrase(prot_name: str, user: str, phrase: str):
+    return auth.phrase_ok(prot_name, user, phrase)
+
+
+def is_action_ok(prot_name: str, action: str, user: str, phrase: str):
+    valid_user = is_valid_user(prot_name, action, user)
+    valid_phrase = is_valid_phrase(prot_name, phrase, user)
+    return valid_user and valid_phrase
+
+
 valid_lib_users = [
     'gcallah@mac.com',
     'vincentlaran@gmail.com',
@@ -175,6 +187,7 @@ add(bibliography_protocol)
 
 valid_adddsrc_users = [
     'gcallah@mac.com',
+    'eugene@gmail.com',
     'vincentlaran@gmail.com',
     'abalohubert25@gmail.com',
     'abalo.hubert87@yahoo.com',

@@ -22,7 +22,7 @@ from common.api_consts import (
     KEY_TYPE,
     PARAMS,
     STYPE,
-    URL
+    URL,
 )
 from common.api_consts import CAT_CODE2  # noqa F401
 
@@ -33,13 +33,14 @@ from data.caching import is_registered, get_cache, DataCollection
 from data.domain import TOTAL
 
 import datasource.data_source as dsrc
-import datasource.sources.wbank_source as wsrc
+import datasource.sources.csv_file as cfsrc
+import datasource.sources.csv_url as cusrc
+import datasource.sources.dmm_source as dmsrc
 import datasource.sources.fred_source as fsrc
 import datasource.sources.intrinio_source as isrc
 import datasource.sources.ncei_source as nsrc
-import datasource.sources.csv_file as csrc
-import datasource.sources.csv_url as cusrc
-import datasource.sources.dmm_source as dmsrc
+import datasource.sources.statcan_source as scsrc
+import datasource.sources.wbank_source as wsrc
 
 import api_data.api_stats as astats
 
@@ -60,14 +61,15 @@ we need based on the CREATOR field in the api_info.
 """
 CREATOR_MAP = {
     None: dsrc.DataSource,
+    cfsrc.CSVFILE: cfsrc.CsvFileSource,
+    cusrc.CSVURL: cusrc.CsvUrlSource,
+    dmsrc.DMM_CREATOR: dmsrc.DMMSource,
     dsrc.DATASOURCE: dsrc.DataSource,
-    nsrc.NCEI: nsrc.NceiSource,
     fsrc.FRED: fsrc.FredSource,
     isrc.INTRIN: isrc.IntrinSource,
+    nsrc.NCEI: nsrc.NceiSource,
+    scsrc.STATCAN: scsrc.StatCanSource,
     wsrc.WBANK: wsrc.WBankSource,
-    csrc.CSVFILE: csrc.CsvFileSource,
-    cusrc.CSVURL: cusrc.CsvUrlSource,
-    dmsrc.DMM_CREATOR: dmsrc.DMMSource
 }
 
 
@@ -111,20 +113,16 @@ class APICollection(DataCollection):
             return None
         api_id = new_dsrc.get_id()
         if not api_id:
-            print(f'{new_dsrc=}')
             raise ValueError('Attempt to add an API without an API_ID.')
         self.dsrcs[api_id] = new_dsrc
         return new_dsrc
 
     def add(self, api_info: dict):
-        print('Got past api id check')
         # _create_dsrc has the data checking, so do that first
         dsrc = self._create_dsrc(api_info)
         api_info[API_ID] = dsrc.get_id()
         api_info[KEY_TYPE] = dsrc.get(KEY_TYPE)
-        print(f'{api_info=}')
         super().add(api_info, clear_cache=False)
-        print('Past super add')
         self._add_to_cache(api_info)
         return dsrc
 
@@ -248,13 +246,11 @@ def add(api_flds):
     Creates a new API doc in the cache.
     Freq errors should be checked before calling this!
     """
-    print(f'{api_flds=}')
     return get_cache(API_COLLECT).add(api_flds)
 
 
 def add_w_src(source, api_flds):
     api_flds[CREATOR] = source
-    print(f'{source=}')
     return add(api_flds)
 
 
