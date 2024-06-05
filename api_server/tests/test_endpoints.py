@@ -1230,7 +1230,7 @@ TEST_API_DATA = aqry.TEST_API_FLDS
 
 
 @patch('api_data.cat_query.exists', return_value=True)
-@patch('api_server.apis.add_api.is_action_ok', return_value=True)
+@patch('security.sec_manager.is_action_ok', return_value=True)
 def test_add_api(mock_exists, mock_is_action_ok):
     aqry.empty_cache()
     print()

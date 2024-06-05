@@ -15,7 +15,8 @@ import api_data.api_query as aqry
 
 import datasource.ds_adder as adder
 
-from security.sec_manager import is_action_ok, ADD_DSRC, CREATE
+import security.sec_manager as sc
+from security.sec_manager import ADD_DSRC, CREATE
 
 import api_server.consts as aconst
 
@@ -65,7 +66,7 @@ class AddNewDataSource(Resource):
         user = jdata.get(USER, '')
         if phrase:
             del jdata[PASS_PHRASE]
-        if not is_action_ok(ADD_DSRC, CREATE, user, phrase):
+        if not sc.is_action_ok(ADD_DSRC, CREATE, user, phrase):
             raise wz.Forbidden(f'{user} does not have access to this feature.')
         new_dsrc = None
         try:
