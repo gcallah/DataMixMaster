@@ -109,8 +109,7 @@ class APICollection(DataCollection):
         try:
             new_dsrc = dsrc_factory(api_info)
         except Exception as err:
-            print(f'Exception in dsrc_factory: {str(err)}')
-            return None
+            raise ValueError(f'Exception in dsrc_factory: {str(err)}')
         api_id = new_dsrc.get_id()
         if not api_id:
             raise ValueError('Attempt to add an API without an API_ID.')
