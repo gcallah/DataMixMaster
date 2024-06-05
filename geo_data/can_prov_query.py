@@ -12,6 +12,7 @@ from geo_data.can_prov_fields import (
     CAN_PROV_NM,
     CAN_PROV_TYPE,
     REGION,
+    WIKIDATA_ID,
 )
 
 CAN_PROV_DB = GEO_DB
@@ -49,16 +50,28 @@ def get_choices():
     return get_cache(CAN_PROV_COLLECT).get_choices()
 
 
+def get_wiki_ids():  # For more info lookup
+    wids = []
+    provs = fetch_list()
+    for prov in provs:
+        wid = prov.get(WIKIDATA_ID)
+        if wid is not None:
+            wids.append(prov[WIKIDATA_ID])
+    return wids
+
+
 """
 Right now add and del provinces are only used by tests, and
 so don't need tests themselves.
 """
 TEST_CAN_PROV_CODE = 'GC'
+TEST_WID = 'Q1959'
 
 TEST_CAN_PROV = {
     CAN_PROV_CODE: TEST_CAN_PROV_CODE,
     CAN_PROV_NM: 'Province du Callahan',
     CAN_PROV_TYPE: 'Province',
+    WIKIDATA_ID: TEST_WID,
 }
 
 

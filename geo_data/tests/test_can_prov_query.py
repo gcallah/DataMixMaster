@@ -32,3 +32,9 @@ def test_fetch_dict(temp_cp):
 def test_get_choices(temp_cp):
     choices = cpqry.get_choices()
     assert cpqry.TEST_CAN_PROV_CODE in choices
+
+
+def test_get_wiki_ids(temp_cp):
+    wids = cpqry.get_wiki_ids()
+    assert isinstance(wids, list)
+    assert cpqry.TEST_WID in wids

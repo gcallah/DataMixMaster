@@ -5,8 +5,10 @@ This module provides the API chooser form.
 import backendcore.data.form_filler as ff
 
 from api_data.api_fields import (
+    CAN_PROVINCE,
     CAT_CODE,
     COUNTRY,
+    PROVINCE,
     STATE_CODE,
 )
 
@@ -14,6 +16,7 @@ import api_data.cat_query as catqry
 import api_data.factor_query as fqry
 
 import geo_data.country_query as ctrqry
+import geo_data.can_prov_query as cpqry
 import geo_data.state_query as stqry
 
 DSRC_FORM_FLDS = [
@@ -56,6 +59,14 @@ DSRC_FORM_FLDS = [
         ff.DEFAULT: ff.NONE,
         ff.MULTI: True,
         ff.CHOICES: stqry.get_choices(),
+    },
+    {
+        ff.FLD_NM: PROVINCE,
+        ff.QSTN: CAN_PROVINCE,
+        ff.OPT: True,
+        ff.DEFAULT: ff.NONE,
+        ff.MULTI: True,
+        ff.CHOICES: cpqry.get_choices(),
     },
 ]
 

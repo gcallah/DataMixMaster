@@ -12,8 +12,10 @@ from geo_data.consts import (  # noqa F401
 CAN_PROV_NM = 'name'
 CAN_PROV_CODE = 'code'
 CAN_PROV_TYPE = 'type'
-REGION = 'region_code'
+MORE_INFO = cflds.MORE_INFO
 PROV_NM = 'Province Name'
+REGION = 'region_code'
+WIKIDATA_ID = 'wikidataId'
 
 TEST_FLD_NM = CAN_PROV_NM
 TEST_FLD_DISP_NM = PROV_NM

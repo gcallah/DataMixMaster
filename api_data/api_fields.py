@@ -9,6 +9,7 @@ from common.api_consts import (  # noqa F401
     DESCR,
     END_DATE,
     NAME,
+    PROVINCE,
     START_DATE,
     STATE_CODE,
     STYPE,
@@ -25,9 +26,11 @@ import api_data.cat_query as caqry
 import data.freq as frq
 
 import geo_data.country_query as coqry
-import geo_data.state_query as sqry
+import geo_data.can_prov_query as cpqry
+import geo_data.state_query as stqry
 
 ADD = 'Add'
+CAN_PROVINCE = 'Canadian Prov.'
 CATEGORY = 'Category'
 CATEGORY2 = 'Category 2'
 DSRC_ID = 'dsrc_id'
@@ -64,13 +67,15 @@ DSRC_FIELDS = {
     },
     COUNTRY: {
         ff.DISP_NAME: 'Country',
-        ff.DESCR: 'The country of the data source',
         MAP: coqry.get_choices(),
     },
     STATE_CODE: {
         ff.DISP_NAME: STATE,
-        ff.DESCR: 'The state of the data source',
-        MAP: sqry.get_choices(),
+        MAP: stqry.get_choices(),
+    },
+    PROVINCE: {
+        ff.DISP_NAME: CAN_PROVINCE,
+        MAP: cpqry.get_choices(),
     },
     STYPE: {
         ff.DISP_NAME: FREQUENCY,
