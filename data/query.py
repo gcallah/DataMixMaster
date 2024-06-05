@@ -3,6 +3,7 @@ Some common functions dealing with our data caches.
 The actual caches appear in the modules dealing with the relevant data entity.
 """
 import re
+from copy import deepcopy
 
 import backendcore.data.db_connect as dbc
 
@@ -28,10 +29,30 @@ def list_to_dict(key, recs: list, del_key=False) -> dict:
     than a list!
     """
     new_dict = {}
-    for rec in recs:
+    new_recs = []
+    if del_key:
+        new_recs = deepcopy(recs)
+    else:
+        new_recs = recs
+    for rec in new_recs:
         new_dict[rec[key]] = rec
         if del_key:
-            del rec[key]
+            del new_dict[rec[key]][key]
+    return new_dict
+
+
+def make_combined_key(record, primary_key, secondary_key) -> str:
+    return (record[primary_key], record[secondary_key])
+
+
+def list_to_dict_multi_key(primary_key, secondary_key, recs: list) -> dict:
+    """
+    Similar to list_to_dict, but creates the dictionary key using two key
+    values instead of one
+    """
+    new_dict = {}
+    for rec in recs:
+        new_dict[make_combined_key(rec, primary_key, secondary_key)] = rec
     return new_dict
 
 

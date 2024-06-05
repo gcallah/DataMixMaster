@@ -51,6 +51,10 @@ TEST_LIST = [
     },
 ]
 
+TEST_RECS = [
+    {'x': 17, 'y': 18},
+    {'x': 19, 'y': 20},
+]
 
 @patch('backendcore.data.db_connect.setup_connection', autospec=True, return_value='Some DB name')
 @patch('backendcore.data.db_connect.fetch_all', autospec=True, return_value=TEST_LIST)
@@ -119,23 +123,24 @@ def test_get_choices():
 
 
 def test_list_to_dict():
-    recs = [
-        {'x': 17, 'y': 18},
-        {'x': 19, 'y': 20},
-    ]
+    recs = TEST_RECS
     new_dict = qry.list_to_dict('x', recs, del_key=True)
     assert new_dict[17] == {'y': 18}
     assert new_dict[19] == {'y': 20}
 
 
 def test_list_to_dict_keep_key():
-    recs = [
-        {'x': 17, 'y': 18},
-        {'x': 19, 'y': 20},
-    ]
+    recs = TEST_RECS
     new_dict = qry.list_to_dict('x', recs, del_key=False)
     assert new_dict[17] == {'x': 17, 'y': 18}
     assert new_dict[19] == {'x': 19, 'y': 20}
+
+
+def test_list_to_dict_multi_key():
+    recs = TEST_RECS
+    new_dict = qry.list_to_dict_multi_key('x', 'y', recs)
+    assert new_dict[(17,18)] == {'x': 17, 'y': 18}
+    assert new_dict[(19,20)] == {'x': 19, 'y': 20}
 
 
 def test_regex_intersect_search():
