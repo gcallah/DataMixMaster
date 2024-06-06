@@ -5,9 +5,6 @@ import backendcore.data.fields as cflds
 
 from geo_data.consts import (  # noqa F401
     CAPITAL,
-    POP2020,
-    POP2020_DESCR,
-    POP2020_DISP_NAME,
 )
 CAN_PROV_NM = 'name'
 CAN_PROV_CODE = 'code'
@@ -16,6 +13,9 @@ MORE_INFO = cflds.MORE_INFO
 PROV_NM = 'Province Name'
 REGION = 'region_code'
 WIKIDATA_ID = 'wikidataId'
+POP2022 = 'pop2022'
+POP2022_DISP_NAME = 'Pop. (2022)'
+GDP = 'GDP'
 
 TEST_FLD_NM = CAN_PROV_NM
 TEST_FLD_DISP_NM = PROV_NM
@@ -36,6 +36,12 @@ CAN_PROV_FIELDS = {
     },
     CAN_PROV_TYPE: {
         DISP_NAME: 'Type',
+    },
+    POP2022: {
+        DISP_NAME: POP2022_DISP_NAME,
+    },
+    GDP: {
+        DISP_NAME: GDP,
     },
     MORE_INFO: {
         DISP_NAME: cflds.MORE_INFO_DISP_NM,
