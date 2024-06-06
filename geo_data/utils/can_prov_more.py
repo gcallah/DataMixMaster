@@ -34,8 +34,8 @@ def insert_more_info(provs):
         print(f'{more_info_url=}')
         more_info_val = f'[{MORE_INFO_VAL}]({more_info_url})'
         print(f'{more_info_val=}')
-        # dbc.update_fld(CAN_PROV_DB, CAN_PROV_COLLECT, filters, MORE_INFO,
-        #                more_info_val)
+        dbc.update_fld(CAN_PROV_DB, CAN_PROV_COLLECT, filters, MORE_INFO,
+                       more_info_val)
 
 
 def main():

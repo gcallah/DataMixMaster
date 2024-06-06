@@ -37,6 +37,10 @@ CAN_PROV_FIELDS = {
     CAN_PROV_TYPE: {
         DISP_NAME: 'Type',
     },
+    MORE_INFO: {
+        DISP_NAME: cflds.MORE_INFO_DISP_NM,
+        cflds.MARKDOWN: 1,
+    },
 }
 
 
