@@ -5,6 +5,11 @@ so we make no provisions for that.
 """
 from copy import deepcopy
 
+from functools import wraps
+
+import backendcore.data.db_connect as dbc
+from backendcore.data.fields import YEAR
+
 from common.api_consts import (
     CITE,
     DATA,
@@ -12,10 +17,9 @@ from common.api_consts import (
     UNITS,
 )
 
-from backendcore.data.fields import YEAR
 
-import backendcore.data.db_connect as dbc
-import data.query as qry  # noqa F401
+from data.caching import is_registered, get_cache, DataCollection
+from data.query import list_to_dict_multi_key
 
 from geo_data.state_yearly_fields import (
     AUTO_DEBT,
@@ -53,7 +57,6 @@ STATE_YR_COLLECT = 'USStatesYearly'
 NY_FED = '[Federal Reserve Bank of New York](https://www.newyorkfed.org/)'
 RECURSION = '[Recursion](https://www.recursionco.com/)'
 
-YEAR_POS = 1
 
 # securitization %s:
 SECUR_PCTS = {
@@ -87,53 +90,125 @@ TEST_STATE_YR = {
     GNM_MULTI_BALANCE: 7777777,
 }
 
-state_yr_list = None
-state_yr_dict = None
-
-
-def fetch_list():
-    """
-    Fetch all states' annual data: returns a list.
-    """
-    global state_yr_list
-    if not state_yr_list:
-        state_yr_list = []
-        db_nm = dbc.setup_connection(STATE_YR_DB)
-        state_yr_list = dbc.fetch_all(db_nm, STATE_YR_COLLECT,
-                                      no_id=True,
-                                      sort=dbc.ASC,
-                                      sort_fld=STATE_CODE)
-    return deepcopy(state_yr_list)
-
 
 def make_key(state_yr):
     return (state_yr[STATE_CODE], state_yr[YEAR])
 
 
-def fetch_dict():
-    global state_yr_dict
-    if not state_yr_dict:
-        state_yr_dict = {}
+class MultiKeyCollection(DataCollection):
+    """
+    DataCollection subclass that has multiple key fields.
+    """
+
+    SECONDARY_POS = 1
+
+    def __init__(self):
+        super().__init__(STATE_YR_DB, STATE_YR_COLLECT, key_fld=STATE_CODE,
+                         sort_fld=STATE_CODE)
+        self.secondary_key_fld = YEAR
+
+    def fetch_dict(self, filters=None):
         state_list = fetch_list()
-        for state_yr in state_list:
-            state_yr_dict[make_key(state_yr)] = state_yr
-    return deepcopy(state_yr_dict)
-    pass
+        return deepcopy(list_to_dict_multi_key(self.key_fld,
+                                               self.secondary_key_fld,
+                                               state_list))
+
+    def fetch_by_primary_key(self, key_val):
+        states = fetch_dict()
+        this_state = {}
+        for key in states:
+            if states[key][self.key_fld] == key_val:
+                secondary_key_val = key[self.SECONDARY_POS]
+                this_state[secondary_key_val] = states[key]
+        return this_state
+
+    def fetch_by_key(self, primary_key_val, secondary_key_val):
+        states = fetch_dict()
+        return states.get((primary_key_val, secondary_key_val))
+
+    def exists(self, primary_key_val: str, secondary_key_val: str):
+        """
+        Is a record with this code already in the factor DB?
+        Returns True if so, else False.
+        """
+        return self.fetch_by_key(primary_key_val,
+                                 secondary_key_val) is not None
+
+    def add(self, rec: dict, clear_cache=True):
+        """
+        Creates a new record.
+        If a record already has the given key_val, raise ValueError.
+        By default we just clear the cache but if it is large we might not
+        want to do that.
+        """
+        primary_key_val = rec.get(self.key_fld, None)
+        print(f'{primary_key_val=}')
+        secondary_key_val = rec.get(self.secondary_key_fld, None)
+        print(f'{secondary_key_val=}')
+        if self.exists(primary_key_val, secondary_key_val):
+            print('key exists')
+            raise ValueError(f'Attempt to add an existing {primary_key_val=},'
+                             f' {secondary_key_val=}')
+        ret = dbc.insert_doc(self.db_nm, self.collect_nm, rec)
+        print(f'Inserted record: {ret=}')
+        if clear_cache:
+            self.clear_cache()
+        return ret
+
+    def delete(self, primary_key_val, secondary_key_val, by_id: bool = False):
+        """
+        Deletes a record by key_val.
+        If the key_val doesn't exist raises ValueError.
+        Otherwise, return the DB result of the delete.
+        """
+        if not self.exists(primary_key_val, secondary_key_val):
+            raise ValueError(f'Attempt to delete a non-existent'
+                             f' {primary_key_val=}, {secondary_key_val=}.')
+        if by_id:
+            ret = dbc.del_by_id(self.db_nm, self.collect_nm, primary_key_val)
+        else:
+            ret = dbc.del_one(self.db_nm,
+                              self.collect_nm,
+                              {self.key_fld: primary_key_val,
+                               self.secondary_key_fld: secondary_key_val})
+        self.clear_cache()
+        return ret
 
 
+def needs_st_yr_cache(fn):
+    """
+    Should be used to decorate any function that uses MultiKeyCollection
+    methods.
+    """
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        if not is_registered(STATE_YR_COLLECT):
+            MultiKeyCollection()  # self-registers
+        return fn(*args, **kwargs)
+    return wrapper
+
+
+@needs_st_yr_cache
+def fetch_list():
+    """
+    Fetch all states' annual data: returns a list.
+    """
+    return get_cache(STATE_YR_COLLECT).fetch_list()
+
+
+@needs_st_yr_cache
+def fetch_dict():
+    return get_cache(STATE_YR_COLLECT).fetch_dict()
+
+
+@needs_st_yr_cache
 def fetch_by_state(state_code):
-    states = fetch_dict()
-    this_state = {}
-    for key in states:
-        if states[key][STATE_CODE] == state_code:
-            year = key[YEAR_POS]
-            this_state[year] = states[key]
-    return this_state
+    return get_cache(STATE_YR_COLLECT).fetch_by_primary_key(state_code)
 
 
+@needs_st_yr_cache
 def fetch_by_key(state_code, year):
-    states = fetch_dict()
-    return states.get((state_code, year))
+    return get_cache(STATE_YR_COLLECT).fetch_by_key(state_code, year)
 
 
 def div_fields(flds, rpt, divisor):
@@ -319,26 +394,19 @@ def state_yearly_deliq_rpt(state_code):
                             key_fld=AUTO_DELINQ)
 
 
+@needs_st_yr_cache
 def clear_cache():
-    global state_yr_list
-    global state_yr_dict
-    state_yr_list = None
-    state_yr_dict = None
+    return get_cache(STATE_YR_COLLECT).clear_cache()
 
 
+@needs_st_yr_cache
 def add(state):
-    db_nm = dbc.setup_connection(STATE_YR_DB)
-    ret = dbc.insert_doc(db_nm, STATE_YR_COLLECT, state)
-    clear_cache()
-    return ret
+    return get_cache(STATE_YR_COLLECT).add(state)
 
 
+@needs_st_yr_cache
 def delete(code, year):
-    db_nm = dbc.setup_connection(STATE_YR_DB)
-    ret = dbc.del_one(db_nm, STATE_YR_COLLECT,
-                      {STATE_CODE: code, YEAR: year})
-    clear_cache()
-    return ret
+    return get_cache(STATE_YR_COLLECT).delete(code, year)
 
 
 def main():
