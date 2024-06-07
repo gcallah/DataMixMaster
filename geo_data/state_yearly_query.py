@@ -114,23 +114,23 @@ class MultiKeyCollection(DataCollection):
         self.secondary_key_fld = secondary_key_fld
 
     def fetch_dict(self, filters=None):
-        state_list = fetch_list()
+        rec_list = fetch_list()
         return deepcopy(list_to_dict_multi_key(self.key_fld,
                                                self.secondary_key_fld,
-                                               state_list))
+                                               rec_list))
 
     def fetch_by_primary_key(self, key_val):
-        states = fetch_dict()
-        this_state = {}
-        for key in states:
-            if states[key][self.key_fld] == key_val:
+        rec_dict = fetch_dict()
+        this_key_results = {}
+        for key in rec_dict:
+            if rec_dict[key][self.key_fld] == key_val:
                 secondary_key_val = key[self.SECONDARY_POS]
-                this_state[secondary_key_val] = states[key]
-        return this_state
+                this_key_results[secondary_key_val] = rec_dict[key]
+        return this_key_results
 
     def fetch_by_key(self, primary_key_val, secondary_key_val):
-        states = fetch_dict()
-        return states.get((primary_key_val, secondary_key_val))
+        recs = fetch_dict()
+        return recs.get((primary_key_val, secondary_key_val))
 
     def exists(self, primary_key_val: str, secondary_key_val: str):
         """
