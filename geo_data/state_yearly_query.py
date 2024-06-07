@@ -16,9 +16,13 @@ from common.api_consts import (
     STATE_CODE,
     UNITS,
 )
+from common.constants import (
+    CODE,
+    NAME,
+)
 
 
-from data.caching import is_registered, get_cache, DataCollection
+from data.caching import get_cache, DataCollection
 from data.query import list_to_dict_multi_key
 
 from geo_data.state_yearly_fields import (
@@ -102,10 +106,12 @@ class MultiKeyCollection(DataCollection):
 
     SECONDARY_POS = 1
 
-    def __init__(self):
-        super().__init__(STATE_YR_DB, STATE_YR_COLLECT, key_fld=STATE_CODE,
-                         sort_fld=STATE_CODE)
-        self.secondary_key_fld = YEAR
+    def __init__(self, db_nm: str, collect_nm: str, key_fld: str = CODE,
+                 secondary_key_fld: str = NAME, sort_fld: str = NAME,
+                 sort_order=dbc.ASC, no_id=True):
+        super().__init__(db_nm, collect_nm, key_fld=key_fld,
+                         sort_fld=sort_fld, sort_order=sort_order, no_id=no_id)
+        self.secondary_key_fld = secondary_key_fld
 
     def fetch_dict(self, filters=None):
         state_list = fetch_list()
@@ -175,17 +181,30 @@ class MultiKeyCollection(DataCollection):
         return ret
 
 
-def needs_st_yr_cache(fn):
+def needs_multikey_cache(fn, cache_nm, db_nm, collect_nm, key_fld=CODE,
+                         secondary_key_fld: str = NAME, sort_fld=NAME,
+                         no_id=True):
     """
     Should be used to decorate any function that uses MultiKeyCollection
     methods.
     """
     @wraps(fn)
     def wrapper(*args, **kwargs):
-        if not is_registered(STATE_YR_COLLECT):
-            MultiKeyCollection()  # self-registers
+        if not MultiKeyCollection.is_registered(cache_nm):
+            MultiKeyCollection(db_nm,
+                               collect_nm,
+                               key_fld=key_fld,
+                               secondary_key_fld=secondary_key_fld,
+                               sort_fld=sort_fld,
+                               no_id=no_id)
         return fn(*args, **kwargs)
     return wrapper
+
+
+def needs_st_yr_cache(fn):
+    return needs_multikey_cache(fn, STATE_YR_COLLECT, STATE_YR_DB,
+                                STATE_YR_COLLECT, key_fld=STATE_CODE,
+                                secondary_key_fld=YEAR, sort_fld=STATE_CODE)
 
 
 @needs_st_yr_cache
