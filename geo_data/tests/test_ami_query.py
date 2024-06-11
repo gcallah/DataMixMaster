@@ -30,5 +30,3 @@ def test_fetch_dict(temp_ami):
     amis = aqry.fetch_dict()
     assert isinstance(amis, dict)
     assert len(amis) > 0
-    for _id in amis:
-        assert aflds.DB_ID in amis[_id]

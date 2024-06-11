@@ -114,13 +114,13 @@ class MultiKeyCollection(DataCollection):
         self.secondary_key_fld = secondary_key_fld
 
     def fetch_dict(self, filters=None):
-        rec_list = fetch_list()
+        rec_list = self.fetch_list()
         return deepcopy(list_to_dict_multi_key(self.key_fld,
                                                self.secondary_key_fld,
                                                rec_list))
 
     def fetch_by_primary_key(self, key_val):
-        rec_dict = fetch_dict()
+        rec_dict = self.fetch_dict()
         this_key_results = {}
         for key in rec_dict:
             if rec_dict[key][self.key_fld] == key_val:
@@ -129,7 +129,7 @@ class MultiKeyCollection(DataCollection):
         return this_key_results
 
     def fetch_by_key(self, primary_key_val, secondary_key_val):
-        recs = fetch_dict()
+        recs = self.fetch_dict()
         return recs.get((primary_key_val, secondary_key_val))
 
     def exists(self, primary_key_val: str, secondary_key_val: str):
