@@ -49,6 +49,11 @@ CAN_PROV_FIELDS = {
         DISP_NAME: cflds.MORE_INFO_DISP_NM,
         cflds.MARKDOWN: 1,
     },
+    cflds.DSRC_LINK: {
+        DISP_NAME: 'Provincial Data',
+        DESCR: 'Data sets we provide on this province.',
+        cflds.MARKDOWN: 1,
+    },
 }
 
 

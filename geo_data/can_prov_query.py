@@ -91,7 +91,7 @@ def main():
     """
     print("Interactive test of Canadian province data module.")
     print(f'{get_choices()=}')
-    print(f'{fetch_list()=}')
+    # print(f'{fetch_list()=}')
 
 
 if __name__ == '__main__':
