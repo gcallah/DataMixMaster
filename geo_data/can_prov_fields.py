@@ -1,4 +1,5 @@
 from backendcore.data.form_filler import (
+    DESCR,
     DISP_NAME
 )
 import backendcore.data.fields as cflds
@@ -42,6 +43,7 @@ CAN_PROV_FIELDS = {
     },
     GDP: {
         DISP_NAME: GDP,
+        DESCR: 'Millions of Canadian Dollars',
     },
     MORE_INFO: {
         DISP_NAME: cflds.MORE_INFO_DISP_NM,
