@@ -22,10 +22,11 @@ CTRACT_CACHE_NM = 'ctract_cache'
 
 def needs_ctract_cache(fn):
     """
-    Should be used to decorate any function that uses datacollection methods.
+    Should be used to decorate any function that uses data cache methods.
     """
     return needs_cache(fn, CTRACT_COLLECT, CTRACT_DB,
-                       CTRACT_COLLECT, key_fld=CENSUS_TRACT)
+                       CTRACT_COLLECT, key_fld=CENSUS_TRACT,
+                       sort_order=dbc.NO_SORT)
 
 
 @needs_ctract_cache

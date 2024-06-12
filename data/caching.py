@@ -222,7 +222,8 @@ def is_registered(cache_nm):
 
 
 def needs_cache(fn, cache_nm, db_nm, collect_nm,
-                key_fld=CODE, sort_fld=NAME, no_id=True):
+                key_fld=CODE, sort_order=dbc.ASC,
+                sort_fld=NAME, no_id=True):
     """
     Should be used to decorate any function that uses data.collection methods.
     """
@@ -234,6 +235,7 @@ def needs_cache(fn, cache_nm, db_nm, collect_nm,
             DataCollection(db_nm,
                            collect_nm,
                            key_fld=key_fld,
+                           sort_order=sort_order,
                            sort_fld=sort_fld,
                            no_id=no_id)
         return fn(*args, **kwargs)

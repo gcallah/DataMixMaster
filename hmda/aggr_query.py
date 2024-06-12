@@ -164,7 +164,7 @@ def fetch_geo_group_docs(sub_groups, code, proj_flds, naming_func):
 
     for sub_group in sub_groups:
         fltr = {code: sub_group}
-        docs = dbc.select(db_nm=dbc.HMDA_DB, collect_nm=AGGR_COLLECTION,
+        docs = dbc.select(dbc.HMDA_DB, AGGR_COLLECTION,
                           filters=fltr, proj=proj_flds, no_id=True)
         name = naming_func(sub_group)
         for year in docs:
