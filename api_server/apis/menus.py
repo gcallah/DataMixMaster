@@ -97,7 +97,7 @@ GEO_ITEMS = [
     },
     {
         URL: CENSUS_TRACT_BASE,
-        KEY: CENSUS_TRACTS,
+        KEY: 'Census Tracts',
         RETURN: MAP,
     },
     {
