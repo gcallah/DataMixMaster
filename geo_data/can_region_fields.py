@@ -3,10 +3,9 @@ from backendcore.data.form_filler import (
 )
 import backendcore.data.fields as cflds
 
-from geo_data.consts import (  # noqa F401
-    POP2020,
-    POP2020_DESCR,
-    POP2020_DISP_NAME,
+from geo_data.can_prov_fields import (  # noqa F401
+    POP2022,
+    POP2022_DISP_NAME,
 )
 REGION_NM = 'name'
 REGION_CODE = 'code'
@@ -24,6 +23,9 @@ REGION_FIELDS = {
     },
     REGION_NM: {
         DISP_NAME: 'Region Name',
+    },
+    POP2022: {
+        DISP_NAME: POP2022_DISP_NAME,
     },
     PROV_LINK: {
         DISP_NAME: PROVINCES,
