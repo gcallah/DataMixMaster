@@ -112,6 +112,7 @@ class MultiKeyCollection(DataCollection):
         super().__init__(db_nm, collect_nm, key_fld=key_fld,
                          sort_fld=sort_fld, sort_order=sort_order, no_id=no_id)
         self.secondary_key_fld = secondary_key_fld
+        self.flds_key = str(key_fld) + str(secondary_key_fld)
 
     def fetch_dict(self, filters=None):
         rec_list = self.fetch_list()

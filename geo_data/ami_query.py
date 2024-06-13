@@ -63,6 +63,10 @@ def fetch_list(params={}):
 
 
 def fetch_dict(params={}):
+    """
+    Fetch dict in ami goes through an additional step of changing the key of
+    the dict to a string combining the two unique keys of the data.
+    """
     ami_dict = qry.list_to_dict_multi_key(YEAR, FIPS, fetch_list(params))
     new_dict = {}
     for ami_key in ami_dict:
