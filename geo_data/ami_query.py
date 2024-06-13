@@ -7,7 +7,8 @@ import backendcore.data.db_connect as dbc
 import data.query as qry
 
 from geo_data.county_query import get_county_nm
-from geo_data.state_yearly_query import needs_multikey_cache, get_cache
+from data.caching import get_cache
+from data.multikey_caching import needs_multikey_cache
 
 from geo_data.ami_fields import (
     AMI,
@@ -63,6 +64,10 @@ def fetch_list(params={}):
 
 
 def fetch_dict(params={}):
+    """
+    Fetch dict in ami goes through an additional step of changing the key of
+    the dict to a string combining the two unique keys of the data.
+    """
     ami_dict = qry.list_to_dict_multi_key(YEAR, FIPS, fetch_list(params))
     new_dict = {}
     for ami_key in ami_dict:

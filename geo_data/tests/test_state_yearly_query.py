@@ -29,14 +29,9 @@ def test_fetch_list(temp_state_yr):
     assert len(states) > 0
 
 
-def test_make_key(temp_state_yr):
-    assert syqry.make_key(temp_state_yr) == (TEST_CODE, TEST_YEAR)
-
-
 def test_fetch_dict(temp_state_yr):
     states = syqry.fetch_dict()
     assert(isinstance(states, dict))
-    assert syqry.make_key(temp_state_yr) in states
 
 
 def test_fetch_by_key(temp_state_yr):
