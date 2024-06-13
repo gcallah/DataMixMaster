@@ -7,7 +7,8 @@ import backendcore.data.db_connect as dbc
 import data.query as qry
 
 from geo_data.county_query import get_county_nm
-from geo_data.state_yearly_query import needs_multikey_cache, get_cache
+from data.caching import get_cache
+from data.multikey_caching import needs_multikey_cache
 
 from geo_data.ami_fields import (
     AMI,
