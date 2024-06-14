@@ -28,7 +28,7 @@ QUERY_MOD = crqry
 
 
 def main():
-    insert_link(DB, COLLECT, QUERY_MOD, BASE_URL, LINK_STR)
+    insert_link(DB, COLLECT, QUERY_MOD, BASE_URL, LINK_STR, LINK_FLD)
 
 
 if __name__ == '__main__':
