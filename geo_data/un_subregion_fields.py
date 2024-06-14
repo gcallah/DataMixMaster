@@ -14,6 +14,7 @@ SUBREG_CODE_DISP = 'Sub-region Code'
 TEST_FLD_NM = UN_SUB_REG_CODE
 TEST_FLD_DISP_NM = SUBREG_CODE_DISP
 
+COUNTRY_LINK = 'country_link'
 COUNTRIES = 'Countries'
 
 UN_SUB_REG_FIELDS = {
@@ -30,7 +31,7 @@ UN_SUB_REG_FIELDS = {
         DISP_NAME: 'Region name',
         DESCR: "The name of the sub-region's region",
     },
-    COUNTRIES: {
+    COUNTRY_LINK: {
         DISP_NAME: COUNTRIES,
         DESCR: 'A link to the countries in this subregion',
         MARKDOWN: 1,

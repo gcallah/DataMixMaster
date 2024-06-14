@@ -922,7 +922,5 @@ class UNSubRegionMap(Resource):
         args = acmn.get_args_from_req(request)
         reg = args.get(UN_REGION, None)
         subregs = unsregqry.fetch_by_region(reg=reg)
-        subregs = gent.add_md_link(request.headers.get(REQ_ORIGIN),
-                                   subregs,
-                                   UNSUBREGION)
+        subregs = fill_in_origin(request.headers.get(REQ_ORIGIN), subregs)
         return {UNSUBREGIONS: subregs}
