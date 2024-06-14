@@ -136,11 +136,28 @@ def test_list_to_dict_keep_key():
     assert new_dict[19] == {'x': 19, 'y': 20}
 
 
+def test_make_combined_key():
+    combined_key = qry.make_combined_key(TEST_RECS[0], 'x', 'y')
+    assert combined_key == (17, 18)
+
+
+def test_make_combined_key_str():
+    combined_key = qry.make_combined_key_str(TEST_RECS[0], 'x', 'y')
+    assert combined_key == '1718'
+
+
 def test_list_to_dict_multi_key():
     recs = TEST_RECS
     new_dict = qry.list_to_dict_multi_key('x', 'y', recs)
     assert new_dict[(17,18)] == {'x': 17, 'y': 18}
     assert new_dict[(19,20)] == {'x': 19, 'y': 20}
+
+
+def test_list_to_dict_multi_key_stringify():
+    recs = TEST_RECS
+    new_dict = qry.list_to_dict_multi_key('x', 'y', recs, stringify=True)
+    assert new_dict['1718'] == {'x': 17, 'y': 18}
+    assert new_dict['1920'] == {'x': 19, 'y': 20}
 
 
 def test_regex_intersect_search():

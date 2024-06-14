@@ -36,6 +36,13 @@ class MultiKeyCollection(DataCollection):
                                                self.secondary_key_fld,
                                                rec_list))
 
+    def fetch_json(self):
+        rec_list = self.fetch_list()
+        return deepcopy(list_to_dict_multi_key(self.key_fld,
+                                               self.secondary_key_fld,
+                                               rec_list,
+                                               stringify=True))
+
     def fetch_by_primary_key(self, key_val):
         rec_dict = self.fetch_dict()
         this_key_results = {}

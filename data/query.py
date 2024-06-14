@@ -41,18 +41,28 @@ def list_to_dict(key, recs: list, del_key=False) -> dict:
     return new_dict
 
 
-def make_combined_key(record, primary_key, secondary_key) -> str:
+def make_combined_key(record, primary_key, secondary_key) -> tuple:
     return (record[primary_key], record[secondary_key])
 
 
-def list_to_dict_multi_key(primary_key, secondary_key, recs: list) -> dict:
+def make_combined_key_str(record, primary_key, secondary_key) -> str:
+    return str(record[primary_key]) + str(record[secondary_key])
+
+
+def list_to_dict_multi_key(primary_key, secondary_key, recs: list,
+                           stringify=False) -> dict:
     """
     Similar to list_to_dict, but creates the dictionary key using two key
-    values instead of one
+    values instead of one. If stringify is set to True, the keys are no longer
+    tuples of the key values, but rather a string of the values.
     """
     new_dict = {}
     for rec in recs:
-        new_dict[make_combined_key(rec, primary_key, secondary_key)] = rec
+        if stringify:
+            new_dict[make_combined_key_str(rec, primary_key,
+                                           secondary_key)] = rec
+        else:
+            new_dict[make_combined_key(rec, primary_key, secondary_key)] = rec
     return new_dict
 
 
