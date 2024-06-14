@@ -46,7 +46,10 @@ def fetch_by_region(reg: str):
     """
     Fetch subregions by region.
     """
-    return get_cache(SUB_REG_COLLECT).fetch_by_fld_val(UN_REGION, reg)
+    if reg:
+        return get_cache(SUB_REG_COLLECT).fetch_by_fld_val(UN_REGION, reg)
+    else:
+        return fetch_dict()
 
 
 @needs_subreg_cache
@@ -83,7 +86,7 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of un subregion data module.")
-    print(f'{fetch_list()=}')
+    print(f'{fetch_dict()=}')
 
 
 if __name__ == '__main__':
