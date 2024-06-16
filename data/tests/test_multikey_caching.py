@@ -70,3 +70,12 @@ def test_fetch_json(mock_fetch, new_dcollect):
     assert len(ret) == len(TEST_LIST)
     assert (VAL1 + VAL2) in ret
     assert (VAL3 + VAL4) in ret
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_fetch_by_primary_key(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_by_primary_key(VAL1)
+    assert isinstance(ret, dict)
+    assert len(ret) == 1
+    assert ret[VAL2] == REC1
