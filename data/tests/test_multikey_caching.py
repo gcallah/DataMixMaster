@@ -52,10 +52,21 @@ def new_dcollect():
        return_value=TEST_LIST)
 def test_fetch_dict(mock_fetch, new_dcollect):
     ret = new_dcollect.fetch_dict()
-    print(f'{ret=}')
     assert isinstance(ret, dict)
     # make sure we are returning a new list, not the cache:
     assert id(ret) != id(new_dcollect.data_dict)
     assert len(ret) == len(TEST_LIST)
     assert (VAL1, VAL2) in ret
     assert (VAL3, VAL4) in ret
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_fetch_json(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_json()
+    assert isinstance(ret, dict)
+    # make sure we are returning a new list, not the cache:
+    # assert id(ret) != id(new_dcollect.data_dict)
+    assert len(ret) == len(TEST_LIST)
+    assert (VAL1 + VAL2) in ret
+    assert (VAL3 + VAL4) in ret
