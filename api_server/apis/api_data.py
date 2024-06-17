@@ -48,7 +48,7 @@ class APIs(Resource):
         """
         args = acmn.get_args_from_req(request)
         limit = args.get(NUM_RESULTS)
-        dsrc = aqry.fetch_dict()
+        dsrc = aqry.fetch_short_dict()
         if limit:
             return {k: dsrc[k] for k in list(dsrc)[:int(limit)]}
         else:

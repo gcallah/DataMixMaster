@@ -5,6 +5,9 @@ one and data source API query.
 """
 from functools import wraps
 
+import backendcore.data.db_connect as dbc
+from backendcore.data.fields import rm_extra_flds
+
 from common.api_consts import (
     ACTIVE,
     API_COLLECT,
@@ -26,8 +29,6 @@ from common.api_consts import (
 )
 from common.api_consts import CAT_CODE2  # noqa F401
 
-import backendcore.data.db_connect as dbc
-
 from data.data_fmts import JSON
 from data.caching import is_registered, get_cache, DataCollection
 from data.domain import TOTAL
@@ -43,6 +44,7 @@ import datasource.sources.statcan_source as scsrc
 import datasource.sources.wbank_source as wsrc
 
 import api_data.api_stats as astats
+import api_data.api_fields as aflds
 
 API_DB = dbc.API_DB
 API_EXISTS = -1
@@ -95,10 +97,14 @@ class APICollection(DataCollection):
     def __init__(self):
         super().__init__(API_DB, API_COLLECT, key_fld=API_ID, sort_fld=API_NM)
         self.dsrcs = {}
+        self.short_dsrcs = {}
         self.fetch_dict()
         # add cache of DataSource objs!
+        # and add cache of abbreviated records for frontend
         for api_id, api_info in self.data_dict.items():
             self.dsrcs[api_id] = self._create_dsrc(api_info)
+            self.short_dsrcs[api_id] = rm_extra_flds(aflds.get_flds(),
+                                                     api_info)
 
     def _create_dsrc(self, api_info):
         """
@@ -127,6 +133,9 @@ class APICollection(DataCollection):
 
     def fetch_obj_by_key(self, api_id):
         return self.dsrcs.get(api_id, None)
+
+    def fetch_short_dict(self):
+        return self.short_dsrcs
 
 
 def needs_api_cache(fn):
@@ -176,6 +185,11 @@ def fetch_list(
     """
     filters = _get_filters(active_only, subset_nm)
     return get_cache(API_COLLECT).fetch_list(filters=filters)
+
+
+@needs_api_cache
+def fetch_short_dict():
+    return get_cache(API_COLLECT).fetch_short_dict()
 
 
 @needs_api_cache
