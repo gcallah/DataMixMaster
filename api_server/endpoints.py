@@ -217,6 +217,11 @@ STYPES_W_NS = f'/{ENUMS}/{STYPES}'
 # Infrastructure
 SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
 
+# Journal
+# MANU_FORM_W_NS = f'/{JOURNAL}/{MANU}/{FORM}'
+# MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
+# MANU_MAP_W_NS = f'/{JOURNAL}/{MANU}/{MAP}'
+
 # API data
 DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'
 
