@@ -1,12 +1,12 @@
 # common make vars and targets:
 export PROJ_DIR = $(KOUKOU_HOME)
 export REQ_DIR = $(PROJ_DIR)
-export DASH_DIR = $(PROJ_DIR)/dashboards
 export AQL_DIR = $(PROJ_DIR)/aql
-export API_SERVER_DIR = $(PROJ_DIR)/api_server
 export BIBLIOGRAPHY_DIR = $(PROJ_DIR)/bibliography
+export CONV_DIR = $(REPORT_DIR)/converters
 export CSS_DIR = $(PROJ_DIR)/static/css
 export DATA_DIR = $(PROJ_DIR)/data
+export DOCS_DIR = $(PROJ_DIR)/docs
 export DSRC_DIR = $(PROJ_DIR)/datasource
 export EMAILER_DIR = $(PROJ_DIR)/emailer
 export ETL_DIR = $(PROJ_DIR)/ETL
@@ -14,22 +14,19 @@ export EXCEP_DIR = $(PROJ_DIR)/exceptions
 export GLOSS_DIR = $(PROJ_DIR)/glossary
 export HMDA_DIR = $(PROJ_DIR)/hmda
 export LIB_DIR = $(PROJ_DIR)/common
-export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
-export DOCS_DIR = $(PROJ_DIR)/docs
-export HTML_DOCS_DIR = $(DOCS_DIR)/source
-export TEMPLATE_DIR = $(PROJ_DIR)/templates
 export MD_DIR = $(PROJ_DIR)/md
-export SUBSCRIPTION_DIR = $(PROJ_DIR)/subscription
-export SFA_DIR = $(PROJ_DIR)/sfa
 export REPORT_DIR = $(PROJ_DIR)/report
-export CONV_DIR = $(REPORT_DIR)/converters
+export SERVER_DIR = $(PROJ_DIR)/api_server
+export SFA_DIR = $(PROJ_DIR)/sfa
+export SUBSCRIPTION_DIR = $(PROJ_DIR)/subscription
 export SECURITY_DIR = $(PROJ_DIR)/security
+export TEMPLATE_DIR = $(PROJ_DIR)/templates
+export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
+
 export PANDOC = pandoc
 export HEROKU_APP = kou-kou-api
 export PYLINT = flake8
 export PYLINTFLAGS = --exclude=__main__.py
-export DASH_OUT_DIR = $(DASH_DIR)/$(WHICH_DASH)
-export REACT_BUILD_DIR = $(DASH_OUT_DIR)/static/react
 
 # make sure we test against local DB:
 export LOCAL_MONGO=1

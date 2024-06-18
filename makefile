@@ -13,7 +13,6 @@ dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 
 all_tests: FORCE
 	cd $(AQL_DIR); make tests
-	cd $(API_SERVER_DIR); make tests
 	cd $(BIBLIOGRAPHY_DIR); make tests
 	cd $(CONV_DIR); make tests
 	cd $(DATA_DIR); make tests
@@ -24,7 +23,9 @@ all_tests: FORCE
 	cd $(LIB_DIR); make tests
 	cd $(REPORT_DIR); make tests
 	cd $(SECURITY_DIR); make tests
+	cd $(SERVER_DIR); make tests
 	cd $(SFA_DIR); make tests
+	cd $(TEMPLATE_DIR); make tests
 	cd $(USER_AUTH_DIR); make tests
 
 tests: FORCE
@@ -32,7 +33,7 @@ tests: FORCE
 
 docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
-	pydoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(API_SERVER_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
+	pydoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(SERVER_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
 
 github:
 	-git commit -a
