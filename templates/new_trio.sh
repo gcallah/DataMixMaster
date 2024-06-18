@@ -23,13 +23,21 @@ fi
 
 echo "Enter the entity for the new trio: "
 read entity
+if [ -z "$entity" ]
+then
+      echo "\$entity is empty"
+      ent_str=''
+else
+      echo "\$entity is NOT empty"
+      ent_str="$entity"_
+fi
 
-cp $TEMPL_DIR/templ_fields.py $new_dir/"$entity"_fields.py
-cp $TEMPL_DIR/templ_form.py $new_dir/"$entity"_form.py
-cp $TEMPL_DIR/templ_query.py $new_dir/"$entity"_query.py
-cp $TEMPL_TEST_DIR/test_templ_fields.py $new_test_dir/test_"$entity"_fields.py
-cp $TEMPL_TEST_DIR/test_templ_form.py $new_test_dir/test_"$entity"_form.py
-cp $TEMPL_TEST_DIR/test_templ_query.py $new_test_dir/test_"$entity"_query.py
+cp $TEMPL_DIR/fields.py $new_dir/"$ent_str"_fields.py
+cp $TEMPL_DIR/form.py $new_dir/"$ent_str"_form.py
+cp $TEMPL_DIR/query.py $new_dir/"$ent_str"_query.py
+cp $TEMPL_TEST_DIR/test_fields.py $new_test_dir/test_"$ent_str"_fields.py
+cp $TEMPL_TEST_DIR/test_form.py $new_test_dir/test_"$ent_str"_form.py
+cp $TEMPL_TEST_DIR/test_query.py $new_test_dir/test_"$ent_str"_query.py
 
 if [ ! -f "$new_dir"/makefile ]; then
     echo "makefile does not exist, so creating it."
