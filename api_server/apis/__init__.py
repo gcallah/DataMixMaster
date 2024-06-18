@@ -17,8 +17,7 @@ from api_server.apis.geodata import api as geo_data
 from api_server.apis.glossary import api as glossary
 from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
-# Boaz
-# from api_server.apis.journal import api as journal
+from api_server.apis.journal import api as journal
 from api_server.apis.menus import api as menu_data
 from api_server.apis.report import api as report
 from api_server.apis.sec_manager import api as sec_manager
@@ -139,7 +138,7 @@ api.add_namespace(dsrcs)
 api.add_namespace(enums)
 api.add_namespace(geo_data)
 api.add_namespace(glossary)
-# api.add_namespace(gen_ai)
+api.add_namespace(journal)
 api.add_namespace(hmda_data)
 api.add_namespace(infra)
 api.add_namespace(menu_data)
