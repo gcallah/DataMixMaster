@@ -4,7 +4,7 @@ This module provides a sample query form.
 
 import backendcore.data.form_filler as ff
 
-from templates.templ_fields import CODE
+from templates.fields import CODE
 
 FORM_FLDS = [
     {

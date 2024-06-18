@@ -7,7 +7,7 @@ so we make no provisions for that.
 
 from data.caching import needs_cache, get_cache
 
-from templates.templ_fields import (
+from templates.fields import (
     CODE,
     NAME,
 )

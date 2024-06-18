@@ -2,7 +2,7 @@ from copy import deepcopy
 
 import pytest
 
-import templates.templ_query as qry
+import templates.query as qry
 
 
 @pytest.fixture(scope='function')
