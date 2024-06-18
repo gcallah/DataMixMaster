@@ -7,16 +7,20 @@ import templates.templ_query as qry
 
 @pytest.fixture(scope='function')
 def temp_sample():
+    try:  # in case some failed test left it hanging on...
+        qry.delete(qry.TEST_CODE)
+    except Exception:
+        print(f'{qry.TEST_CODE} was not present')
     sample_dict = deepcopy(qry.TEST_SAMPLE)
     ret = qry.add(sample_dict)
     yield ret
-    qry.delete(qry.TEST_SAMPLE_CODE)
+    qry.delete(qry.TEST_CODE)
 
 
 def test_fetch_codes(temp_sample):
     codes = qry.fetch_codes()
     assert isinstance(codes, list)
-    assert qry.TEST_SAMPLE_CODE in codes
+    assert qry.TEST_CODE in codes
 
 
 def test_fetch_list(temp_sample):
@@ -33,4 +37,4 @@ def test_fetch_dict(temp_sample):
 
 def test_get_choices(temp_sample):
     choices = qry.get_choices()
-    assert qry.TEST_SAMPLE_CODE in choices
+    assert qry.TEST_CODE in choices

@@ -4,11 +4,11 @@ This module provides a sample query form.
 
 import backendcore.data.form_filler as ff
 
-from templates.templ_fields import SAMPLE_CODE
+from templates.templ_fields import CODE
 
-SAMPLE_FORM_FLDS = [
+FORM_FLDS = [
     {
-        ff.FLD_NM: SAMPLE_CODE,
+        ff.FLD_NM: CODE,
         ff.QSTN: 'Sample:',
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
@@ -16,18 +16,18 @@ SAMPLE_FORM_FLDS = [
 
 
 def get_form() -> list:
-    return SAMPLE_FORM_FLDS
+    return FORM_FLDS
 
 
 def get_form_descr():
     """
     For Swagger!
     """
-    return ff.get_form_descr(SAMPLE_FORM_FLDS)
+    return ff.get_form_descr(FORM_FLDS)
 
 
 def get_fld_names() -> list:
-    return ff.get_fld_names(SAMPLE_FORM_FLDS)
+    return ff.get_fld_names(FORM_FLDS)
 
 
 def main():
