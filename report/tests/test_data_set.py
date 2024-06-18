@@ -698,7 +698,7 @@ def test_str_to_num_not_numeric():
 
 
 def test_fmt_val_for_json_nan():
-    assert ds.fmt_val_for_json(np.NAN) is None
+    assert ds.fmt_val_for_json(np.nan) is None
 
 
 def test_fmt_val_for_json_int64():

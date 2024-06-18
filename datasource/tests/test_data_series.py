@@ -368,7 +368,7 @@ def test_fill_missing_fwd_fill():
     """
     The missing value should be filled in from the previous.
     """
-    dseries = dsrs.make_test_dsers([1, np.NaN, 4])
+    dseries = dsrs.make_test_dsers([1, np.nan, 4])
     dseries.fill_missing(method=dsrs.FWD_FILL)
     assert dseries[1] == 1
 
@@ -377,7 +377,7 @@ def test_fill_missing_back_fill():
     """
     The missing value should be filled in from the next one.
     """
-    dseries = dsrs.make_test_dsers([1, np.NaN, 4])
+    dseries = dsrs.make_test_dsers([1, np.nan, 4])
     dseries.fill_missing(method=dsrs.BACK_FILL)
     assert dseries[1] == 4
 
