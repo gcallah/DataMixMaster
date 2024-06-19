@@ -4,7 +4,7 @@ This module provides a sample query form.
 
 import backendcore.data.form_filler as ff
 
-from journal.manuscripts.fields import {
+from journal.manuscripts.fields import (
     TITLE,
     TITLE_DISP_NAME,
     WCOUNT,
@@ -12,7 +12,10 @@ from journal.manuscripts.fields import {
     AUTHORS,
     AUTHORS_DISP_NAME,
     TEXT,
-}
+    TEXT_DISP_NAME,
+    ABSTRACT,
+    ABSTRACT_DISP_NAME,
+)
 
 FORM_FLDS = [
     {
@@ -28,17 +31,17 @@ FORM_FLDS = [
     {
         ff.FLD_NM: AUTHORS,
         ff.QSTN: AUTHORS_DISP_NAME,
-        ff.PARAM_TYPE: LIST,
+        ff.PARAM_TYPE: ff.LIST,
     },
     {
         ff.FLD_NM: TEXT,
         ff.QSTN: TEXT_DISP_NAME,
-        ff.PARAM_TYPE: FILE_LOADER,
+        ff.PARAM_TYPE: ff.FILE_LOADER,
     },
     {
         ff.FLD_NM: ABSTRACT,
         ff.QSTN: ABSTRACT_DISP_NAME,
-        ff.PARAM_TYPE: MARKDOWN,
+        ff.PARAM_TYPE: ff.MARKDOWN,
     },
 ]
 

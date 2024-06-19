@@ -28,7 +28,6 @@ FIELDS = {
     },
     TITLE: {
         DISP_NAME: TITLE_DISP_NAME,
-        DESCR: 'Title of the manuscript.'
     },
     WCOUNT: {
         DISP_NAME: WCOUNT_DISP_NAME,
@@ -41,11 +40,9 @@ FIELDS = {
     },
     TEXT: {
         DISP_NAME: TEXT_DISP_NAME,
-        DESCR: 'Main text of the manuscript',
     },
     ABSTRACT: {
         DISP_NAME: ABSTRACT_DISP_NAME,
-        DESCR: 'Short description of the manuscript and its goals and conclusions',
         MARKDOWN: 1,
     },
 }

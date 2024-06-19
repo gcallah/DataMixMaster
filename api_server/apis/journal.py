@@ -12,7 +12,7 @@ import journal.text.fields as textflds
 from journal.text.fields import TEXT  # noqa 401
 import journal.text.form as textform
 import journal.manuscripts.fields as manuflds
-import journal.manuscripts.form as manuform
+# import journal.manuscripts.submit_form as manusubmitform
 
 from api_server.consts import (
     FIELDS,
@@ -55,7 +55,6 @@ class JournalTextForm(Resource):
         return {JOURNAL_TEXT_FORM: textform.get_form()}
 
 
-
 JOURNAL_MANU_FIELDS = 'Journal manuscript fields'
 
 
@@ -69,3 +68,6 @@ class JournalManuFields(Resource):
         Get the journal manuscript fields
         """
         return {JOURNAL_TEXT_FIELDS: manuflds.get_flds()}
+
+
+JOURNAL_MANU_SUBMIT_FORM = 'Journal manuscript form'

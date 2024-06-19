@@ -183,6 +183,11 @@ def test_jtext_form():
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.JOURNAL_TEXT_FORM], list)
 
+def test_jmanu_fields():
+    resp = TEST_CLIENT.get(f'{ep.JTEXT_FIELDS_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.JOURNAL_TEXT_FIELDS], dict)
+
 
 def test_glossary_fields():
     resp = TEST_CLIENT.get(f'{ep.GLOSSARY_FIELDS_W_NS}')
