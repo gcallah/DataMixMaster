@@ -1,16 +1,17 @@
 """
 Endpoints for journal management.
 """
-# from http import HTTPStatus
+from http import HTTPStatus
 
 # from flask import request
 from flask_restx import Namespace, Resource  # , fields
 
 # import werkzeug.exceptions as wz
 
-import journal.text.fields as textflds
+import journal.text.fields as tflds
 from journal.text.fields import TEXT  # noqa 401
-import journal.text.form as textform
+import journal.text.form as tform
+import journal.text.query as tqry
 import journal.manuscripts.fields as manuflds
 # import journal.manuscripts.submit_form as manusubmitform
 
@@ -18,6 +19,7 @@ from api_server.consts import (
     FIELDS,
     FORM,
     JOURNAL,
+    MAP,
 )
 
 
@@ -26,9 +28,10 @@ MANU = 'Manuscripts'
 
 
 JOURNAL_TEXT_FIELDS = 'Journal text fields'
+JOURNAL_TEXT = 'Journal text'
 
 
-@api.route(f'/{textflds.TEXT}/{FIELDS}')
+@api.route(f'/{TEXT}/{FIELDS}')
 class JournalTextFields(Resource):
     """
     Get the journal text fields.
@@ -37,13 +40,13 @@ class JournalTextFields(Resource):
         """
         Get the journal text fields.
         """
-        return {JOURNAL_TEXT_FIELDS: textflds.get_flds()}
+        return {JOURNAL_TEXT_FIELDS: tflds.get_flds()}
 
 
 JOURNAL_TEXT_FORM = 'Journal text add/query/update form'
 
 
-@api.route(f'/{textflds.TEXT}/{FORM}')
+@api.route(f'/{TEXT}/{FORM}')
 class JournalTextForm(Resource):
     """
     Get the form for querying the journal text data.
@@ -52,7 +55,23 @@ class JournalTextForm(Resource):
         """
         Get the form for querying the journal text data.
         """
-        return {JOURNAL_TEXT_FORM: textform.get_form()}
+        return {JOURNAL_TEXT_FORM: tform.get_form()}
+
+
+@api.route(f'/{TEXT}/{MAP}')
+class JournalTextMap(Resource):
+    """
+    This endpoint serves journal text data as a dict.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.doc(params=tform.get_form_descr())
+    def get(self):
+        """
+        Returns Canadian Province data.
+        """
+        cps = tqry.fetch_dict()
+        return {JOURNAL_TEXT: cps}
 
 
 JOURNAL_MANU_FIELDS = 'Journal manuscript fields'
