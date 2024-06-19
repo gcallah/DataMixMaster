@@ -1,4 +1,4 @@
-import journal.submissions.form as form
+import journal.manuscripts.form as form
 
 
 def test_get_form():

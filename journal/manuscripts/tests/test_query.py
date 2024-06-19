@@ -2,7 +2,7 @@ from copy import deepcopy
 
 import pytest
 
-import journal.submissions.query as qry
+import journal.manuscripts.query as qry
 
 def add_test_sub():
     try:  # in case some failed test left it hanging on...

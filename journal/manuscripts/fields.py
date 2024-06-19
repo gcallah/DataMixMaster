@@ -6,6 +6,8 @@ import backendcore.data.fields as cflds
 NAME = cflds.NAME
 CODE = cflds.CODE
 
+TITLE = 'title'
+WCOUNT = 'wcount'
 TEST_FLD_NM = CODE
 TEST_FLD_DISP_NM = 'Sample Code'
 
@@ -15,9 +17,13 @@ FIELDS = {
         DISP_NAME: TEST_FLD_DISP_NM,
         cflds.IS_KEY_FLD: 1,
     },
-    NAME: {
-        DISP_NAME: 'Sample Name',
-        DESCR: 'This is the field description.'
+    TITLE: {
+        DISP_NAME: 'Title',
+        DESCR: 'The title of the manuscript.'
+    },
+    WCOUNT: {
+        DISP_NAME: 'Word Count',
+        DESCR: 'Approximate number of words in the submission'
     },
 }
 
