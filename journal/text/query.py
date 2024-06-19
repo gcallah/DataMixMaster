@@ -7,20 +7,22 @@ so we make no provisions for that.
 
 from data.caching import needs_cache, get_cache
 
-from templates.fields import (
-    CODE,
-    NAME,
+from journal.text.fields import (
+    OBJ_ID_NM,
+    TEXT,
+    TITLE,
 )
 
-DB = 'testDB'  # dbc.someDB
-COLLECT = 'CanRegions'
+DB = 'journalDB'
+COLLECT = 'texts'
 
 
 def needs_text_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=CODE)
+    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=OBJ_ID_NM,
+                       sort_fld=TITLE, no_id=False)
 
 
 def is_valid(code):
@@ -54,15 +56,9 @@ def fetch_codes():
     return list(choices.keys())
 
 
-"""
-Right now add and del texts are only used by tests, and
-so don't need tests themselves.
-"""
-TEST_CODE = 'GC'
-
-TEST_SAMPLE = {
-    CODE: TEST_CODE,
-    NAME: 'Region du Callahan le Magnifique',
+TEST_TEXT = {
+    TITLE: 'Region du Callahan le Magnifique',
+    TEXT: 'Region du Callahan le Magnifique',
 }
 
 
@@ -81,6 +77,8 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of text data module.")
+    print(f'{fetch_list()=}')
+    print(f'{fetch_codes()=}')
     print(f'{get_choices()=}')
 
 

@@ -24,6 +24,11 @@ for collection in ${HMDACollections[@]}; do
     $IMP --db=hmdaDB --collection $collection --drop --file $BKUP_DIR/$collection.json
 done
 
+for collection in ${JournalCollections[@]}; do
+    echo "Restoring $collection"
+    $IMP --db=journalDB --collection $collection --drop --file $BKUP_DIR/$collection.json
+done
+
 for collection in ${SFACollections[@]}; do
     echo "Restoring $collection"
     $IMP --db=sfaDB --collection $collection --drop --file $BKUP_DIR/$collection.json
