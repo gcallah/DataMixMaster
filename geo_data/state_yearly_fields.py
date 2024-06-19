@@ -13,7 +13,6 @@ from backendcore.data.form_filler import (
 import backendcore.data.fields as cflds
 
 from backendcore.data.fields import (
-    IS_KEY_FLD,
     YEAR,
 )
 
@@ -52,7 +51,6 @@ STATE_ANN_FIELDS = {
     STATE_CODE: {
         DISP_NAME: 'State code',
         DESCR: 'The code for the state',
-        IS_KEY_FLD: 1,
     },
     YEAR: {
         DISP_NAME: 'Year',
