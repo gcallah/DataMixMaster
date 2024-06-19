@@ -31,13 +31,13 @@ class MultiKeyCollection(DataCollection):
         self.flds_key = str(key_fld) + str(secondary_key_fld)
 
     def fetch_dict(self, filters=None):
-        rec_list = self.fetch_list()
+        rec_list = self.fetch_list(filters)
         return deepcopy(list_to_dict_multi_key(self.key_fld,
                                                self.secondary_key_fld,
                                                rec_list))
 
-    def fetch_json(self):
-        rec_list = self.fetch_list()
+    def fetch_json(self, filters=None):
+        rec_list = self.fetch_list(filters)
         return deepcopy(list_to_dict_multi_key(self.key_fld,
                                                self.secondary_key_fld,
                                                rec_list,

@@ -79,3 +79,58 @@ def test_fetch_by_primary_key(mock_fetch, new_dcollect):
     assert isinstance(ret, dict)
     assert len(ret) == 1
     assert ret[VAL2] == REC1
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_fetch_by_key(mock_fetch, new_dcollect):
+    ret = new_dcollect.fetch_by_key(VAL1, VAL2)
+    assert isinstance(ret, dict)
+    assert ret == REC1
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_exists(mock_fetch, new_dcollect):
+    ret = new_dcollect.exists(VAL1, VAL2)
+    assert isinstance(ret, bool)
+    assert ret == True
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_exists_false(mock_fetch, new_dcollect):
+    ret = new_dcollect.exists(VAL1, 'fakeval')
+    assert isinstance(ret, bool)
+    assert ret == False
+
+
+def test_add(new_dcollect):
+    """
+    Can't mock fetch here.
+    """
+    new_dcollect.clear_cache()
+    new_dcollect.add(DIFF_REC)
+    assert new_dcollect.exists(DIFF_KEY_VAL, VAL2)
+    new_dcollect.delete(DIFF_KEY_VAL, VAL2)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_add_duplicate(mock_fetch, new_dcollect):
+    with pytest.raises(ValueError):
+        # REC1 should be in there already.
+        new_dcollect.add(REC1)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_delete(mock_fetch, new_dcollect):
+    assert new_dcollect.delete(VAL1, VAL2)
+
+
+@patch('backendcore.data.db_connect.fetch_all', autospec=True,
+       return_value=TEST_LIST)
+def test_delete_not_there(mock_fetch, new_dcollect):
+    with pytest.raises(ValueError):
+        new_dcollect.delete('Not an existing key!', 'Also not an existing key')
