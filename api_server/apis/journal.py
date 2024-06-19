@@ -9,6 +9,7 @@ from flask_restx import Namespace, Resource  # , fields
 # import werkzeug.exceptions as wz
 
 import journal.text.fields as flds
+from journal.text.fields import TEXT  # noqa 401
 
 from api_server.consts import (
     FIELDS,

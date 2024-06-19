@@ -50,6 +50,7 @@ from api_server.consts import (  # noqa F401
     GLOSSARY,
     INFRA_DATA,
     IS_VALID,
+    JOURNAL,
     LIST,
     LOGIN,
     MAP,
@@ -119,6 +120,7 @@ from api_server.apis import (  # noqa F401
     GLOSSARY_FORM,
     GLOSSARY_MAP,
     IS_VALID_ED,
+    JOURNAL_TEXT_FIELDS,
     KEY_TYPES,
     KEYTYPE_MAP,
     LAST_NAME,
@@ -139,6 +141,7 @@ from api_server.apis import (  # noqa F401
     SAMPLE_PASSWORD,
     SAMPLE_SIGNUP_FLDS,
     STYPE_MAP,
+    TEXT,
     USDIVISION_FIELDS,
     USREGION_FIELDS,
     USSTATE_FIELDS,
@@ -218,6 +221,7 @@ STYPES_W_NS = f'/{ENUMS}/{STYPES}'
 SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
 
 # Journal
+JTEXT_FIELDS_W_NS = f'/{JOURNAL}/{TEXT}/{FIELDS}'
 # MANU_FORM_W_NS = f'/{JOURNAL}/{MANU}/{FORM}'
 # MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
 # MANU_MAP_W_NS = f'/{JOURNAL}/{MANU}/{MAP}'

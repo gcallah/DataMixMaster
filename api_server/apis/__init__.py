@@ -79,6 +79,12 @@ from api_server.apis.glossary import (  # noqa F401
     GLOSSARY_MAP,
 )
 
+from api_server.apis.journal import (  # noqa F401
+    JOURNAL,
+    JOURNAL_TEXT_FIELDS,
+    TEXT,
+)
+
 from api_server.apis.report import (  # noqa F401
     AUTH_USERS,
     IS_VALID_ED,
