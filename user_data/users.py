@@ -132,6 +132,7 @@ def get_user_key(user_id: str):
 def get_users_edit_grp(user_id: str):
     edit_grp = None
     user = fetch_user(user_id)
+    print(f'{user=}')
     if user:
         edit_grp = user.get(EDIT_GRP_FLD, None)
     return edit_grp

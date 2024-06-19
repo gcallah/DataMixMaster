@@ -4,7 +4,7 @@ Test helpers.
 import random
 import string
 
-from user_auth.signup import signup
+from user_data.signup import signup
 import user_data.users as mdb_usr
 
 TEST_PW = 'password'

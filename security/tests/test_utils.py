@@ -1,6 +1,6 @@
 from datetime import datetime
 
-import user_auth.utils as utl
+import security.utils as utl
 
 
 def test_gen_salt():

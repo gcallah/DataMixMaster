@@ -21,7 +21,7 @@ export SFA_DIR = $(PROJ_DIR)/sfa
 export SUBSCRIPTION_DIR = $(PROJ_DIR)/subscription
 export SECURITY_DIR = $(PROJ_DIR)/security
 export TEMPLATE_DIR = $(PROJ_DIR)/templates
-export USER_AUTH_DIR = $(PROJ_DIR)/user_auth
+export USER_DATA_DIR = $(PROJ_DIR)/user_data
 
 export PANDOC = pandoc
 export HEROKU_APP = kou-kou-api

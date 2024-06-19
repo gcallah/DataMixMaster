@@ -2,10 +2,10 @@
 """
 Contains login methods.
 """
-from user_auth.auth_key import set_auth_key
-from user_auth.password import correct_pw
-
 import user_data.users as usr
+
+from security.auth_key import set_auth_key
+from security.password import correct_pw
 
 
 def login(email, password):

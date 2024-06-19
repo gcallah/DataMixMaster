@@ -1,8 +1,8 @@
-from user_auth.login import login
-import user_auth.password as pwd
-import user_auth.utils as utils
-
+from user_data.login import login
 import user_data.users as usr
+
+import security.password as pwd
+import security.utils as utils
 
 
 def signup(email: str,

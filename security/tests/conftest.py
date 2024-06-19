@@ -1,7 +1,7 @@
 import pytest
-import user_auth.tests.helpers as thlp
+import security.tests.helpers as thlp
 
-from user_auth.signup import signup
+from user_data.signup import signup
 import user_data.users as usr
 
 
