@@ -1,12 +1,12 @@
 """
 Endpoints for generative AI.
 """
-from http import HTTPStatus
+# from http import HTTPStatus
 
-from flask import request
-from flask_restx import Namespace, Resource, fields
+# from flask import request
+from flask_restx import Namespace, Resource  # , fields
 
-import werkzeug.exceptions as wz
+# import werkzeug.exceptions as wz
 
 import journal.text.fields as flds
 
@@ -32,4 +32,3 @@ class JournalFields(Resource):
         Get the journal text fields.
         """
         return {JOURNAL_TEXT_FIELDS: flds.get_flds()}
-
