@@ -82,6 +82,7 @@ from api_server.apis.glossary import (  # noqa F401
 from api_server.apis.journal import (  # noqa F401
     JOURNAL,
     JOURNAL_TEXT_FIELDS,
+    JOURNAL_TEXT_FORM,
     TEXT,
 )
 

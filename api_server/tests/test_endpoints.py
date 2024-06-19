@@ -178,6 +178,12 @@ def test_jtext_fields():
     assert isinstance(resp.json[ep.JOURNAL_TEXT_FIELDS], dict)
 
 
+def test_jtext_form():
+    resp = TEST_CLIENT.get(f'{ep.JTEXT_FORM_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.JOURNAL_TEXT_FORM], list)
+
+
 def test_glossary_fields():
     resp = TEST_CLIENT.get(f'{ep.GLOSSARY_FIELDS_W_NS}')
     assert resp.status_code == OK
@@ -194,7 +200,10 @@ def test_glossary_add_form():
     assert resp.status_code == OK
 
 
-@patch("glossary.query.delete", autospec=True, return_value=True)
+GLOSS_QUERY = 'glossary.query'
+
+
+@patch(f'{GLOSS_QUERY}.delete', autospec=True, return_value=True)
 def test_del_glossary_entry(mock_del_entry):
     """
     Can we successfully delete a glossary entry?
@@ -204,7 +213,7 @@ def test_del_glossary_entry(mock_del_entry):
     assert resp.status_code == OK
 
 
-@patch("glossary.query.delete", autospec=True, return_value=False)
+@patch(f'{GLOSS_QUERY}.delete', autospec=True, return_value=False)
 def test_del_glossary_bad_entry(mock_del_entry):
     """
     Does trying to delete a non existant glossary entry return a not found
@@ -226,8 +235,8 @@ TEST_GLOSSARY_ENTRY = {
 }
 
 
-@patch('glossary.query.is_valid_phrase', return_value=True)
-@patch('glossary.query.is_valid_phrase', return_value=True)
+@patch(f'{GLOSS_QUERY}.is_valid_phrase', return_value=True)
+@patch(f'{GLOSS_QUERY}.is_valid_phrase', return_value=True)
 def test_add_glossary(mock_phrase_ok, mock_phrase_ok2):
     """
     """
@@ -236,7 +245,7 @@ def test_add_glossary(mock_phrase_ok, mock_phrase_ok2):
     gqry.delete(TEST_TERM, "fake password")
 
 
-@patch('glossary.query.fetch_dict',
+@patch(f'{GLOSS_QUERY}.fetch_dict',
        return_value={'Mortgage-Backed Security': {'acronym': 'MBS',
                                                   'definition': 'Unimportant'}})
 def test_glossary_map(mock_fetch_dict):
@@ -245,7 +254,7 @@ def test_glossary_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.GLOSSARY_MAP], dict)
 
 
-@patch('glossary.query.is_valid_phrase', return_value=False, autospec=True)
+@patch(f'{GLOSS_QUERY}.is_valid_phrase', return_value=False, autospec=True)
 def test_update_glossary_bad_phrase(mock_phrase_ok):
     """
     """
@@ -253,7 +262,7 @@ def test_update_glossary_bad_phrase(mock_phrase_ok):
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-@patch("glossary.query.update", autospec=True, return_value=True)
+@patch(f'{GLOSS_QUERY}.update', autospec=True, return_value=True)
 def test_update_glossary(mock_update_entry):
     """
     Can we successfull update an entry?
@@ -263,7 +272,7 @@ def test_update_glossary(mock_update_entry):
     assert resp.status_code == OK
 
 
-@patch("glossary.query.update", autospec=True, return_value=False)
+@patch(f'{GLOSS_QUERY}.update', autospec=True, return_value=False)
 def test_update_glossary_no_match(mock_update_entry):
     """
     Does trying to update a non existant glossary entry return a not found
