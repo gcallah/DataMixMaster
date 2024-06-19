@@ -5,12 +5,19 @@ import backendcore.data.fields as cflds
 
 NAME = cflds.NAME
 CODE = cflds.CODE
+FLD_TYPE = cflds.FLD_TYPE
+MARKDOWN = cflds.MARKDOWN
 
-TITLE = 'title'
-WCOUNT = 'wcount'
 TEST_FLD_NM = CODE
 TEST_FLD_DISP_NM = 'Sample Code'
-
+TITLE = 'title'
+TITLE_DISP_NAME = 'Title'
+WCOUNT = 'wcount'
+WCOUNT_DISP_NAME = 'Word Count'
+AUTHORS = 'authors'
+AUTHORS_DISP_NAME = 'Authors'
+TEXT = 'text'
+ABSTRACT_DISP_NAME = 'Abstract'
 
 FIELDS = {
     CODE: {
@@ -18,12 +25,27 @@ FIELDS = {
         cflds.IS_KEY_FLD: 1,
     },
     TITLE: {
-        DISP_NAME: 'Title',
-        DESCR: 'The title of the manuscript.'
+        DISP_NAME: TITLE_DISP_NAME,
+        DESCR: 'Title of the manuscript.'
     },
     WCOUNT: {
-        DISP_NAME: 'Word Count',
-        DESCR: 'Approximate number of words in the submission'
+        DISP_NAME: WCOUNT_DISP_NAME,
+        DESCR: 'Approximate number of words in the manuscript',
+        FLD_TYPE: 'INT',
+    },
+    AUTHORS: {
+        DISP_NAME: AUTHORS_DISP_NAME,
+        DESCR: 'List of authors of the manuscript',
+    },
+    TEXT: {
+        DISP_NAME: TEXT_DISP_NAME,
+        DESCR: 'Main text of the manuscript',
+        MARKDOWN: 1,
+    },
+    ABSTRACT: {
+        DISP_NAME: ABSTRACT_DISP_NAME,
+        DESCR: 'Short description of the manuscript and its goals and conclusions',
+        MARKDOWN: 1,
     },
 }
 
