@@ -26,7 +26,7 @@ all_tests: FORCE
 	cd $(SERVER_DIR); make tests
 	cd $(SFA_DIR); make tests
 	cd $(TEMPLATE_DIR); make tests
-	cd $(USER_AUTH_DIR); make tests
+	cd $(USER_DATA_DIR); make tests
 
 tests: FORCE
 	echo "Run make all_tests from top level dir."

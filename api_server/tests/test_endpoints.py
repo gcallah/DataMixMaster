@@ -45,7 +45,7 @@ from hmda.aggr_query import TEST_AGGRS
 
 from report.data_set import TEST_DS1, TEST_DS1_FREQ
 from report.rpt_form import API_IDS
-import user_auth as ua
+import security.password as pw
 
 from api_server.apis.bibliography import (
     AUTHORS,
@@ -1140,7 +1140,7 @@ def test_pw_reset_ok(a_user_email):
     Tests if a password reset request with a properly created reset token works
     """
     email = a_user_email
-    tok = ua.create_pw_reset_token(email)
+    tok = pw.create_pw_reset_token(email)
     reset_flds = {
         ep.USER_ID: email,
         ep.NEW_PW: 'test',
@@ -1155,7 +1155,7 @@ def test_pw_reset_bad_email(a_user_email):
     Tests if a password reset request with an invalid email fails
     """
     email = a_user_email
-    tok = ua.create_pw_reset_token(email)
+    tok = pw.create_pw_reset_token(email)
     reset_flds = {
         ep.USER_ID: 'invalid email',
         ep.NEW_PW: 'test',
@@ -1170,7 +1170,7 @@ def test_pw_reset_bad_token(a_user_email):
     Tests if a password reset request with an invalid email fails
     """
     email = a_user_email
-    ua.create_pw_reset_token(email)
+    pw.create_pw_reset_token(email)
     reset_flds = {
         ep.USER_ID: email,
         ep.NEW_PW: 'test',
@@ -1186,8 +1186,8 @@ def test_pw_reset_other_token(a_user_email, another_user_email):
     """
     email1 = a_user_email
     email2 = another_user_email
-    ua.create_pw_reset_token(email1)
-    tok2 = ua.create_pw_reset_token(email2)
+    pw.create_pw_reset_token(email1)
+    tok2 = pw.create_pw_reset_token(email2)
     reset_flds = {
         ep.USER_ID: email1,
         ep.NEW_PW: 'test',

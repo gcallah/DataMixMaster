@@ -9,9 +9,9 @@ import pytest
 
 import user_data.users as usr
 
-import user_auth.password as pwd
-from user_auth.tests.helpers import gen_email, create_test_user, TEST_PW
-from user_auth.settings import PW_RESET_TOK_TTL
+import security.password as pwd
+from security.tests.helpers import gen_email, create_test_user, TEST_PW
+from security.settings import PW_RESET_TOK_TTL
 
 def test_hash_str_and_salt():
     """
@@ -101,8 +101,8 @@ def test_expired_pw_reset_tok():
     user = create_test_user()
     orig_pw = user[usr.PASSWD]
     token = pwd.create_pw_reset_token(user[usr.EMAIL])
-    # TODO: The user_auth package should not raise HTTP exceptions.
-    with pytest.raises(wz.Unauthorized), mock.patch('user_auth.utils.now') as mock_now:
+    # TODO: The security package should not raise HTTP exceptions.
+    with pytest.raises(wz.Unauthorized), mock.patch('security.utils.now') as mock_now:
         user = usr.fetch_user(user[usr.EMAIL])
         mock_now.return_value = user[usr.PW_RES_TOK_ISS_TIME] + PW_RESET_TOK_TTL + timedelta(
             minutes=1

@@ -11,9 +11,12 @@ import werkzeug.exceptions as wz
 from backendcore.email.user_email import normalize_email
 
 import common.api_common as acmn
-import user_data.users as usr
 import user_data.edit_groups as egrp
-import user_auth as ua
+import user_data.login as lgn
+import user_data.users as usr
+import user_data.signup as su
+import security.password as pw
+import security.auth_key as ak
 
 from api_server.consts import (
     ADD,
@@ -82,7 +85,7 @@ def signup(email, passwd, fname, lname, org=None):
     """
     Little func to share with tests.
     """
-    return ua.signup(email, passwd, fname, lname, org=org)
+    return su.signup(email, passwd, fname, lname, org=org)
 
 
 @api.route(f'/{SIGNUP}')
@@ -129,8 +132,8 @@ class Login(Resource):
         """
         Login and return an auth key.
         """
-        if auth_key := ua.login(normalize_email(request.json[EMAIL]),
-                                request.json[PASSWORD]):
+        if auth_key := lgn.login(normalize_email(request.json[EMAIL]),
+                                 request.json[PASSWORD]):
             return {AUTH_KEY: auth_key}
         else:
             raise wz.Unauthorized("Your email or password is invalid.")
@@ -153,10 +156,10 @@ class ReqPwReset(Resource):
         """
         email = normalize_email(email)
         args = acmn.get_args_from_req(request)
-        tok = ua.create_pw_reset_token(email)
+        tok = pw.create_pw_reset_token(email)
         if not tok:
             raise wz.NotAcceptable(f"Can't create password reset: {email=}")
-        ua.send_pw_reset(tok, email, base_url=args.get(SERVER, None))
+        pw.send_pw_reset(tok, email, base_url=args.get(SERVER, None))
 
 
 NEW_PW = 'new_password'
@@ -183,7 +186,7 @@ class ResetPw(Resource):
         """
         try:
             args = request.json
-            return ua.reset_pw(args[USER_ID], args[TOKEN], args[NEW_PW])
+            return pw.reset_pw(args[USER_ID], args[TOKEN], args[NEW_PW])
         except Exception as err:
             raise wz.NotAcceptable(f'Password reset error: {str(err)}')
 
@@ -205,7 +208,7 @@ class IsValidKey(Resource):
             auth_key = AUTH_KEY
         else:
             raise wz.Unauthorized('Login key missing from headers.')
-        valid = ua.is_valid_key(hdrs[auth_key])
+        valid = ak.is_valid_key(hdrs[auth_key])
         if not valid:
             raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
         else:

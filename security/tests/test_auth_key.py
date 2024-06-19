@@ -13,9 +13,9 @@ import pytest
 
 import user_data.users as usr
 
-import user_auth.auth_key as akey
-from user_auth.settings import AUTH_KEY_TTL
-from user_auth.tests.helpers import create_test_user
+import security.auth_key as akey
+from security.settings import AUTH_KEY_TTL
+from security.tests.helpers import create_test_user
 
 
 def get_valid_time(user):
@@ -58,7 +58,7 @@ def test_is_valid_key(user):
     email = user[usr.EMAIL]
     akey.set_auth_key(email)
     user = usr.fetch_user(email)
-    with mock.patch('user_auth.utils.now') as mock_now:
+    with mock.patch('security.utils.now') as mock_now:
         mock_now.return_value = (get_valid_time(user)
                                  + AUTH_KEY_TTL - timedelta(minutes=1))
         assert akey.is_valid_key(user[usr.KEY])
@@ -78,7 +78,7 @@ def test_is_expired_key(user):
     """
     email = user[usr.EMAIL]
     akey.set_auth_key(email)
-    with mock.patch('user_auth.utils.now') as mock_now:
+    with mock.patch('security.utils.now') as mock_now:
         mock_now.return_value = (get_valid_time(user)
                                  + AUTH_KEY_TTL + timedelta(minutes=1))
         user = usr.fetch_user(email)

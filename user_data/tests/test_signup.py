@@ -1,11 +1,12 @@
 """
-Tests user_auth/signup.py
+Tests user_data/signup.py
 """
 import pytest
 
-from user_auth.signup import signup
-from user_auth.tests.helpers import gen_email
 import user_data.users as usr
+from user_data.signup import signup
+
+from security.tests.helpers import gen_email
 
 
 def test_signup():

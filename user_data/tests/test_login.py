@@ -7,9 +7,9 @@ import pytest
 import common.time_fmts as tfmt
 
 import user_data.users as usr
+from user_data.login import login
 
-from user_auth.login import login
-from user_auth.tests.helpers import gen_email, TEST_PW, create_test_user
+from security.tests.helpers import gen_email, TEST_PW, create_test_user
 
 
 def test_login_success():

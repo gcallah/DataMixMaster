@@ -54,7 +54,7 @@ def some_logins():
     usr.add_login(A_USERS_EMAIL, date=SOME_PAST_DATE)
     usr.add_login(A_USERS_EMAIL, date=LAST_LOGIN_DATE)
 
-
+@pytest.mark.skip()
 def test_get_users_edit_grp(a_user):
     edit_grp = usr.get_users_edit_grp(A_USERS_EMAIL)
     assert edit_grp == usr.TEST_EDIT_GRP

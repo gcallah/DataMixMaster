@@ -6,12 +6,13 @@ for all datetime objects.
 from hashlib import sha256
 
 import uuid
-import user_auth.utils as utl
-from user_auth.settings import PW_RESET_TOK_TTL
 
 import user_data.users as usr
 
 import emailer.pw_reset as pwr
+
+import security.utils as utl
+from security.settings import PW_RESET_TOK_TTL
 
 
 def hash_str_and_salt(str_to_hash: str, salt: str) -> str:

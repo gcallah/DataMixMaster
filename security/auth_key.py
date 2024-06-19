@@ -5,9 +5,9 @@ import uuid
 
 import user_data.users as usr
 
-from user_auth.settings import AUTH_KEY_TTL
-import user_auth.utils as utl
-from user_auth.utils import naive_dt_from_db
+from security.settings import AUTH_KEY_TTL
+import security.utils as utl
+from security.utils import naive_dt_from_db
 
 
 def set_auth_key(email: str):
