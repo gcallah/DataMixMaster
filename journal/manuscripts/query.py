@@ -1,6 +1,6 @@
 """
-This is our interface to our us submissions data.
-We never expect our users to add or delete submissionss,
+This is our interface to our us manuscript data.
+We never expect our users to add or delete manuscripts,
 so we make no provisions for that.
 """
 # import backendcore.data.db_connect as dbc
@@ -16,7 +16,7 @@ DB = 'journalDB'
 COLLECT = 'manuscripts'
 
 
-def needs_submissions_cache(fn):
+def needs_manuscripts_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
@@ -28,27 +28,27 @@ def is_valid(code):
     return code in mans
 
 
-@needs_submissions_cache
+@needs_manuscripts_cache
 def fetch_list():
     """
-    Fetch all submissionss: returns a list
+    Fetch all manuscripts: returns a list
     """
     return get_cache(COLLECT).fetch_list()
 
 
-@needs_submissions_cache
+@needs_manuscripts_cache
 def fetch_dict():
     return get_cache(COLLECT).fetch_dict()
 
 
-@needs_submissions_cache
+@needs_manuscripts_cache
 def get_choices():
     return get_cache(COLLECT).get_choices()
 
 
 def fetch_codes():
     """
-    Fetch all submissions codes
+    Fetch all manuscript codes
     """
     choices = get_choices()
     return list(choices.keys())
@@ -65,12 +65,12 @@ TEST_SAMPLE = {
 }
 
 
-@needs_submissions_cache
-def add(submissions_dict):
-    return get_cache(COLLECT).add(submissions_dict)
+@needs_manuscripts_cache
+def add(manuscripts_dict):
+    return get_cache(COLLECT).add(manuscripts_dict)
 
 
-@needs_submissions_cache
+@needs_manuscripts_cache
 def delete(reg_code):
     return get_cache(COLLECT).delete(reg_code)
 
@@ -79,7 +79,7 @@ def main():
     """
     Run this as a program to see the output formats!
     """
-    print("Interactive test of submissions data module.")
+    print("Interactive test of manuscripts data module.")
     print(f'{get_choices()=}')
 
 
