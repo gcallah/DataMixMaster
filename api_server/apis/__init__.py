@@ -84,6 +84,8 @@ from api_server.apis.journal import (  # noqa F401
     JOURNAL_TEXT_FIELDS,
     JOURNAL_TEXT_FORM,
     TEXT,
+    JOURNAL_MANU_FIELDS,
+    MANU,
 )
 
 from api_server.apis.report import (  # noqa F401

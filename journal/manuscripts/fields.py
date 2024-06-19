@@ -17,6 +17,8 @@ WCOUNT_DISP_NAME = 'Word Count'
 AUTHORS = 'authors'
 AUTHORS_DISP_NAME = 'Authors'
 TEXT = 'text'
+TEXT_DISP_NAME = 'Text'
+ABSTRACT = 'abstract'
 ABSTRACT_DISP_NAME = 'Abstract'
 
 FIELDS = {
@@ -40,7 +42,6 @@ FIELDS = {
     TEXT: {
         DISP_NAME: TEXT_DISP_NAME,
         DESCR: 'Main text of the manuscript',
-        MARKDOWN: 1,
     },
     ABSTRACT: {
         DISP_NAME: ABSTRACT_DISP_NAME,

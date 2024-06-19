@@ -4,18 +4,42 @@ This module provides a sample query form.
 
 import backendcore.data.form_filler as ff
 
-from templates.fields import NAME
-from journal.manuscripts.fields import FIELDS as flds
+from journal.manuscripts.fields import {
+    TITLE,
+    TITLE_DISP_NAME,
+    WCOUNT,
+    WCOUNT_DISP_NAME,
+    AUTHORS,
+    AUTHORS_DISP_NAME,
+    TEXT,
+}
 
 FORM_FLDS = [
     {
-        ff.FLD_NM: flds.,
-        ff.QSTN: 'Title:',
+        ff.FLD_NM: TITLE,
+        ff.QSTN: TITLE_DISP_NAME,
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
     {
-        
-    }
+        ff.FLD_NM: WCOUNT,
+        ff.QSTN: WCOUNT_DISP_NAME,
+        ff.PARAM_TYPE: ff.INT,
+    },
+    {
+        ff.FLD_NM: AUTHORS,
+        ff.QSTN: AUTHORS_DISP_NAME,
+        ff.PARAM_TYPE: LIST,
+    },
+    {
+        ff.FLD_NM: TEXT,
+        ff.QSTN: TEXT_DISP_NAME,
+        ff.PARAM_TYPE: FILE_LOADER,
+    },
+    {
+        ff.FLD_NM: ABSTRACT,
+        ff.QSTN: ABSTRACT_DISP_NAME,
+        ff.PARAM_TYPE: MARKDOWN,
+    },
 ]
 
 
