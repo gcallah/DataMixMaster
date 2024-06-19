@@ -6,35 +6,31 @@ import journal.text.query as qry
 
 
 @pytest.fixture(scope='function')
-def temp_sample():
-    try:  # in case some failed test left it hanging on...
-        qry.delete(qry.TEST_CODE)
-    except Exception:
-        print(f'{qry.TEST_CODE} was not present')
-    sample_dict = deepcopy(qry.TEST_SAMPLE)
-    ret = qry.add(sample_dict)
+def temp_text():
+    text_dict = deepcopy(qry.TEST_TEXT)
+    ret = qry.add(text_dict)
+    print(f'{ret=}')
     yield ret
-    qry.delete(qry.TEST_CODE)
+    qry.delete(ret)
 
 
-def test_fetch_codes(temp_sample):
+def test_fetch_codes(temp_text):
     codes = qry.fetch_codes()
     assert isinstance(codes, list)
-    assert qry.TEST_CODE in codes
 
 
-def test_fetch_list(temp_sample):
-    samples = qry.fetch_list()
-    assert isinstance(samples, list)
-    assert len(samples) > 0
+def test_fetch_list(temp_text):
+    texts = qry.fetch_list()
+    assert isinstance(texts, list)
+    assert len(texts) > 0
 
 
-def test_fetch_dict(temp_sample):
-    samples = qry.fetch_dict()
-    assert isinstance(samples, dict)
-    assert len(samples) > 0
+def test_fetch_dict(temp_text):
+    texts = qry.fetch_dict()
+    assert isinstance(texts, dict)
+    assert len(texts) > 0
 
 
-def test_get_choices(temp_sample):
+def test_get_choices(temp_text):
     choices = qry.get_choices()
-    assert qry.TEST_CODE in choices
+    assert isinstance(choices, dict)

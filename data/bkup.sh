@@ -25,6 +25,11 @@ for collection in ${HMDACollections[@]}; do
     $EXP --collection=$collection --db=hmdaDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --limit 1000 --username $USER --password $MONGO_PASSWD
 done
 
+for collection in ${JournalCollections[@]}; do
+    echo "Backing up $collection"
+    $EXP --collection=$collection --db=journalDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
+done
+
 for collection in ${SFACollections[@]}; do
     echo "Backing up $collection"
     $EXP --collection=$collection --db=sfaDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
