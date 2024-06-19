@@ -60,3 +60,14 @@ if [ ! -f "$new_dir"/makefile ]; then
     echo "makefile does not exist, so creating it."
     cat $TEMPL_DIR/makefile | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_dir/makefile
 fi
+
+# add new files to the repo
+git add $new_dir/fields.py
+git add $new_dir/form.py
+git add $new_dir/query.py
+git add $new_test_dir/test_fields.py
+git add $new_test_dir/test_form.py
+git add $new_test_dir/test_query.py
+git add $new_dir/makefile
+
+
