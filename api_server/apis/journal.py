@@ -17,7 +17,7 @@ import journal.manuscripts.fields as mflds
 import journal.manuscripts.add_form as maddfrm
 
 from api_server.consts import (
-    CREATE
+    CREATE,
     EDIT,
     FIELDS,
     FORM,
