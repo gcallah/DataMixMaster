@@ -13,10 +13,11 @@ from journal.text.fields import TEXT  # noqa 401
 import journal.text.form as tform
 # import journal.text.update_form as uform
 import journal.text.query as tqry
-import journal.manuscripts.fields as manuflds
-# import journal.manuscripts.submit_form as manusubmitform
+import journal.manuscripts.fields as mflds
+import journal.manuscripts.add_form as maddfrm
 
 from api_server.consts import (
+    CREATE,
     EDIT,
     FIELDS,
     FORM,
@@ -112,7 +113,19 @@ class JournalManuFields(Resource):
         """
         Get the journal manuscript fields
         """
-        return {JOURNAL_TEXT_FIELDS: manuflds.get_flds()}
+        return {JOURNAL_MANU_FIELDS: mflds.get_flds()}
 
 
-JOURNAL_MANU_SUBMIT_FORM = 'Journal manuscript form'
+JOURNAL_MANU_ADD_FORM = 'Journal manuscript form'
+
+
+@api.route(f'/{MANU}/{CREATE}/{FORM}')
+class JournalManuAddForm(Resource):
+    """
+    Get the form for adding the journal manuscript data.
+    """
+    def get(self):
+        """
+        Get the form for adding the journal manuscript data.
+        """
+        return {JOURNAL_MANU_ADD_FORM: maddfrm.get_form()}

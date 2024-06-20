@@ -5,16 +5,16 @@ This module provides a sample query form.
 import backendcore.data.form_filler as ff
 
 from journal.manuscripts.fields import (
-    TITLE,
-    TITLE_DISP_NAME,
-    WCOUNT,
-    WCOUNT_DISP_NAME,
+    ABSTRACT,
+    ABSTRACT_DISP_NAME,
     AUTHORS,
     AUTHORS_DISP_NAME,
     TEXT,
     TEXT_DISP_NAME,
-    ABSTRACT,
-    ABSTRACT_DISP_NAME,
+    TITLE,
+    TITLE_DISP_NAME,
+    WCOUNT,
+    WCOUNT_DISP_NAME,
 )
 
 FORM_FLDS = [
