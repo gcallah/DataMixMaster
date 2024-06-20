@@ -68,6 +68,19 @@ def delete(title):
     return get_cache(COLLECT).delete(title)
 
 
+@needs_text_cache
+def update(title, update_dict):
+    return get_cache(COLLECT).update(title, update_dict)
+
+
+@needs_text_cache
+def fetch_by_key(title):
+    """
+    Get a single entry by term.
+    """
+    return get_cache(COLLECT).fetch_by_key(title)
+
+
 def main():
     """
     Run this as a program to see the output formats!

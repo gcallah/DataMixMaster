@@ -29,3 +29,18 @@ def test_fetch_dict(temp_text):
     texts = qry.fetch_dict()
     assert isinstance(texts, dict)
     assert len(texts) > 0
+
+
+def test_update_text(temp_text):
+    NEW_TEXT = 'Some new text'
+    update_dict = {qry.TEXT: NEW_TEXT}
+    qry.update(qry.TEST_TITLE, update_dict)
+    new_rec = qry.fetch_by_key(qry.TEST_TITLE)
+    assert new_rec[qry.TEXT] == NEW_TEXT
+
+
+def test_update_text(temp_text):
+    NEW_TEXT = 'Some new text'
+    update_dict = {qry.TEXT: NEW_TEXT}
+    with pytest.raises(ValueError):
+        qry.update('Not an existing title', update_dict)
