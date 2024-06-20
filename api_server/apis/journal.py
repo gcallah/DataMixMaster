@@ -11,11 +11,13 @@ from flask_restx import Namespace, Resource  # , fields
 import journal.text.fields as tflds
 from journal.text.fields import TEXT  # noqa 401
 import journal.text.form as tform
+# import journal.text.update_form as uform
 import journal.text.query as tqry
 import journal.manuscripts.fields as manuflds
 # import journal.manuscripts.submit_form as manusubmitform
 
 from api_server.consts import (
+    EDIT,
     FIELDS,
     FORM,
     JOURNAL,
@@ -67,13 +69,25 @@ class JournalTextMap(Resource):
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    @api.doc(params=tform.get_form_descr())
     def get(self):
         """
         Returns journal text data.
         """
         texts = tqry.fetch_dict()
         return {JOURNAL_TEXT_MAP: texts}
+
+
+# UPDATE_TEXT_FLDS = api.model('UpdateText',
+
+
+@api.route(f'/{EDIT}/<title>')
+class UpdateText(Resource):
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    # @api.expect(UPDATE_BIBLIO_FLDS)
+    def put(self, entry_id):
+        pass
 
 
 JOURNAL_MANU_FIELDS = 'Journal manuscript fields'
