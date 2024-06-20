@@ -60,7 +60,7 @@ import datasource.dtype as dtyp
 import datasource.url_loader as uldr
 from datasource.repo_obj import RepoObj
 
-import security.auth as auth
+import security.feature_password as ftpw
 
 RAND_ID_LEN = 12
 # guide number for front end forms:
@@ -375,7 +375,7 @@ class DataSource(RepoObj):
         """
         This is going to write this source to our db.
         """
-        if auth.phrase_ok(type(self).__name__, pass_phrase,
+        if ftpw.phrase_ok(type(self).__name__, pass_phrase,
                           user):
             db_nm = dbc.setup_connection(dbc.API_DB)
             return dbc.insert_doc(db_nm, API_COLLECT, self.to_json())

@@ -12,7 +12,7 @@ from common.api_consts import (
     PASS_PHRASE,
 )
 
-import security.auth as auth
+import security.feature_password as ftpw
 
 ADD_DSRC = 'Add a Data Source'
 INFRASTRUCTURE = 'Infrastructure'
@@ -162,7 +162,7 @@ def is_valid_user(prot_name: str, action: str, user: str):
 
 
 def is_valid_phrase(prot_name: str, user: str, phrase: str):
-    return auth.phrase_ok(prot_name, user, phrase)
+    return ftpw.phrase_ok(prot_name, user, phrase)
 
 
 def is_action_ok(prot_name: str, action: str, user: str, phrase: str):
