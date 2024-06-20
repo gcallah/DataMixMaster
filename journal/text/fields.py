@@ -4,8 +4,6 @@ from backendcore.data.form_filler import (
 )
 import backendcore.data.fields as cflds
 
-from common.constants import OBJ_ID_NM
-
 TITLE = 'title'
 TITLE_DISP_NAME = 'Title'
 TEXT = 'text'
@@ -20,9 +18,6 @@ TEST_FLD_DISP_NM = TITLE_DISP_NAME
 
 
 FIELDS = {
-    OBJ_ID_NM: {
-        cflds.HIDDEN: 1,
-    },
     TITLE: {
         DISP_NAME: TITLE_DISP_NAME,
     },

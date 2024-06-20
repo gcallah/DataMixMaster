@@ -8,7 +8,6 @@ so we make no provisions for that.
 from data.caching import needs_cache, get_cache
 
 from journal.text.fields import (
-    OBJ_ID_NM,
     TEXT,
     TITLE,
 )
@@ -21,8 +20,8 @@ def needs_text_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=OBJ_ID_NM,
-                       sort_fld=TITLE, no_id=False)
+    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=TITLE,
+                       sort_fld=TITLE)
 
 
 def is_valid(code):
@@ -43,22 +42,19 @@ def fetch_dict():
     return get_cache(COLLECT).fetch_dict()
 
 
-@needs_text_cache
-def get_choices():
-    return get_cache(COLLECT).get_choices()
-
-
 def fetch_codes():
     """
     Fetch all text codes
     """
-    choices = get_choices()
-    return list(choices.keys())
+    texts = fetch_dict()
+    return list(texts.keys())
 
+
+TEST_TITLE = 'Some Title'
 
 TEST_TEXT = {
-    TITLE: 'Region du Callahan le Magnifique',
-    TEXT: 'Region du Callahan le Magnifique',
+    TITLE: TEST_TITLE,
+    TEXT: 'Here are our submission guidelines',
 }
 
 
@@ -68,8 +64,8 @@ def add(text_dict):
 
 
 @needs_text_cache
-def delete(reg_code):
-    return get_cache(COLLECT).delete(reg_code)
+def delete(title):
+    return get_cache(COLLECT).delete(title)
 
 
 def main():
@@ -79,7 +75,6 @@ def main():
     print("Interactive test of text data module.")
     print(f'{fetch_list()=}')
     print(f'{fetch_codes()=}')
-    print(f'{get_choices()=}')
 
 
 if __name__ == '__main__':
