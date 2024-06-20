@@ -3,10 +3,10 @@ Endpoints for journal management.
 """
 from http import HTTPStatus
 
-# from flask import request
-from flask_restx import Namespace, Resource  # , fields
+from flask import request
+from flask_restx import Namespace, Resource, fields
 
-# import werkzeug.exceptions as wz
+import werkzeug.exceptions as wz
 
 import journal.text.fields as tflds
 from journal.text.fields import TEXT  # noqa 401
@@ -22,6 +22,7 @@ from api_server.consts import (
     FORM,
     JOURNAL,
     MAP,
+    MESSAGE,
 )
 
 
@@ -77,7 +78,9 @@ class JournalTextMap(Resource):
         return {JOURNAL_TEXT_MAP: texts}
 
 
-# UPDATE_TEXT_FLDS = api.model('UpdateText',
+UPDATE_TEXT_FLDS = api.model('UpdateText', {
+    TEXT: fields.String,
+})
 
 
 @api.route(f'/{EDIT}/<title>')
@@ -85,9 +88,16 @@ class UpdateText(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    # @api.expect(UPDATE_BIBLIO_FLDS)
-    def put(self, entry_id):
-        pass
+    @api.expect(UPDATE_TEXT_FLDS)
+    def put(self, title):
+        text = request.json.get(TEXT)
+        if not text:
+            raise wz.NotAcceptable('You must pass text.')
+        try:
+            tqry.update(title, text)
+        except ValueError as e:
+            raise wz.NotFound(f'{str(e)}')
+        return {MESSAGE: 'Text updated.'}
 
 
 JOURNAL_MANU_FIELDS = 'Journal manuscript fields'

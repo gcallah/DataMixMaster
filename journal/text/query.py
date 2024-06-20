@@ -69,7 +69,9 @@ def delete(title):
 
 
 @needs_text_cache
-def update(title, update_dict):
+def update(title, text):
+    update_dict = {}
+    update_dict[TEXT] = text
     return get_cache(COLLECT).update(title, update_dict)
 
 

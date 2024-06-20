@@ -33,8 +33,7 @@ def test_fetch_dict(temp_text):
 
 def test_update_text(temp_text):
     NEW_TEXT = 'Some new text'
-    update_dict = {qry.TEXT: NEW_TEXT}
-    qry.update(qry.TEST_TITLE, update_dict)
+    qry.update(qry.TEST_TITLE, NEW_TEXT)
     new_rec = qry.fetch_by_key(qry.TEST_TITLE)
     assert new_rec[qry.TEXT] == NEW_TEXT
 
