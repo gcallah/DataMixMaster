@@ -8,7 +8,6 @@ from backendcore.data.fields import (
     FLOAT,
     HOVER,
     INT,
-    IS_KEY_FLD,
     LINK,
     LINK_ACTIVATE,
     MARKDOWN,
@@ -42,7 +41,6 @@ COUNTY_FIELDS = {
     FIPS: {
         DISP_NAME: 'FIPS',
         DESCR: 'FIPS code for the county.',
-        IS_KEY_FLD: 1,
     },
     COUNTY_NM: {
         DISP_NAME: 'County',

@@ -17,7 +17,6 @@ UN_REG_FIELDS = {
     UN_REGION_NM: {
         DISP_NAME: UN_REG_DISP_NM,
         DESCR: 'The name for the region',
-        cflds.IS_KEY_FLD: 1,
     },
     unsr.SUB_REG_COLLECT: {
         DISP_NAME: unsr.SUB_REG_COLLECT,

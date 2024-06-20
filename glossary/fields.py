@@ -4,7 +4,6 @@ from backendcore.data.form_filler import (
 
 import backendcore.data.fields as cflds
 from backendcore.data.fields import (
-    IS_KEY_FLD,
     MARKDOWN,
     MORE_INFO,
     MORE_INFO_DISP_NM,
@@ -26,7 +25,6 @@ TEST_FLD_DISP_NM = 'Acronym'
 GLOSSARY_FIELDS = {
     TERM: {
         DISP_NAME: 'Term',
-        IS_KEY_FLD: 1,
     },
     ACRONYM: {
         DISP_NAME: TEST_FLD_DISP_NM,

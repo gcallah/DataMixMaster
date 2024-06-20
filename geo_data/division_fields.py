@@ -25,7 +25,6 @@ DIV_FIELDS = {
     DIV_CODE: {
         DISP_NAME: DIV_CODE_DISP,
         DESCR: 'The code for the division',
-        cflds.IS_KEY_FLD: 1,
     },
     DIV_NM: {
         DISP_NAME: 'Division Name',

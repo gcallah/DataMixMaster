@@ -7,7 +7,6 @@ from backendcore.data.fields import (
     FLD_TYPE,
     HOVER,
     INT,
-    IS_KEY_FLD,
     LINK,
     LINK_ACTIVATE,
     MARKDOWN,
@@ -50,7 +49,6 @@ STATE_FIELDS = {
     STATE_CODE: {
         DISP_NAME: STATE_CODE_DISP_NM,
         DESCR: 'The code for the region',
-        IS_KEY_FLD: 1,
     },
     STATE_NM: {
         DISP_NAME: 'State Name',

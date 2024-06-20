@@ -18,7 +18,6 @@ MSA_FIELDS = {
     FIPS: {
         DISP_NAME: 'FIPS',
         DESCR: 'FIPS code for the MSA',
-        cflds.IS_KEY_FLD: 1,
     },
     MSA_NM: {
         DISP_NAME: 'MSA',
