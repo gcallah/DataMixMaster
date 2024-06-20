@@ -28,7 +28,6 @@ MANU = 'Manuscripts'
 
 
 JOURNAL_TEXT_FIELDS = 'Journal text fields'
-JOURNAL_TEXT = 'Journal text'
 
 
 @api.route(f'/{TEXT}/{FIELDS}')
@@ -58,6 +57,9 @@ class JournalTextForm(Resource):
         return {JOURNAL_TEXT_FORM: tform.get_form()}
 
 
+JOURNAL_TEXT_MAP = 'Journal text map'
+
+
 @api.route(f'/{TEXT}/{MAP}')
 class JournalTextMap(Resource):
     """
@@ -68,10 +70,10 @@ class JournalTextMap(Resource):
     @api.doc(params=tform.get_form_descr())
     def get(self):
         """
-        Returns Canadian Province data.
+        Returns journal text data.
         """
-        cps = tqry.fetch_dict()
-        return {JOURNAL_TEXT: cps}
+        texts = tqry.fetch_dict()
+        return {JOURNAL_TEXT_MAP: texts}
 
 
 JOURNAL_MANU_FIELDS = 'Journal manuscript fields'

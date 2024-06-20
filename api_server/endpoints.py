@@ -122,6 +122,7 @@ from api_server.apis import (  # noqa F401
     IS_VALID_ED,
     JOURNAL_TEXT_FIELDS,
     JOURNAL_TEXT_FORM,
+    JOURNAL_TEXT_MAP,
     JOURNAL_MANU_SUBMIT_FORM,
     KEY_TYPES,
     KEYTYPE_MAP,
@@ -227,6 +228,7 @@ SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
 # text:
 JTEXT_FIELDS_W_NS = f'/{JOURNAL}/{TEXT}/{FIELDS}'
 JTEXT_FORM_W_NS = f'/{JOURNAL}/{TEXT}/{FORM}'
+JTEXT_MAP_W_NS = f'/{JOURNAL}/{TEXT}/{MAP}'
 # manuscripts:
 MANU_FORM_W_NS = f'/{JOURNAL}/{MANU}/{FORM}'
 MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
@@ -414,6 +416,7 @@ ENDPOINTS_MAP = {
     'HMDAStateQuery': HMDA_STATE_LIST_W_NS,
     'JournalTextFields': JTEXT_FIELDS_W_NS,
     'JournalTextForm': JTEXT_FORM_W_NS,
+    'JournalTextMap': JTEXT_MAP_W_NS,
     'JournalManuFields': MANU_FIELDS_W_NS,
     'JournalManuSubmitForm': MANU_FORM_W_NS,
     'Login': LOGIN_W_NS,
