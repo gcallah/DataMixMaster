@@ -184,6 +184,12 @@ def test_jtext_form():
     assert isinstance(resp.json[ep.JOURNAL_TEXT_FORM], list)
 
 
+def test_jtext_map():
+    resp = TEST_CLIENT.get(f'{ep.JTEXT_MAP_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.JOURNAL_TEXT_MAP], dict)
+
+
 def test_jmanu_fields():
     resp = TEST_CLIENT.get(f'{ep.MANU_FIELDS_W_NS}')
     assert resp.status_code == OK

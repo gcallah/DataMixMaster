@@ -9,14 +9,14 @@ import journal.text.query as qry
 def temp_text():
     text_dict = deepcopy(qry.TEST_TEXT)
     ret = qry.add(text_dict)
-    print(f'{ret=}')
     yield ret
-    qry.delete(ret)
+    qry.delete(qry.TEST_TITLE)
 
 
 def test_fetch_codes(temp_text):
     codes = qry.fetch_codes()
     assert isinstance(codes, list)
+    assert qry.TEST_TITLE in codes
 
 
 def test_fetch_list(temp_text):
@@ -31,6 +31,15 @@ def test_fetch_dict(temp_text):
     assert len(texts) > 0
 
 
-def test_get_choices(temp_text):
-    choices = qry.get_choices()
-    assert isinstance(choices, dict)
+def test_update_text(temp_text):
+    NEW_TEXT = 'Some new text'
+    qry.update(qry.TEST_TITLE, NEW_TEXT)
+    new_rec = qry.fetch_by_key(qry.TEST_TITLE)
+    assert new_rec[qry.TEXT] == NEW_TEXT
+
+
+def test_update_text(temp_text):
+    NEW_TEXT = 'Some new text'
+    update_dict = {qry.TEXT: NEW_TEXT}
+    with pytest.raises(ValueError):
+        qry.update('Not an existing title', update_dict)

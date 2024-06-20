@@ -1,24 +1,29 @@
 """
 Endpoints for journal management.
 """
-# from http import HTTPStatus
+from http import HTTPStatus
 
-# from flask import request
-from flask_restx import Namespace, Resource  # , fields
+from flask import request
+from flask_restx import Namespace, Resource, fields
 
-# import werkzeug.exceptions as wz
+import werkzeug.exceptions as wz
 
-import journal.text.fields as textflds
+import journal.text.fields as tflds
 from journal.text.fields import TEXT  # noqa 401
-import journal.text.form as textform
+import journal.text.form as tform
+# import journal.text.update_form as uform
+import journal.text.query as tqry
 import journal.manuscripts.fields as mflds
 import journal.manuscripts.add_form as maddfrm
 
 from api_server.consts import (
-    CREATE,
+    CREATE
+    EDIT,
     FIELDS,
     FORM,
     JOURNAL,
+    MAP,
+    MESSAGE,
 )
 
 
@@ -29,7 +34,7 @@ MANU = 'Manuscripts'
 JOURNAL_TEXT_FIELDS = 'Journal text fields'
 
 
-@api.route(f'/{textflds.TEXT}/{FIELDS}')
+@api.route(f'/{TEXT}/{FIELDS}')
 class JournalTextFields(Resource):
     """
     Get the journal text fields.
@@ -38,13 +43,13 @@ class JournalTextFields(Resource):
         """
         Get the journal text fields.
         """
-        return {JOURNAL_TEXT_FIELDS: textflds.get_flds()}
+        return {JOURNAL_TEXT_FIELDS: tflds.get_flds()}
 
 
 JOURNAL_TEXT_FORM = 'Journal text add/query/update form'
 
 
-@api.route(f'/{textflds.TEXT}/{FORM}')
+@api.route(f'/{TEXT}/{FORM}')
 class JournalTextForm(Resource):
     """
     Get the form for querying the journal text data.
@@ -53,7 +58,47 @@ class JournalTextForm(Resource):
         """
         Get the form for querying the journal text data.
         """
-        return {JOURNAL_TEXT_FORM: textform.get_form()}
+        return {JOURNAL_TEXT_FORM: tform.get_form()}
+
+
+JOURNAL_TEXT_MAP = 'Journal text map'
+
+
+@api.route(f'/{TEXT}/{MAP}')
+class JournalTextMap(Resource):
+    """
+    This endpoint serves journal text data as a dict.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self):
+        """
+        Returns journal text data.
+        """
+        texts = tqry.fetch_dict()
+        return {JOURNAL_TEXT_MAP: texts}
+
+
+UPDATE_TEXT_FLDS = api.model('UpdateText', {
+    TEXT: fields.String,
+})
+
+
+@api.route(f'/{EDIT}/<title>')
+class UpdateText(Resource):
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.expect(UPDATE_TEXT_FLDS)
+    def put(self, title):
+        text = request.json.get(TEXT)
+        if not text:
+            raise wz.NotAcceptable('You must pass text.')
+        try:
+            tqry.update(title, text)
+        except ValueError as e:
+            raise wz.NotFound(f'{str(e)}')
+        return {MESSAGE: 'Text updated.'}
 
 
 JOURNAL_MANU_FIELDS = 'Journal manuscript fields'
