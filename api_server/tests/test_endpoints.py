@@ -71,6 +71,9 @@ from api_server.apis.glossary import (
     DEFINITION
 )
 import glossary.query as gqry
+from api_server.apis.journal import (
+    TEXT,
+)
 
 from security.sec_manager import GOOD_PROTOCOL
 
@@ -156,7 +159,7 @@ def test_hello_post():
 
 def test_endpoints():
     """
-    Test that we can call the "endpoints" endpoint.
+    Test that the "endpoints" endpoint works.
     """
     resp = TEST_CLIENT.get(f'{ep.ENDPOINTS}/{ep.LIST}')
     resp_json = resp.get_json()
@@ -188,6 +191,20 @@ def test_jtext_map():
     resp = TEST_CLIENT.get(f'{ep.JTEXT_MAP_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.JOURNAL_TEXT_MAP], dict)
+
+
+TEST_JTEXT_ENTRY = {
+    TEXT: 'Some text',
+}
+
+
+JOURNAL_TEXT = 'journal.text'
+
+
+@patch(f'{JOURNAL_TEXT}.query.update', return_value=True, autospec=True)
+def test_jtext_update(mock_update):
+    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title', json=TEST_JTEXT_ENTRY)
+    assert resp.status_code == OK
 
 
 def test_jmanu_fields():
@@ -247,15 +264,11 @@ TEST_GLOSSARY_ENTRY = {
     TERM: TEST_TERM,
     ACRONYM: "TT",
     DEFINITION: "A fake term for testing",
-    # gflds.SOURCE: fields.String,
-    # gflds.MORE_INFO: fields.String,
-    # PASS_PHRASE: "Come on, Beanie!",
 }
 
 
-@patch(f'{GLOSS_QUERY}.is_valid_phrase', return_value=True)
-@patch(f'{GLOSS_QUERY}.is_valid_phrase', return_value=True)
-def test_add_glossary(mock_phrase_ok, mock_phrase_ok2):
+@patch(f'{GLOSS_QUERY}.is_valid_phrase', return_value=True, autospec=True)
+def test_add_glossary(mock_phrase_ok):
     """
     """
     resp = TEST_CLIENT.put(f'{ep.GLOSSARY_ADD_W_NS}', json=TEST_GLOSSARY_ENTRY)
@@ -1329,8 +1342,7 @@ TEST_BIBLIO_ENTRY = {
 
 
 @patch('bibliography.query.is_valid_phrase', return_value=True)
-@patch('bibliography.query.is_valid_phrase', return_value=True)
-def test_add_bibliography(mock_phrase_ok, mock_phrase_ok2):
+def test_add_bibliography(mock_phrase_ok):
     """
     """
     resp = TEST_CLIENT.put(f'{ep.BIBLIO_ADD_W_NS}', json=TEST_BIBLIO_ENTRY)
