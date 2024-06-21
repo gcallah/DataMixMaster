@@ -4,14 +4,14 @@ from backendcore.data.form_filler import (
 )
 import backendcore.data.fields as cflds
 
-TITLE = 'title'
-TITLE_DISP_NAME = 'Title'
-TEXT = 'text'
-TEXT_DISP_NAME = 'Text'
 EDITOR = 'editor'
 EDITOR_DISP_NAME = 'Editor'
 LAST_EDIT = 'last_edit'
 LAST_EDIT_DISP_NAME = 'Last Edit Date'
+TITLE = 'title'
+TITLE_DISP_NAME = 'Title'
+TEXT = 'text'
+TEXT_DISP_NAME = 'Text'
 
 TEST_FLD_NM = TITLE
 TEST_FLD_DISP_NM = TITLE_DISP_NAME

@@ -3,11 +3,12 @@ This is our interface to our us text data.
 We never expect our users to add or delete texts,
 so we make no provisions for that.
 """
-# import backendcore.data.db_connect as dbc
+import common.time_fmts as tfmt
 
 from data.caching import needs_cache, get_cache
 
 from journal.text.fields import (
+    LAST_EDIT,
     TEXT,
     TITLE,
 )
@@ -72,6 +73,7 @@ def delete(title):
 def update(title, text):
     update_dict = {}
     update_dict[TEXT] = text
+    update_dict[LAST_EDIT] = str(tfmt.today())
     return get_cache(COLLECT).update(title, update_dict)
 
 
