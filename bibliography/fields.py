@@ -2,7 +2,6 @@ import backendcore.data.fields as cflds
 from backendcore.data.fields import (
     FLD_TYPE,
     HIDDEN,
-    IS_KEY_FLD,
     MARKDOWN,
     WIDTH,
 )
@@ -105,7 +104,6 @@ BIBLIO_FIELDS = {
     },
     MONGO_ID: {
         DISP_NAME: TEST_FLD_DISP_NM,
-        IS_KEY_FLD: 1,
         HIDDEN: True,
     },
     PUBLISHER: {

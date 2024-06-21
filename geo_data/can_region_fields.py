@@ -19,7 +19,6 @@ PROVINCES = 'Provinces'
 REGION_FIELDS = {
     REGION_CODE: {
         DISP_NAME: TEST_FLD_DISP_NM,
-        cflds.IS_KEY_FLD: 1,
     },
     REGION_NM: {
         DISP_NAME: 'Region Name',

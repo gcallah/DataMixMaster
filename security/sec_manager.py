@@ -5,12 +5,14 @@ Attempts to add a name a second time will fail with a ValueError.
 """
 from copy import deepcopy
 
+import backendcore.data.db_connect as dbc
+
 from common.api_consts import (
     AUTH_KEY,
     PASS_PHRASE,
 )
 
-import security.auth as auth
+import security.feature_password as ftpw
 
 ADD_DSRC = 'Add a Data Source'
 INFRASTRUCTURE = 'Infrastructure'
@@ -25,6 +27,11 @@ CREATE = 'create'
 READ = 'read'
 UPDATE = 'update'
 DELETE = 'delete'
+
+SEC_COLLECT = 'security_protocols'
+USERS = 'users'
+PROT_NM = 'protocol_name'
+
 
 sec_manager = {}
 
@@ -155,7 +162,7 @@ def is_valid_user(prot_name: str, action: str, user: str):
 
 
 def is_valid_phrase(prot_name: str, user: str, phrase: str):
-    return auth.phrase_ok(prot_name, user, phrase)
+    return ftpw.phrase_ok(prot_name, user, phrase)
 
 
 def is_action_ok(prot_name: str, action: str, user: str, phrase: str):
@@ -164,6 +171,25 @@ def is_action_ok(prot_name: str, action: str, user: str, phrase: str):
     return valid_user and valid_phrase
 
 
+def create_sec_doc(name, users):
+    """
+    Used to add new sec protocol docs to the database
+    """
+    db_nm = dbc.setup_connection(dbc.USER_DB)
+    return dbc.insert_doc(db_nm, SEC_COLLECT, {PROT_NM: name, USERS: users})
+
+
+def fetch_sec_users(name):
+    db_nm = dbc.setup_connection(dbc.USER_DB)
+    return dbc.fetch_one(db_nm, SEC_COLLECT, {PROT_NM: name})[USERS]
+
+
+LIB = 'library'
+ADD_DSRC = 'add_dsrc'
+INFRA = 'infra'
+
+# Currently leaving in old in-file data format. New instantiation as follows:
+# valid_lib_users = fetch_sec_users(LIB)
 valid_lib_users = [
     'gcallah@mac.com',
     'vincentlaran@gmail.com',
@@ -171,6 +197,7 @@ valid_lib_users = [
     'abalo.hubert87@yahoo.com',
     'Elen.Callahan@StructuredFinance.org',
 ]
+
 library_checks = SecChecks(valid_users=valid_lib_users,
                            auth_key=True,
                            pass_phrase=True)
@@ -185,6 +212,7 @@ bibliography_protocol = SecProtocol('Bibliography',
                                     update=library_checks)
 add(bibliography_protocol)
 
+# valid_adddsrc_users = fetch_sec_users(ADD_DSRC)
 valid_adddsrc_users = [
     'gcallah@mac.com',
     'eugene@gmail.com',
@@ -194,6 +222,7 @@ valid_adddsrc_users = [
     'kristian.d.nikolov@gmail.com',
     'Elen.Callahan@StructuredFinance.org',
 ]
+
 adddsrc_checks = SecChecks(
     valid_users=valid_adddsrc_users,
     auth_key=True,
@@ -207,6 +236,7 @@ adddsrc_protocol = SecProtocol(
 )
 add(adddsrc_protocol)
 
+# valid_infra_users = fetch_sec_users(INFRA)
 valid_infra_users = [
     'gcallah@mac.com',
     'vincentlaran@gmail.com',
@@ -216,6 +246,7 @@ valid_infra_users = [
     'samuelmebersole@gmail.com',
     'bk1nyc@gmail.com',
 ]
+
 infra_checks = SecChecks(valid_users=valid_infra_users,
                          auth_key=True,
                          pass_phrase=True)

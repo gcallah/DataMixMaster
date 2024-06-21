@@ -13,7 +13,6 @@ TEST_FLD_DISP_NM = 'Sample Code'
 FIELDS = {
     CODE: {
         DISP_NAME: TEST_FLD_DISP_NM,
-        cflds.IS_KEY_FLD: 1,
     },
     NAME: {
         DISP_NAME: 'Sample Name',

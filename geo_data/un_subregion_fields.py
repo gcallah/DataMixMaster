@@ -21,7 +21,6 @@ UN_SUB_REG_FIELDS = {
     UN_SUB_REG_CODE: {
         DISP_NAME: SUBREG_CODE_DISP,
         DESCR: 'The code for the sub-region',
-        cflds.IS_KEY_FLD: 1,
     },
     UN_SUB_REG_NM: {
         DISP_NAME: 'Sub-region Name',

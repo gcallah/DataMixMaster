@@ -10,7 +10,6 @@ from backendcore.data.fields import (
     FLD_TYPE,
     FLOAT,
     INT,
-    IS_KEY_FLD,
     MARKDOWN,
     MORE_INFO,
     MORE_INFO_DISP_NM,
@@ -43,7 +42,6 @@ COUNTRY_FIELDS = {
     CNTRY_CODE: {
         DISP_NAME: 'Code',
         DESCR: 'The 3-character code for the country',
-        IS_KEY_FLD: 1,
     },
     CNTRY_NM: {
         DISP_NAME: 'Name',

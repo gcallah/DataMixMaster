@@ -7,7 +7,6 @@ from backendcore.data.fields import (
     FLD_TYPE,
     HOVER,
     INT,
-    IS_KEY_FLD,
     LINK,
     LINK_ACTIVATE,
     MARKDOWN,
@@ -54,7 +53,6 @@ CTRACT_FIELDS = {
     CENSUS_TRACT: {
         DISP_NAME: CENSUS_TRACT_DISP_NM,
         DESCR: 'The Census Bureau code for this tract',
-        IS_KEY_FLD: 1,
     },
     COUNTY_CODE: {
         DISP_NAME: 'County',

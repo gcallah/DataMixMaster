@@ -16,7 +16,7 @@ import datasource.data_source as dsrc
 import datasource.file_loader as fldr
 import datasource.sources.csv_source as csvsrc
 
-import security.auth as auth
+import security.feature_password as ftpw
 
 # Constants for importing CSV files.
 BIG_NUM = 1000000000000
@@ -66,7 +66,7 @@ class CsvFileSource(csvsrc.CsvSource):
         We don't write user data files to our DB.
         All we do here is check their passphrase.
         """
-        if auth.phrase_ok(type(self).__name__, pass_phrase, user):
+        if ftpw.phrase_ok(type(self).__name__, pass_phrase, user):
             return SUCCESS
         else:
             raise ValueError(dsrc.NO_AUTH_MSG)

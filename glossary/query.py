@@ -7,7 +7,7 @@ import backendcore.data.db_connect as dbc
 import data.query as qry
 from data.caching import needs_cache, get_cache
 
-from security.auth import TEST_GOOD_PHRASE
+from security.feature_password import TEST_GOOD_PHRASE
 
 from glossary.fields import (  # noqa 401
     ACRONYM,

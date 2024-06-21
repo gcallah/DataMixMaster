@@ -24,7 +24,6 @@ TEST_FLD_DISP_NM = PROV_NM
 CAN_PROV_FIELDS = {
     CAN_PROV_CODE: {
         DISP_NAME: 'Province Code',
-        cflds.IS_KEY_FLD: 1,
     },
     CAN_PROV_NM: {
         DISP_NAME: PROV_NM,

@@ -59,7 +59,7 @@ def test_csv_file_to_db_no_permission(a_csv_file):
         a_csv_file.to_db('A bad passphrase', 'Some user')
 
 
-@patch("security.auth.phrase_ok", return_value=True, autospec=True)
+@patch("security.feature_password.phrase_ok", return_value=True, autospec=True)
 def test_csv_file_to_db_permission(mock_phrase_ok, a_csv_file):
     assert a_csv_file.to_db('A good passphrase', 'A good user') == SUCCESS
 
