@@ -93,7 +93,7 @@ class UpdateText(Resource):
     def put(self, title):
         text = request.json.get(TEXT)
         if not text:
-            raise wz.NotAcceptable('You must pass text.')
+            raise wz.NotAcceptable('You must pass text to update.')
         try:
             tqry.update(title, text)
         except ValueError as e:
