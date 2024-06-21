@@ -14,7 +14,6 @@ from unittest.mock import patch
 import pytest
 
 from backendcore.env.env_utils import is_cicd_env
-from backendcore.data.db_connect import delete_success
 
 import api_data.api_query as aqry
 
@@ -203,14 +202,27 @@ JOURNAL_TEXT = 'journal.text'
 
 @patch(f'{JOURNAL_TEXT}.query.update', return_value=True, autospec=True)
 def test_jtext_update(mock_update):
-    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title', json=TEST_JTEXT_ENTRY)
+    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
+                           json=TEST_JTEXT_ENTRY)
     assert resp.status_code == OK
+
+
+def test_jtext_update_missing_text():
+    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title', json={})
+    assert resp.status_code == NOT_ACCEPTABLE
+
+
+@patch(f'{JOURNAL_TEXT}.query.update', side_effect=ValueError, autospec=True)
+def test_jtext_update_no_such_title(mock_update):
+    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
+                           json=TEST_JTEXT_ENTRY)
+    assert resp.status_code == NOT_FOUND
 
 
 def test_jmanu_fields():
     resp = TEST_CLIENT.get(f'{ep.MANU_FIELDS_W_NS}')
     assert resp.status_code == OK
-    assert isinstance(resp.json[ep.JOURNAL_MANU_FIELDS], dict) 
+    assert isinstance(resp.json[ep.JOURNAL_MANU_FIELDS], dict)
 
 
 def test_jmanu_add_form():
@@ -243,8 +255,9 @@ def test_del_glossary_entry(mock_del_entry):
     """
     Can we successfully delete a glossary entry?
     """
-    TEST_JSON = {ep.PASSWORD: 'fake pswd', TERM: 'fake term'}
-    resp = TEST_CLIENT.delete(f'{ep.GLOSSARY_DELETE_W_NS}/fake%20term', json=TEST_JSON)
+    TEST_JSON = {ep.PASSWORD: 'fake pswd', TERM: 'fake_term'}
+    resp = TEST_CLIENT.delete(f'{ep.GLOSSARY_DELETE_W_NS}/fake_term',
+                              json=TEST_JSON)
     assert resp.status_code == OK
 
 
@@ -278,7 +291,7 @@ def test_add_glossary(mock_phrase_ok):
 
 @patch(f'{GLOSS_QUERY}.fetch_dict',
        return_value={'Mortgage-Backed Security': {'acronym': 'MBS',
-                                                  'definition': 'Unimportant'}})
+                                                  'definition': 'any'}})
 def test_glossary_map(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.GLOSSARY_MAP_W_NS}')
     assert resp.status_code == OK
@@ -318,6 +331,7 @@ def test_update_glossary_no_match(mock_update_entry):
 Canadian province tests.
 """
 
+
 def test_get_can_prov_fields():
     resp = TEST_CLIENT.get(f'{ep.CAN_PROV_FIELDS_W_NS}')
     assert resp.status_code == OK
@@ -343,6 +357,7 @@ def test_can_prov_map(mock_fetch_dict):
 Canadian region tests.
 """
 
+
 def test_get_can_region_fields():
     resp = TEST_CLIENT.get(f'{ep.CAN_REGION_FIELDS_W_NS}')
     assert resp.status_code == OK
@@ -367,6 +382,7 @@ def test_can_region_map(mock_fetch_dict):
 """
 US Census Tract tests.
 """
+
 
 def test_census_tract_fields():
     resp = TEST_CLIENT.get(f'{ep.CENSUS_TRACT_FIELDS_W_NS}')
@@ -408,6 +424,7 @@ def test_retrieve_county_by_bad_fips(mock_fetch_county):
 USDivision tests.
 """
 
+
 @patch('geo_data.division_form.get_form',
        autospec=True,
        return_value=[])
@@ -434,6 +451,7 @@ def test_division_map(mock_fetch_dict):
 USRegion tests.
 """
 
+
 def test_get_region_fields():
     resp = TEST_CLIENT.get(f'{ep.USREGION_FIELDS_W_NS}')
     assert resp.status_code == OK
@@ -457,6 +475,7 @@ def test_region_map(mock_fetch_dict):
 """
 State tests.
 """
+
 
 def test_state_yearly_fields():
     resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_FLDS_W_NS}')
@@ -593,7 +612,7 @@ def test_get_hmda_aggr_form(mock_get_form):
 @patch('hmda.aggr_query.fetch_aggr_data', return_value=TEST_AGGRS)
 def test_get_hmda_aggr_map(mock_fetch_aggrs):
     url = f'{ep.HMDA_AGGR_MAP_W_NS}?fields=loan_amount'
-    url += f'&states=AK&'
+    url += '&states=AK&'
     url += add_access_token()
     resp = TEST_CLIENT.get(url)
     assert resp.status_code == OK
@@ -656,7 +675,8 @@ def test_rpt_dest_list_w_auth():
 
 
 def test_servers_map():
-    resp_json = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=gcallah@mac.com').get_json()
+    resp = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=gcallah@mac.com')
+    resp_json = resp.get_json()
     for server in resp_json[ep.SERVERS_KEY]:
         assert svr.is_valid_server(server)
 
@@ -690,10 +710,9 @@ def test_freqs_map_w_1_freq(patch_get_freq):
         assert freq == aqry.get_ds_freq(TEST_DS1_FREQ)
 
 
-
 @patch('api_data.api_query.get_ds_freq', side_effect=[frq.ANNUALLY,
-                                                        frq.MONTHLY,
-                                                        frq.DAILY])
+                                                      frq.MONTHLY,
+                                                      frq.DAILY])
 def test_freqs_map_w_many_freqs(patch_get_freq):
     """
     If we have many IDs, every data set's freq should be included.
@@ -770,6 +789,7 @@ def test_apis_summary(mock_cat_exists):
     resp_json = resp.get_json()
     assert isinstance(resp_json, dict)
     assert len(resp_json) > 0  # should have at least 1 ds!
+
 
 def test_apis_summary_list():
     """
@@ -861,7 +881,6 @@ def test_get_date_range_no_apis():
     assert resp.status_code == BAD_REQUEST
 
 
-
 """
 Data source endpoints.
 """
@@ -870,14 +889,12 @@ Data source endpoints.
 def test_dsrc_fields():
     resp = TEST_CLIENT.get(f'{ep.DSRC_FIELDS_W_NS}')
     assert resp.status_code == OK
-    resp_json = resp.get_json()
     assert isinstance(resp.json[ep.DSRC_FIELDS], dict)
 
 
 def test_dsrc_form():
     resp = TEST_CLIENT.get(f'{ep.DSRC_FORM_W_NS}')
     assert resp.status_code == OK
-    resp_json = resp.get_json()
     assert isinstance(resp.json[ep.DSRC_FORM], list)
 
 
@@ -1087,15 +1104,15 @@ def test_security_manager_is_valid_user(mock_is_valid_user):
     url = ep.SEC_MANAGER_IS_VALID_W_NS
     resp = TEST_CLIENT.get(f'{url}/a_protocol/a_action/a_user')
     assert resp.status_code == OK
-    assert resp.json[ep.IS_VALID] == True
+    assert resp.json[ep.IS_VALID]
 
 
 @patch("security.sec_manager.is_valid_user", autospec=True, return_value=False)
-def test_security_manager_is_valid_user(mock_is_valid_user):
+def test_security_manager_is_not_valid_user(mock_is_valid_user):
     url = ep.SEC_MANAGER_IS_VALID_W_NS
     resp = TEST_CLIENT.get(f'{url}/a_protocol/a_action/invalid_user')
     assert resp.status_code == OK
-    assert resp.json[ep.IS_VALID] == False
+    assert not resp.json[ep.IS_VALID]
 
 
 # big enough we're never going to get it twice in our lives:
@@ -1296,7 +1313,10 @@ def test_biblio_fields():
     assert isinstance(resp.json[ep.BIBLIO_FIELDS], dict)
 
 
-@patch('bibliography.query.fetch_dict',
+BIBLIO_QUERY = 'bibliography.query'
+
+
+@patch(f'{BIBLIO_QUERY}.fetch_dict',
        return_value={'Mortgage-Backed Security': {'_id': '214788vshkdjkch198nc',
                                                   'title': 'A fake bibliography'}})
 def test_bibliography_map(mock_fetch_dict):
@@ -1310,7 +1330,7 @@ def test_bibliography_add_form():
     assert resp.status_code == OK
 
 
-@patch("bibliography.query.delete", autospec=True, return_value=True)
+@patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=True)
 def test_del_bibliography_entry(mock_del_entry):
     """
     Can we successfully delete a bibliography entry?
@@ -1320,7 +1340,7 @@ def test_del_bibliography_entry(mock_del_entry):
     assert resp.status_code == OK
 
 
-@patch("bibliography.query.delete", autospec=True, return_value=False)
+@patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=False)
 def test_del_bibliography_bad_entry(mock_del_entry):
     """
     Does trying to delete a non existent biblio entry return a not found
@@ -1341,7 +1361,7 @@ TEST_BIBLIO_ENTRY = {
 }
 
 
-@patch('bibliography.query.is_valid_phrase', return_value=True)
+@patch(f'{BIBLIO_QUERY}.is_valid_phrase', return_value=True)
 def test_add_bibliography(mock_phrase_ok):
     """
     """
@@ -1349,13 +1369,13 @@ def test_add_bibliography(mock_phrase_ok):
     assert resp.status_code == OK
     srch = bqry.search_by_authors_keywords_title(authors=TEST_AUTHORS)
     _id = list(srch.keys())[0]
-    del_ret = bqry.delete(_id, "fake password")
-
+    bqry.delete(_id, "fake password")
 
 
 TEST_BIBLIO_EDIT_JSON = {ep.PASSWORD: 'Does not matter!', bqry.TITLE: 'Fake title'}
 
-@patch("bibliography.query.update", autospec=True, return_value=True)
+
+@patch(f'{BIBLIO_QUERY}.update', autospec=True, return_value=True)
 def test_edit_bibliography(mock_edit_entry):
     """
     Can we successfull edit an entry?
@@ -1365,7 +1385,7 @@ def test_edit_bibliography(mock_edit_entry):
     assert resp.status_code == OK
 
 
-@patch("bibliography.query.update", autospec=True, return_value=False)
+@patch(f'{BIBLIO_QUERY}.update', autospec=True, return_value=False)
 def test_edit_bibliography_no_match(mock_edit_entry):
     """
     Does trying to edit a non existant bibliography entry return a not found
