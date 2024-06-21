@@ -83,7 +83,7 @@ UPDATE_TEXT_FLDS = api.model('UpdateText', {
 })
 
 
-@api.route(f'/{EDIT}/<title>')
+@api.route(f'/{TEXT}/{EDIT}/<title>')
 class UpdateText(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')

@@ -229,6 +229,7 @@ SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
 JTEXT_FIELDS_W_NS = f'/{JOURNAL}/{TEXT}/{FIELDS}'
 JTEXT_FORM_W_NS = f'/{JOURNAL}/{TEXT}/{FORM}'
 JTEXT_MAP_W_NS = f'/{JOURNAL}/{TEXT}/{MAP}'
+JTEXT_EDIT_W_NS = f'/{JOURNAL}/{TEXT}/{EDIT}'
 # manuscripts:
 MANU_FORM_W_NS = f'/{JOURNAL}/{MANU}/{FORM}'
 MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
@@ -417,6 +418,7 @@ ENDPOINTS_MAP = {
     'JournalTextFields': JTEXT_FIELDS_W_NS,
     'JournalTextForm': JTEXT_FORM_W_NS,
     'JournalTextMap': JTEXT_MAP_W_NS,
+    'JournalTextUpdate': JTEXT_EDIT_W_NS,
     'JournalManuFields': MANU_FIELDS_W_NS,
     'JournalManuSubmitForm': MANU_FORM_W_NS,
     'Login': LOGIN_W_NS,
