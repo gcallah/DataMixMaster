@@ -198,9 +198,11 @@ TEST_JTEXT_ENTRY = {
 
 
 JOURNAL_TEXT = 'journal.text'
+JOURNAL_TEXT_QUERY = f'{JOURNAL_TEXT}.query'
+JOURNAL_TEXT_UPDATE = f'{JOURNAL_TEXT_QUERY}.update'
 
 
-@patch(f'{JOURNAL_TEXT}.query.update', return_value=True, autospec=True)
+@patch(f'{JOURNAL_TEXT_UPDATE}', return_value=True, autospec=True)
 def test_jtext_update(mock_update):
     resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
                            json=TEST_JTEXT_ENTRY)
@@ -212,7 +214,7 @@ def test_jtext_update_missing_text():
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-@patch(f'{JOURNAL_TEXT}.query.update', side_effect=ValueError, autospec=True)
+@patch(f'{JOURNAL_TEXT_UPDATE}', side_effect=ValueError, autospec=True)
 def test_jtext_update_no_such_title(mock_update):
     resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
                            json=TEST_JTEXT_ENTRY)
