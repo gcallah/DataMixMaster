@@ -129,6 +129,13 @@ def get_user_key(user_id: str):
         return None
 
 
+def is_valid_key(user_id: str, auth_key: str):
+    """
+    Checks if the passed key matches the current auth_key val for a user
+    """
+    return get_user_key(user_id) == auth_key
+
+
 def get_users_edit_grp(user_id: str):
     edit_grp = None
     user = fetch_user(user_id)

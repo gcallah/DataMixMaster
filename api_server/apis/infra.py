@@ -49,9 +49,9 @@ def format_output(result: bytes):
     return stripped.split('\n')
 
 
-def is_authorized(args: dict):
+def is_authorized(args: dict, auth_key: str):
     email = args.get(EMAIL, '')
-    if not secm.is_valid_user(secm.INFRASTRUCTURE, secm.READ, email):
+    if not secm.is_valid_user(secm.INFRASTRUCTURE, secm.READ, email, auth_key):
         raise wz.Forbidden(f'Invalid email: {email}')
 
 
@@ -65,7 +65,8 @@ class ServerMap(Resource):
     @api.doc(params={EMAIL: 'Email address'})
     def get(self):
         args = acmn.get_args_from_req(request)
-        is_authorized(args)
+        auth_key = acmn.get_auth_key_from_request(request)
+        is_authorized(args, auth_key)
         servers = srv.get_servers_map()
         return {SERVERS_KEY: servers}
 

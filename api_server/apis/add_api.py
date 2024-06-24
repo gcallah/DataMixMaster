@@ -13,6 +13,8 @@ import werkzeug.exceptions as wz
 
 import api_data.api_query as aqry
 
+from common.api_common import get_auth_key_from_request
+
 import datasource.ds_adder as adder
 
 import security.sec_manager as sc
@@ -30,13 +32,15 @@ from api_server.consts import (
 )
 
 api = Namespace(ADD_API, 'Endpoints about adding an API.')
+parser = api.parser()
+parser.add_argument('Authorization', location='headers')
 
 
 # This is a sample: other fields are possible.
 # We do not validate against this model.
 NEW_DS_FLDS = api.model('AddNewDataSource', {
     "user": fields.String,
-    "auth_key": fields.String,
+    "pass_phrase": fields.String,
     "name": fields.String,
     "cat_code": fields.String,
     "freq": fields.String,
@@ -48,6 +52,7 @@ NEW_DS_FLDS = api.model('AddNewDataSource', {
 
 
 @api.route(f'/{aconst.CREATE}/<source>')
+@api.expect(parser)
 class AddNewDataSource(Resource):
     """
     Add a new data source to the db and cache.
@@ -61,12 +66,13 @@ class AddNewDataSource(Resource):
         Should be idempotent!
         The model offered is only a sample: other fields are possible.
         """
+        auth_key = get_auth_key_from_request(request)
         jdata = request.json
         phrase = jdata.get(PASS_PHRASE, '')
         user = jdata.get(USER, '')
         if phrase:
             del jdata[PASS_PHRASE]
-        if not sc.is_action_ok(ADD_DSRC, CREATE, user, phrase):
+        if not sc.is_action_ok(ADD_DSRC, CREATE, user, phrase, auth_key):
             raise wz.Forbidden(f'{user} does not have access to this feature.')
         new_dsrc = None
         try:

@@ -12,6 +12,8 @@ from common.api_consts import (
     PASS_PHRASE,
 )
 
+import user_data.users as usd
+
 import security.feature_password as ftpw
 
 ADD_DSRC = 'Add a Data Source'
@@ -126,7 +128,13 @@ class SecProtocol(object):
     def get_name(self):
         return self.name
 
-    def is_valid_user(self, action, user):
+    def is_valid_user(self, action, user, auth_key: str = None,
+                      use_key: bool = False):
+        """
+        Leaving auth_key optional until all sec protocols are converted
+        """
+        if use_key and not usd.is_valid_key(user, auth_key):
+            raise ValueError('Auth-Key is not valid')
         valid = True
         if action in self.__dict__:
             valid = self.__dict__[action].is_valid_user(user)
@@ -153,11 +161,12 @@ def delete(name):
         raise ValueError(f'Attempt to delete non-existent protocol: {name=}')
 
 
-def is_valid_user(prot_name: str, action: str, user: str):
+def is_valid_user(prot_name: str, action: str, user: str, auth_key: str,
+                  use_key: bool = True):
     valid = True
     prot = fetch_by_key(prot_name)
     if prot:
-        valid = prot.is_valid_user(action, user)
+        valid = prot.is_valid_user(action, user, auth_key, use_key)
     return valid
 
 
@@ -165,8 +174,9 @@ def is_valid_phrase(prot_name: str, user: str, phrase: str):
     return ftpw.phrase_ok(prot_name, user, phrase)
 
 
-def is_action_ok(prot_name: str, action: str, user: str, phrase: str):
-    valid_user = is_valid_user(prot_name, action, user)
+def is_action_ok(prot_name: str, action: str, user: str, phrase: str,
+                 auth_key: str = None):
+    valid_user = is_valid_user(prot_name, action, user, auth_key)
     valid_phrase = is_valid_phrase(prot_name, phrase, user)
     return valid_user and valid_phrase
 

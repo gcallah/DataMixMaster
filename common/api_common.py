@@ -1,6 +1,8 @@
 """
 Common functions for API handling.
 """
+from security.auth_key import AUTH
+
 GET_FROM_JSON = ['POST', 'PUT', 'PATCH']
 
 PARAM_SEP = '&'
@@ -49,3 +51,10 @@ def get_args_from_str(param_str: str):
     except Exception as err:
         raise ValueError(f'Bad param string: {param_str=}; {err=}')
     return args
+
+
+def get_auth_key_from_request(request) -> str:
+    """
+    Gets the auth key from the request's header.
+    """
+    return request.headers.get(AUTH, None)

@@ -40,4 +40,5 @@ class IsValidUser(Resource):
     """
     @api.response(HTTPStatus.OK, 'Success')
     def get(self, protocol, action, user):
-        return {IS_VALID: sm.is_valid_user(protocol, action, user)}
+        return {IS_VALID: sm.is_valid_user(protocol, action, user, '',
+                                           use_key=False)}

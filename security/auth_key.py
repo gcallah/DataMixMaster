@@ -9,6 +9,8 @@ from security.settings import AUTH_KEY_TTL
 import security.utils as utl
 from security.utils import naive_dt_from_db
 
+AUTH = 'Authorization'
+
 
 def set_auth_key(email: str):
     """
