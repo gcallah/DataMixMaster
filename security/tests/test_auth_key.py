@@ -61,7 +61,7 @@ def test_is_valid_key(user):
     with mock.patch('security.utils.now') as mock_now:
         mock_now.return_value = (get_valid_time(user)
                                  + AUTH_KEY_TTL - timedelta(minutes=1))
-        assert akey.is_valid_key(user[usr.KEY])
+        assert akey.is_valid_key(email, user[usr.KEY])
 
 
 def test_is_invalid_key():
@@ -69,7 +69,7 @@ def test_is_invalid_key():
     Test that we raise an error if we test that a key is valid and no row
     matches the key.
     """
-    assert not akey.is_valid_key("invalid key")
+    assert not akey.is_valid_key("fake user", "invalid key")
 
 
 def test_is_expired_key(user):
@@ -82,4 +82,31 @@ def test_is_expired_key(user):
         mock_now.return_value = (get_valid_time(user)
                                  + AUTH_KEY_TTL + timedelta(minutes=1))
         user = usr.fetch_user(email)
-        assert not akey.is_valid_key(user[usr.KEY])
+        assert not akey.is_valid_key(email, user[usr.KEY])
+
+def test_update_key(user):
+    """
+    Test updating a user's auth key.
+    Any key value will do.
+    """
+    TEST_KEY = '55b748d1-0162-486d-90ab-0d6cd84b4201'
+    email = user[usr.EMAIL]
+    akey.update_key(email, TEST_KEY)
+    updated_user = usr.fetch_user(email)
+    assert updated_user[usr.KEY] == TEST_KEY
+
+
+def test_get_user_key(user):
+    email = user[usr.EMAIL]
+    key = akey.get_user_key(email)
+    assert key is not None
+    assert isinstance(key, str)
+
+
+def test_get_bad_user_key():
+    key = akey.get_user_key('fake key')
+    assert key is None
+
+
+def test_fetch_user_by_key(user):
+    assert akey.fetch_user_by_key(user[usr.KEY]) is not None

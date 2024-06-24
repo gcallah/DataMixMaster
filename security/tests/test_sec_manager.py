@@ -5,8 +5,8 @@ import json
 import pytest
 
 from user_data.tests.test_users import (a_user, A_USERS_EMAIL)
-import user_data.users as usr
 
+import security.auth_key as akey
 import security.sec_manager as sm
 
 TEST_PROTOCOL_NM = 'Test-Protocol'
@@ -196,26 +196,26 @@ def test_delete_missing():
 
 
 def test_is_valid_user(a_user):
-    auth_key = usr.get_user_key(A_USERS_EMAIL)
+    auth_key = akey.get_user_key(A_USERS_EMAIL)
     assert sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, sm.TEST_EMAIL,
                             auth_key)
 
 
 def test_is_valid_user_missing_protocol(a_user):
     # by default, all users are valid
-    auth_key = usr.get_user_key(A_USERS_EMAIL)
+    auth_key = akey.get_user_key(A_USERS_EMAIL)
     assert sm.is_valid_user('No such protocol', sm.CREATE, sm.TEST_EMAIL,
                             auth_key)
 
 
 def test_is_valid_user_missing_action(a_user):
     # by default, all users are valid
-    auth_key = usr.get_user_key(A_USERS_EMAIL)
+    auth_key = akey.get_user_key(A_USERS_EMAIL)
     assert sm.is_valid_user(TEST_PROTOCOL_NM, 'No such action!', sm.TEST_EMAIL,
                             auth_key)
 
 
 def test_is_not_valid_user(a_user):
-    auth_key = usr.get_user_key(A_USERS_EMAIL)
+    auth_key = akey.get_user_key(A_USERS_EMAIL)
     assert sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, 'Not a valid user!',
                             auth_key)

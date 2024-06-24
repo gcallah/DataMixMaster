@@ -66,22 +66,6 @@ def test_list_users(a_user):
     assert len(users) > 0
 
 
-def test_get_user_key(a_user):
-    key = usr.get_user_key(A_USERS_EMAIL)
-    assert key is not None
-    assert isinstance(key, str)
-
-
-def test_get_bad_user_key():
-    key = usr.get_user_key(GARBAGE_TEST_USER)
-    assert key is None
-
-
-def test_fetch_user_by_key(a_user):
-    user = usr.fetch_user(A_USERS_EMAIL)
-    assert usr.fetch_user_by_key(user[usr.KEY]) is not None
-
-
 def test_user_exists(a_user):
     assert usr.user_exists(A_USERS_EMAIL)
 
@@ -151,17 +135,6 @@ def test_create_dup_user(a_user):
 def test_del_no_such_user():
     with pytest.raises(ValueError):
         usr.del_user(GARBAGE_TEST_USER)
-
-
-def test_update_key(a_user):
-    """
-    Test updating a user's auth key.
-    Any key value will do.
-    """
-    TEST_KEY = '55b748d1-0162-486d-90ab-0d6cd84b4201'
-    usr.update_key(A_USERS_EMAIL, TEST_KEY)
-    user = usr.fetch_user(A_USERS_EMAIL)
-    assert user[usr.KEY] == TEST_KEY
 
 
 def test_update_pw(a_user):

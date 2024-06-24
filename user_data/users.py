@@ -58,15 +58,6 @@ def fetch_user(user_id: str):
                          filters={EMAIL: user_id})
 
 
-def fetch_user_by_key(key):
-    """
-    Fetch a user by their authorization key.
-    """
-    db_nm = dbc.setup_connection(dbc.USER_DB)
-    return dbc.fetch_one(db_nm, USER_COLLECT,
-                         filters={KEY: key})
-
-
 def create_user(email: str, firstname: str, lastname: str,
                 passwd: str, salt: str, org: str = None):
     """
@@ -114,26 +105,6 @@ def user_exists(user_id: str):
     Returns True is so, else False.
     """
     return fetch_user(user_id) is not None
-
-
-def get_user_key(user_id: str):
-    """
-    Return a (string) key this user can use to "stay logged in."
-    (Whatever an app decides that means.)
-    Return None if bad credentials.
-    """
-    user = fetch_user(user_id)
-    if user:
-        return user.get(KEY, None)
-    else:
-        return None
-
-
-def is_valid_key(user_id: str, auth_key: str):
-    """
-    Checks if the passed key matches the current auth_key val for a user
-    """
-    return get_user_key(user_id) == auth_key
 
 
 def get_users_edit_grp(user_id: str):
@@ -232,15 +203,6 @@ def get_rpt_recips(user_id: str):
         return user[RPT_RECIPS]
     else:
         return None
-
-
-def update_key(user_id: str, new_key: str):
-    """
-    Update a user's auth key
-    """
-    db_nm = dbc.setup_connection(dbc.USER_DB)
-    return dbc.update_doc(db_nm, USER_COLLECT, {EMAIL: user_id},
-                          {KEY: new_key, ISSUE_TIME: tfmt.now()})
 
 
 def update_pw_reset_token(user_id: str, salt: str, hashed_token: str):

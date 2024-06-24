@@ -191,24 +191,31 @@ class ResetPw(Resource):
             raise wz.NotAcceptable(f'Password reset error: {str(err)}')
 
 
+is_valid_key_fields = api.model('ResetPassword', {
+    USER_ID: fields.String,
+})
+
+
 @api.route(f'/{VALID_KEY}')
 class IsValidKey(Resource):
     """
     Indicates whether the provided auth key is valid.
     """
     @api.doc(security=AUTH_KEY)
+    @api.expect(is_valid_key_fields)
     def get(self):
         """
         If the headers contain a valid key, responds with 200-OK;
         401-unauthorized otherwise.
         """
+        args = request.json
         hdrs = get_req_headers(request)
         auth_key = ''
         if AUTH_KEY in hdrs:
             auth_key = AUTH_KEY
         else:
             raise wz.Unauthorized('Login key missing from headers.')
-        valid = ak.is_valid_key(hdrs[auth_key])
+        valid = ak.is_valid_key(args[USER_ID], hdrs[auth_key])
         if not valid:
             raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
         else:

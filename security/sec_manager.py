@@ -12,9 +12,8 @@ from common.api_consts import (
     PASS_PHRASE,
 )
 
-import user_data.users as usd
-
 import security.feature_password as ftpw
+import security.auth_key as aky
 
 ADD_DSRC = 'Add a Data Source'
 INFRASTRUCTURE = 'Infrastructure'
@@ -133,7 +132,7 @@ class SecProtocol(object):
         """
         Leaving auth_key optional until all sec protocols are converted
         """
-        if use_key and not usd.is_valid_key(user, auth_key):
+        if use_key and not aky.is_valid_key(user, auth_key):
             raise ValueError('Auth-Key is not valid')
         valid = True
         if action in self.__dict__:

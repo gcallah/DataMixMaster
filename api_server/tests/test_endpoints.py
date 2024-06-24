@@ -44,6 +44,7 @@ from hmda.aggr_query import TEST_AGGRS
 
 from report.data_set import TEST_DS1, TEST_DS1_FREQ
 from report.rpt_form import API_IDS
+from security.auth_key import create_auth_key_hdr
 import security.password as pw
 
 from api_server.apis.bibliography import (
@@ -676,15 +677,19 @@ def test_rpt_dest_list_w_auth():
     assert isinstance(resp_json[ep.RPT_DEST_STR], list)
 
 
-def test_servers_map():
-    resp = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=gcallah@mac.com')
+@patch('security.sec_manager.is_valid_user', autospec=True, return_value=True)
+def test_servers_map(patch_is_valid_user):
+    resp = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=gcallah@mac.com',
+                           headers=create_auth_key_hdr('fake auth'))
     resp_json = resp.get_json()
     for server in resp_json[ep.SERVERS_KEY]:
         assert svr.is_valid_server(server)
 
 
-def test_servers_map_forbidden():
-    resp = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=BADMAIL')
+@patch('security.sec_manager.is_valid_user', autospec=True, return_value=False)
+def test_servers_map_forbidden(patch_is_valid_user):
+    resp = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=BADMAIL',
+                           headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == FORBIDDEN
 
 
@@ -1265,7 +1270,8 @@ def test_valid_key(a_user_email):
         ep.PASSWORD: ep.SAMPLE_PASSWORD,
     }
     auth_key = TEST_CLIENT.post(ep.LOGIN_W_NS, json=login_flds).json
-    resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS, headers=auth_key)
+    resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS, json={ep.USER_ID: a_user_email},
+                           headers=auth_key)
     assert resp.status_code == OK
 
 
@@ -1283,7 +1289,8 @@ def test_invalid_key(a_user_email):
     Tests if the auth_key returned from a login returns a valid key
     """
     auth_key = {'Auth-Key': 'invalid_key'}
-    resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS, headers=auth_key)
+    resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS, headers=auth_key,
+                           json={ep.USER_ID: a_user_email})
     assert resp.status_code == HTTPStatus.UNAUTHORIZED
 
 
