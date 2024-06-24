@@ -94,5 +94,16 @@ def is_valid_key(user_id: str, auth_key: str):
             is_key_expired(user_id, auth_key))
 
 
+def is_valid_key_only(auth_key):
+    """
+    Temporary function until the frontend sends back user_id with login.
+    Messy
+    """
+    user_id = fetch_user_by_key(auth_key)
+    user = user_id[EMAIL]
+    return (exists_user_with_key(auth_key) and not
+            is_key_expired(user, auth_key))
+
+
 def create_auth_key_hdr(auth_key):
     return {AUTH: auth_key}

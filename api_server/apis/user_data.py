@@ -208,14 +208,19 @@ class IsValidKey(Resource):
         If the headers contain a valid key, responds with 200-OK;
         401-unauthorized otherwise.
         """
-        args = request.json
         hdrs = get_req_headers(request)
-        auth_key = ''
-        if AUTH_KEY in hdrs:
-            auth_key = AUTH_KEY
-        else:
+        if AUTH_KEY not in hdrs:
             raise wz.Unauthorized('Login key missing from headers.')
-        valid = ak.is_valid_key(args[USER_ID], hdrs[auth_key])
+        else:
+            auth_key = hdrs[AUTH_KEY]
+        """
+        Temporarily commented out until the issue w/ frontend login is resolved
+        args = request.json
+        if args is None or USER_ID not in args:
+            raise wz.Unauthorized('User_id missing from headers.')
+        valid = ak.is_valid_key(args[USER_ID], hdrs[AUTH_KEY])
+        """
+        valid = ak.is_valid_key_only(auth_key)
         if not valid:
             raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
         else:

@@ -1288,8 +1288,8 @@ def test_invalid_key(a_user_email):
     """
     Tests if the auth_key returned from a login returns a valid key
     """
-    auth_key = {'Auth-Key': 'invalid_key'}
-    resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS, headers=auth_key,
+    resp = TEST_CLIENT.get(ep.VALID_KEY_W_NS,
+                           headers=create_auth_key_hdr('invalid key'),
                            json={ep.USER_ID: a_user_email})
     assert resp.status_code == HTTPStatus.UNAUTHORIZED
 
