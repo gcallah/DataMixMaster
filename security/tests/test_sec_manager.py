@@ -3,6 +3,7 @@ Tests for the security manager.
 """
 import json
 import pytest
+from unittest.mock import patch
 
 from user_data.tests.test_users import (a_user, A_USERS_EMAIL)
 
@@ -137,15 +138,19 @@ def test_protocol_to_json():
     assert(isinstance(json_str, str))
 
 
-def test_protocol_is_valid_user():
-    assert GOOD_PROTOCOL.is_valid_user(sm.CREATE, sm.TEST_EMAIL)
+@patch('security.auth_key.is_valid_key', autospec=True, return_value=True)
+def test_protocol_is_valid_user(mock_is_valid_key):
+    assert GOOD_PROTOCOL.is_valid_user(sm.CREATE, sm.TEST_EMAIL, 'valid key')
 
 
-def test_protocol_is_not_valid_user():
-    assert not GOOD_PROTOCOL.is_valid_user(sm.CREATE, 'Not a valid user!')
+@patch('security.auth_key.is_valid_key', autospec=True, return_value=True)
+def test_protocol_is_not_valid_user(mock_is_valid_key):
+    assert not GOOD_PROTOCOL.is_valid_user(sm.CREATE, 'Not a valid user!',
+                                           'doesn\'t matter')
 
 
-def test_protocol_is_valid_user_no_action():
+@patch('security.auth_key.is_valid_key', autospec=True, return_value=True)
+def test_protocol_is_valid_user_no_action(mock_is_valid_key):
     # All users have access to unknown actions.
     assert GOOD_PROTOCOL.is_valid_user('Not an action!', 'User don\'t matter')
 

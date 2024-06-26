@@ -128,7 +128,7 @@ class SecProtocol(object):
         return self.name
 
     def is_valid_user(self, action, user, auth_key: str = None,
-                      use_key: bool = False):
+                      use_key: bool = True):
         """
         Leaving auth_key optional until all sec protocols are converted
         """
