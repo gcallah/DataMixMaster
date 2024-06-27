@@ -9,7 +9,7 @@ from flask_restx import Namespace, Resource, fields
 import werkzeug.exceptions as wz
 
 import journal.text.fields as tflds
-from journal.text.fields import TEXT  # noqa 401
+# from journal.text.fields import TEXT  # noqa 401
 import journal.text.form as tform
 # import journal.text.update_form as uform
 import journal.text.query as tqry
@@ -164,6 +164,7 @@ class JournalManuMap(Resource):
         manuscripts = mqry.fetch_dict()
         return {JOURNAL_MANU_MAP: manuscripts}
 
+
 NEW_MANU_FLDS = api.model('JournalManuAdd', {
     CODE: fields.String,
     TITLE: fields.String,
@@ -172,6 +173,7 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
     TEXT: fields.String,
     ABSTRACT: fields.String,
 })
+
 
 @api.route(f'/{MANU}/{CREATE}')
 class JournalManuAdd(Resource):
