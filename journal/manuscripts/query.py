@@ -17,6 +17,7 @@ from journal.manuscripts.fields import (
     AUTHORS,
     TEXT,
     ABSTRACT,
+    MONGO_ID,
 )
 
 DB = 'journalDB'
@@ -27,7 +28,7 @@ def needs_manuscripts_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=CODE)
+    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=MONGO_ID, no_id=False)
 
 
 def is_valid(code):

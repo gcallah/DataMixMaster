@@ -2,6 +2,7 @@ from backendcore.data.form_filler import (
     DESCR, DISP_NAME
 )
 import backendcore.data.fields as cflds
+from common.constants import OBJ_ID_NM
 
 NAME = cflds.NAME
 CODE = cflds.CODE
@@ -17,9 +18,10 @@ WCOUNT_DISP_NAME = 'Word Count'
 AUTHORS = 'authors'
 AUTHORS_DISP_NAME = 'Authors'
 TEXT = 'text'
-TEXT_DISP_NAME = 'Text'
+TEXT_DISP_NAME = 'Text file upload'
 ABSTRACT = 'abstract'
 ABSTRACT_DISP_NAME = 'Abstract'
+MONGO_ID = OBJ_ID_NM
 
 FIELDS = {
     CODE: {
