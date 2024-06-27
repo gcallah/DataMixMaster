@@ -48,23 +48,23 @@ def fetch_dict():
     return get_cache(COLLECT).fetch_dict()
 
 
-@needs_manuscripts_cache
-def get_choices():
-    return get_cache(COLLECT).get_choices()
+# @needs_manuscripts_cache
+# def get_choices():
+#     return get_cache(COLLECT).get_choices()
 
 
 def fetch_codes():
     """
     Fetch all manuscript codes
     """
-    choices = get_choices()
-    return list(choices.keys())
+    manuscripts = fetch_dict()
+    return list(manuscripts.keys())
 
 
 """
 These should get tests, since the editor will use them.
 """
-TEST_CODE = 'GC'
+TEST_CODE = 'BK'
 
 TEST_MANU = {
     CODE: TEST_CODE,
@@ -91,11 +91,12 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of manuscripts data module.")
-    print(f'{get_choices()=}')
+    print(f'{fetch_dict()=}')
 
 
 if __name__ == '__main__':
     main()
+
 
 @needs_manuscripts_cache
 def update(code, update_dict):

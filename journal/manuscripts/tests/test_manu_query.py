@@ -44,6 +44,6 @@ def test_fetch_dict(temp_sample):
     assert len(samples) > 0
 
 
-def test_get_choices(temp_sample):
-    choices = qry.get_choices()
-    assert qry.TEST_CODE in choices
+# def test_get_choices(temp_sample):
+#     choices = qry.get_choices()
+#     assert qry.TEST_CODE in choices
