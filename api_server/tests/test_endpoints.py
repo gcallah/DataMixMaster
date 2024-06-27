@@ -74,6 +74,9 @@ import glossary.query as gqry
 from api_server.apis.journal import (
     TEXT,
 )
+from journal.manuscripts.query import (
+    TEST_MANU
+)
 
 from security.sec_manager import GOOD_PROTOCOL
 
@@ -238,10 +241,28 @@ JOURNAL_MANU = 'journal.manuscripts'
 JMANU_QUERY = f'{JOURNAL_MANU}.query'
 
 @patch(f'{JMANU_QUERY}.add', return_value=True, autospec=True)    
-def test_jmanu_add():
-    resp = TEST_CLIENT.put(f'{ep.MANU_ADD_W_NS}/',
+def test_jmanu_add(mock_update):
+    resp = TEST_CLIENT.put(f'{ep.MANU_ADD_W_NS}',
                            json=TEST_MANU)
     assert resp.status_code == OK
+
+
+@patch(f'{JMANU_QUERY}.fetch_dict',
+    return_value={"Journal manuscript map": {
+        "string": {
+            "code": "string",
+            "title": "string",
+            "wcount": "string",
+            "authors": "string",
+            "text": "string",
+            "abstract": "string"}
+        }
+    }
+)
+def test_jmanu_map(mock_fetch_dict):
+    resp = TEST_CLIENT.get(f'{ep.MANU_MAP_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[ep.JOURNAL_MANU_MAP], dict)
 
 
 def test_glossary_fields():
