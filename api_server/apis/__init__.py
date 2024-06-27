@@ -87,6 +87,7 @@ from api_server.apis.journal import (  # noqa F401
     TEXT,
     JOURNAL_MANU_FIELDS,
     JOURNAL_MANU_ADD_FORM,
+    JOURNAL_MANU_MAP,
     MANU,
 )
 

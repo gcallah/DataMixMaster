@@ -234,6 +234,16 @@ def test_jmanu_add_form():
     assert isinstance(resp.json[ep.JOURNAL_MANU_ADD_FORM], list)
 
 
+JOURNAL_MANU = 'journal.manuscripts'
+JMANU_QUERY = f'{JOURNAL_MANU}.query'
+
+@patch(f'{JMANU_QUERY}.add', return_value=True, autospec=True)    
+def test_jmanu_add():
+    resp = TEST_CLIENT.put(f'{ep.MANU_ADD_W_NS}/',
+                           json=TEST_MANU)
+    assert resp.status_code == OK
+
+
 def test_glossary_fields():
     resp = TEST_CLIENT.get(f'{ep.GLOSSARY_FIELDS_W_NS}')
     assert resp.status_code == OK

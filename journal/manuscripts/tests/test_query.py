@@ -9,7 +9,7 @@ def add_test_sub():
         qry.delete(qry.TEST_CODE)
     except Exception:
         print(f'{qry.TEST_CODE} was not present')
-    sample_dict = deepcopy(qry.TEST_SAMPLE)
+    sample_dict = deepcopy(qry.TEST_MANU)
     return qry.add(sample_dict)
 
 

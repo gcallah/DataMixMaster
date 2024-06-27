@@ -15,6 +15,19 @@ import journal.text.form as tform
 import journal.text.query as tqry
 import journal.manuscripts.fields as mflds
 import journal.manuscripts.add_form as maddfrm
+import journal.manuscripts.query as mqry
+
+from templates.fields import (
+    CODE,
+)
+
+from journal.manuscripts.fields import (
+    TITLE,
+    WCOUNT,
+    AUTHORS,
+    TEXT,
+    ABSTRACT,
+)
 
 from api_server.consts import (
     CREATE,
@@ -101,6 +114,9 @@ class UpdateText(Resource):
         return {MESSAGE: 'Text updated.'}
 
 
+# MANUSCRIPTS
+
+
 JOURNAL_MANU_FIELDS = 'Journal manuscript fields'
 
 
@@ -129,3 +145,50 @@ class JournalManuAddForm(Resource):
         Get the form for adding the journal manuscript data.
         """
         return {JOURNAL_MANU_ADD_FORM: maddfrm.get_form()}
+
+
+JOURNAL_MANU_MAP = 'Journal manuscript map'
+
+
+@api.route(f'/{MANU}/{MAP}')
+class JournalManuMap(Resource):
+    """
+    This endpoint serves journal manuscript data as a dict.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self):
+        """
+        Returns journal manuscript data.
+        """
+        manuscripts = mqry.fetch_dict()
+        return {JOURNAL_MANU_MAP: manuscripts}
+
+NEW_MANU_FLDS = api.model('JournalManuAdd', {
+    CODE: fields.String,
+    TITLE: fields.String,
+    WCOUNT: fields.String,
+    AUTHORS: fields.String,
+    TEXT: fields.String,
+    ABSTRACT: fields.String,
+})
+
+@api.route(f'/{MANU}/{CREATE}')
+class JournalManuAdd(Resource):
+    """
+    Create a new journal manuscript.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.expect(NEW_MANU_FLDS)
+    def put(self):
+        """
+        Add a new manuscript entry idempotentially.
+        Is that the right word? Idempotentally.
+        """
+        try:
+            mqry.add(request.json)
+        except Exception as err:
+            print(err)
+            raise wz.NotAcceptable(f'Manuscript creation error: {err}')
+        return {MESSAGE: 'Manuscript created!'}

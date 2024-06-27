@@ -9,7 +9,14 @@ from data.caching import needs_cache, get_cache
 
 from templates.fields import (
     CODE,
-    NAME,
+)
+
+from journal.manuscripts.fields import (
+    TITLE,
+    WCOUNT,
+    AUTHORS,
+    TEXT,
+    ABSTRACT,
 )
 
 DB = 'journalDB'
@@ -59,9 +66,13 @@ These should get tests, since the editor will use them.
 """
 TEST_CODE = 'GC'
 
-TEST_SAMPLE = {
+TEST_MANU = {
     CODE: TEST_CODE,
-    NAME: 'Region du Kaufman le Magnifique',
+    TITLE: 'Forays into Kaufman Studies',
+    WCOUNT: 500,
+    AUTHORS: ['Boaz Kaufman'],
+    TEXT: 'When in the course of Boaz events it becomes necessary...',
+    ABSTRACT: 'TLDR',
 }
 
 
@@ -85,3 +96,7 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+@needs_manuscripts_cache
+def update(code, update_dict):
+    return get_cache(COLLECT).update(code, update_dict)
