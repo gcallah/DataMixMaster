@@ -17,8 +17,10 @@ WCOUNT = 'wcount'
 WCOUNT_DISP_NAME = 'Word Count'
 AUTHORS = 'authors'
 AUTHORS_DISP_NAME = 'Authors'
-TEXT = 'text'
-TEXT_DISP_NAME = 'Text file upload'
+TEXT_FILE = 'textfile'
+TEXT_FILE_DISP_NAME = 'Submissio text file upload'
+TEXT_ENTRY = 'textentry'
+TEXT_ENTRY_DISP_NAME = 'Submission text direct entry'
 ABSTRACT = 'abstract'
 ABSTRACT_DISP_NAME = 'Abstract'
 MONGO_ID = OBJ_ID_NM
@@ -39,8 +41,12 @@ FIELDS = {
         DISP_NAME: AUTHORS_DISP_NAME,
         DESCR: 'List of authors of the manuscript',
     },
-    TEXT: {
-        DISP_NAME: TEXT_DISP_NAME,
+    TEXT_FILE: {
+        DISP_NAME: TEXT_FILE_DISP_NAME,
+    },
+    TEXT_ENTRY: {
+        DISP_NAME: TEXT_ENTRY_DISP_NAME,
+        MARKDOWN: 1,
     },
     ABSTRACT: {
         DISP_NAME: ABSTRACT_DISP_NAME,
