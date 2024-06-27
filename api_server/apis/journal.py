@@ -170,7 +170,8 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
     TITLE: fields.String,
     WCOUNT: fields.String,
     AUTHORS: fields.String,
-    TEXT: fields.String,
+    TEXT_ENTRY: fields.String,
+    TEXT_FILE: fields.String,
     ABSTRACT: fields.String,
 })
 

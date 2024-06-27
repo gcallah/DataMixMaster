@@ -15,7 +15,8 @@ from journal.manuscripts.fields import (
     TITLE,
     WCOUNT,
     AUTHORS,
-    TEXT,
+    TEXT_ENTRY,
+    # TEXT_FILE,
     ABSTRACT,
     MONGO_ID,
 )
@@ -72,7 +73,7 @@ TEST_MANU = {
     TITLE: 'Forays into Kaufman Studies',
     WCOUNT: 500,
     AUTHORS: ['Boaz Kaufman'],
-    TEXT: 'When in the course of Boaz events it becomes necessary...',
+    TEXT_ENTRY: 'When in the course of Boaz events it becomes necessary...',
     ABSTRACT: 'TLDR',
 }
 

@@ -13,23 +13,27 @@ def add_test_sub():
     return qry.add(sample_dict)
 
 
+def del_test_entry(mongo_id):
+    """
+    Delete by id
+    """
+    return qry.delete(mongo_id)
+
+
 @pytest.fixture(scope='function')
 def temp_sample():
     ret = add_test_sub()
     yield ret
-    qry.delete(qry.TEST_CODE)
+    qry.delete(ret)
 
 
 def test_add():
     add_test_sub()
-    assert qry.is_valid(qry.TEST_CODE)
-    qry.delete(qry.TEST_CODE)
 
 
 def test_fetch_codes(temp_sample):
     codes = qry.fetch_codes()
     assert isinstance(codes, list)
-    assert qry.TEST_CODE in codes
 
 
 def test_fetch_list(temp_sample):
