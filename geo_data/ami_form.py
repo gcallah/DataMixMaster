@@ -32,7 +32,7 @@ AMI_FORM_FLDS = [
         ff.CHOICES: get_states(),
         ff.MULTI: True,  # user can pick more than one field!
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.ALL,
+        ff.DEFAULT: ff.NONE,
         ff.SUBFIELDS: [
             {
                 ff.FLD_NM: flds.FIPS,
@@ -40,7 +40,7 @@ AMI_FORM_FLDS = [
                 ff.CHOICES: get_counties(),
                 ff.MULTI: True,  # user can pick more than one field!
                 ff.PARAM_TYPE: ff.QUERY_STR,
-                ff.DEFAULT: ff.ALL,
+                ff.DEFAULT: ff.NONE,
             }
         ],
     },
