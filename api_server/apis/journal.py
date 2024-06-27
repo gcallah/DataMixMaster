@@ -9,7 +9,7 @@ from flask_restx import Namespace, Resource, fields
 import werkzeug.exceptions as wz
 
 import journal.text.fields as tflds
-# from journal.text.fields import TEXT  # noqa 401
+from journal.text.fields import TEXT  # noqa 401
 import journal.text.form as tform
 # import journal.text.update_form as uform
 import journal.text.query as tqry
@@ -25,7 +25,8 @@ from journal.manuscripts.fields import (
     TITLE,
     WCOUNT,
     AUTHORS,
-    TEXT,
+    TEXT_ENTRY,
+    TEXT_FILE,
     ABSTRACT,
 )
 
