@@ -127,12 +127,11 @@ class SecProtocol(object):
     def get_name(self):
         return self.name
 
-    def is_valid_user(self, action, user, auth_key: str = None,
-                      use_key: bool = True):
+    def is_valid_user(self, action, user, auth_key: str = None):
         """
         Leaving auth_key optional until all sec protocols are converted
         """
-        if use_key and not aky.is_valid_key(user, auth_key):
+        if not aky.is_valid_key(user, auth_key):
             raise ValueError('Auth-Key is not valid')
         valid = True
         if action in self.__dict__:
@@ -160,12 +159,11 @@ def delete(name):
         raise ValueError(f'Attempt to delete non-existent protocol: {name=}')
 
 
-def is_valid_user(prot_name: str, action: str, user: str, auth_key: str,
-                  use_key: bool = True):
+def is_valid_user(prot_name: str, action: str, user: str, auth_key: str):
     valid = True
     prot = fetch_by_key(prot_name)
     if prot:
-        valid = prot.is_valid_user(action, user, auth_key, use_key)
+        valid = prot.is_valid_user(action, user, auth_key)
     return valid
 
 
