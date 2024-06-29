@@ -23,33 +23,33 @@ FORM_FLDS = [
     {
         ff.FLD_NM: TITLE,
         ff.QSTN: TITLE_DISP_NAME,
-        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.INPUT_TYPE: ff.QUERY_STR,
     },
     {
         ff.FLD_NM: WCOUNT,
         ff.QSTN: WCOUNT_DISP_NAME,
-        ff.PARAM_TYPE: ff.INT,
+        ff.INPUT_TYPE: ff.NUMERIC,
     },
     {
         ff.FLD_NM: AUTHORS,
         ff.QSTN: AUTHORS_DISP_NAME,
-        ff.PARAM_TYPE: ff.LIST,
+        ff.INPUT_TYPE: ff.LIST,
     },
     {
         ff.FLD_NM: TEXT_FILE,
         ff.QSTN: TEXT_FILE_DISP_NAME,
-        ff.PARAM_TYPE: ff.FILE_LOADER,
+        ff.INPUT_TYPE: ff.FILE_LOADER,
         ff.DISABLED: 1,
     },
     {
         ff.FLD_NM: TEXT_ENTRY,
         ff.QSTN: TEXT_ENTRY_DISP_NAME,
-        ff.PARAM_TYPE: ff.MARKDOWN,
+        ff.INPUT_TYPE: ff.MARKDOWN,
     },
     {
         ff.FLD_NM: ABSTRACT,
         ff.QSTN: ABSTRACT_DISP_NAME,
-        ff.PARAM_TYPE: ff.MARKDOWN,
+        ff.INPUT_TYPE: ff.MARKDOWN,
     },
 ]
 
