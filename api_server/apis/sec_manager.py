@@ -5,6 +5,7 @@ from http import HTTPStatus
 
 import werkzeug.exceptions as wz
 
+from flask import request
 from flask_restx import Namespace, Resource
 
 import security.sec_manager as sm
@@ -15,6 +16,8 @@ from api_server.consts import (
     SEC_MANAGER,
     SEC_MANAGER_KEY,
 )
+
+import common.api_common as acmn
 
 api = Namespace(SEC_MANAGER, 'Cyber Security info.')
 
@@ -40,5 +43,5 @@ class IsValidUser(Resource):
     """
     @api.response(HTTPStatus.OK, 'Success')
     def get(self, protocol, action, user):
-        return {IS_VALID: sm.is_valid_user(protocol, action, user, '',
-                                           use_key=False)}
+        auth_key = acmn.get_auth_key_from_request(request)
+        return {IS_VALID: sm.is_valid_user(protocol, action, user, auth_key)}
