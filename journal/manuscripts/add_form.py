@@ -45,7 +45,7 @@ FORM_FLDS = [
             'ENTRY': 'Direct text entry',
         },
         ff.OPT: False,
-        ff.DEFAULT: 'ENTRY',
+        ff.DEFAULT: TEXT_ENTRY,
         ff.MULTI: False,
         ff.SUBFIELDS: [
             {
