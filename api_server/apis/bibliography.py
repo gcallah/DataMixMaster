@@ -13,6 +13,7 @@ from api_server.consts import (
     BIBLIO,
     CREATE,
     DELETE,
+    USER,
     EDIT,
     FORM,
     FIELDS,
@@ -33,7 +34,12 @@ from bibliography.fields import (
 import bibliography.form as form
 import bibliography.query as qry
 
+import security.sec_manager as sc
+from security.sec_manager import LIB
+
 api = Namespace(BIBLIO, 'Bibliography.')
+parser = api.parser()
+parser.add_argument('Authorization', location='headers')
 
 
 BIBLIO_FORM = 'Bibliography Form'
@@ -135,6 +141,7 @@ class AddNewBibliographyForm(Resource):
 
 
 @api.route(f'/{CREATE}')
+@api.expect(parser)
 class AddNewBibliographyEntry(Resource):
     """
     Add a new entry to the bibliography.
@@ -147,12 +154,15 @@ class AddNewBibliographyEntry(Resource):
         Add a new biblio entry.
         Should be idempotent!
         """
+        auth_key = acmn.get_auth_key_from_request(request)
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
+        user = jdata.get(USER, '')
+        if not sc.is_valid_user(LIB, sc.CREATE, user, auth_key):
+            raise wz.Forbidden(f'{user} does not have access to this feature.')
         try:
             qry.add(jdata, pass_phrase)
         except Exception as err:
-            print(err)
             raise wz.NotAcceptable(f'Bibliography entry initialization error: '
                                    f'{err=}')
         return {MESSAGE: 'Bibliography entry added!'}
@@ -164,6 +174,7 @@ DEL_BIBLIO_FLDS = api.model('DeleteBibliographyEntry', {
 
 
 @api.route(f'/{DELETE}/<entry_id>')
+@api.expect(parser)
 class DeleteBibliographyEntry(Resource):
     """
     Deletes an existing entry in the bibliography.
@@ -176,6 +187,10 @@ class DeleteBibliographyEntry(Resource):
     def delete(self, entry_id):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
+        user = jdata.get(USER, '')
+        auth_key = acmn.get_auth_key_from_request(request)
+        if not sc.is_valid_user(LIB, sc.DELETE, user, auth_key):
+            raise wz.Forbidden(f'{user} does not have access to this feature.')
         try:
             if not qry.delete(entry_id, pass_phrase):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')
@@ -211,6 +226,7 @@ UPDATE_BIBLIO_FLDS = api.model('UpdateBiblioEntry', {
 
 
 @api.route(f'/{EDIT}/<entry_id>')
+@api.expect(parser)
 class UpdateBibliographyEntry(Resource):
     """
     Update a single bibliography entry.
@@ -223,6 +239,10 @@ class UpdateBibliographyEntry(Resource):
     def put(self, entry_id):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
+        user = jdata.get(USER, '')
+        auth_key = acmn.get_auth_key_from_request(request)
+        if not sc.is_valid_user(LIB, sc.UPDATE, user, auth_key):
+            raise wz.Forbidden(f'{user} does not have access to this feature.')
         try:
             if not qry.update(entry_id, jdata, pass_phrase):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')

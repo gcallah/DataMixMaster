@@ -20,6 +20,8 @@ from api_server.consts import (
 import common.api_common as acmn
 
 api = Namespace(SEC_MANAGER, 'Cyber Security info.')
+parser = api.parser()
+parser.add_argument('Authorization', location='headers')
 
 
 @api.route(f'/{RETRIEVE}/<protocol>')
@@ -37,11 +39,15 @@ class RetrieveProtocol(Resource):
 
 
 @api.route(f'/{IS_VALID}/<protocol>/<action>/<user>')
+@api.expect(parser)
 class IsValidUser(Resource):
     """
     Get a map of our servers.
     """
     @api.response(HTTPStatus.OK, 'Success')
     def get(self, protocol, action, user):
-        auth_key = acmn.get_auth_key_from_request(request)
+        try:
+            auth_key = acmn.get_auth_key_from_request(request)
+        except ValueError as e:
+            raise wz.NotAcceptable(str(e))
         return {IS_VALID: sm.is_valid_user(protocol, action, user, auth_key)}
