@@ -26,6 +26,7 @@ FORM_FLDS = [
         ff.FLD_NM: TITLE,
         ff.QSTN: TITLE_DISP_NAME,
         ff.INPUT_TYPE: ff.QUERY_STR,
+        'full_width': True,
     },
     {
         ff.FLD_NM: WCOUNT,
@@ -45,7 +46,7 @@ FORM_FLDS = [
             'ENTRY': 'Direct text entry',
         },
         ff.OPT: False,
-        ff.DEFAULT: TEXT_ENTRY,
+        ff.DEFAULT: 'ENTRY',
         ff.MULTI: False,
         ff.SUBFIELDS: [
             {
@@ -53,12 +54,16 @@ FORM_FLDS = [
                 ff.QSTN: TEXT_ENTRY_DISP_NAME,
                 ff.INPUT_TYPE: ff.MARKDOWN,
                 ff.OPT: True,
+                'display_on': 'ENTRY',
+                ff.FLD_LEN: 255,
             },
             {
                 ff.FLD_NM: TEXT_FILE,
                 ff.QSTN: TEXT_FILE_DISP_NAME,
                 ff.INPUT_TYPE: ff.FILE_LOADER,
                 ff.OPT: True,
+                'display_on': 'FILE',
+                'full_width': True,
             },
         ]
     },
@@ -66,6 +71,7 @@ FORM_FLDS = [
         ff.FLD_NM: ABSTRACT,
         ff.QSTN: ABSTRACT_DISP_NAME,
         ff.INPUT_TYPE: ff.MARKDOWN,
+        ff.FLD_LEN: 255,
     },
 ]
 
