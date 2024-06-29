@@ -13,6 +13,7 @@ export ETL_DIR = $(PROJ_DIR)/ETL
 export EXCEP_DIR = $(PROJ_DIR)/exceptions
 export GLOSS_DIR = $(PROJ_DIR)/glossary
 export HMDA_DIR = $(PROJ_DIR)/hmda
+export JOURNAL_DIR = $(PROJ_DIR)/journal
 export LIB_DIR = $(PROJ_DIR)/common
 export MD_DIR = $(PROJ_DIR)/md
 export REPORT_DIR = $(PROJ_DIR)/report

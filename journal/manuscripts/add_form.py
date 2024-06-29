@@ -9,6 +9,8 @@ from journal.manuscripts.fields import (
     ABSTRACT_DISP_NAME,
     AUTHORS,
     AUTHORS_DISP_NAME,
+    SUBMISSION,
+    SUBMISSION_DISP_NAME,
     TEXT_FILE,
     TEXT_FILE_DISP_NAME,
     TEXT_ENTRY,
@@ -23,32 +25,53 @@ FORM_FLDS = [
     {
         ff.FLD_NM: TITLE,
         ff.QSTN: TITLE_DISP_NAME,
-        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.INPUT_TYPE: ff.QUERY_STR,
+        'full_width': True,
     },
     {
         ff.FLD_NM: WCOUNT,
         ff.QSTN: WCOUNT_DISP_NAME,
-        ff.PARAM_TYPE: ff.INT,
+        ff.INPUT_TYPE: ff.NUMERIC,
     },
     {
         ff.FLD_NM: AUTHORS,
         ff.QSTN: AUTHORS_DISP_NAME,
-        ff.PARAM_TYPE: ff.LIST,
+        ff.INPUT_TYPE: ff.LIST,
     },
     {
-        ff.FLD_NM: TEXT_FILE,
-        ff.QSTN: TEXT_FILE_DISP_NAME,
-        ff.PARAM_TYPE: ff.FILE_LOADER,
-    },
-    {
-        ff.FLD_NM: TEXT_ENTRY,
-        ff.QSTN: TEXT_ENTRY_DISP_NAME,
-        ff.PARAM_TYPE: ff.MARKDOWN,
+        ff.FLD_NM: SUBMISSION,
+        ff.QSTN: SUBMISSION_DISP_NAME,
+        ff.CHOICES: {
+            'FILE': 'File upload (pdf/docx)',
+            'ENTRY': 'Direct text entry',
+        },
+        ff.OPT: False,
+        ff.DEFAULT: 'ENTRY',
+        ff.MULTI: False,
+        ff.SUBFIELDS: [
+            {
+                ff.FLD_NM: TEXT_ENTRY,
+                ff.QSTN: TEXT_ENTRY_DISP_NAME,
+                ff.INPUT_TYPE: ff.MARKDOWN,
+                ff.OPT: True,
+                'display_on': 'ENTRY',
+                ff.FLD_LEN: 255,
+            },
+            {
+                ff.FLD_NM: TEXT_FILE,
+                ff.QSTN: TEXT_FILE_DISP_NAME,
+                ff.INPUT_TYPE: ff.FILE_LOADER,
+                ff.OPT: True,
+                'display_on': 'FILE',
+                'full_width': True,
+            },
+        ]
     },
     {
         ff.FLD_NM: ABSTRACT,
         ff.QSTN: ABSTRACT_DISP_NAME,
-        ff.PARAM_TYPE: ff.MARKDOWN,
+        ff.INPUT_TYPE: ff.MARKDOWN,
+        ff.FLD_LEN: 255,
     },
 ]
 

@@ -42,7 +42,7 @@ from api_server.consts import (
 
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
-MANU = 'Manuscripts'
+MANU = 'manuscripts'
 
 
 JOURNAL_TEXT_FIELDS = 'Journal text fields'

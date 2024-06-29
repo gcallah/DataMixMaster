@@ -1,0 +1,32 @@
+"""
+This contains manuscript status info
+"""
+
+# Status (in alphabetical order)
+AUTHOR_REVIEW = 'author-review'
+COPY_EDITING = 'copy-editing'
+DESK_REJECTED = 'desk-rejected'
+FORMATTING = 'formatting'
+PUBLISHED = 'published'
+REFEREE_ACCEPTED = 'referee-accepted'
+REFEREE_ACCEPT_W_REV = 'referee-accept-with-revisions'
+REFEREE_REJECTED = 'referee-rejected'
+SUBMITTED = 'submitted'
+UNDER_EDITOR = 'under-editor'
+UNDER_REFEREE = 'under-referee'
+
+
+# Status map
+STATUS_MAP = {
+    AUTHOR_REVIEW: 'Under author review',
+    COPY_EDITING: 'The copy editing',
+    DESK_REJECTED: 'Desk rejected',
+    FORMATTING: 'Undergoing formatting',
+    PUBLISHED: 'Published',
+    REFEREE_ACCEPTED: 'Accepted by referees',
+    REFEREE_ACCEPT_W_REV: 'Needs revisions',
+    REFEREE_REJECTED: 'Rejected by referees',
+    SUBMITTED: 'Submitted',
+    UNDER_EDITOR: 'Journal editor reviewing',
+    UNDER_REFEREE: 'Referees reviewing',
+}
