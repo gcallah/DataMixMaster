@@ -9,21 +9,23 @@ CODE = cflds.CODE
 FLD_TYPE = cflds.FLD_TYPE
 MARKDOWN = cflds.MARKDOWN
 
-TEST_FLD_NM = CODE
-TEST_FLD_DISP_NM = 'Sample Code'
-TITLE = 'title'
-TITLE_DISP_NAME = 'Title'
-WCOUNT = 'wcount'
-WCOUNT_DISP_NAME = 'Word Count'
+ABSTRACT = 'abstract'
+ABSTRACT_DISP_NAME = 'Abstract'
 AUTHORS = 'authors'
 AUTHORS_DISP_NAME = 'Authors'
+MONGO_ID = OBJ_ID_NM
+SUBMISSION = 'submission'
+SUBMISSION_DISP_NAME = 'Manuscript submission'
+TEST_FLD_NM = CODE
+TEST_FLD_DISP_NM = 'Sample Code'
 TEXT_FILE = 'textfile'
 TEXT_FILE_DISP_NAME = 'Submissio text file upload'
 TEXT_ENTRY = 'textentry'
 TEXT_ENTRY_DISP_NAME = 'Submission text direct entry'
-ABSTRACT = 'abstract'
-ABSTRACT_DISP_NAME = 'Abstract'
-MONGO_ID = OBJ_ID_NM
+TITLE = 'title'
+TITLE_DISP_NAME = 'Title'
+WCOUNT = 'wcount'
+WCOUNT_DISP_NAME = 'Word Count'
 
 FIELDS = {
     CODE: {
@@ -34,20 +36,24 @@ FIELDS = {
     },
     WCOUNT: {
         DISP_NAME: WCOUNT_DISP_NAME,
-        DESCR: 'Approximate number of words in the manuscript',
+        DESCR: 'Approximate number of words',
         FLD_TYPE: 'INT',
     },
     AUTHORS: {
         DISP_NAME: AUTHORS_DISP_NAME,
-        DESCR: 'List of authors of the manuscript',
+        DESCR: 'List of authors',
     },
-    TEXT_FILE: {
-        DISP_NAME: TEXT_FILE_DISP_NAME,
+    SUBMISSION:{
+        DISP_NAME: SUBMISSION_DISP_NAME,
+        DESCR: 'Text submission; file upload or text entry',
     },
-    TEXT_ENTRY: {
-        DISP_NAME: TEXT_ENTRY_DISP_NAME,
-        MARKDOWN: 1,
-    },
+    # TEXT_FILE: {
+    #     DISP_NAME: TEXT_FILE_DISP_NAME,
+    # },
+    # TEXT_ENTRY: {
+    #     DISP_NAME: TEXT_ENTRY_DISP_NAME,
+    #     MARKDOWN: 1,
+    # },
     ABSTRACT: {
         DISP_NAME: ABSTRACT_DISP_NAME,
         MARKDOWN: 1,
