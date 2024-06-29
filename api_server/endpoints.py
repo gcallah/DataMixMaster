@@ -425,7 +425,7 @@ ENDPOINTS_MAP = {
     'JournalManuscriptFields': MANU_FIELDS_W_NS,
     'JournalManuscriptAddForm': MANU_ADD_FORM_W_NS,
     'JournalManuscriptMap': MANU_MAP_W_NS,
-    'JournalmanuscriptAdd': MANU_ADD_W_NS,
+    'JournalManuscriptAdd': MANU_ADD_W_NS,
     'Login': LOGIN_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
