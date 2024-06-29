@@ -43,7 +43,7 @@ FIELDS = {
         DISP_NAME: AUTHORS_DISP_NAME,
         DESCR: 'List of authors',
     },
-    SUBMISSION:{
+    SUBMISSION: {
         DISP_NAME: SUBMISSION_DISP_NAME,
         DESCR: 'Text submission; file upload or text entry',
     },
