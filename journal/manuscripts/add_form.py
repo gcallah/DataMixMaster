@@ -39,6 +39,7 @@ FORM_FLDS = [
         ff.FLD_NM: TEXT_FILE,
         ff.QSTN: TEXT_FILE_DISP_NAME,
         ff.PARAM_TYPE: ff.FILE_LOADER,
+        ff.DISABLED: 1,
     },
     {
         ff.FLD_NM: TEXT_ENTRY,
