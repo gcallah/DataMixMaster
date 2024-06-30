@@ -21,6 +21,8 @@ from journal.manuscripts.fields import (
     WCOUNT_DISP_NAME,
 )
 
+NOT_IMPLEMENTED = 'This option has not been implemented, check back later.';
+
 FORM_FLDS = [
     {
         ff.FLD_NM: TITLE,
@@ -65,7 +67,7 @@ FORM_FLDS = [
                 'display_on': 'FILE',
                 'full_width': True,
                 'disabled': True,
-                'helperText': 'This option has not been implemented, check back later.',
+                'helperText': NOT_IMPLEMENTED,
             },
         ]
     },
