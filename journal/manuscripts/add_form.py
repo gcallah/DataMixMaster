@@ -66,8 +66,8 @@ FORM_FLDS = [
                 ff.OPT: True,
                 'display_on': 'FILE',
                 'full_width': True,
-                'disabled': True,
-                'helperText': NOT_IMPLEMENTED,
+                ff.DISABLED: True,
+                ff.HELPER: NOT_IMPLEMENTED,
             },
         ]
     },
