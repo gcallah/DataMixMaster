@@ -64,6 +64,8 @@ FORM_FLDS = [
                 ff.OPT: True,
                 'display_on': 'FILE',
                 'full_width': True,
+                'disabled': True,
+                'helperText': 'This option has not been implemented, check back later.',
             },
         ]
     },
