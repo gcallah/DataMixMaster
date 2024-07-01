@@ -100,9 +100,10 @@ def is_valid_key_only(auth_key):
     Messy
     """
     user_id = fetch_user_by_key(auth_key)
-    user = user_id[EMAIL]
-    return (exists_user_with_key(auth_key) and not
-            is_key_expired(user, auth_key))
+    if not user_id:
+        return False
+    user = user_id.get(EMAIL, None)
+    return not is_key_expired(user, auth_key)
 
 
 def create_auth_key_hdr(auth_key):
