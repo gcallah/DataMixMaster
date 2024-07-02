@@ -99,11 +99,11 @@ def is_valid_key_only(auth_key):
     Temporary function until the frontend sends back user_id with login.
     Messy
     """
-    user_id = fetch_user_by_key(auth_key)
-    if not user_id:
+    user = fetch_user_by_key(auth_key)
+    if not user:
         return False
-    user = user_id.get(EMAIL, None)
-    return not is_key_expired(user, auth_key)
+    user_id = usr.get_user_id(user)
+    return not is_key_expired(user_id, auth_key)
 
 
 def create_auth_key_hdr(auth_key):

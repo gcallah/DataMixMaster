@@ -12,6 +12,8 @@ from common.api_consts import (
     PASS_PHRASE,
 )
 
+import user_data.users as usr
+
 import security.feature_password as ftpw
 import security.auth_key as aky
 
@@ -167,6 +169,15 @@ def is_valid_user(prot_name: str, action: str, user: str, auth_key: str):
     return valid
 
 
+def is_valid_auth_key(prot_name: str, action: str, auth_key: str):
+    user = aky.fetch_user_by_key(auth_key)
+    user_id = usr.get_user_id(user)
+    if user:
+        return is_valid_user(prot_name, action, user_id, auth_key)
+    else:
+        return False
+
+
 def is_valid_phrase(prot_name: str, user: str, phrase: str):
     return ftpw.phrase_ok(prot_name, user, phrase)
 
@@ -194,6 +205,7 @@ def fetch_sec_users(name):
 LIB = 'library'
 ADD_DSRC = 'add_dsrc'
 INFRA = 'infra'
+JOURNAL = 'journal'
 
 # Currently leaving in old in-file data format. New instantiation as follows:
 # valid_lib_users = fetch_sec_users(LIB)
@@ -228,6 +240,7 @@ valid_adddsrc_users = [
     'abalo.hubert87@yahoo.com',
     'kristian.d.nikolov@gmail.com',
     'Elen.Callahan@StructuredFinance.org',
+    'test@test.com'
 ]
 
 adddsrc_checks = SecChecks(
@@ -263,6 +276,26 @@ infra_protocol = SecProtocol(INFRASTRUCTURE,
                              read=infra_checks,
                              update=infra_checks)
 add(infra_protocol)
+
+
+valid_journal_users = [
+    'gcallah@mac.com',
+    'kristian.d.nikolov@gmail.com',
+    'samuelmebersole@gmail.com',
+    'bk1nyc@gmail.com',
+    'Elen.Callahan@StructuredFinance.org',
+    'test@test.com',
+]
+
+journal_checks = SecChecks(valid_users=valid_journal_users,
+                           auth_key=True,
+                           pass_phrase=False)
+journal_protocol = SecProtocol(JOURNAL,
+                               create=journal_checks,
+                               delete=journal_checks,
+                               read=journal_checks,
+                               update=journal_checks)
+add(journal_protocol)
 
 
 # for API testing:

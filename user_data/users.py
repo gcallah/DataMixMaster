@@ -268,6 +268,10 @@ def update_pay_prov_user_id(sid: str, pay_prov_user_id: str):
     )
 
 
+def get_user_id(user):
+    return user.get(EMAIL, None)
+
+
 TEST_EMAIL = 'test_user@koukoudata.com'
 TEST_PAY_PROV_SID = 'test pay prov sid'
 
