@@ -8,6 +8,7 @@ import common.time_fmts as tfmt
 from data.caching import needs_cache, get_cache
 
 from journal.text.fields import (
+    EDITOR,
     LAST_EDIT,
     TEXT,
     TITLE,
@@ -70,10 +71,11 @@ def delete(title):
 
 
 @needs_text_cache
-def update(title, text):
+def update(title, text, editor):
     update_dict = {}
     update_dict[TEXT] = text
     update_dict[LAST_EDIT] = str(tfmt.today())
+    update_dict[EDITOR] = editor
     return get_cache(COLLECT).update(title, update_dict)
 
 

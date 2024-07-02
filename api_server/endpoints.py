@@ -112,6 +112,7 @@ from api_server.apis import (  # noqa F401
     DSRC_FIELDS,
     DSRC_FORM,
     DOMAINS,
+    EDITOR,
     EMAIL,
     FACTS,
     FACTORS,

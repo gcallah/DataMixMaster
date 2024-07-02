@@ -198,6 +198,7 @@ def test_jtext_map():
 
 TEST_JTEXT_ENTRY = {
     TEXT: 'Some text',
+    ep.EDITOR: 'gcallah@mac.com',
 }
 
 
@@ -214,8 +215,15 @@ def test_jtext_update(mock_update):
 
 
 def test_jtext_update_missing_text():
-    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title', json={})
+    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
+                           json={ep.EDITOR: 'gcallah@mac.com'})
     assert resp.status_code == NOT_ACCEPTABLE
+
+
+def test_jtext_update_missing_editor():
+    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
+                           json={TEXT: 'Some text'})
+    assert resp.status_code == FORBIDDEN
 
 
 @patch(f'{JOURNAL_TEXT_UPDATE}', side_effect=ValueError, autospec=True)

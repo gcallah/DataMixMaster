@@ -1,5 +1,5 @@
 """
-This module provides a sample query form.
+This module provides the journal text update form.
 """
 
 import backendcore.data.form_filler as ff

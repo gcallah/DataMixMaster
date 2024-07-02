@@ -8,13 +8,16 @@ from flask_restx import Namespace, Resource, fields
 
 import werkzeug.exceptions as wz
 
+from common.api_common import get_auth_key_from_request
+from security.auth_key import fetch_user_by_key
+
 import journal.text.fields as tflds
-from journal.text.fields import TEXT  # noqa 401
+from journal.text.fields import EDITOR, TEXT
 import journal.text.form as tform
 # import journal.text.update_form as uform
 import journal.text.query as tqry
 import journal.manuscripts.fields as mflds
-import journal.manuscripts.add_form as maddfrm
+import journal.manuscripts.add_form as mafrm
 import journal.manuscripts.query as mqry
 
 from templates.fields import (
@@ -95,6 +98,7 @@ class JournalTextMap(Resource):
 
 UPDATE_TEXT_FLDS = api.model('UpdateText', {
     TEXT: fields.String,
+    EDITOR: fields.String,
 })
 
 
@@ -106,10 +110,16 @@ class UpdateText(Resource):
     @api.expect(UPDATE_TEXT_FLDS)
     def put(self, title):
         text = request.json.get(TEXT)
+        editor = request.json.get(EDITOR)
+        if not editor:
+            auth_key = get_auth_key_from_request(request)
+            editor = fetch_user_by_key(auth_key)
+        if not editor:
+            raise wz.Forbidden('You do not have permission to update.')
         if not text:
             raise wz.NotAcceptable('You must pass text to update.')
         try:
-            tqry.update(title, text)
+            tqry.update(title, text, editor)
         except ValueError as e:
             raise wz.NotFound(f'{str(e)}')
         return {MESSAGE: 'Text updated.'}
@@ -145,7 +155,7 @@ class JournalManuAddForm(Resource):
         """
         Get the form for adding the journal manuscript data.
         """
-        return {JOURNAL_MANU_ADD_FORM: maddfrm.get_form()}
+        return {JOURNAL_MANU_ADD_FORM: mafrm.get_form()}
 
 
 JOURNAL_MANU_MAP = 'Journal manuscript map'

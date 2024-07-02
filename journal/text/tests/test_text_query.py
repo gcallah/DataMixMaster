@@ -31,15 +31,18 @@ def test_fetch_dict(temp_text):
     assert len(texts) > 0
 
 
+NEW_TEXT = 'Some new text'
+NEW_ED = 'new@ed.com'
+
+
 def test_update_text(temp_text):
-    NEW_TEXT = 'Some new text'
-    qry.update(qry.TEST_TITLE, NEW_TEXT)
+    qry.update(qry.TEST_TITLE, NEW_TEXT, NEW_ED)
     new_rec = qry.fetch_by_key(qry.TEST_TITLE)
     assert new_rec[qry.TEXT] == NEW_TEXT
+    assert new_rec[qry.EDITOR] == NEW_ED
 
 
-def test_update_text(temp_text):
+def test_update_text_bad_title(temp_text):
     NEW_TEXT = 'Some new text'
-    update_dict = {qry.TEXT: NEW_TEXT}
     with pytest.raises(ValueError):
-        qry.update('Not an existing title', update_dict)
+        qry.update('Not an existing title', NEW_TEXT, NEW_ED)
