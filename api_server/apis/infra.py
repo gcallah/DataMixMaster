@@ -12,6 +12,7 @@ import werkzeug.exceptions as wz
 
 import common.api_common as acmn
 
+from security.auth_key import AUTH
 import security.sec_manager as secm
 
 import data.servers as srv
@@ -41,6 +42,8 @@ SLOG_LOC = f'{LOG_DIR}/{SERVER_WILDCARD}'
 SLOG_KEY = f'{SERVER} {LOG}'
 
 api = Namespace(INFRA_DATA, 'Getting data about our infrastructure.')
+parser = api.parser()
+parser.add_argument(AUTH, location='headers')
 
 
 def format_output(result: bytes):
@@ -55,10 +58,6 @@ def is_authorized(request):
     auth_key = acmn.get_auth_key_from_request(request)
     if not secm.is_valid_user(secm.INFRASTRUCTURE, secm.READ, email, auth_key):
         raise wz.Forbidden(f'Invalid email: {email}')
-
-
-parser = api.parser()
-parser.add_argument('Authorization', location='headers')
 
 
 @api.route(f'/{SERVERS}/{MAP}')

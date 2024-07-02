@@ -8,6 +8,7 @@ import werkzeug.exceptions as wz
 from flask import request
 from flask_restx import Namespace, Resource
 
+from security.auth_key import AUTH
 import security.sec_manager as sm
 
 from api_server.consts import (
@@ -21,7 +22,7 @@ import common.api_common as acmn
 
 api = Namespace(SEC_MANAGER, 'Cyber Security info.')
 parser = api.parser()
-parser.add_argument('Authorization', location='headers')
+parser.add_argument(AUTH, location='headers')
 
 
 @api.route(f'/{RETRIEVE}/<protocol>')

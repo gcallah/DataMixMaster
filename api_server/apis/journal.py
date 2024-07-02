@@ -44,11 +44,12 @@ from journal.manuscripts.fields import (
     ABSTRACT,
 )
 
+from security.auth_key import AUTH
 import security.sec_manager as sc
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
 parser = api.parser()
-parser.add_argument('Authorization', location='headers')
+parser.add_argument(AUTH, location='headers')
 MANU = 'manuscripts'
 
 

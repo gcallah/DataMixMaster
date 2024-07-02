@@ -33,11 +33,12 @@ from bibliography.fields import (
 import bibliography.form as form
 import bibliography.query as qry
 
+from security.auth_key import AUTH
 import security.sec_manager as sc
 
 api = Namespace(BIBLIO, 'Bibliography.')
 parser = api.parser()
-parser.add_argument('Authorization', location='headers')
+parser.add_argument(AUTH, location='headers')
 
 
 BIBLIO_FORM = 'Bibliography Form'
