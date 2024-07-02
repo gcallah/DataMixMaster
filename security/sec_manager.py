@@ -217,7 +217,6 @@ valid_lib_users = [
     'abalohubert25@gmail.com',
     'abalo.hubert87@yahoo.com',
     'Elen.Callahan@StructuredFinance.org',
-    'test@test.com',
 ]
 
 library_checks = SecChecks(valid_users=valid_lib_users,
@@ -243,7 +242,6 @@ valid_adddsrc_users = [
     'abalo.hubert87@yahoo.com',
     'kristian.d.nikolov@gmail.com',
     'Elen.Callahan@StructuredFinance.org',
-    'test@test.com'
 ]
 
 adddsrc_checks = SecChecks(

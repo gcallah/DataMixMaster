@@ -294,25 +294,29 @@ def test_glossary_add_form():
 GLOSS_QUERY = 'glossary.query'
 
 
+@patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'{GLOSS_QUERY}.delete', autospec=True, return_value=True)
-def test_del_glossary_entry(mock_del_entry):
+def test_del_glossary_entry(mock_valid_auth_key, mock_del_entry):
     """
     Can we successfully delete a glossary entry?
     """
     TEST_JSON = {ep.PASSWORD: 'fake pswd', TERM: 'fake_term'}
     resp = TEST_CLIENT.delete(f'{ep.GLOSSARY_DELETE_W_NS}/fake_term',
-                              json=TEST_JSON)
+                              json=TEST_JSON,
+                              headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
 
 
+@patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'{GLOSS_QUERY}.delete', autospec=True, return_value=False)
-def test_del_glossary_bad_entry(mock_del_entry):
+def test_del_glossary_bad_entry(mock_valid_auth_key, mock_del_entry):
     """
     Does trying to delete a non existant glossary entry return a not found
     error?
     """
     TEST_JSON = {ep.PASSWORD: 'fake pswd', TERM: 'fake term'}
-    resp = TEST_CLIENT.delete(f'{ep.GLOSSARY_DELETE_W_NS}', json=TEST_JSON)
+    resp = TEST_CLIENT.delete(f'{ep.GLOSSARY_DELETE_W_NS}', json=TEST_JSON,
+                              headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_FOUND
 
 
@@ -324,11 +328,13 @@ TEST_GLOSSARY_ENTRY = {
 }
 
 
+@patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'{GLOSS_QUERY}.is_valid_phrase', return_value=True, autospec=True)
-def test_add_glossary(mock_phrase_ok):
+def test_add_glossary(mock_valid_auth_key, mock_phrase_ok):
     """
     """
-    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_ADD_W_NS}', json=TEST_GLOSSARY_ENTRY)
+    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_ADD_W_NS}', json=TEST_GLOSSARY_ENTRY,
+                              headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
     gqry.delete(TEST_TERM, "fake password")
 
@@ -342,32 +348,40 @@ def test_glossary_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.GLOSSARY_MAP], dict)
 
 
+@patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'{GLOSS_QUERY}.is_valid_phrase', return_value=False, autospec=True)
-def test_update_glossary_bad_phrase(mock_phrase_ok):
+def test_update_glossary_bad_phrase(mock_valid_auth_key, mock_phrase_ok):
     """
     """
-    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/term', json=TEST_GLOSSARY_ENTRY)
+    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/term',
+                           json=TEST_GLOSSARY_ENTRY,
+                           headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_ACCEPTABLE
 
 
+@patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'{GLOSS_QUERY}.update', autospec=True, return_value=True)
-def test_update_glossary(mock_update_entry):
+def test_update_glossary(mock_valid_auth_key, mock_update_entry):
     """
     Can we successfull update an entry?
     """
     TEST_JSON = {ep.PASSWORD: 'Does not matter!', DEFINITION: 'New def'}
-    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/term', json=TEST_JSON)
+    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/term', json=TEST_JSON,
+                           headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
 
 
+@patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'{GLOSS_QUERY}.update', autospec=True, return_value=False)
-def test_update_glossary_no_match(mock_update_entry):
+def test_update_glossary_no_match(mock_valid_auth_key, mock_update_entry):
     """
     Does trying to update a non existant glossary entry return a not found
     error?
     """
     TEST_JSON = {ep.PASSWORD: 'Does not matter!', DEFINITION: 'New def'}
-    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/FAKE_TERM', json=TEST_JSON)
+    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/FAKE_TERM',
+                           json=TEST_JSON,
+                           headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_FOUND
 
 
