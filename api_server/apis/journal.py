@@ -8,6 +8,18 @@ from flask_restx import Namespace, Resource, fields
 
 import werkzeug.exceptions as wz
 
+from api_server.consts import (
+    CREATE,
+    EDIT,
+    FIELDS,
+    FORM,
+    JOURNAL,
+    MAP,
+    MESSAGE,
+)
+
+import common.api_common as acmn
+
 import journal.text.fields as tflds
 from journal.text.fields import TEXT  # noqa 401
 import journal.text.form as tform
@@ -30,18 +42,11 @@ from journal.manuscripts.fields import (
     ABSTRACT,
 )
 
-from api_server.consts import (
-    CREATE,
-    EDIT,
-    FIELDS,
-    FORM,
-    JOURNAL,
-    MAP,
-    MESSAGE,
-)
-
+import security.sec_manager as sc
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
+parser = api.parser()
+parser.add_argument('Authorization', location='headers')
 MANU = 'manuscripts'
 
 
@@ -178,6 +183,7 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
 
 
 @api.route(f'/{MANU}/{CREATE}')
+@api.expect(parser)
 class JournalManuAdd(Resource):
     """
     Create a new journal manuscript.
@@ -190,6 +196,9 @@ class JournalManuAdd(Resource):
         Add a new manuscript entry idempotentially.
         Is that the right word? Idempotentally.
         """
+        auth_key = acmn.get_auth_key_from_request(request)
+        if not sc.is_valid_auth_key(sc.JOURNAL, sc.CREATE, auth_key):
+            raise wz.Forbidden('User does not have access to this feature.')
         try:
             mqry.add(request.json)
         except Exception as err:
