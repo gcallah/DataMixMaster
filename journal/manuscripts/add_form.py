@@ -23,6 +23,9 @@ from journal.manuscripts.fields import (
 
 NOT_IMPLEMENTED = 'This option has not been implemented, check back later.'
 
+FILE = 'FILE'
+ENTRY = 'ENTRY'
+
 FORM_FLDS = [
     {
         ff.FLD_NM: TITLE,
@@ -44,11 +47,11 @@ FORM_FLDS = [
         ff.FLD_NM: SUBMISSION,
         ff.QSTN: SUBMISSION_DISP_NAME,
         ff.CHOICES: {
-            'FILE': 'File upload (pdf/docx)',
-            'ENTRY': 'Direct text entry',
+            FILE: 'File upload (pdf/docx)',
+            ENTRY: 'Direct text entry',
         },
         ff.OPT: False,
-        ff.DEFAULT: 'ENTRY',
+        ff.DEFAULT: ENTRY,
         ff.MULTI: False,
         ff.SUBFIELDS: [
             {
@@ -56,7 +59,7 @@ FORM_FLDS = [
                 ff.QSTN: TEXT_ENTRY_DISP_NAME,
                 ff.INPUT_TYPE: ff.MARKDOWN,
                 ff.OPT: True,
-                'display_on': 'ENTRY',
+                ff.DISP_ON: ENTRY,
                 ff.FLD_LEN: 255,
             },
             {
@@ -64,7 +67,7 @@ FORM_FLDS = [
                 ff.QSTN: TEXT_FILE_DISP_NAME,
                 ff.INPUT_TYPE: ff.FILE_LOADER,
                 ff.OPT: True,
-                ff.DISP_ON: 'FILE',
+                ff.DISP_ON: FILE,
                 ff.FULL_WIDTH: True,
                 ff.DISABLED: True,
                 ff.HELPER: NOT_IMPLEMENTED,
