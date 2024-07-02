@@ -1380,24 +1380,30 @@ def test_bibliography_add_form():
     assert resp.status_code == OK
 
 
+@patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=True)
-def test_del_bibliography_entry(mock_del_entry):
+def test_del_bibliography_entry(mock_valid_auth_key, mock_del_entry):
     """
     Can we successfully delete a bibliography entry?
     """
     TEST_JSON = {ep.PASSWORD: 'fake pswd', bqry.MONGO_ID: 'fake ID'}
-    resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20ID', json=TEST_JSON)
+    resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20ID',
+                              json=TEST_JSON,
+                              headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
 
 
+@patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=False)
-def test_del_bibliography_bad_entry(mock_del_entry):
+def test_del_bibliography_bad_entry(mock_valid_auth_key, mock_del_entry):
     """
     Does trying to delete a non existent biblio entry return a not found
     error?
     """
     TEST_JSON = {ep.PASSWORD: 'fake pswd', bqry.MONGO_ID: 'fake ID'}
-    resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20ID', json=TEST_JSON)
+    resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20ID',
+                              json=TEST_JSON,
+                              headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_FOUND
 
 
@@ -1411,11 +1417,13 @@ TEST_BIBLIO_ENTRY = {
 }
 
 
+@patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.is_valid_phrase', return_value=True)
-def test_add_bibliography(mock_phrase_ok):
+def test_add_bibliography(mock_valid_auth_key, mock_phrase_ok):
     """
     """
-    resp = TEST_CLIENT.put(f'{ep.BIBLIO_ADD_W_NS}', json=TEST_BIBLIO_ENTRY)
+    resp = TEST_CLIENT.put(f'{ep.BIBLIO_ADD_W_NS}', json=TEST_BIBLIO_ENTRY,
+                           headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
     srch = bqry.search_by_authors_keywords_title(authors=TEST_AUTHORS)
     _id = list(srch.keys())[0]
@@ -1425,22 +1433,26 @@ def test_add_bibliography(mock_phrase_ok):
 TEST_BIBLIO_EDIT_JSON = {ep.PASSWORD: 'Does not matter!', bqry.TITLE: 'Fake title'}
 
 
+@patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.update', autospec=True, return_value=True)
-def test_edit_bibliography(mock_edit_entry):
+def test_edit_bibliography(mock_valid_auth_key, mock_edit_entry):
     """
     Can we successfull edit an entry?
     """
     resp = TEST_CLIENT.put(f'{ep.BIBLIO_EDIT_W_NS}/fake_id',
-                           json=TEST_BIBLIO_EDIT_JSON)
+                           json=TEST_BIBLIO_EDIT_JSON,
+                           headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
 
 
+@patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.update', autospec=True, return_value=False)
-def test_edit_bibliography_no_match(mock_edit_entry):
+def test_edit_bibliography_no_match(mock_valid_auth_key, mock_edit_entry):
     """
     Does trying to edit a non existant bibliography entry return a not found
     error?
     """
     resp = TEST_CLIENT.put(f'{ep.BIBLIO_EDIT_W_NS}/fake_id',
-                           json=TEST_BIBLIO_EDIT_JSON)
+                           json=TEST_BIBLIO_EDIT_JSON,
+                           headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_FOUND

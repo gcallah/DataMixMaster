@@ -134,7 +134,7 @@ class SecProtocol(object):
         Leaving auth_key optional until all sec protocols are converted
         """
         if not aky.is_valid_key(user, auth_key):
-            raise ValueError('Auth-Key is not valid')
+            return False
         valid = True
         if action in self.__dict__:
             valid = self.__dict__[action].is_valid_user(user)
@@ -171,8 +171,8 @@ def is_valid_user(prot_name: str, action: str, user: str, auth_key: str):
 
 def is_valid_auth_key(prot_name: str, action: str, auth_key: str):
     user = aky.fetch_user_by_key(auth_key)
-    user_id = usr.get_user_id(user)
     if user:
+        user_id = usr.get_user_id(user)
         return is_valid_user(prot_name, action, user_id, auth_key)
     else:
         return False
@@ -203,6 +203,8 @@ def fetch_sec_users(name):
 
 
 LIB = 'library'
+BIBLIO = 'Bibliography'
+GLOSSARY = 'Glossary'
 ADD_DSRC = 'add_dsrc'
 INFRA = 'infra'
 JOURNAL = 'journal'
@@ -215,17 +217,18 @@ valid_lib_users = [
     'abalohubert25@gmail.com',
     'abalo.hubert87@yahoo.com',
     'Elen.Callahan@StructuredFinance.org',
+    'test@test.com',
 ]
 
 library_checks = SecChecks(valid_users=valid_lib_users,
                            auth_key=True,
                            pass_phrase=True)
-glossary_protocol = SecProtocol('Glossary',
+glossary_protocol = SecProtocol(GLOSSARY,
                                 create=library_checks,
                                 delete=library_checks,
                                 update=library_checks)
 add(glossary_protocol)
-bibliography_protocol = SecProtocol('Bibliography',
+bibliography_protocol = SecProtocol(BIBLIO,
                                     create=library_checks,
                                     delete=library_checks,
                                     update=library_checks)
