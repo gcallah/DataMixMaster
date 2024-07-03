@@ -285,7 +285,6 @@ valid_journal_users = [
     'samuelmebersole@gmail.com',
     'bk1nyc@gmail.com',
     'Elen.Callahan@StructuredFinance.org',
-    'test@test.com',
 ]
 
 journal_checks = SecChecks(valid_users=valid_journal_users,
