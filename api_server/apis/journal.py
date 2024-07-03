@@ -20,8 +20,6 @@ from api_server.consts import (
     MESSAGE,
 )
 
-import common.api_common as acmn
-
 import journal.text.fields as tflds
 from journal.text.fields import EDITOR, TEXT
 import journal.text.form as tform
@@ -108,6 +106,7 @@ UPDATE_TEXT_FLDS = api.model('UpdateText', {
 
 
 @api.route(f'/{TEXT}/{EDIT}/<title>')
+@api.expect(parser)
 class UpdateText(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
@@ -116,8 +115,10 @@ class UpdateText(Resource):
     def put(self, title):
         text = request.json.get(TEXT)
         editor = request.json.get(EDITOR)
+        auth_key = get_auth_key_from_request(request)
+        if not sc.is_valid_auth_key(sc.JOURNAL, sc.UPDATE, auth_key):
+            raise wz.Forbidden('User does not have access to this feature.')
         if not editor:
-            auth_key = get_auth_key_from_request(request)
             editor = fetch_user_by_key(auth_key)
         if not editor:
             raise wz.Forbidden('You do not have permission to update.')
@@ -206,7 +207,7 @@ class JournalManuAdd(Resource):
         Add a new manuscript entry idempotentially.
         Is that the right word? Idempotentally.
         """
-        auth_key = acmn.get_auth_key_from_request(request)
+        auth_key = get_auth_key_from_request(request)
         if not sc.is_valid_auth_key(sc.JOURNAL, sc.CREATE, auth_key):
             raise wz.Forbidden('User does not have access to this feature.')
         try:
