@@ -35,7 +35,12 @@ from glossary.fields import (
 import glossary.form as gform
 import glossary.query as gqry
 
+from security.auth_key import AUTH
+import security.sec_manager as sc
+
 api = Namespace(GLOSSARY, 'Definitions for terms, abrreviations and acronyms.')
+parser = api.parser()
+parser.add_argument(AUTH, location='headers')
 
 GLOSSARY_FIELDS = 'Glossary Fields'
 GLOSSARY_FORM = 'Glossary Form'
@@ -115,6 +120,7 @@ class AddNewGlossaryForm(Resource):
 
 
 @api.route(f'/{CREATE}')
+@api.expect(parser)
 class AddNewGlossaryEntry(Resource):
     """
     Add a new entry to the glossary.
@@ -129,6 +135,9 @@ class AddNewGlossaryEntry(Resource):
         """
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
+        auth_key = acmn.get_auth_key_from_request(request)
+        if not sc.is_valid_auth_key(sc.GLOSSARY, sc.CREATE, auth_key):
+            raise wz.Forbidden('Invalid auth-key.')
         try:
             gqry.add(jdata, pass_phrase)
         except Exception as err:
@@ -143,6 +152,7 @@ DEL_GLSRY_FLDS = api.model('DeleteGlossaryEntry', {
 
 
 @api.route(f'/{DELETE}/<term>')
+@api.expect(parser)
 class DeleteGlossaryEntry(Resource):
     """
     Deletes an existing entry in the glossary
@@ -154,6 +164,9 @@ class DeleteGlossaryEntry(Resource):
     def delete(self, term):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
+        auth_key = acmn.get_auth_key_from_request(request)
+        if not sc.is_valid_auth_key(sc.GLOSSARY, sc.DELETE, auth_key):
+            raise wz.Forbidden('Invalid auth-key.')
         ret = gqry.delete(term, pass_phrase)
         if ret:
             return {MESSAGE: 'Glossary entry deleted!'}
@@ -187,6 +200,7 @@ EDIT_GLSRY_FLDS = api.model('EditGlossaryEntry', {
 
 
 @api.route(f'/{EDIT}/<term>')
+@api.expect(parser)
 class GlossaryEdit(Resource):
     """
     Edit a single glossary entry.
@@ -198,6 +212,9 @@ class GlossaryEdit(Resource):
     def put(self, term):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
+        auth_key = acmn.get_auth_key_from_request(request)
+        if not sc.is_valid_auth_key(sc.GLOSSARY, sc.UPDATE, auth_key):
+            raise wz.Forbidden('Invalid auth-key.')
         try:
             if not gqry.update(term, jdata, pass_phrase):
                 raise wz.NotFound(f'{term=} not found for updating')

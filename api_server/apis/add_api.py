@@ -17,6 +17,7 @@ from common.api_common import get_auth_key_from_request
 
 import datasource.ds_adder as adder
 
+from security.auth_key import AUTH
 import security.sec_manager as sc
 from security.sec_manager import ADD_DSRC, CREATE
 
@@ -33,7 +34,7 @@ from api_server.consts import (
 
 api = Namespace(ADD_API, 'Endpoints about adding an API.')
 parser = api.parser()
-parser.add_argument('Authorization', location='headers')
+parser.add_argument(AUTH, location='headers')
 
 
 # This is a sample: other fields are possible.

@@ -13,7 +13,6 @@ from api_server.consts import (
     BIBLIO,
     CREATE,
     DELETE,
-    USER,
     EDIT,
     FORM,
     FIELDS,
@@ -34,12 +33,12 @@ from bibliography.fields import (
 import bibliography.form as form
 import bibliography.query as qry
 
+from security.auth_key import AUTH
 import security.sec_manager as sc
-from security.sec_manager import LIB
 
 api = Namespace(BIBLIO, 'Bibliography.')
 parser = api.parser()
-parser.add_argument('Authorization', location='headers')
+parser.add_argument(AUTH, location='headers')
 
 
 BIBLIO_FORM = 'Bibliography Form'
@@ -157,9 +156,8 @@ class AddNewBibliographyEntry(Resource):
         auth_key = acmn.get_auth_key_from_request(request)
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
-        user = jdata.get(USER, '')
-        if not sc.is_valid_user(LIB, sc.CREATE, user, auth_key):
-            raise wz.Forbidden(f'{user} does not have access to this feature.')
+        if not sc.is_valid_auth_key(sc.BIBLIO, sc.CREATE, auth_key):
+            raise wz.Forbidden('Invalid auth-key.')
         try:
             qry.add(jdata, pass_phrase)
         except Exception as err:
@@ -187,10 +185,9 @@ class DeleteBibliographyEntry(Resource):
     def delete(self, entry_id):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
-        user = jdata.get(USER, '')
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sc.is_valid_user(LIB, sc.DELETE, user, auth_key):
-            raise wz.Forbidden(f'{user} does not have access to this feature.')
+        if not sc.is_valid_auth_key(sc.BIBLIO, sc.DELETE, auth_key):
+            raise wz.Forbidden('Invalid auth-key.')
         try:
             if not qry.delete(entry_id, pass_phrase):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')
@@ -239,10 +236,9 @@ class UpdateBibliographyEntry(Resource):
     def put(self, entry_id):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
-        user = jdata.get(USER, '')
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sc.is_valid_user(LIB, sc.UPDATE, user, auth_key):
-            raise wz.Forbidden(f'{user} does not have access to this feature.')
+        if not sc.is_valid_auth_key(sc.BIBLIO, sc.UPDATE, auth_key):
+            raise wz.Forbidden('Invalid auth-key.')
         try:
             if not qry.update(entry_id, jdata, pass_phrase):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')
