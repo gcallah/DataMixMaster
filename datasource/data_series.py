@@ -61,6 +61,7 @@ class DataSeries():
         else:
             try:
                 self.series = pd.Series(data=series)
+                self.series.to_timestamp()
             except Exception:
                 raise TypeError('Bad type for initing DataSeries: '
                                 + f'{type(series)=}')
