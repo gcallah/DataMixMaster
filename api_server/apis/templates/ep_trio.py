@@ -68,6 +68,7 @@ class TemplateMap(Resource):
     def get(self):
         """
         Returns Template data.
+        Right now the possible parameter is ignored.
         """
         templs = tqry.fetch_dict()
         return {TEMPLATES: templs}

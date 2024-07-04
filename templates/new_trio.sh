@@ -1,10 +1,16 @@
-#!/bin/sh
+#!/usr/local/bin/bash
 
 TEMPL_DIR=templates
 TEMPL_TEST_DIR="$TEMPL_DIR/tests"
 TEMPL_ENT=sample
+TEMPL_CLASS_PRE=Template
+TEMPL_CONST=TEMPLATE
 
-echo "Enter the directory for the new trio: "
+API_DIR=api_server
+API_MOD_DIR="$API_DIR/apis"
+API_TEMPL_DIR="$API_MOD_DIR/$TEMPL_DIR"
+
+echo "Enter the package for the new trio: "
 read top_dir
 
 if [ ! -d "$top_dir" ]; then
@@ -13,8 +19,11 @@ if [ ! -d "$top_dir" ]; then
 else
     echo "$top_dir exists"
 fi
+imp_dir="$top_dir"
+ep_mod="$top_dir"
 
-echo "Enter the sub-directory for the new trio: "
+
+echo "Enter the sub-package for the new trio: "
 read sub_dir
 
 new_dir=$top_dir
@@ -27,6 +36,8 @@ then
     else
         echo "$new_dir exists"
     fi
+    imp_dir="$top_dir.$sub_dir"
+    ep_mod="$top_dir"_"$sub_dir"
 fi
 echo $new_dir
 
@@ -38,7 +49,7 @@ else
     echo "$new_test_dir exists"
 fi
 
-echo "Enter the entity for the new trio: "
+echo "Enter the data entity for the new trio: "
 read entity
 if [ -z "$entity" ]
 then
@@ -46,9 +57,10 @@ then
 else
       ent_str="$entity"
 fi
+new_class_pre="${ent_str^}"
+new_const="${ent_str^^}"
 
-imp_dir="$top_dir.$sub_dir"
-
+# create the base trio files
 cp $TEMPL_DIR/fields.py $new_dir/fields.py
 cp $TEMPL_DIR/form.py $new_dir/form.py
 cat $TEMPL_DIR/query.py | sed "s/$TEMPL_ENT/$ent_str/g" > $new_dir/query.py
@@ -58,7 +70,14 @@ cat $TEMPL_TEST_DIR/test_query.py | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_test_di
 
 if [ ! -f "$new_dir"/makefile ]; then
     echo "makefile does not exist, so creating it."
-    cat $TEMPL_DIR/makefile | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_dir/makefile
+    cat $TEMPL_DIR/makefile | sed "s/$TEMPL_DIR/$imp_dir/g" | sed "s/$TEMPL_CONST/$new_const/g" > $new_dir/makefile
+fi
+
+new_ep_file=$API_MOD_DIR/$ep_mod.py
+# create the endpoint trio file
+if [ ! -f $new_ep_file ]; then
+    echo "$new_ep_file file does not exist, so creating it."
+    cat $API_TEMPL_DIR/ep_trio.py | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_ep_file
 fi
 
 # add new files to the repo
@@ -69,5 +88,4 @@ git add $new_test_dir/test_fields.py
 git add $new_test_dir/test_form.py
 git add $new_test_dir/test_query.py
 git add $new_dir/makefile
-
 
