@@ -77,15 +77,17 @@ class AddNewDataSource(Resource):
             raise wz.Forbidden(f'{user} does not have access to this feature.')
         new_dsrc = None
         try:
-            new_dsrc = aqry.add_w_src(source, jdata)
+            new_dsrc = aqry.add(jdata, source, user, phrase)
             if new_dsrc is None:
                 print('Raising error cause new_dsrc is None')
                 raise wz.NotAcceptable(f'Data for {source} was not accepted.')
         except ValueError as e:
+            print(f'Error adding dsrc: {str(e)}')
             raise wz.NotAcceptable(str(e))
         except pm.errors.DuplicateKeyError:
             raise wz.NotAcceptable('Trying to create duplicate datasource.')
         except Exception as err:
+            print(f'Error adding dsrc: {str(err)}')
             raise wz.NotAcceptable(f'Data source initialization error: {err=}')
         return {MESSAGE: 'Data source added!'}
 

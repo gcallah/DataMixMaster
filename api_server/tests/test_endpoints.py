@@ -1364,12 +1364,14 @@ Adding an API.
 TEST_API_DATA = aqry.TEST_API_FLDS
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-@patch('security.sec_manager.is_action_ok', return_value=True)
-def test_add_api(mock_exists, mock_is_action_ok):
+@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch('security.sec_manager.is_action_ok', return_value=True, autospec=True)
+@patch('security.feature_password.phrase_ok', return_value=True, autospec=True)
+def test_add_api(mock_exists, mock_is_action_ok, mock_phrase_ok):
     aqry.empty_cache()
-    print()
-    resp = TEST_CLIENT.put(f'{ep.ADD_API_W_NS}/FRED', json=TEST_API_DATA)
+    resp = TEST_CLIENT.put(f'{ep.ADD_API_W_NS}/FRED',
+                           headers=create_auth_key_hdr('some key'),
+                           json=TEST_API_DATA)
     assert resp.status_code == OK
 
 

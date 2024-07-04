@@ -20,8 +20,9 @@ GARBAGE_API_NM = 'not a real API name'
 VERY_BIG_NUM = 10000000000
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def create_test_api(mock_exists) -> str:
+@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch('security.feature_password.phrase_ok', return_value=True, autospec=True)
+def create_test_api(mock_exists, mock_phrase_ok) -> str:
     """
     Inserts an API into our database. Returns the API's id.
     """
@@ -47,13 +48,14 @@ def api():
     aqry.delete(aqry.TEST_API_ID)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch('api_data.cat_query.exists', return_value=True, autospec=True)
 def test_fetch_API(mock_exists, api):
     assert aqry.fetch_API(aqry.TEST_API_ID) is not None
 
 
-@patch('api_data.cat_query.exists', return_value=True)
-def test_add(mock_exists):
+@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch('security.feature_password.phrase_ok', return_value=True, autospec=True)
+def test_add(mock_exists, mock_phrase_ok):
     """
     Test creating an API with everything OK.
     """
@@ -61,7 +63,7 @@ def test_add(mock_exists):
     assert aqry.exists(aqry.TEST_API_ID)
 
 
-@patch('api_data.cat_query.exists', return_value=False)
+@patch('api_data.cat_query.exists', return_value=False, autospec=True)
 def test_add_bad_cat(mock_exists):
     """
     Test creating an API with a bad cat code.
@@ -70,7 +72,7 @@ def test_add_bad_cat(mock_exists):
         aqry.add(aqry.TEST_API_FLDS)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch('api_data.cat_query.exists', return_value=True, autospec=True)
 def test_add_dup_cat2(mock_exists):
     """
     Test creating an API with a 2nd cat code the same as the 1st.

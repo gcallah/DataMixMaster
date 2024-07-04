@@ -122,12 +122,14 @@ class APICollection(DataCollection):
         self.dsrcs[api_id] = new_dsrc
         return new_dsrc
 
-    def add(self, api_info: dict):
+    def add(self, api_info: dict, user: str, phrase: str):
         # _create_dsrc has the data checking, so do that first
         dsrc = self._create_dsrc(api_info)
+        dsrc.to_db(phrase, user)
         api_info[API_ID] = dsrc.get_id()
         api_info[KEY_TYPE] = dsrc.get(KEY_TYPE)
-        super().add(api_info, clear_cache=False)
+        # Don't think we need to call super.add()!
+        # super().add(api_info, clear_cache=False)
         self._add_to_cache(api_info)
         return dsrc
 
@@ -254,17 +256,14 @@ def select(filters, proj=[], active_only=True):
 
 
 @needs_api_cache
-def add(api_flds):
+def add(api_flds, source=None, user=None, phrase=None):
     """
     Creates a new API doc in the cache.
     Freq errors should be checked before calling this!
     """
-    return get_cache(API_COLLECT).add(api_flds)
-
-
-def add_w_src(source, api_flds):
-    api_flds[CREATOR] = source
-    return add(api_flds)
+    if source:
+        api_flds[CREATOR] = source
+    return get_cache(API_COLLECT).add(api_flds, user=user, phrase=phrase)
 
 
 @needs_api_cache
