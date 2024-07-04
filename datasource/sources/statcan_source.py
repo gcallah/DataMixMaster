@@ -88,7 +88,7 @@ class StatCanSource(jsrc.JsonSource):
         self.flds[API_ID] = "STCN" + str(vec_id)
         self.flds[JSON] = [{VECTOR_ID: vec_id,
                             LATESTN: RECORD_LIMIT}]
-        del self.flds[VECTOR_ID]
+        self.flds[VECTOR_ID] = vec_id
 
     def __init__(self, flds):
         """
