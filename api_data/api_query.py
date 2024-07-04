@@ -17,6 +17,7 @@ from common.api_consts import (
     API_SUBSET,
     CAT_CODE,
     COL_HDR_PATH,
+    CREATE_DATE,
     CREATOR,
     DATA_PATH,
     DESCR,
@@ -28,6 +29,7 @@ from common.api_consts import (
     URL,
 )
 from common.api_consts import CAT_CODE2  # noqa F401
+import common.time_fmts as tfmt
 
 from data.data_fmts import JSON
 from data.caching import is_registered, get_cache, DataCollection
@@ -124,12 +126,11 @@ class APICollection(DataCollection):
 
     def add(self, api_info: dict, user: str, phrase: str):
         # _create_dsrc has the data checking, so do that first
+        api_info[CREATE_DATE] = tfmt.get_today()
         dsrc = self._create_dsrc(api_info)
         dsrc.to_db(phrase, user)
         api_info[API_ID] = dsrc.get_id()
         api_info[KEY_TYPE] = dsrc.get(KEY_TYPE)
-        # Don't think we need to call super.add()!
-        # super().add(api_info, clear_cache=False)
         self._add_to_cache(api_info)
         return dsrc
 
