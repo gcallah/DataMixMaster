@@ -59,6 +59,8 @@ else
 fi
 new_class_pre="${ent_str^}"
 new_const="${ent_str^^}"
+echo $TEMPL_CONST
+echo $new_const
 
 # create the base trio files
 cp $TEMPL_DIR/fields.py $new_dir/fields.py
@@ -70,14 +72,17 @@ cat $TEMPL_TEST_DIR/test_query.py | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_test_di
 
 if [ ! -f "$new_dir"/makefile ]; then
     echo "makefile does not exist, so creating it."
-    cat $TEMPL_DIR/makefile | sed "s/$TEMPL_DIR/$imp_dir/g" | sed "s/$TEMPL_CONST/$new_const/g" > $new_dir/makefile
+    cat $TEMPL_DIR/makefile | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_dir/makefile
 fi
 
 new_ep_file=$API_MOD_DIR/$ep_mod.py
 # create the endpoint trio file
 if [ ! -f $new_ep_file ]; then
     echo "$new_ep_file file does not exist, so creating it."
-    cat $API_TEMPL_DIR/ep_trio.py | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_ep_file
+    cat $API_TEMPL_DIR/ep_trio.py \
+        | sed "s/$TEMPL_DIR/$imp_dir/g" \
+        | sed "s/$TEMPL_CONST/$new_const/g" \
+        > $new_ep_file
 fi
 
 # add new files to the repo
