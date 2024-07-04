@@ -121,3 +121,16 @@ def build_full_url(datasource, exclude=None) -> str:
         for k, v in params.items():
             url += f'&{k}={v}'
     return url
+
+
+def get_footnotes_url(datasource, exclude=None) -> str:
+    """
+    For some types of datasources, we don't want the queried url to be the same
+    as the footnotes url. This can be due to the queried url requiring a post
+    request, thus a simple hyperlink won't be valid.
+    """
+    method = datasource.get_method()
+    if method == POST:
+        return None
+    else:
+        return build_full_url(datasource, exclude)
