@@ -21,6 +21,7 @@ from api_server.apis.journal import api as journal
 from api_server.apis.menus import api as menu_data
 from api_server.apis.report import api as report
 from api_server.apis.sec_manager import api as sec_manager
+from api_server.apis.templates.ep_trio import api as templates
 from api_server.apis.user_data import api as user_data
 from api_server.apis.user_pay import api as user_pay
 
@@ -157,6 +158,7 @@ api.add_namespace(infra)
 api.add_namespace(menu_data)
 api.add_namespace(report)
 api.add_namespace(sec_manager)
+api.add_namespace(templates)
 api.add_namespace(user_data)
 api.add_namespace(user_pay)
 

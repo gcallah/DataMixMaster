@@ -38,7 +38,7 @@ import glossary.query as gqry
 from security.auth_key import AUTH
 import security.sec_manager as sc
 
-api = Namespace(GLOSSARY, 'Definitions for terms, abrreviations and acronyms.')
+api = Namespace(GLOSSARY, 'Definitions for terms, abbreviations and acronyms.')
 parser = api.parser()
 parser.add_argument(AUTH, location='headers')
 

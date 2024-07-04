@@ -541,7 +541,6 @@ class USRegionMap(Resource):
     """
     This endpoint serves USRegion data as a dict.
     """
-
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     @api.doc(params=regform.get_form_descr())
