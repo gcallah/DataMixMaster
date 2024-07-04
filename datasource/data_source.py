@@ -285,10 +285,10 @@ class DataSource(RepoObj):
         return self.flds[API_ID]
 
     def get_start_date(self):
-        return self.flds.get(START_DATE, None)
+        return self.flds.get(START_DATE, '')
 
     def get_end_date(self):
-        return self.flds.get(END_DATE, None)
+        return self.flds.get(END_DATE, '')
 
     def get_freq(self):
         return str(self.flds[STYPE])

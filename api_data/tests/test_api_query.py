@@ -49,6 +49,26 @@ def api():
 
 
 @patch('api_data.cat_query.exists', return_value=True, autospec=True)
+def test_get_data_source_data(mock_exists, api):
+    assert isinstance(aqry.get_data_source_data(aqry.TEST_API_ID), dict)
+
+
+@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+def test_ds_get_freq(mock_exists, api):
+    assert isinstance(aqry.get_ds_freq(aqry.TEST_API_ID), str)
+
+
+@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+def test_get_ds_start_date(mock_exists, api):
+    assert isinstance(aqry.get_ds_start_date(aqry.TEST_API_ID), str)
+
+
+@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+def test_get_ds_end_date(mock_exists, api):
+    assert isinstance(aqry.get_ds_end_date(aqry.TEST_API_ID), str)
+
+
+@patch('api_data.cat_query.exists', return_value=True, autospec=True)
 def test_fetch_API(mock_exists, api):
     assert aqry.fetch_API(aqry.TEST_API_ID) is not None
 
