@@ -125,3 +125,41 @@ def test_bld_url_variable_param():
     Test must be rewritten.
     """
     assert True
+
+
+@patch('api_data.cat_query.exists', return_value=True)
+def test_get_footnotes_url_get(cat_mock):
+    """
+    Test that the get footnotes url properly calls build_full_url if a get type
+    datasource is passed in.
+    """
+    mock_update = {
+        URL: TEST_URL,
+        uldr.METHOD: uldr.GET,
+        uldr.PARAMS:
+            {
+                "testParam":"stuff"
+            }
+    }
+    datasource = get_test_data_source(update=mock_update)
+    url = uldr.get_footnotes_url(datasource)
+    assert url == f'{TEST_URL}?&testParam=stuff'
+
+
+@patch('api_data.cat_query.exists', return_value=True)
+def test_get_footnotes_url_post(cat_mock):
+    """
+    Test that the get footnotes url properly returns none if a post type
+    datasource is passed in.
+    """
+    mock_update = {
+        URL: TEST_URL,
+        uldr.METHOD: uldr.POST,
+        uldr.PARAMS:
+            {
+                "testParam":"stuff"
+            }
+    }
+    datasource = get_test_data_source(update=mock_update)
+    url = uldr.get_footnotes_url(datasource)
+    assert url == None
