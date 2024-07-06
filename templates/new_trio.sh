@@ -73,16 +73,21 @@ cat $TEMPL_TEST_DIR/test_query.py | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_test_di
 if [ ! -f "$new_dir"/makefile ]; then
     echo "makefile does not exist, so creating it."
     cat $TEMPL_DIR/makefile | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_dir/makefile
+else
+    echo "makefile already exists."
 fi
 
 new_ep_file=$API_MOD_DIR/$ep_mod.py
 # create the endpoint trio file
 if [ ! -f $new_ep_file ]; then
     echo "$new_ep_file file does not exist, so creating it."
-    cat $API_TEMPL_DIR/ep_trio.py \
+    cat $API_TEMPL_DIR/new_eps.py \
         | sed "s/$TEMPL_DIR/$imp_dir/g" \
         | sed "s/$TEMPL_CONST/$new_const/g" \
+        | sed "s/$TEMPL_CLASS_PRE/$new_class_pre/g" \
         > $new_ep_file
+else
+    echo "$new_ep_file already exists."
 fi
 
 # add new files to the repo
@@ -93,4 +98,5 @@ git add $new_test_dir/test_fields.py
 git add $new_test_dir/test_form.py
 git add $new_test_dir/test_query.py
 git add $new_dir/makefile
+git add $new_ep_file
 

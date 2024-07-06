@@ -1,6 +1,7 @@
 """
 consts.py: constants for the api_server package.
 """
+from common.constants import CODE  # noqa F401
 from common.api_consts import AUTH_KEY  # noqa F401
 
 from data.rpt_query import USER  # noqa F401

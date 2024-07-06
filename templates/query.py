@@ -54,10 +54,14 @@ def fetch_codes():
     return list(choices.keys())
 
 
-"""
-Right now add and del samples are only used by tests, and
-so don't need tests themselves.
-"""
+@needs_sample_cache
+def fetch_by_key(term):
+    """
+    Get a single entry by term.
+    """
+    return get_cache(COLLECT).fetch_by_key(term)
+
+
 TEST_CODE = 'GC'
 
 TEST_SAMPLE = {
@@ -67,13 +71,24 @@ TEST_SAMPLE = {
 
 
 @needs_sample_cache
-def add(sample_dict):
+def add(sample_dict, pass_phrase):
+    # if not is_valid_phrase(pass_phrase):
+    #     raise ValueError('Bad pass phrase.')
     return get_cache(COLLECT).add(sample_dict)
 
 
 @needs_sample_cache
-def delete(reg_code):
+def delete(reg_code, pass_phrase):
+    # if not is_valid_phrase(pass_phrase):
+    #     raise ValueError('Bad pass phrase.')
     return get_cache(COLLECT).delete(reg_code)
+
+
+@needs_sample_cache
+def update(code, update_dict, pass_phrase):
+    # if not is_valid_phrase(pass_phrase):
+    #     raise ValueError('Bad pass phrase.')
+    return get_cache(COLLECT).update(code, update_dict)
 
 
 def main():

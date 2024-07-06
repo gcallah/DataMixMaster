@@ -36,7 +36,7 @@ import glossary.form as gform
 import glossary.query as gqry
 
 from security.auth_key import AUTH
-import security.sec_manager as sc
+import security.sec_manager as sm
 
 api = Namespace(GLOSSARY, 'Definitions for terms, abbreviations and acronyms.')
 parser = api.parser()
@@ -136,7 +136,7 @@ class AddNewGlossaryEntry(Resource):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sc.is_valid_auth_key(sc.GLOSSARY, sc.CREATE, auth_key):
+        if not sm.is_valid_auth_key(sm.GLOSSARY, sm.CREATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             gqry.add(jdata, pass_phrase)
@@ -165,12 +165,12 @@ class DeleteGlossaryEntry(Resource):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sc.is_valid_auth_key(sc.GLOSSARY, sc.DELETE, auth_key):
+        if not sm.is_valid_auth_key(sm.GLOSSARY, sm.DELETE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
-        ret = gqry.delete(term, pass_phrase)
-        if ret:
+        try:
+            gqry.delete(term, pass_phrase)
             return {MESSAGE: 'Glossary entry deleted!'}
-        else:
+        except ValueError:
             raise wz.NotFound(f'Term not found: {term}')
 
 
@@ -213,7 +213,7 @@ class GlossaryEdit(Resource):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sc.is_valid_auth_key(sc.GLOSSARY, sc.UPDATE, auth_key):
+        if not sm.is_valid_auth_key(sm.GLOSSARY, sm.UPDATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             if not gqry.update(term, jdata, pass_phrase):

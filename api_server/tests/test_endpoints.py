@@ -316,7 +316,7 @@ def test_del_glossary_entry(mock_valid_auth_key, mock_del_entry):
 
 
 @patch('security.sec_manager.is_valid_auth_key', autospec=True, return_value=True)
-@patch(f'{GLOSS_QUERY}.delete', autospec=True, return_value=False)
+@patch(f'{GLOSS_QUERY}.delete', autospec=True, side_effect=ValueError)
 def test_del_glossary_bad_entry(mock_valid_auth_key, mock_del_entry):
     """
     Does trying to delete a non existant glossary entry return a not found
