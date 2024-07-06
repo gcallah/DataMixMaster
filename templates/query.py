@@ -12,7 +12,7 @@ from templates.fields import (
 )
 
 DB = 'testDB'  # dbc.someDB
-COLLECT = 'TemplateCollect'
+COLLECT = 'Template'
 
 
 def needs_template_cache(fn):

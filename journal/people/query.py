@@ -12,7 +12,7 @@ from peoples.fields import (
 )
 
 DB = 'testDB'  # dbc.someDB
-COLLECT = 'TemplateCollect'
+COLLECT = 'People'
 
 
 def needs_people_cache(fn):

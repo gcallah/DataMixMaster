@@ -67,10 +67,24 @@ cp $TEMPL_DIR/fields.py $new_dir/fields.py
 cp $TEMPL_DIR/form.py $new_dir/form.py
 cat $TEMPL_DIR/query.py \
     | sed "s/$TEMPL_ENT/$ent_str/g" \
+    | sed "s/$TEMPL_CONST/$new_const/g" \
+    | sed "s/$TEMPL_CLASS_PRE/$new_class_pre/g" \
     > $new_dir/query.py
-cat $TEMPL_TEST_DIR/test_fields.py | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_test_dir/test_fields.py
-cat $TEMPL_TEST_DIR/test_form.py | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_test_dir/test_form.py
-cat $TEMPL_TEST_DIR/test_query.py | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_test_dir/test_query.py
+cat $TEMPL_TEST_DIR/test_fields.py \
+    | sed "s/$TEMPL_DIR/$imp_dir/g" \
+    | sed "s/$TEMPL_CONST/$new_const/g" \
+    | sed "s/$TEMPL_CLASS_PRE/$new_class_pre/g" \
+    > $new_test_dir/test_fields.py
+cat $TEMPL_TEST_DIR/test_form.py \
+    | sed "s/$TEMPL_DIR/$imp_dir/g" \
+    | sed "s/$TEMPL_CONST/$new_const/g" \
+    | sed "s/$TEMPL_CLASS_PRE/$new_class_pre/g" \
+    > $new_test_dir/test_form.py
+cat $TEMPL_TEST_DIR/test_query.py \
+    | sed "s/$TEMPL_DIR/$imp_dir/g" \
+    | sed "s/$TEMPL_CONST/$new_const/g" \
+    | sed "s/$TEMPL_CLASS_PRE/$new_class_pre/g" \
+    > $new_test_dir/test_query.py
 
 if [ ! -f "$new_dir"/makefile ]; then
     echo "makefile does not exist, so creating it."
