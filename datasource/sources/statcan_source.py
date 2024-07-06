@@ -55,11 +55,17 @@ class StatCanSource(jsrc.JsonSource):
     Used for adding data sources from STATCAN
     """
     def _get_vector_id(self, flds):
-        vec_str = flds[VECTOR_ID]
-        vec_id = re.sub(r'^[Vv]', '', vec_str)
-        if re.search(r'[A-Za-z]', vec_id):
-            raise ValueError("Make sure the vectorID is in the correct format")
-        return int(vec_id)
+        vec_val = flds.get(VECTOR_ID, None)
+        if vec_val is None:
+            raise KeyError("No vectorID")
+        if isinstance(vec_val, str):
+            vec_id = re.sub(r'^[Vv]', '', vec_val)
+            if re.search(r'[A-Za-z]', vec_id):
+                raise ValueError("Make sure the vectorID is in the correct"
+                                 " format")
+            return int(vec_id)
+        else:
+            return vec_val
 
     def get_flds_to_remove(self):
         # return [URL, LEGACY, COL_HDR_PATH, DATA_PATH]
