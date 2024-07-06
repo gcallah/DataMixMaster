@@ -1,8 +1,7 @@
 """
-This is our interface to our us sample data.
-We never expect our users to add or delete samples,
-so we make no provisions for that.
+This is our interface to some template data.
 """
+# You might need this import:
 # import backendcore.data.db_connect as dbc
 
 from data.caching import needs_cache, get_cache
@@ -13,10 +12,10 @@ from templates.fields import (
 )
 
 DB = 'testDB'  # dbc.someDB
-COLLECT = 'CanRegions'
+COLLECT = 'TemplateCollect'
 
 
-def needs_sample_cache(fn):
+def needs_template_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
@@ -24,37 +23,37 @@ def needs_sample_cache(fn):
 
 
 def is_valid(code):
-    samples = fetch_dict()
-    return code in samples
+    templates = fetch_dict()
+    return code in templates
 
 
-@needs_sample_cache
+@needs_template_cache
 def fetch_list():
     """
-    Fetch all samples: returns a list
+    Fetch all templates: returns a list
     """
     return get_cache(COLLECT).fetch_list()
 
 
-@needs_sample_cache
+@needs_template_cache
 def fetch_dict():
     return get_cache(COLLECT).fetch_dict()
 
 
-@needs_sample_cache
+@needs_template_cache
 def get_choices():
     return get_cache(COLLECT).get_choices()
 
 
 def fetch_codes():
     """
-    Fetch all sample codes
+    Fetch all template codes
     """
     choices = get_choices()
     return list(choices.keys())
 
 
-@needs_sample_cache
+@needs_template_cache
 def fetch_by_key(term):
     """
     Get a single entry by term.
@@ -70,21 +69,21 @@ TEST_SAMPLE = {
 }
 
 
-@needs_sample_cache
-def add(sample_dict, pass_phrase):
+@needs_template_cache
+def add(template_dict, pass_phrase):
     # if not is_valid_phrase(pass_phrase):
     #     raise ValueError('Bad pass phrase.')
-    return get_cache(COLLECT).add(sample_dict)
+    return get_cache(COLLECT).add(template_dict)
 
 
-@needs_sample_cache
+@needs_template_cache
 def delete(reg_code, pass_phrase):
     # if not is_valid_phrase(pass_phrase):
     #     raise ValueError('Bad pass phrase.')
     return get_cache(COLLECT).delete(reg_code)
 
 
-@needs_sample_cache
+@needs_template_cache
 def update(code, update_dict, pass_phrase):
     # if not is_valid_phrase(pass_phrase):
     #     raise ValueError('Bad pass phrase.')
@@ -95,7 +94,7 @@ def main():
     """
     Run this as a program to see the output formats!
     """
-    print("Interactive test of sample data module.")
+    print("Interactive test of template data module.")
     print(f'{get_choices()=}')
 
 

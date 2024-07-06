@@ -1,19 +1,18 @@
 """
-This is our interface to our us people data.
-We never expect our users to add or delete peoples,
-so we make no provisions for that.
+This is our interface to some people data.
 """
+# You might need this import:
 # import backendcore.data.db_connect as dbc
 
 from data.caching import needs_cache, get_cache
 
-from templates.fields import (
+from peoples.fields import (
     CODE,
     NAME,
 )
 
 DB = 'testDB'  # dbc.someDB
-COLLECT = 'CanRegions'
+COLLECT = 'TemplateCollect'
 
 
 def needs_people_cache(fn):
@@ -54,10 +53,14 @@ def fetch_codes():
     return list(choices.keys())
 
 
-"""
-Right now add and del peoples are only used by tests, and
-so don't need tests themselves.
-"""
+@needs_people_cache
+def fetch_by_key(term):
+    """
+    Get a single entry by term.
+    """
+    return get_cache(COLLECT).fetch_by_key(term)
+
+
 TEST_CODE = 'GC'
 
 TEST_SAMPLE = {
@@ -67,13 +70,24 @@ TEST_SAMPLE = {
 
 
 @needs_people_cache
-def add(people_dict):
+def add(people_dict, pass_phrase):
+    # if not is_valid_phrase(pass_phrase):
+    #     raise ValueError('Bad pass phrase.')
     return get_cache(COLLECT).add(people_dict)
 
 
 @needs_people_cache
-def delete(reg_code):
+def delete(reg_code, pass_phrase):
+    # if not is_valid_phrase(pass_phrase):
+    #     raise ValueError('Bad pass phrase.')
     return get_cache(COLLECT).delete(reg_code)
+
+
+@needs_people_cache
+def update(code, update_dict, pass_phrase):
+    # if not is_valid_phrase(pass_phrase):
+    #     raise ValueError('Bad pass phrase.')
+    return get_cache(COLLECT).update(code, update_dict)
 
 
 def main():

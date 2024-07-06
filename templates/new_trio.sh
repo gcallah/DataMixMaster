@@ -2,7 +2,7 @@
 
 TEMPL_DIR=templates
 TEMPL_TEST_DIR="$TEMPL_DIR/tests"
-TEMPL_ENT=sample
+TEMPL_ENT=template
 TEMPL_CLASS_PRE=Template
 TEMPL_CONST=TEMPLATE
 
@@ -49,7 +49,7 @@ else
     echo "$new_test_dir exists"
 fi
 
-echo "Enter the data entity for the new trio: "
+echo "Enter the data collection for the new trio: "
 read entity
 if [ -z "$entity" ]
 then
@@ -65,7 +65,9 @@ echo $new_const
 # create the base trio files
 cp $TEMPL_DIR/fields.py $new_dir/fields.py
 cp $TEMPL_DIR/form.py $new_dir/form.py
-cat $TEMPL_DIR/query.py | sed "s/$TEMPL_ENT/$ent_str/g" > $new_dir/query.py
+cat $TEMPL_DIR/query.py \
+    | sed "s/$TEMPL_ENT/$ent_str/g" \
+    > $new_dir/query.py
 cat $TEMPL_TEST_DIR/test_fields.py | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_test_dir/test_fields.py
 cat $TEMPL_TEST_DIR/test_form.py | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_test_dir/test_form.py
 cat $TEMPL_TEST_DIR/test_query.py | sed "s/$TEMPL_DIR/$imp_dir/g" > $new_test_dir/test_query.py
