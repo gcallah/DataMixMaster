@@ -18,6 +18,10 @@ def get_sample():
     return deepcopy(qry.TEST_SAMPLE)
 
 
+def add_test_sample():
+    return qry.add(get_sample(), ANY_PHRASE)
+
+
 @pytest.fixture(scope='function')
 def temp_sample():
     try:  # in case some failed test left it hanging on...
@@ -28,6 +32,14 @@ def temp_sample():
     ret = qry.add(sample_dict, ANY_PHRASE)
     yield ret
     del_test_item(qry.TEST_CODE, ANY_PHRASE)
+
+
+@pytest.fixture(scope='function')
+def new_sample():
+    """
+    Creates a entry, but does not delete it after test runs.
+    """
+    return add_test_sample()
 
 
 def test_fetch_codes(temp_sample):
@@ -71,3 +83,9 @@ def test_add():
 def test_add_dup_term(temp_sample):
     with pytest.raises(ValueError):
         qry.add(get_sample(), ANY_PHRASE)
+
+
+# we need test for a failed delete
+def test_delete(new_sample):
+    qry.delete(qry.TEST_CODE, ANY_PHRASE)
+    assert qry.fetch_by_key(qry.TEST_CODE) is None
