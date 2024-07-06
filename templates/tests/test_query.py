@@ -93,3 +93,17 @@ def test_delete(new_sample):
 def test_delete_not_there():
     with pytest.raises(ValueError):
         qry.delete('not an existing code', ANY_PHRASE)
+
+
+def test_update(temp_sample):
+    NEW_NAME = 'A new name'
+    update_dict = {qry.NAME: NEW_NAME}
+    assert qry.fetch_by_key(qry.TEST_CODE)[qry.NAME] != NEW_NAME
+    qry.update(qry.TEST_CODE, update_dict, ANY_PHRASE)
+    assert qry.fetch_by_key(qry.TEST_CODE)[qry.NAME] == NEW_NAME
+
+
+def test_update_not_there():
+    update_dict = {qry.NAME: 'something'}
+    with pytest.raises(ValueError):
+        qry.update('not an existing code', update_dict, ANY_PHRASE)
