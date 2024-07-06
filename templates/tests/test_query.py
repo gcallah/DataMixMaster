@@ -85,7 +85,11 @@ def test_add_dup_term(temp_sample):
         qry.add(get_sample(), ANY_PHRASE)
 
 
-# we need test for a failed delete
 def test_delete(new_sample):
     qry.delete(qry.TEST_CODE, ANY_PHRASE)
     assert qry.fetch_by_key(qry.TEST_CODE) is None
+
+
+def test_delete_not_there():
+    with pytest.raises(ValueError):
+        qry.delete('not an existing code', ANY_PHRASE)
