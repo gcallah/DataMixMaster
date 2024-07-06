@@ -7,16 +7,27 @@ import templates.query as qry
 ANY_PHRASE = "any pass phrase will do here we don't really use it!"
 
 
+def del_test_item(code, phrase):
+    """
+    Delete by code.
+    """
+    return qry.delete(code, phrase)
+
+
+def get_sample():
+    return deepcopy(qry.TEST_SAMPLE)
+
+
 @pytest.fixture(scope='function')
 def temp_sample():
     try:  # in case some failed test left it hanging on...
-        qry.delete(qry.TEST_CODE, ANY_PHRASE)
+        del_test_item(qry.TEST_CODE, ANY_PHRASE)
     except Exception:
         print(f'{qry.TEST_CODE} was not present')
     sample_dict = deepcopy(qry.TEST_SAMPLE)
     ret = qry.add(sample_dict, ANY_PHRASE)
     yield ret
-    qry.delete(qry.TEST_CODE, ANY_PHRASE)
+    del_test_item(qry.TEST_CODE, ANY_PHRASE)
 
 
 def test_fetch_codes(temp_sample):
@@ -49,3 +60,9 @@ def test_fetch_by_key(temp_sample):
 
 def test_fetch_by_key_not_there():
     assert qry.fetch_by_key('A Very Unlikely Term') is None
+
+
+def test_add():
+    qry.add(get_sample(), ANY_PHRASE)
+    assert qry.fetch_by_key(qry.TEST_CODE) is not None
+    del_test_item(qry.TEST_CODE, ANY_PHRASE)
