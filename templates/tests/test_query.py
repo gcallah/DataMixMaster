@@ -4,17 +4,19 @@ import pytest
 
 import templates.query as qry
 
+ANY_PHRASE = "any pass phrase will do here we don't really use it!"
+
 
 @pytest.fixture(scope='function')
 def temp_sample():
     try:  # in case some failed test left it hanging on...
-        qry.delete(qry.TEST_CODE)
+        qry.delete(qry.TEST_CODE, ANY_PHRASE)
     except Exception:
         print(f'{qry.TEST_CODE} was not present')
     sample_dict = deepcopy(qry.TEST_SAMPLE)
-    ret = qry.add(sample_dict)
+    ret = qry.add(sample_dict, ANY_PHRASE)
     yield ret
-    qry.delete(qry.TEST_CODE)
+    qry.delete(qry.TEST_CODE, ANY_PHRASE)
 
 
 def test_fetch_codes(temp_sample):
