@@ -66,3 +66,8 @@ def test_add():
     qry.add(get_sample(), ANY_PHRASE)
     assert qry.fetch_by_key(qry.TEST_CODE) is not None
     del_test_item(qry.TEST_CODE, ANY_PHRASE)
+
+
+def test_add_dup_term(temp_sample):
+    with pytest.raises(ValueError):
+        qry.add(get_sample(), ANY_PHRASE)
