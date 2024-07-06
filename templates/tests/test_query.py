@@ -40,3 +40,12 @@ def test_fetch_dict(temp_sample):
 def test_get_choices(temp_sample):
     choices = qry.get_choices()
     assert qry.TEST_CODE in choices
+
+
+def test_fetch_by_key(temp_sample):
+    entry = qry.fetch_by_key(qry.TEST_CODE)
+    assert entry[qry.CODE] == qry.TEST_CODE
+
+
+def test_fetch_by_key_not_there():
+    assert qry.fetch_by_key('A Very Unlikely Term') is None
