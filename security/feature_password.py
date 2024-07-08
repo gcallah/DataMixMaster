@@ -9,7 +9,7 @@ import common.time_fmts as tfmt
 
 import backendcore.data.db_connect as dbc
 
-import security.sec_manager as scm
+from security.sec_manager import ADD_DSRC
 
 MIN_PHRASE_LEN = 12
 TEST_GOOD_PHRASE = 'Come on, Beanie!'
@@ -18,8 +18,6 @@ PSWD = 'key'
 USER = 'user'
 EXPIRE_DATE = 'expire_date'
 FEATURE = 'feature'
-
-ADD_DSRC = scm.ADD_DSRC
 
 FEATURES = [ADD_DSRC]  # just one as of now
 

@@ -43,7 +43,7 @@ from journal.manuscripts.fields import (
 )
 
 from security.auth_key import AUTH
-import security.sec_manager as sc
+import security.sec_manager as sm
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
 parser = api.parser()
@@ -116,7 +116,7 @@ class UpdateText(Resource):
         text = request.json.get(TEXT)
         editor = request.json.get(EDITOR)
         auth_key = get_auth_key_from_request(request)
-        if not sc.is_valid_auth_key(sc.JOURNAL, sc.UPDATE, auth_key):
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.UPDATE, auth_key):
             raise wz.Forbidden('User does not have access to this feature.')
         if not editor:
             editor = fetch_user_by_key(auth_key)
@@ -208,7 +208,7 @@ class JournalManuAdd(Resource):
         Is that the right word? Idempotentally.
         """
         auth_key = get_auth_key_from_request(request)
-        if not sc.is_valid_auth_key(sc.JOURNAL, sc.CREATE, auth_key):
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.CREATE, auth_key):
             raise wz.Forbidden('User does not have access to this feature.')
         try:
             mqry.add(request.json)

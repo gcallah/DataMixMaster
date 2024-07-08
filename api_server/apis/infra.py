@@ -13,7 +13,7 @@ import werkzeug.exceptions as wz
 import common.api_common as acmn
 
 from security.auth_key import AUTH
-import security.sec_manager as secm
+import security.sec_manager as sm
 
 import data.servers as srv
 
@@ -56,7 +56,7 @@ def is_authorized(request):
     args = acmn.get_args_from_req(request)
     email = args.get(EMAIL, '')
     auth_key = acmn.get_auth_key_from_request(request)
-    if not secm.is_valid_user(secm.INFRASTRUCTURE, secm.READ, email, auth_key):
+    if not sm.is_valid_user(sm.INFRASTRUCTURE, sm.READ, email, auth_key):
         raise wz.Forbidden(f'Invalid email: {email}')
 
 
