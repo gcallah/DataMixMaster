@@ -19,7 +19,13 @@ from journal.manuscripts.fields import (
     # TEXT_FILE,
     ABSTRACT,
     MONGO_ID,
+    STATUS,
 )
+from journal.manuscripts.status import (
+    STATUS_MAP,
+    SUBMITTED,
+)
+
 
 DB = 'journalDB'
 COLLECT = 'manuscripts'
@@ -75,6 +81,7 @@ TEST_MANU = {
     AUTHORS: ['Boaz Kaufman'],
     TEXT_ENTRY: 'When in the course of Boaz events it becomes necessary...',
     ABSTRACT: 'TLDR',
+    STATUS: SUBMITTED,
 }
 
 
@@ -86,6 +93,19 @@ def add(manuscripts_dict):
 @needs_manuscripts_cache
 def delete(reg_code):
     return get_cache(COLLECT).delete(reg_code)
+
+
+@needs_manuscripts_cache
+def update(code, update_dict):
+    return get_cache(COLLECT).update(code, update_dict)
+
+
+@needs_manuscripts_cache
+def fetch_by_status(status_code):
+    if status_code not in STATUS_MAP:
+        raise ValueError(f'Invalid status code {status_code}. \
+        Valid codes are {STATUS_MAP}')
+    return get_cache(COLLECT).fetch_by_fld_val(STATUS, status_code)
 
 
 def main():
@@ -100,13 +120,7 @@ if __name__ == '__main__':
     main()
 
 
-@needs_manuscripts_cache
-def update(code, update_dict):
-    return get_cache(COLLECT).update(code, update_dict)
-
-
 """
 To add:
-get list of manuscripts by status
 update endpoint to accept change of status
 """

@@ -18,6 +18,7 @@ from api_server.consts import (
     JOURNAL,
     MAP,
     MESSAGE,
+    RETRIEVE,
 )
 
 import journal.text.fields as tflds
@@ -36,7 +37,6 @@ from templates.fields import (
 from journal.manuscripts.fields import (
     ABSTRACT,
     AUTHORS,
-    STATUS,
     TEXT_ENTRY,
     TEXT_FILE,
     TITLE,
@@ -45,7 +45,6 @@ from journal.manuscripts.fields import (
 
 from journal.manuscripts.status import (
     STATUS_MAP,
-    STATUS_MAP_EP,
 )
 
 from security.auth_key import AUTH
@@ -55,6 +54,7 @@ api = Namespace(JOURNAL, 'Web-based journal manager.')
 parser = api.parser()
 parser.add_argument(AUTH, location='headers')
 MANU = 'manuscripts'
+STATUS = 'status'
 
 
 JOURNAL_TEXT_FIELDS = 'Journal text fields'
@@ -228,7 +228,7 @@ class JournalManuAdd(Resource):
 JOURNAL_MANU_STATUS_MAP = 'Journal manuscript status map'
 
 
-@api.route(f'/{MANU}/{STATUS_MAP_EP}')
+@api.route(f'/{MANU}/{STATUS}/{MAP}')
 class JournalManuStatusMap(Resource):
     """
     This endpoint serves journal manuscript statuses as a dict
@@ -240,3 +240,20 @@ class JournalManuStatusMap(Resource):
         Returns journal manuscript status data.
         """
         return {JOURNAL_MANU_STATUS_MAP: STATUS_MAP}
+
+
+JOURNAL_MANU_FETCH_STATUS = 'Fetch journal manuscript by status'
+
+
+@api.route(f'/{MANU}/{STATUS}/{RETRIEVE}/<status_code>')
+class JournalManuStatusFetch(Resource):
+    """
+    This endpoint serves journal manuscripts that have a given status
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, status_code):
+        """
+        Returns journal manuscripts with a given status.
+        """
+        return mqry.fetch_by_status(status_code)

@@ -287,6 +287,12 @@ def test_jmanu_status_map():
     resp = TEST_CLIENT.get(f'{ep.MANU_STATUS_MAP_W_NS}')
     assert isinstance(resp.json[ep.JOURNAL_MANU_STATUS_MAP], dict)
 
+
+def test_jmanu_fetch_status():
+    resp = TEST_CLIENT.get(f'{ep.MANU_FETCH_STATUS_W_NS}/submitted')
+    assert isinstance(resp.json, dict)
+
+
 def test_glossary_fields():
     resp = TEST_CLIENT.get(f'{ep.GLOSSARY_FIELDS_W_NS}')
     assert resp.status_code == OK

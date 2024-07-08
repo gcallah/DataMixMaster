@@ -48,6 +48,17 @@ def test_fetch_dict(temp_sample):
     assert len(samples) > 0
 
 
+def test_fetch_by_status_success(temp_sample):
+    samples = qry.fetch_by_status(qry.SUBMITTED)
+    assert isinstance(samples, dict)
+    assert len(samples) > 0
+
+
+def test_fetch_by_bad_status(temp_sample):
+    with pytest.raises(Exception) as e_info:
+        samples = qry.fetch_by_status('pineapple')
+
+
 # def test_get_choices(temp_sample):
 #     choices = qry.get_choices()
 #     assert qry.TEST_CODE in choices
