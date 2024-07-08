@@ -34,12 +34,18 @@ from templates.fields import (
 )
 
 from journal.manuscripts.fields import (
-    TITLE,
-    WCOUNT,
+    ABSTRACT,
     AUTHORS,
+    STATUS,
     TEXT_ENTRY,
     TEXT_FILE,
-    ABSTRACT,
+    TITLE,
+    WCOUNT,
+)
+
+from journal.manuscripts.status import (
+    STATUS_MAP,
+    STATUS_MAP_EP,
 )
 
 from security.auth_key import AUTH
@@ -190,6 +196,7 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
     TEXT_ENTRY: fields.String,
     TEXT_FILE: fields.String,
     ABSTRACT: fields.String,
+    STATUS: fields.String,
 })
 
 
@@ -216,3 +223,20 @@ class JournalManuAdd(Resource):
             print(err)
             raise wz.NotAcceptable(f'Manuscript creation error: {err}')
         return {MESSAGE: 'Manuscript created!'}
+
+
+JOURNAL_MANU_STATUS_MAP = 'Journal manuscript status map'
+
+
+@api.route(f'/{MANU}/{STATUS_MAP_EP}')
+class JournalManuStatusMap(Resource):
+    """
+    This endpoint serves journal manuscript statuses as a dict
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self):
+        """
+        Returns journal manuscript status data.
+        """
+        return {JOURNAL_MANU_STATUS_MAP: STATUS_MAP}

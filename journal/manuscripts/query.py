@@ -103,3 +103,10 @@ if __name__ == '__main__':
 @needs_manuscripts_cache
 def update(code, update_dict):
     return get_cache(COLLECT).update(code, update_dict)
+
+
+"""
+To add:
+get list of manuscripts by status
+update endpoint to accept change of status
+"""

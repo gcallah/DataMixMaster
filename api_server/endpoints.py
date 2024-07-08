@@ -127,6 +127,9 @@ from api_server.apis import (  # noqa F401
     JOURNAL_MANU_FIELDS,
     JOURNAL_MANU_ADD_FORM,
     JOURNAL_MANU_MAP,
+    JOURNAL_MANU_STATUS_MAP,
+    STATUS_MAP_EP,
+
     KEY_TYPES,
     KEYTYPE_MAP,
     LAST_NAME,
@@ -237,7 +240,8 @@ JTEXT_EDIT_W_NS = f'/{JOURNAL}/{TEXT}/{EDIT}'
 MANU_ADD_FORM_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}/{FORM}'
 MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
 MANU_MAP_W_NS = f'/{JOURNAL}/{MANU}/{MAP}'
-MANU_ADD_W_NS = F'/{JOURNAL}/{MANU}/{CREATE}'
+MANU_ADD_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}'
+MANU_STATUS_MAP_W_NS = f'/{JOURNAL}/{MANU}/{STATUS_MAP_EP}'
 
 # API data
 DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'
@@ -427,6 +431,7 @@ ENDPOINTS_MAP = {
     'JournalManuscriptAddForm': MANU_ADD_FORM_W_NS,
     'JournalManuscriptMap': MANU_MAP_W_NS,
     'JournalManuscriptAdd': MANU_ADD_W_NS,
+    'JournalManuscriptStatusMap': MANU_STATUS_MAP_W_NS,
     'Login': LOGIN_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
