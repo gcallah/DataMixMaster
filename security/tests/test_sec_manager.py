@@ -5,7 +5,8 @@ import json
 import pytest
 from unittest.mock import patch
 
-from user_data.tests.test_users import (a_user, A_USERS_EMAIL)
+from user_data.tests.test_users import (a_user, A_USERS_EMAIL, user_login)
+import user_data.users as usr
 
 import security.auth_key as akey
 import security.sec_manager as sm
@@ -143,7 +144,7 @@ def test_protocol_is_valid_user(mock_is_valid_key):
     assert GOOD_PROTOCOL.is_valid_user(sm.CREATE, sm.TEST_EMAIL, 'valid key')
 
 
-@patch('security.auth_key.is_valid_key', autospec=True, return_value=True)
+@patch('security.auth_key.is_valid_key', autospec=True, return_value=False)
 def test_protocol_is_not_valid_user(mock_is_valid_key):
     assert not GOOD_PROTOCOL.is_valid_user(sm.CREATE, 'Not a valid user!',
                                            'doesn\'t matter')
@@ -190,6 +191,11 @@ def test_add_duplicate(temp_protocol):
         sm.add(TEST_PROTOCOL)
 
 
+def test_add_not_protocol():
+    with pytest.raises(TypeError):
+        sm.add("This is not a protocol")
+
+
 def test_delete(new_protocol):
     sm.delete(TEST_PROTOCOL_NM)
     assert sm.fetch_by_key(TEST_PROTOCOL_NM) is None
@@ -200,9 +206,9 @@ def test_delete_missing():
         sm.delete('Will not find this protocol!')
 
 
-def test_is_valid_user(a_user):
+def test_is_valid_user(user_login, temp_protocol):
     auth_key = akey.get_user_key(A_USERS_EMAIL)
-    assert sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, sm.TEST_EMAIL,
+    assert sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, A_USERS_EMAIL,
                             auth_key)
 
 

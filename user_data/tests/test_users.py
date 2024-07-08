@@ -9,6 +9,11 @@ import pytest
 
 import backendcore.data.db_connect as dbc
 import user_data.users as usr
+import user_data.login as lgin
+
+import common.time_fmts as tfmt
+
+import security.password as pwd
 
 # email for the a_user fixture:
 A_USERS_EMAIL = 'test1729@koukoudata.com'
@@ -22,6 +27,7 @@ EMAIL_SUFFIX = '@someplace.com'
 VALID_PASSWD = 'Fl000by!'
 SOME_PAST_DATE = '2020/01/01'
 LAST_LOGIN_DATE = '2022/01/01'
+
 
 
 # We can do this globally here because it's not running on the server.
@@ -44,7 +50,8 @@ def a_user():
         usr.del_user(A_USERS_EMAIL)
     except ValueError:
         pass
-    user = usr.create_user(A_USERS_EMAIL, TEST_FN, TEST_LN, VALID_PASSWD, TEST_SALT)
+    SALTED_PW = pwd.hash_str_and_salt(VALID_PASSWD, TEST_SALT)
+    user = usr.create_user(A_USERS_EMAIL, TEST_FN, TEST_LN, SALTED_PW, TEST_SALT)
     yield user
     usr.del_user(A_USERS_EMAIL)
 
@@ -53,6 +60,11 @@ def a_user():
 def some_logins():
     usr.add_login(A_USERS_EMAIL, date=SOME_PAST_DATE)
     usr.add_login(A_USERS_EMAIL, date=LAST_LOGIN_DATE)
+
+@pytest.fixture(scope='function')
+def user_login(a_user):
+    lgin.login(A_USERS_EMAIL, VALID_PASSWD)
+
 
 @pytest.mark.skip()
 def test_get_users_edit_grp(a_user):

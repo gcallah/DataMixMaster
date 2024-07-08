@@ -146,11 +146,11 @@ def fetch_by_key(prot_name: str):
 
 
 def add(protocol):
+    if not isinstance(protocol, SecProtocol):
+        raise TypeError(f'Invalid type for protocol: {type=}')
     name = protocol.get_name()
     if name in sec_manager:
         raise ValueError(f"Can't add duplicate name to sec_manager: {name=}")
-    if not isinstance(protocol, SecProtocol):
-        raise TypeError(f'Invalid type for protocol: {type=}')
     sec_manager[name] = protocol
 
 
