@@ -182,10 +182,10 @@ def is_valid_phrase(prot_name: str, user: str, phrase: str):
     return ftpw.phrase_ok(prot_name, user, phrase)
 
 
-def is_action_ok(prot_name: str, action: str, user: str, phrase: str,
+def is_action_ok(prot_name: str, action: str, user_id: str, phrase: str,
                  auth_key: str = None):
-    valid_user = is_valid_user(prot_name, action, user, auth_key)
-    valid_phrase = is_valid_phrase(prot_name, phrase, user)
+    valid_user = is_valid_auth_key(prot_name, action, auth_key)
+    valid_phrase = is_valid_phrase(prot_name, phrase, user_id)
     return valid_user and valid_phrase
 
 

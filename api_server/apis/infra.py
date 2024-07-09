@@ -70,11 +70,8 @@ class ServerMap(Resource):
     @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
     @api.doc(params={EMAIL: 'Email address'})
     def get(self):
-        print("Starting")
         is_authorized(request)
-        print("After is authorized")
         servers = srv.get_servers_map()
-        print("after servers")
         return {SERVERS_KEY: servers}
 
 
