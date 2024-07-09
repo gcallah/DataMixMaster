@@ -231,3 +231,12 @@ def test_is_not_valid_user(user_login, temp_protocol):
     ret = sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, 'Not a valid user!',
                             auth_key)
     assert ret is False
+
+
+def test_is_valid_auth_key(user_login, temp_protocol):
+    auth_key = akey.get_user_key(A_USERS_EMAIL)
+    assert sm.is_valid_auth_key(TEST_PROTOCOL_NM, sm.CREATE, auth_key)
+
+
+def test_is_valid_auth_key_invalid(temp_protocol):
+    assert not sm.is_valid_auth_key(TEST_PROTOCOL_NM, sm.CREATE, 'fake auth_key')
