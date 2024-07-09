@@ -146,11 +146,11 @@ def fetch_by_key(prot_name: str):
 
 
 def add(protocol):
+    if not isinstance(protocol, SecProtocol):
+        raise TypeError(f'Invalid type for protocol: {type=}')
     name = protocol.get_name()
     if name in sec_manager:
         raise ValueError(f"Can't add duplicate name to sec_manager: {name=}")
-    if not isinstance(protocol, SecProtocol):
-        raise TypeError(f'Invalid type for protocol: {type=}')
     sec_manager[name] = protocol
 
 
@@ -182,10 +182,10 @@ def is_valid_phrase(prot_name: str, user: str, phrase: str):
     return ftpw.phrase_ok(prot_name, user, phrase)
 
 
-def is_action_ok(prot_name: str, action: str, user: str, phrase: str,
+def is_action_ok(prot_name: str, action: str, user_id: str, phrase: str,
                  auth_key: str = None):
-    valid_user = is_valid_user(prot_name, action, user, auth_key)
-    valid_phrase = is_valid_phrase(prot_name, phrase, user)
+    valid_user = is_valid_auth_key(prot_name, action, auth_key)
+    valid_phrase = is_valid_phrase(prot_name, phrase, user_id)
     return valid_user and valid_phrase
 
 

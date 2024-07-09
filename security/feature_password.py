@@ -9,7 +9,7 @@ import common.time_fmts as tfmt
 
 import backendcore.data.db_connect as dbc
 
-import security.sec_manager as scm
+from security.sec_manager import ADD_DSRC
 
 MIN_PHRASE_LEN = 12
 TEST_GOOD_PHRASE = 'Come on, Beanie!'
@@ -19,23 +19,19 @@ USER = 'user'
 EXPIRE_DATE = 'expire_date'
 FEATURE = 'feature'
 
-ADD_DSRC = scm.ADD_DSRC
-
 FEATURES = [ADD_DSRC]  # just one as of now
 
 FT_PW_DB = dbc.USER_DB  # in case we ever move it!
 
 
-def fetch_by_password(password: str, user: str):
+def fetch_by_password(password: str, user_id: str):
     """
     Fetch a record based upon a unique password.
     """
-    print(f'Fetching {password} for {user}')
+    print(f'Fetching {password} for {user_id}')
     db_nm = dbc.setup_connection(FT_PW_DB)
-    print(f'{db_nm=}')
-    print({PSWD: password, USER: user})
     return dbc.fetch_one(db_nm, FT_PW_COLLECTION,
-                         filters={PSWD: password, USER: user})
+                         filters={PSWD: password, USER: user_id})
 
 
 def is_valid_password(password):
@@ -78,15 +74,15 @@ def add_password(password: str, user: str,
                                                     feature})
 
 
-def password_exists(password: str, user: str):
+def password_exists(password: str, user_id: str):
     """
     Is this password already in the user DB?
     Returns True is so, else False.
     """
-    return fetch_by_password(password, user) is not None
+    return fetch_by_password(password, user_id) is not None
 
 
-def phrase_ok(feature, phrase, user):
+def phrase_ok(feature, phrase, user_id):
     # In the future, we will handle this differently.
     # So don't eliminate it and call `password_exists` instead!
-    return password_exists(phrase, user)
+    return password_exists(phrase, user_id)

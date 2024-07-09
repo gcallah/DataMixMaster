@@ -34,7 +34,7 @@ import bibliography.form as form
 import bibliography.query as qry
 
 from security.auth_key import AUTH
-import security.sec_manager as sc
+import security.sec_manager as sm
 
 api = Namespace(BIBLIO, 'Bibliography.')
 parser = api.parser()
@@ -156,7 +156,7 @@ class AddNewBibliographyEntry(Resource):
         auth_key = acmn.get_auth_key_from_request(request)
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
-        if not sc.is_valid_auth_key(sc.BIBLIO, sc.CREATE, auth_key):
+        if not sm.is_valid_auth_key(sm.BIBLIO, sm.CREATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             qry.add(jdata, pass_phrase)
@@ -186,7 +186,7 @@ class DeleteBibliographyEntry(Resource):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sc.is_valid_auth_key(sc.BIBLIO, sc.DELETE, auth_key):
+        if not sm.is_valid_auth_key(sm.BIBLIO, sm.DELETE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             if not qry.delete(entry_id, pass_phrase):
@@ -237,7 +237,7 @@ class UpdateBibliographyEntry(Resource):
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sc.is_valid_auth_key(sc.BIBLIO, sc.UPDATE, auth_key):
+        if not sm.is_valid_auth_key(sm.BIBLIO, sm.UPDATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             if not qry.update(entry_id, jdata, pass_phrase):

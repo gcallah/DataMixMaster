@@ -26,6 +26,8 @@ TITLE = 'title'
 TITLE_DISP_NAME = 'Title'
 WCOUNT = 'wcount'
 WCOUNT_DISP_NAME = 'Word Count'
+STATUS = 'status'
+STATUS_DISP_NAME = 'Status'
 
 FIELDS = {
     CODE: {
@@ -57,6 +59,9 @@ FIELDS = {
     ABSTRACT: {
         DISP_NAME: ABSTRACT_DISP_NAME,
         MARKDOWN: 1,
+    },
+    STATUS: {
+        DISP_NAME: STATUS_DISP_NAME,
     },
 }
 

@@ -90,6 +90,9 @@ from api_server.apis.journal import (  # noqa F401
     JOURNAL_MANU_FIELDS,
     JOURNAL_MANU_ADD_FORM,
     JOURNAL_MANU_MAP,
+    JOURNAL_MANU_STATUS_MAP,
+    JOURNAL_MANU_FETCH_STATUS,
+    STATUS,
     MANU,
 )
 

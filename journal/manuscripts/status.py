@@ -2,6 +2,9 @@
 This contains manuscript status info
 """
 
+STATUS_MAP_EP = 'status_map'
+
+
 # Status (in alphabetical order)
 AUTHOR_REVIEW = 'author-review'
 COPY_EDITING = 'copy-editing'

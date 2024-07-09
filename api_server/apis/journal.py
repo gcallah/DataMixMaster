@@ -18,6 +18,7 @@ from api_server.consts import (
     JOURNAL,
     MAP,
     MESSAGE,
+    RETRIEVE,
 )
 
 import journal.text.fields as tflds
@@ -34,21 +35,26 @@ from templates.fields import (
 )
 
 from journal.manuscripts.fields import (
-    TITLE,
-    WCOUNT,
+    ABSTRACT,
     AUTHORS,
     TEXT_ENTRY,
     TEXT_FILE,
-    ABSTRACT,
+    TITLE,
+    WCOUNT,
+)
+
+from journal.manuscripts.status import (
+    STATUS_MAP,
 )
 
 from security.auth_key import AUTH
-import security.sec_manager as sc
+import security.sec_manager as sm
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
 parser = api.parser()
 parser.add_argument(AUTH, location='headers')
 MANU = 'manuscripts'
+STATUS = 'status'
 
 
 JOURNAL_TEXT_FIELDS = 'Journal text fields'
@@ -116,7 +122,7 @@ class UpdateText(Resource):
         text = request.json.get(TEXT)
         editor = request.json.get(EDITOR)
         auth_key = get_auth_key_from_request(request)
-        if not sc.is_valid_auth_key(sc.JOURNAL, sc.UPDATE, auth_key):
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.UPDATE, auth_key):
             raise wz.Forbidden('User does not have access to this feature.')
         if not editor:
             editor = fetch_user_by_key(auth_key)
@@ -190,6 +196,7 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
     TEXT_ENTRY: fields.String,
     TEXT_FILE: fields.String,
     ABSTRACT: fields.String,
+    STATUS: fields.String,
 })
 
 
@@ -208,7 +215,7 @@ class JournalManuAdd(Resource):
         Is that the right word? Idempotentally.
         """
         auth_key = get_auth_key_from_request(request)
-        if not sc.is_valid_auth_key(sc.JOURNAL, sc.CREATE, auth_key):
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.CREATE, auth_key):
             raise wz.Forbidden('User does not have access to this feature.')
         try:
             mqry.add(request.json)
@@ -216,3 +223,37 @@ class JournalManuAdd(Resource):
             print(err)
             raise wz.NotAcceptable(f'Manuscript creation error: {err}')
         return {MESSAGE: 'Manuscript created!'}
+
+
+JOURNAL_MANU_STATUS_MAP = 'Journal manuscript status map'
+
+
+@api.route(f'/{MANU}/{STATUS}/{MAP}')
+class JournalManuStatusMap(Resource):
+    """
+    This endpoint serves journal manuscript statuses as a dict
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self):
+        """
+        Returns journal manuscript status data.
+        """
+        return {JOURNAL_MANU_STATUS_MAP: STATUS_MAP}
+
+
+JOURNAL_MANU_FETCH_STATUS = 'Fetch journal manuscript by status'
+
+
+@api.route(f'/{MANU}/{STATUS}/{RETRIEVE}/<status_code>')
+class JournalManuStatusFetch(Resource):
+    """
+    This endpoint serves journal manuscripts that have a given status
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, status_code):
+        """
+        Returns journal manuscripts with a given status.
+        """
+        return mqry.fetch_by_status(status_code)

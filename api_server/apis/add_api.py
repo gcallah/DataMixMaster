@@ -18,13 +18,11 @@ from common.api_common import get_auth_key_from_request
 import datasource.ds_adder as adder
 
 from security.auth_key import AUTH
-import security.sec_manager as sc
-from security.sec_manager import ADD_DSRC, CREATE
-
-import api_server.consts as aconst
+import security.sec_manager as sm
 
 from api_server.consts import (
     ADD_API,
+    CREATE,
     FORM,
     LIST,
     MESSAGE,
@@ -52,7 +50,7 @@ NEW_DS_FLDS = api.model('AddNewDataSource', {
 })
 
 
-@api.route(f'/{aconst.CREATE}/<source>')
+@api.route(f'/{CREATE}/<source>')
 @api.expect(parser)
 class AddNewDataSource(Resource):
     """
@@ -73,7 +71,7 @@ class AddNewDataSource(Resource):
         user = jdata.get(USER, '')
         if phrase:
             del jdata[PASS_PHRASE]
-        if not sc.is_action_ok(ADD_DSRC, CREATE, user, phrase, auth_key):
+        if not sm.is_action_ok(sm.ADD_DSRC, sm.CREATE, user, phrase, auth_key):
             raise wz.Forbidden(f'{user} does not have access to this feature.')
         new_dsrc = None
         try:
