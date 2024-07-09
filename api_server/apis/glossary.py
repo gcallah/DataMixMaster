@@ -111,7 +111,7 @@ GLOSSARY_ADD_FORM = 'Glossary Add Form'
 
 
 @api.route(f'/{CREATE}/{FORM}')
-class AddNewGlossaryForm(Resource):
+class GlossaryAddForm(Resource):
     """
     Form to add a new entry to the glossary.
     """
@@ -121,7 +121,7 @@ class AddNewGlossaryForm(Resource):
 
 @api.route(f'/{CREATE}')
 @api.expect(parser)
-class AddNewGlossaryEntry(Resource):
+class GlossaryAdd(Resource):
     """
     Add a new entry to the glossary.
     """
@@ -153,7 +153,7 @@ DEL_GLSRY_FLDS = api.model('DeleteGlossaryEntry', {
 
 @api.route(f'/{DELETE}/<term>')
 @api.expect(parser)
-class DeleteGlossaryEntry(Resource):
+class GlossaryDelete(Resource):
     """
     Deletes an existing entry in the glossary
     """

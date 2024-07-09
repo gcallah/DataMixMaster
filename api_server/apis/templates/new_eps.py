@@ -13,6 +13,7 @@ import werkzeug.exceptions as wz
 
 from api_server.consts import (
     CODE,
+    CREATE,
     DELETE,
     EDIT,
     FIELDS,
@@ -87,6 +88,50 @@ class TemplateMap(Resource):
         """
         templs = tqry.fetch_dict()
         return {TEMPLATES: templs}
+
+
+TEMPLATE_ADD_FLDS = api.model('AddNewTemplateEntry', {
+    CODE: fields.String,
+})
+
+
+TEMPLATE_ADD_FORM = 'Template Add Form'
+
+
+@api.route(f'/{CREATE}/{FORM}')
+class TemplateAddForm(Resource):
+    """
+    Form to add a new entry to the glossary.
+    """
+    def get(self):
+        return {TEMPLATE_ADD_FORM: tform.get_form()}
+
+
+@api.route(f'/{CREATE}')
+@api.expect(parser)
+class TemplateAdd(Resource):
+    """
+    Add an entry to the glossary: template always returns Forbidden.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.expect(TEMPLATE_ADD_FLDS)
+    def put(self):
+        """
+        Add a glossary entry.
+        """
+        jdata = request.json
+        pass_phrase = jdata.pop(PASS_PHRASE, None)
+        # auth_key = acmn.get_auth_key_from_request(request)
+        # if not sm.is_valid_auth_key(sm.TEMPLATE, sm.CREATE, auth_key):
+        if True:  # Always create auth error in template.
+            raise wz.Forbidden('Invalid auth-key.')
+        try:
+            gqry.add(jdata, pass_phrase)
+        except Exception as err:
+            raise wz.NotAcceptable(f'Template entry initialization error: '
+                                   f'{err=}')
+        return {MESSAGE: 'Template entry added!'}
 
 
 DEL_TEMPLATE_FLDS = api.model('DeleteTemplateEntry', {
