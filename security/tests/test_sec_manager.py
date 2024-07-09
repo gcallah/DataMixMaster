@@ -212,21 +212,22 @@ def test_is_valid_user(user_login, temp_protocol):
                             auth_key)
 
 
-def test_is_valid_user_missing_protocol(a_user):
+def test_is_valid_user_missing_protocol(user_login, temp_protocol):
     # by default, all users are valid
     auth_key = akey.get_user_key(A_USERS_EMAIL)
-    assert sm.is_valid_user('No such protocol', sm.CREATE, sm.TEST_EMAIL,
+    assert sm.is_valid_user('No such protocol', sm.CREATE, A_USERS_EMAIL,
                             auth_key)
 
 
-def test_is_valid_user_missing_action(a_user):
+def test_is_valid_user_missing_action(user_login, temp_protocol):
     # by default, all users are valid
     auth_key = akey.get_user_key(A_USERS_EMAIL)
-    assert sm.is_valid_user(TEST_PROTOCOL_NM, 'No such action!', sm.TEST_EMAIL,
+    assert sm.is_valid_user(TEST_PROTOCOL_NM, 'No such action!', A_USERS_EMAIL,
                             auth_key)
 
 
-def test_is_not_valid_user(a_user):
+def test_is_not_valid_user(user_login, temp_protocol):
     auth_key = akey.get_user_key(A_USERS_EMAIL)
-    assert sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, 'Not a valid user!',
+    ret = sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, 'Not a valid user!',
                             auth_key)
+    assert ret is False
