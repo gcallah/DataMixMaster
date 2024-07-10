@@ -53,7 +53,7 @@
 {"_id":{"$oid":"63e67ade08ac3634c86b2930"},"API_ID":"AUS.SE.PRM.ENRR","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63f3bd7d693b1b02edce8621"},"API_ID":"PHL.IT.NET.USER.ZS","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63fb006402e99ccdb7baf19b"},"API_ID":"AMVPNO","fetches":8,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63fea16e326c9295dd45a002"},"API_ID":"199","fetches":4891,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63fea16e326c9295dd45a002"},"API_ID":"199","fetches":5045,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6400359efa2bac1bbd1fff6a"},"API_ID":"PHL.SI.DST.FRST.20","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6400436a0ef4af9dfeec1432"},"API_ID":"212","fetches":9,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"640043c2f482d4d94b35250e"},"API_ID":"215","fetches":7,"errors":0,"consec_errors":0}
@@ -663,7 +663,7 @@
 {"_id":{"$oid":"64932b85f2d121996aeafdfc"},"API_ID":"JTS7000QUL","fetches":39,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64971ed3f15fcbaa0da440f8"},"API_ID":"WPU115","fetches":70,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64b575854253a7bc2c2d6862"},"API_ID":"ALSTHPI","fetches":8,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"64b6bed0792318cca3de2dc7"},"API_ID":"AKPCPI","fetches":5,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"64b6bed0792318cca3de2dc7"},"API_ID":"AKPCPI","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64b85af3e7efd41b234b1439"},"API_ID":"BHS.IC.LGL.CRED.XQ","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64cc896854120e7035e3a6e5"},"API_ID":"RIFIRE","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64cde7d6732e92c1979e42f3"},"API_ID":"STTMINWGAR","fetches":3,"errors":0,"consec_errors":0}
@@ -10444,7 +10444,7 @@
 {"_id":{"$oid":"6570f0118eef022f44b4a16a"},"API_ID":"HMDA_DTI_Median_IN","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570f01c8eef022f44b4a171"},"API_ID":"HMDA_DTI_Median_MI","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570f07c8eef022f44b4a1ae"},"API_ID":"HMDA_LAMT_Median_OH","fetches":2,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"66457a8a31762c206524b5d0"},"API_ID":"DTB3","fetches":6,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"66457a8a31762c206524b5d0"},"API_ID":"DTB3","fetches":8,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"66514288c732cb73bc839f95"},"API_ID":"STCN1446859543","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6658034adb3f4f801d9b3ea8"},"API_ID":"STCN99502871","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"665f32d5777ea478ce23497f"},"API_ID":"CANGGRGDP","fetches":2,"errors":0,"consec_errors":0}
