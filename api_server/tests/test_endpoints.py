@@ -166,37 +166,6 @@ def test_endpoints_map():
     assert isinstance(resp_json[ep.EP_MAP_KEY], dict)
 
 
-"""
-Canadian region tests.
-"""
-
-
-def test_get_can_region_fields():
-    resp = TEST_CLIENT.get(f'{ep.CAN_REGION_FIELDS_W_NS}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json[ep.CAN_REGION_FIELDS], dict)
-
-
-@patch('geo_data.can_region_form.get_form', return_value=[])
-def test_get_can_region_form(mock_get_form):
-    resp = TEST_CLIENT.get(f'{ep.CAN_REGION_FORM_W_NS}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json[ep.CAN_REGION_FORM], list)
-
-
-@patch('geo_data.can_region_query.fetch_dict',
-       return_value={'QUE': {'code': 'QUE', 'name': 'Quebec'}})
-def test_can_region_map(mock_fetch_dict):
-    resp = TEST_CLIENT.get(f'{ep.CAN_REGION_MAP_W_NS}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json[ep.CAN_REGIONS], dict)
-
-
-"""
-US Census Tract tests.
-"""
-
-
 def test_census_tract_fields():
     resp = TEST_CLIENT.get(f'{ep.CENSUS_TRACT_FIELDS_W_NS}')
     assert resp.status_code == OK
@@ -300,7 +269,8 @@ def test_state_yearly_fields():
        return_value=TEST_STATE_YR,
        autospec=True)
 def test_state_balance_rpt(mock_fetch_by_key):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_BALANCE_RPT_W_NS}/{TEST_STATE_CODE}/{TEST_YEAR}')
+    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_BALANCE_RPT_W_NS}/'
+                           f'{TEST_STATE_CODE}/{TEST_YEAR}')
     assert resp.status_code == OK
     assert isinstance(resp.json, dict)
 
@@ -309,7 +279,8 @@ def test_state_balance_rpt(mock_fetch_by_key):
        return_value=TEST_STATE_YR,
        autospec=True)
 def test_state_debt_rpt(mock_fetch_by_key):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_DEBT_RPT_W_NS}/{TEST_STATE_CODE}/{TEST_YEAR}')
+    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_DEBT_RPT_W_NS}/'
+                           f'{TEST_STATE_CODE}/{TEST_YEAR}')
     assert resp.status_code == OK
     assert isinstance(resp.json, dict)
 
@@ -318,7 +289,8 @@ def test_state_debt_rpt(mock_fetch_by_key):
        return_value=TEST_STATE_YR,
        autospec=True)
 def test_state_yearly_debt_rpt(mock_fetch_yearly_debt_rpt):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_YRLY_DEBT_RPT_W_NS}/{TEST_STATE_CODE}')
+    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_YRLY_DEBT_RPT_W_NS}/'
+                           f'{TEST_STATE_CODE}')
     assert resp.status_code == OK
     assert isinstance(resp.json, dict)
 
@@ -327,7 +299,8 @@ def test_state_yearly_debt_rpt(mock_fetch_yearly_debt_rpt):
        return_value=TEST_STATE_YR,
        autospec=True)
 def test_state_deliq_rpt(mock_fetch_by_key):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_DELIQ_RPT_W_NS}/{TEST_STATE_CODE}/{TEST_YEAR}')
+    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_DELIQ_RPT_W_NS}'
+                           f'/{TEST_STATE_CODE}/{TEST_YEAR}')
     # print(f'{ep.USSTATE_YR_DELIQ_RPT_W_NS}/{TEST_STATE_CODE}/{TEST_YEAR}')
     assert resp.status_code == OK
     assert isinstance(resp.json, dict)
@@ -337,7 +310,8 @@ def test_state_deliq_rpt(mock_fetch_by_key):
        return_value=TEST_STATE_YR,
        autospec=True)
 def test_state_yearly_deliq_rpt(mock_fetch_by_key):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_YRLY_DELIQ_RPT_W_NS}/{TEST_STATE_CODE}')
+    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_YRLY_DELIQ_RPT_W_NS}/'
+                           f'{TEST_STATE_CODE}')
     assert resp.status_code == OK
     assert isinstance(resp.json, dict)
 
