@@ -5,8 +5,8 @@ from unittest.mock import patch
 import api_server.endpoints as ep
 
 from geo_data.state_yearly_query import (
-    TEST_STATE_YR,
     TEST_STATE_CODE,
+    TEST_STATE_YR,
     TEST_YEAR,
 )
 
