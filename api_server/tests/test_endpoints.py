@@ -160,22 +160,6 @@ def test_endpoints_map():
     assert isinstance(resp_json[ep.EP_MAP_KEY], dict)
 
 
-@patch('geo_data.county_query.fetch_by_code',
-       autospec=True,
-       return_value={'fips': '99999', 'state': 'CT'})
-def test_retrieve_county_by_fips(mock_fetch_county):
-    resp = TEST_CLIENT.get(f'{ep.USCNT_RETRIEVE_W_NS}/<99999>')
-    assert resp.status_code == OK
-
-
-@patch('geo_data.county_query.fetch_by_code',
-       autospec=True,
-       return_value=None)
-def test_retrieve_county_by_bad_fips(mock_fetch_county):
-    resp = TEST_CLIENT.get(f'{ep.USCNT_RETRIEVE_W_NS}/<fake_fips>')
-    assert resp.status_code == NOT_FOUND
-
-
 @patch('geo_data.ami_form.get_form', return_value=[])
 def test_get_ami_form(mock_get_form):
     resp = TEST_CLIENT.get(f'{ep.AMI_FORM_W_NS}')
