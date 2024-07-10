@@ -8,7 +8,6 @@ TEMPL_CONST=TEMPLATE
 
 API_DIR=api_server
 API_MOD_DIR="$API_DIR/apis"
-API_TEMPL_DIR="$API_MOD_DIR/$TEMPL_DIR"
 
 echo "Enter the package for the new trio: "
 read top_dir
@@ -97,7 +96,7 @@ new_ep_file=$API_MOD_DIR/$ep_mod.py
 # create the endpoint trio file
 if [ ! -f $new_ep_file ]; then
     echo "$new_ep_file file does not exist, so creating it."
-    cat $API_TEMPL_DIR/new_eps.py \
+    cat $API_MOD_DIR/templates.py \
         | sed "s/$TEMPL_DIR/$imp_dir/g" \
         | sed "s/$TEMPL_CONST/$new_const/g" \
         | sed "s/$TEMPL_CLASS_PRE/$new_class_pre/g" \

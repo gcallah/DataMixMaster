@@ -31,9 +31,9 @@ from api_server.consts import (
 # Fake imports! You have to fill these in with your actual
 # fields / form / query modules.
 # But they ought to work as is!
-import templates.fields as tflds
-import templates.form as tform
-import templates.query as tqry
+import templates.fields as flds
+import templates.form as form
+import templates.query as qry
 
 TEMPLATE = 'Template'
 
@@ -52,7 +52,7 @@ class TemplateFields(Resource):
         """
         Get the Template fields.
         """
-        return {TEMPLATE_FIELDS: tflds.get_flds()}
+        return {TEMPLATE_FIELDS: flds.get_flds()}
 
 
 TEMPLATE_FORM = 'Template query form'
@@ -67,7 +67,7 @@ class TemplateForm(Resource):
         """
         Get the form for querying the Template data.
         """
-        return {TEMPLATE_FORM: tform.get_form()}
+        return {TEMPLATE_FORM: form.get_form()}
 
 
 TEMPLATES = 'Templates'
@@ -80,13 +80,13 @@ class TemplateMap(Resource):
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    @api.doc(params=tform.get_form_descr())
+    @api.doc(params=form.get_form_descr())
     def get(self):
         """
         Returns Template data.
         Right now the possible parameter is ignored.
         """
-        templs = tqry.fetch_dict()
+        templs = qry.fetch_dict()
         return {TEMPLATES: templs}
 
 
@@ -104,7 +104,7 @@ class TemplateAddForm(Resource):
     Form to add a new entry to the glossary.
     """
     def get(self):
-        return {TEMPLATE_ADD_FORM: tform.get_form()}
+        return {TEMPLATE_ADD_FORM: form.get_form()}
 
 
 @api.route(f'/{CREATE}')
@@ -127,7 +127,7 @@ class TemplateAdd(Resource):
         if True:  # Always create auth error in template.
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            gqry.add(jdata, pass_phrase)
+            qry.add(jdata, pass_phrase)
         except Exception as err:
             raise wz.NotAcceptable(f'Template entry initialization error: '
                                    f'{err=}')
@@ -157,7 +157,7 @@ class TemplateDelete(Resource):
         if False:
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            tqry.delete(code, pass_phrase)
+            qry.delete(code, pass_phrase)
             return {MESSAGE: 'Template entry deleted!'}
         except ValueError:
             raise wz.NotFound(f'Term not found: {code}')
@@ -171,7 +171,7 @@ class TemplateRetrieve(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, code):
-        entry = tqry.fetch_by_key(code)
+        entry = qry.fetch_by_key(code)
         if entry:
             return entry
         else:
@@ -203,7 +203,7 @@ class TemplateEdit(Resource):
             # Put the line two above back if you need security.
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            if not tqry.update(code, jdata, pass_phrase):
+            if not qry.update(code, jdata, pass_phrase):
                 raise wz.NotFound(f'{code=} not found for updating')
         except ValueError as e:
             raise wz.NotAcceptable(f'Error updating code: {e}')
