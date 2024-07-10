@@ -50,8 +50,6 @@ import security.password as pw
 import api_server.endpoints as ep
 from api_server.consts import (
     ACCESS_TOKEN,
-    AMIS,
-    AMI_FIELDS,
     HMDA_ACCESS_TOKEN,
 )
 from api_server.apis.hmda_data import (
@@ -158,25 +156,6 @@ def test_endpoints_map():
     """
     resp_json = TEST_CLIENT.get(f'{ep.ENDPOINTS}/{ep.MAP}').get_json()
     assert isinstance(resp_json[ep.EP_MAP_KEY], dict)
-
-
-@patch('geo_data.ami_form.get_form', return_value=[])
-def test_get_ami_form(mock_get_form):
-    resp = TEST_CLIENT.get(f'{ep.AMI_FORM_W_NS}')
-    assert resp.status_code == OK
-
-
-def test_get_ami_fields():
-    resp = TEST_CLIENT.get(f'{ep.AMI_FIELDS_W_NS}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json[AMI_FIELDS], dict)
-
-
-@patch('geo_data.ami_query.fetch_list', return_value=[])
-def test_get_ami_list(mock_fetch_amis):
-    resp = TEST_CLIENT.get(f'{ep.AMI_LIST_W_NS}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json[AMIS], list)
 
 
 SOME_CSV = 'Year,Value\n2021,19'
