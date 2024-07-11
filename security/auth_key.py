@@ -94,15 +94,21 @@ def is_valid_key(user_id: str, auth_key: str):
             is_key_expired(user_id, auth_key))
 
 
+def fetch_user_id_by_key(auth_key):
+    user = fetch_user_by_key(auth_key)
+    if not user:
+        return None
+    return usr.get_user_id(user)
+
+
 def is_valid_key_only(auth_key):
     """
     Temporary function until the frontend sends back user_id with login.
     Messy
     """
-    user = fetch_user_by_key(auth_key)
-    if not user:
+    user_id = fetch_user_id_by_key(auth_key)
+    if not user_id:
         return False
-    user_id = usr.get_user_id(user)
     return not is_key_expired(user_id, auth_key)
 
 

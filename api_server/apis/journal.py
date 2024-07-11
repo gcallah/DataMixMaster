@@ -9,7 +9,7 @@ from flask_restx import Namespace, Resource, fields
 import werkzeug.exceptions as wz
 
 from common.api_common import get_auth_key_from_request
-from security.auth_key import fetch_user_by_key
+from security.auth_key import fetch_user_id_by_key
 from api_server.consts import (
     CREATE,
     DELETE,
@@ -119,7 +119,7 @@ UPDATE_TEXT_FLDS = api.model('UpdateText', {
 
 @api.route(f'/{TEXT}/{EDIT}/<title>')
 @api.expect(parser)
-class UpdateText(Resource):
+class TextEdit(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
@@ -131,7 +131,7 @@ class UpdateText(Resource):
         if not sm.is_valid_auth_key(sm.JOURNAL, sm.UPDATE, auth_key):
             raise wz.Forbidden('User does not have access to this feature.')
         if not editor:
-            editor = fetch_user_by_key(auth_key)
+            editor = fetch_user_id_by_key(auth_key)
         if not editor:
             raise wz.Forbidden('You do not have permission to update.')
         if not text:
