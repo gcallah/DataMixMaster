@@ -4,22 +4,24 @@ This is our interface to some people data.
 # You might need this import:
 # import backendcore.data.db_connect as dbc
 
+from common.constants import OBJ_ID_NM
+
 from data.caching import needs_cache, get_cache
 
 from journal.people.fields import (
-    CODE,
     NAME,
 )
 
-DB = 'testDB'  # dbc.someDB
-COLLECT = 'People'
+DB = 'journalDB'
+COLLECT = 'people'
 
 
 def needs_people_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=CODE)
+    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=OBJ_ID_NM,
+                       no_id=False)
 
 
 def is_valid(code):
@@ -30,7 +32,7 @@ def is_valid(code):
 @needs_people_cache
 def fetch_list():
     """
-    Fetch all journal.people: returns a list
+    Fetch all people: returns a list
     """
     return get_cache(COLLECT).fetch_list()
 
@@ -64,7 +66,7 @@ def fetch_by_key(term):
 TEST_CODE = 'GC'
 
 TEST_SAMPLE = {
-    CODE: TEST_CODE,
+    OBJ_ID_NM: TEST_CODE,
     NAME: 'Region du Callahan le Magnifique',
 }
 
