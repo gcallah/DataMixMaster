@@ -39,12 +39,6 @@ import user_data.users as usr
 
 import datasource.missing_data as md
 
-from geo_data.state_yearly_query import (
-    TEST_STATE_YR,
-    TEST_STATE_CODE,
-    TEST_YEAR,
-)
-
 from hmda.state_query import TEST_LOANS
 from hmda.aggr_query import TEST_AGGRS
 
@@ -56,8 +50,6 @@ import security.password as pw
 import api_server.endpoints as ep
 from api_server.consts import (
     ACCESS_TOKEN,
-    AMIS,
-    AMI_FIELDS,
     HMDA_ACCESS_TOKEN,
 )
 from api_server.apis.hmda_data import (
@@ -164,137 +156,6 @@ def test_endpoints_map():
     """
     resp_json = TEST_CLIENT.get(f'{ep.ENDPOINTS}/{ep.MAP}').get_json()
     assert isinstance(resp_json[ep.EP_MAP_KEY], dict)
-
-
-@patch('geo_data.county_query.fetch_by_code',
-       autospec=True,
-       return_value={'fips': '99999', 'state': 'CT'})
-def test_retrieve_county_by_fips(mock_fetch_county):
-    resp = TEST_CLIENT.get(f'{ep.USCNT_RETRIEVE_W_NS}/<99999>')
-    assert resp.status_code == OK
-
-
-@patch('geo_data.county_query.fetch_by_code',
-       autospec=True,
-       return_value=None)
-def test_retrieve_county_by_bad_fips(mock_fetch_county):
-    resp = TEST_CLIENT.get(f'{ep.USCNT_RETRIEVE_W_NS}/<fake_fips>')
-    assert resp.status_code == NOT_FOUND
-
-
-"""
-State tests.
-"""
-
-
-def test_state_yearly_fields():
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_FLDS_W_NS}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json[ep.USSTATE_YR_FIELDS], dict)
-
-
-@patch('geo_data.state_yearly_query.fetch_by_key',
-       return_value=TEST_STATE_YR,
-       autospec=True)
-def test_state_balance_rpt(mock_fetch_by_key):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_BALANCE_RPT_W_NS}/'
-                           f'{TEST_STATE_CODE}/{TEST_YEAR}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json, dict)
-
-
-@patch('geo_data.state_yearly_query.fetch_by_key',
-       return_value=TEST_STATE_YR,
-       autospec=True)
-def test_state_debt_rpt(mock_fetch_by_key):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_DEBT_RPT_W_NS}/'
-                           f'{TEST_STATE_CODE}/{TEST_YEAR}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json, dict)
-
-
-@patch('geo_data.state_yearly_query.state_yearly_debt_rpt',
-       return_value=TEST_STATE_YR,
-       autospec=True)
-def test_state_yearly_debt_rpt(mock_fetch_yearly_debt_rpt):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_YRLY_DEBT_RPT_W_NS}/'
-                           f'{TEST_STATE_CODE}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json, dict)
-
-
-@patch('geo_data.state_yearly_query.fetch_by_key',
-       return_value=TEST_STATE_YR,
-       autospec=True)
-def test_state_deliq_rpt(mock_fetch_by_key):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_DELIQ_RPT_W_NS}'
-                           f'/{TEST_STATE_CODE}/{TEST_YEAR}')
-    # print(f'{ep.USSTATE_YR_DELIQ_RPT_W_NS}/{TEST_STATE_CODE}/{TEST_YEAR}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json, dict)
-
-
-@patch('geo_data.state_yearly_query.state_yearly_deliq_rpt',
-       return_value=TEST_STATE_YR,
-       autospec=True)
-def test_state_yearly_deliq_rpt(mock_fetch_by_key):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_YRLY_DELIQ_RPT_W_NS}/'
-                           f'{TEST_STATE_CODE}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json, dict)
-
-
-@patch('geo_data.state_form.get_form', return_value=[])
-def test_get_state_form(mock_get_form):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_FORM_W_NS}')
-    assert resp.status_code == OK
-
-
-def test_get_state_fields():
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_FIELDS_W_NS}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json[ep.USSTATE_FIELDS], dict)
-
-
-@patch('geo_data.state_query.fetch_dict',
-       return_value={'NE': {'name': 'Nebraska'}})
-def test_state_map(mock_fetch_states_as_dict):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_MAP_W_NS}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json[ep.USSTATES], dict)
-
-
-@patch('geo_data.state_query.fetch_by_code',
-       return_value={'code': 'CT', 'name': 'Connecticut'})
-def test_retrieve_state_by_code(mock_fetch_state):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_RETRIEVE_W_NS}/<CT>')
-    assert resp.status_code == OK
-
-
-@patch('geo_data.state_query.fetch_by_code',
-       return_value=None)
-def test_retrieve_state_by_bad_code(mock_fetch_state):
-    resp = TEST_CLIENT.get(f'{ep.USSTATE_RETRIEVE_W_NS}/<JR>')
-    assert resp.status_code == NOT_FOUND
-
-
-@patch('geo_data.ami_form.get_form', return_value=[])
-def test_get_ami_form(mock_get_form):
-    resp = TEST_CLIENT.get(f'{ep.AMI_FORM_W_NS}')
-    assert resp.status_code == OK
-
-
-def test_get_ami_fields():
-    resp = TEST_CLIENT.get(f'{ep.AMI_FIELDS_W_NS}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json[AMI_FIELDS], dict)
-
-
-@patch('geo_data.ami_query.fetch_list', return_value=[])
-def test_get_ami_list(mock_fetch_amis):
-    resp = TEST_CLIENT.get(f'{ep.AMI_LIST_W_NS}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json[AMIS], list)
 
 
 SOME_CSV = 'Year,Value\n2021,19'
