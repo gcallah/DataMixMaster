@@ -18,6 +18,7 @@ SUBMITTED = 'submitted'
 UNDER_EDITOR = 'under-editor'
 UNDER_REFEREE = 'under-referee'
 
+TEST_STATUS = SUBMITTED
 
 # Status map
 STATUS_MAP = {
@@ -33,3 +34,23 @@ STATUS_MAP = {
     UNDER_EDITOR: 'Journal editor reviewing',
     UNDER_REFEREE: 'Referees reviewing',
 }
+
+VALID_STATUSES = list(STATUS_MAP.keys())
+
+
+def get_valid_statuses() -> list:
+    """
+    For discovering the names of statuses.
+    """
+    return VALID_STATUSES
+
+
+def is_valid(candidate: str) -> bool:
+    """
+    For checking if a status is acceptable.
+    """
+    return candidate in VALID_STATUSES
+
+
+def get_choices():
+    return STATUS_MAP
