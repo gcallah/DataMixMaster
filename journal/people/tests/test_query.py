@@ -37,7 +37,7 @@ def temp_person():
 @pytest.fixture(scope='function')
 def new_person():
     """
-    Creates a entry, but does not delete it after test runs.
+    Creates an entry, but does not delete it after test runs.
     """
     return add_test_person()
 

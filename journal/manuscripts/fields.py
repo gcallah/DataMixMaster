@@ -13,7 +13,6 @@ ABSTRACT = 'abstract'
 ABSTRACT_DISP_NAME = 'Abstract'
 AUTHORS = 'authors'
 AUTHORS_DISP_NAME = 'Authors'
-MONGO_ID = OBJ_ID_NM
 SUBMISSION = 'submission'
 SUBMISSION_DISP_NAME = 'Manuscript submission'
 TEST_FLD_NM = CODE

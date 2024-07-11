@@ -18,7 +18,7 @@ from journal.manuscripts.fields import (
     TEXT_ENTRY,
     # TEXT_FILE,
     ABSTRACT,
-    MONGO_ID,
+    OBJ_ID_NM,
     STATUS,
 )
 from journal.manuscripts.status import (
@@ -35,11 +35,11 @@ def needs_manuscripts_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=MONGO_ID, no_id=False)
+    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=OBJ_ID_NM, no_id=False)
 
 
 def is_valid(code):
-    mans = fetch_dict()
+    sans = fetch_dict()
     return code in mans
 
 

@@ -13,7 +13,7 @@ from security.feature_password import TEST_GOOD_PHRASE
 from bibliography.fields import (
     AUTHORS,
     KEYWORDS,
-    MONGO_ID,
+    OBJ_ID_NM,
     SEC_TYPE,
     TITLE,
     URL,
@@ -28,7 +28,7 @@ def needs_bib_cache(fn):
     Should be used to decorate any function that uses the biblio cache.
     """
     return needs_cache(fn, BIB_COLLECT, BIB_DB, BIB_COLLECT,
-                       no_id=False, sort_fld=TITLE, key_fld=MONGO_ID)
+                       no_id=False, sort_fld=TITLE, key_fld=OBJ_ID_NM)
 
 
 def is_valid_phrase(pass_phrase):
@@ -118,7 +118,7 @@ def search_by_authors_keywords_title(authors: str = '',
 @needs_bib_cache
 def fetch_by_key(mongo_id):
     """
-    Makes a search based on an exact MONGO_ID.
+    Makes a search based on an exact OBJ_ID_NM.
     Should only return a single entry.
     """
     return get_cache(BIB_COLLECT).fetch_by_key(mongo_id)

@@ -30,7 +30,6 @@ JOURNAL = 'journal'
 KEYWORDS = 'keywords'
 LANGUAGE = 'language'
 MEDIUM = 'medium'
-MONGO_ID = OBJ_ID_NM
 PUBLISHER = 'publisher'
 PUB_DATE = 'date'
 PUB_TYPE = 'pub_type'
@@ -39,7 +38,7 @@ TITLE = 'title'
 TRANSLATORS = 'translators'
 VOLUME = 'volume'
 
-TEST_FLD_NM = MONGO_ID
+TEST_FLD_NM = OBJ_ID_NM
 TEST_FLD_DISP_NM = 'Our identifier for the publication'
 LINK_DISP_NM = 'Link'
 
@@ -102,7 +101,7 @@ BIBLIO_FIELDS = {
         DISP_NAME: 'Medium',
         HIDDEN: True,
     },
-    MONGO_ID: {
+    OBJ_ID_NM: {
         DISP_NAME: TEST_FLD_DISP_NM,
         HIDDEN: True,
     },
