@@ -1,22 +1,31 @@
 from backendcore.data.form_filler import (
-    DESCR, DISP_NAME
+    # DESCR,
+    DISP_NAME
 )
 import backendcore.data.fields as cflds
 
+import journal.people.roles as rls
+
 NAME = cflds.NAME
-CODE = cflds.CODE
 
-TEST_FLD_NM = CODE
-TEST_FLD_DISP_NM = 'Sample Code'
 
+TEST_FLD_NAME = NAME
+NAME_DISP = 'Name'
+TEST_FLD_DISP_NAME = NAME_DISP
+SAMPLE_NAME = 'Elen Callahan'
 
 FIELDS = {
-    CODE: {
-        DISP_NAME: TEST_FLD_DISP_NM,
-    },
     NAME: {
-        DISP_NAME: 'Sample Name',
-        DESCR: 'This is the field description.'
+        DISP_NAME: 'Name',
+    },
+    rls.AU: {
+        DISP_NAME: rls.AUTHOR,
+    },
+    rls.ED: {
+        DISP_NAME: rls.EDITOR,
+    },
+    rls.RE: {
+        DISP_NAME: rls.REFEREE,
     },
 }
 

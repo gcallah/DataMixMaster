@@ -14,5 +14,5 @@ def test_get_fld_names():
 
 
 def test_get_disp_name():
-    disp_nm = flds.get_disp_name(flds.TEST_FLD_NM)
-    assert disp_nm == flds.TEST_FLD_DISP_NM
+    disp_nm = flds.get_disp_name(flds.TEST_FLD_NAME)
+    assert disp_nm == flds.TEST_FLD_DISP_NAME
