@@ -8,6 +8,7 @@ TEMPL_CONST=TEMPLATE
 
 API_DIR=api_server
 API_MOD_DIR="$API_DIR/apis"
+API_TEST_DIR="$API_DIR/tests"
 
 echo "Enter the package for the new trio: "
 read top_dir
@@ -65,6 +66,7 @@ echo $new_const
 cp $TEMPL_DIR/fields.py $new_dir/fields.py
 cp $TEMPL_DIR/form.py $new_dir/form.py
 cat $TEMPL_DIR/query.py \
+    | sed "s/$TEMPL_DIR/$imp_dir/g" \
     | sed "s/$TEMPL_ENT/$ent_str/g" \
     | sed "s/$TEMPL_CONST/$new_const/g" \
     | sed "s/$TEMPL_CLASS_PRE/$new_class_pre/g" \
@@ -93,7 +95,8 @@ else
 fi
 
 new_ep_file=$API_MOD_DIR/$ep_mod.py
-# create the endpoint trio file
+new_ep_test_file=$API_TEST_DIR/test_$ep_mod.py
+# create the endpoint file
 if [ ! -f $new_ep_file ]; then
     echo "$new_ep_file file does not exist, so creating it."
     cat $API_MOD_DIR/templates.py \
@@ -101,6 +104,11 @@ if [ ! -f $new_ep_file ]; then
         | sed "s/$TEMPL_CONST/$new_const/g" \
         | sed "s/$TEMPL_CLASS_PRE/$new_class_pre/g" \
         > $new_ep_file
+    cat $API_TEST_DIR/test_templates.py \
+        | sed "s/$TEMPL_DIR/$imp_dir/g" \
+        | sed "s/$TEMPL_DIR/$imp_dir/g" \
+        | sed "s/$TEMPL_CONST/$new_const/g" \
+        > $new_ep_test_file
 else
     echo "$new_ep_file already exists."
 fi
@@ -114,4 +122,5 @@ git add $new_test_dir/test_form.py
 git add $new_test_dir/test_query.py
 git add $new_dir/makefile
 git add $new_ep_file
+git add $new_ep_test_file
 

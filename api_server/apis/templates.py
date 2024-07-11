@@ -24,13 +24,10 @@ from api_server.consts import (
     RETRIEVE,
 )
 
+# You might need the following pair.
 # import common.api_common as acmn
-
 # import security.sec_manager as sm
 
-# Fake imports! You have to fill these in with your actual
-# fields / form / query modules.
-# But they ought to work as is!
 import templates.fields as flds
 import templates.form as form
 import templates.query as qry

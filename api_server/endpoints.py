@@ -86,8 +86,9 @@ from api_server.consts import (  # noqa F401
 )
 
 import data.data_fmts as dfmt
-import datasource.data_source as dsrc
-from geo_data.un_region_consts import (UN_REGION)
+
+from geo_data.un_region_consts import UN_REGION
+
 import report.data_set as ds
 
 from api_server.apis import (  # noqa F401
@@ -138,6 +139,7 @@ from api_server.apis import (  # noqa F401
     NEW_PW,
     ORG,
     PASSWORD,
+    PEOPLE,
     PW_RESET_TOK,
     RECIP_EMAIL,
     RES_BALANCE,
@@ -166,8 +168,6 @@ from api_server.apis import (  # noqa F401
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
 app.config['JSON_SORT_KEYS'] = False
-
-PASS_PHRASE = dsrc.PASS_PHRASE
 
 CORS(app)
 api.init_app(app)
@@ -232,17 +232,25 @@ SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
 
 # Journal
 # text:
+JTEXT_EDIT_W_NS = f'/{JOURNAL}/{TEXT}/{EDIT}'
 JTEXT_FIELDS_W_NS = f'/{JOURNAL}/{TEXT}/{FIELDS}'
 JTEXT_FORM_W_NS = f'/{JOURNAL}/{TEXT}/{FORM}'
 JTEXT_MAP_W_NS = f'/{JOURNAL}/{TEXT}/{MAP}'
-JTEXT_EDIT_W_NS = f'/{JOURNAL}/{TEXT}/{EDIT}'
 # manuscripts:
 MANU_ADD_FORM_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}/{FORM}'
+MANU_ADD_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}'
+MANU_FETCH_STATUS_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{RETRIEVE}'
 MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
 MANU_MAP_W_NS = f'/{JOURNAL}/{MANU}/{MAP}'
-MANU_ADD_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}'
 MANU_STATUS_MAP_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{MAP}'
-MANU_FETCH_STATUS_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{RETRIEVE}'
+# people:
+PEOPLE_ADD_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}/{FORM}'
+PEOPLE_ADD_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}'
+PEOPLE_DELETE_W_NS = f'{JOURNAL}/{PEOPLE}/{DELETE}'
+PEOPLE_EDIT_W_NS = f'{JOURNAL}/{PEOPLE}/{EDIT}'
+PEOPLE_FIELDS_W_NS = f'{JOURNAL}/{PEOPLE}/{FIELDS}'
+PEOPLE_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{FORM}'
+PEOPLE_MAP_W_NS = f'{JOURNAL}/{PEOPLE}/{MAP}'
 
 # API data
 DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'

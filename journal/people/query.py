@@ -6,7 +6,7 @@ This is our interface to some people data.
 
 from data.caching import needs_cache, get_cache
 
-from peoples.fields import (
+from journal.people.fields import (
     CODE,
     NAME,
 )
@@ -23,14 +23,14 @@ def needs_people_cache(fn):
 
 
 def is_valid(code):
-    peoples = fetch_dict()
-    return code in peoples
+    people = fetch_dict()
+    return code in people
 
 
 @needs_people_cache
 def fetch_list():
     """
-    Fetch all peoples: returns a list
+    Fetch all journal.people: returns a list
     """
     return get_cache(COLLECT).fetch_list()
 
