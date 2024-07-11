@@ -15,7 +15,7 @@ AUTHORS = 'authors'
 AUTHORS_DISP_NAME = 'Authors'
 SUBMISSION = 'submission'
 SUBMISSION_DISP_NAME = 'Manuscript submission'
-TEST_FLD_NM = CODE
+TEST_FLD_NM = OBJ_ID_NM
 TEST_FLD_DISP_NM = 'Sample Code'
 TEXT_FILE = 'textfile'
 TEXT_FILE_DISP_NAME = 'Submission text file upload'
@@ -29,7 +29,7 @@ STATUS = 'status'
 STATUS_DISP_NAME = 'Status'
 
 FIELDS = {
-    CODE: {
+    OBJ_ID_NM: {
         DISP_NAME: TEST_FLD_DISP_NM,
     },
     TITLE: {

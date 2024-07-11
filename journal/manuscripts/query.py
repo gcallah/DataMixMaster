@@ -35,11 +35,12 @@ def needs_manuscripts_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=OBJ_ID_NM, no_id=False)
+    return needs_cache(fn, COLLECT, DB, COLLECT,
+                       key_fld=OBJ_ID_NM, no_id=False)
 
 
 def is_valid(code):
-    sans = fetch_dict()
+    mans = fetch_dict()
     return code in mans
 
 
