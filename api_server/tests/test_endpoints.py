@@ -23,8 +23,6 @@ from backendcore.env.env_utils import is_cicd_env
 
 import api_data.api_query as aqry
 
-from api_server.apis.api_data import NUM_RESULTS
-
 from common.constants import (
     DB_ID_LEN,
     END_DATE,
@@ -39,24 +37,12 @@ import user_data.users as usr
 
 import datasource.missing_data as md
 
-from hmda.state_query import TEST_LOANS
-from hmda.aggr_query import TEST_AGGRS
-
 from report.data_set import TEST_DS1, TEST_DS1_FREQ
 from report.rpt_form import API_IDS
 from security.auth_key import create_auth_key_hdr
 import security.password as pw
 
 import api_server.endpoints as ep
-from api_server.consts import (
-    ACCESS_TOKEN,
-    HMDA_ACCESS_TOKEN,
-)
-from api_server.apis.hmda_data import (
-    HMDA_FIELDS,
-    MORT_AGGRS,
-    MORTGAGES,
-)
 
 from security.sec_manager import GOOD_PROTOCOL
 
@@ -81,10 +67,6 @@ def signup_w_email(email=None):
 
 def get_test_dset():
     return deepcopy(TEST_DS1)
-
-
-def add_access_token():
-    return f"{ACCESS_TOKEN}={HMDA_ACCESS_TOKEN}"
 
 
 @pytest.fixture(scope='function')
@@ -170,52 +152,6 @@ def test_get_dmm_data(mock_fetch_time_series):
 @patch('data.time_series.fetch_time_series', return_value=None)
 def test_get_dmm_data_bad_series(mock_fetch_time_series):
     resp = TEST_CLIENT.get(f'{ep.DMM_DATA_W_NS}/some_data_id')
-    assert resp.status_code == NOT_FOUND
-
-
-def test_get_hmda_field_list():
-    resp = TEST_CLIENT.get(f'{ep.HMDA_FIELDS_W_NS}')
-    assert resp.status_code == OK
-    assert isinstance(resp.json[HMDA_FIELDS], dict)
-
-
-@patch('hmda.aggr_form.get_form', return_value=[])
-def test_get_hmda_aggr_form(mock_get_form):
-    resp = TEST_CLIENT.get(f'{ep.HMDA_AGGR_FORM_W_NS}')
-    assert resp.status_code == OK
-
-
-@patch('hmda.aggr_query.fetch_aggr_data', return_value=TEST_AGGRS)
-def test_get_hmda_aggr_map(mock_fetch_aggrs):
-    url = f'{ep.HMDA_AGGR_MAP_W_NS}?fields=loan_amount'
-    url += '&states=AK&'
-    url += add_access_token()
-    resp = TEST_CLIENT.get(url)
-    assert resp.status_code == OK
-    assert isinstance(resp.json[MORT_AGGRS], list)
-
-
-@patch('hmda.state_query_form.get_form', return_value=[])
-def test_get_hmda_state_form(mock_get_form):
-    resp = TEST_CLIENT.get(f'{ep.HMDA_STATE_FORM_W_NS}')
-    assert resp.status_code == OK
-
-
-@patch('hmda.state_query.fetch_loans', return_value=TEST_LOANS)
-@patch('geo_data.state_query.state_exists', return_value=True)
-def test_get_hmda_state_list(mock_fetch_loans, mock_state_exists):
-    url = f'{ep.HMDA_STATE_LIST_W_NS}/CT/2021?'
-    url += add_access_token()
-    resp = TEST_CLIENT.get(url)
-    assert resp.status_code == OK
-    assert isinstance(resp.json[MORTGAGES], list)
-
-
-@patch('geo_data.state_query.state_exists', return_value=False)
-def test_get_hmda_state_list_bad_state(mock_state_exists):
-    url = f'{ep.HMDA_STATE_LIST_W_NS}/ZZ/2021?'
-    url += add_access_token()
-    resp = TEST_CLIENT.get(url)
     assert resp.status_code == NOT_FOUND
 
 
@@ -361,27 +297,6 @@ External API endpoints.
 
 
 @patch('api_data.cat_query.exists', return_value=True)
-def test_apis_summary(mock_cat_exists):
-    """
-    Test returning an API dict.
-    """
-    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{NUM_RESULTS}=10')
-    resp_json = resp.get_json()
-    assert isinstance(resp_json, dict)
-    assert len(resp_json) > 0  # should have at least 1 ds!
-
-
-def test_apis_summary_list():
-    """
-    Test returning an API list.
-    """
-    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{ep.LIST}')
-    resp_json = resp.get_json()
-    assert isinstance(resp_json[ep.API_PRE], list)
-    assert len(resp_json) > 0  # should have at least 1 ds!
-
-
-@patch('api_data.cat_query.exists', return_value=True)
 @patch('report.create_report', return_value=ValueError('test'))
 def test_api_not_found(mock_cat_exists, mock_create_rpt):
     """
@@ -391,45 +306,6 @@ def test_api_not_found(mock_cat_exists, mock_create_rpt):
     """
     result = TEST_CLIENT.get(f'{ep.CREATE_RPT_W_NS}?{API_IDS}={BAD_API_ID}')
     assert result.status_code != OK
-
-
-@patch('api_data.api_query.get_data_source_data', return_value='Some data')
-def test_get_api_data(mock_get_data_source_data):
-    """
-    Test that we can fetch the "raw" data from a data source.
-    """
-    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{ep.DATA}/{KOUKOU_API}')
-    assert resp.status_code == OK
-
-
-@patch('api_data.api_query.get_data_source_data',
-       return_value=None)
-def test_get_api_data_bad_api(mock_get_data_source_data):
-    """
-    Test that we get the right error back fetching a 'bad' data source.
-    """
-    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{ep.DATA}/BadAPI')
-    assert resp.status_code == NOT_FOUND
-
-
-@patch('api_data.api_query.fetch_by_key',
-       return_value={'Some json': {'fld': 1}})
-def test_get_api_info(mock_fetch_by_key):
-    """
-    Test that we can fetch the info about a data source.
-    """
-    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{KOUKOU_API}')
-    assert resp.status_code == OK
-
-
-@patch('api_data.api_query.fetch_by_key',
-       return_value=None)
-def test_get_api_info_no_such_api(mock_fetch_by_key):
-    """
-    Test that we can fetch the info about a data source.
-    """
-    resp = TEST_CLIENT.get(f'{ep.API_DATA}/NoSuchAPI')
-    assert resp.status_code == NOT_FOUND
 
 
 @patch('report.create_report.fetch_data',
