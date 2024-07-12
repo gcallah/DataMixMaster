@@ -1,12 +1,17 @@
 from backendcore.data.form_filler import (
-    # DESCR,
+    DESCR,
     DISP_NAME
 )
 import backendcore.data.fields as cflds
 
+from common.constants import (
+    EMAIL,
+)
+
 import journal.people.roles as rls
 
 NAME = cflds.NAME
+USER_ID = 'user_id'
 
 
 TEST_FLD_NAME = NAME
@@ -18,14 +23,23 @@ FIELDS = {
     NAME: {
         DISP_NAME: 'Name',
     },
+    EMAIL: {
+        DISP_NAME: 'Email',
+    },
+    USER_ID: {
+        DISP_NAME: 'User ID',
+    },
     rls.AU: {
         DISP_NAME: rls.AUTHOR,
+        DESCR: "Is this person an author with SFJ?"
     },
     rls.ED: {
         DISP_NAME: rls.EDITOR,
+        DESCR: "Is this person an editor with SFJ?"
     },
     rls.RE: {
         DISP_NAME: rls.REFEREE,
+        DESCR: "Is this person a referee with SFJ?"
     },
 }
 
