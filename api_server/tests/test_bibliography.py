@@ -15,6 +15,7 @@ from api_server.apis.bibliography import (
     TITLE,
     KEYWORDS,
 )
+from common.constants import OBJ_ID_NM
 import bibliography.query as bqry
 
 TEST_CLIENT = ep.app.test_client()
@@ -56,7 +57,7 @@ def test_del_bibliography_entry(mock_valid_auth_key, mock_del_entry):
     """
     Can we successfully delete a bibliography entry?
     """
-    TEST_JSON = {ep.PASSWORD: 'fake pswd', bqry.MONGO_ID: 'fake ID'}
+    TEST_JSON = {ep.PASSWORD: 'fake pswd', bqry.OBJ_ID_NM: 'fake ID'}
     resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20ID',
                               json=TEST_JSON,
                               headers=create_auth_key_hdr('fake auth'))
@@ -71,7 +72,7 @@ def test_del_bibliography_bad_entry(mock_valid_auth_key, mock_del_entry):
     Does trying to delete a non existent biblio entry return a not found
     error?
     """
-    TEST_JSON = {ep.PASSWORD: 'fake pswd', bqry.MONGO_ID: 'fake ID'}
+    TEST_JSON = {ep.PASSWORD: 'fake pswd', bqry.OBJ_ID_NM: 'fake ID'}
     resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake%20ID',
                               json=TEST_JSON,
                               headers=create_auth_key_hdr('fake auth'))
