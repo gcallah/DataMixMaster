@@ -11,6 +11,7 @@ from flask_restx import Namespace, Resource
 import werkzeug.exceptions as wz
 
 import common.api_common as acmn
+from common.constants import EMAIL
 
 from security.auth_key import AUTH
 import security.sec_manager as sm
@@ -27,8 +28,6 @@ from api_server.consts import (
     SERVERS,
     SERVERS_KEY,
 )
-
-EMAIL = 'email'
 
 LOG_DIR = '/var/log'
 ACCESS_WILDCARD = f'*.{ACCESS}.log'

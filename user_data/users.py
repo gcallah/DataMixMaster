@@ -7,6 +7,7 @@ field `email` to calling it `user_id`.
 """
 import common.time_fmts as tfmt
 import common.custom_validators as vld
+from common.constants import EMAIL
 
 import backendcore.data.db_connect as dbc
 
@@ -20,7 +21,6 @@ USER_COLLECT = 'users'
 LOGIN_COLLECT = 'logins'
 FIRST_NM = 'first_name'
 LAST_NM = 'last_name'
-EMAIL = 'email'
 USER_ID = EMAIL
 SALT = 'salt'
 PASSWD = 'password'

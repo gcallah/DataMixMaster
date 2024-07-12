@@ -11,6 +11,7 @@ import werkzeug.exceptions as wz
 from backendcore.email.user_email import normalize_email
 
 import common.api_common as acmn
+from common.constants import EMAIL
 import user_data.edit_groups as egrp
 import user_data.login as lgn
 import user_data.users as usr
@@ -35,7 +36,6 @@ RPT_RECIPS = usr.RPT_RECIPS
 
 api = Namespace(USER_DATA, 'Data about our users.')
 
-EMAIL = 'email'
 FIRST_NAME = 'first_name'
 FIRST_TEMP = 'first_id'
 LAST_NAME = 'last_name'
