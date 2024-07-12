@@ -18,6 +18,8 @@ START_DATE = 'start_date'
 CODE = 'code'
 NAME = 'name'
 
+EMAIL = 'email'
+
 SORT = 'sort'
 
 FREQ = 'freq'
