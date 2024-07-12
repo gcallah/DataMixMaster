@@ -10,6 +10,7 @@ from common.constants import (
 
 import journal.people.roles as rls
 
+AFFILIATION = 'affiliation'
 NAME = cflds.NAME
 USER_ID = 'user_id'
 
@@ -28,6 +29,9 @@ FIELDS = {
     },
     USER_ID: {
         DISP_NAME: 'User ID',
+    },
+    AFFILIATION: {
+        DISP_NAME: 'Affiliation',
     },
     rls.AU: {
         DISP_NAME: rls.AUTHOR,
