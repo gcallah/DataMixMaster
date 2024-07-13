@@ -1,16 +1,26 @@
 """
-This module provides a sample query form.
+This module provides the journal query form.
 """
 
 import backendcore.data.form_filler as ff
 
-from templates.fields import CODE
+from journal.people.fields import NAME
+import journal.people.roles as rls
 
 FORM_FLDS = [
     {
-        ff.FLD_NM: CODE,
-        ff.QSTN: 'Sample:',
+        ff.FLD_NM: NAME,
+        ff.QSTN: 'Name:',
         ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.OPT: True,
+    },
+    {
+        ff.FLD_NM: rls.ROLES,
+        ff.QSTN: 'Roles:',
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.CHOICES: rls.get_choices(),
+        ff.MULTI: True,
+        ff.OPT: True,
     },
 ]
 

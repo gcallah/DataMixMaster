@@ -22,7 +22,7 @@ SAMPLE_NAME = 'Elen Callahan'
 
 FIELDS = {
     NAME: {
-        DISP_NAME: 'Name',
+        DISP_NAME: NAME_DISP,
     },
     EMAIL: {
         DISP_NAME: 'Email',
