@@ -7,6 +7,7 @@ STATUS_MAP_EP = 'status_map'
 
 # Status (in alphabetical order)
 AUTHOR_REVIEW = 'author-review'
+AUTHOR_REVISION = 'author-revision'
 COPY_EDITING = 'copy-editing'
 DESK_REJECTED = 'desk-rejected'
 FORMATTING = 'formatting'
@@ -15,14 +16,15 @@ REFEREE_ACCEPTED = 'referee-accepted'
 REFEREE_ACCEPT_W_REV = 'referee-accept-with-revisions'
 REFEREE_REJECTED = 'referee-rejected'
 SUBMITTED = 'submitted'
-UNDER_EDITOR = 'under-editor'
-UNDER_REFEREE = 'under-referee'
+UNDER_EDITOR = 'with-editor'
+UNDER_REFEREE = 'with-referee'
 
 TEST_STATUS = SUBMITTED
 
 # Status map
 STATUS_MAP = {
-    AUTHOR_REVIEW: 'Under author review',
+    AUTHOR_REVIEW: 'Awaiting author approval',
+    AUTHOR_REVISION: 'Author revising',
     COPY_EDITING: 'The copy editing',
     DESK_REJECTED: 'Desk rejected',
     FORMATTING: 'Undergoing formatting',

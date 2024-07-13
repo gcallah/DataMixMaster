@@ -46,6 +46,7 @@ from journal.manuscripts.fields import (
     TEXT_FILE,
     TITLE,
     WCOUNT,
+    OBJ_ID_NM,
 )
 
 from journal.manuscripts.status import (
@@ -195,7 +196,6 @@ class ManuMap(Resource):
 
 
 NEW_MANU_FLDS = api.model('JournalManuAdd', {
-    CODE: fields.String,
     TITLE: fields.String,
     WCOUNT: fields.String,
     AUTHORS: fields.String,
@@ -263,6 +263,40 @@ class ManuStatusFetch(Resource):
         Returns journal manuscripts with a given status.
         """
         return mqry.fetch_by_status(status_code)
+
+
+JOURNAL_MANU_STATUS_EDIT = 'Set a journal manuscript state'
+
+# EDIT_MANU_FLDS = api.model('EditTemplateEntry', {
+#     OBJ_ID_NM: fields.String,
+#     STATUS: fields.String,
+# })
+
+
+@api.route(f'/{MANU}/{STATUS}/{EDIT}/<status_code>/<manu_id>')
+@api.expect(parser)
+class ManuStatusUpdate(Resource):
+    """
+    Update a single manuscript's status.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    # @api.expect(EDIT_MANU_FLDS)
+    def put(self, manu_id, status_code):
+        # pass_phrase = jdata.pop(PASS_PHRASE, None)
+        # print(f'{pass_phrase=}')
+        auth_key = acmn.get_auth_key_from_request(request)
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.UPDATE, auth_key):
+        # if False:
+            # Put the line two above back if you need security.
+            raise wz.Forbidden('Invalid auth-key.')
+        try:
+            if not mqry.set_status(manu_id, status_code):
+                raise wz.NotFound(f'{status_code=} not found for updating')
+        except ValueError as e:
+            raise wz.NotAcceptable(f'Error updating code: {e}')
+        return {MESSAGE: 'Manuscript entry updated.'}
 
 
 PEOPLE = 'People'

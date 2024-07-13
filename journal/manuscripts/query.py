@@ -21,11 +21,8 @@ from journal.manuscripts.fields import (
     OBJ_ID_NM,
     STATUS,
 )
-from journal.manuscripts.status import (
-    STATUS_MAP,
-    SUBMITTED,
-)
 
+import journal.manuscripts.status as mstt
 
 DB = 'journalDB'
 COLLECT = 'manuscripts'
@@ -82,7 +79,7 @@ TEST_MANU = {
     AUTHORS: ['Boaz Kaufman'],
     TEXT_ENTRY: 'When in the course of Boaz events it becomes necessary...',
     ABSTRACT: 'TLDR',
-    STATUS: SUBMITTED,
+    STATUS: mstt.SUBMITTED,
 }
 
 
@@ -103,10 +100,19 @@ def update(code, update_dict):
 
 @needs_manuscripts_cache
 def fetch_by_status(status_code):
-    if status_code not in STATUS_MAP:
+    if status_code not in mstt.get_valid_statuses:
         raise ValueError(f'Invalid status code {status_code}. \
-        Valid codes are {STATUS_MAP}')
+        Valid codes are {mstt.get_valid_statuses}')
     return get_cache(COLLECT).fetch_by_fld_val(STATUS, status_code)
+
+
+def set_status(manu_id, status_code):
+    if status_code not in mstt.get_valid_statuses:
+        raise ValueError(f'Invalid status code {status_code}. \
+        Valid codes are {mstt.get_valid_statuses}')
+    return get_cache(COLLECT).update(manu_id,
+                                     {STATUS: status_code},
+                                     by_id=True)
 
 
 def main():
