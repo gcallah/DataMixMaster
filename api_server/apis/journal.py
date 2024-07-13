@@ -324,7 +324,7 @@ PEOPLE_ADD_FORM = 'People Add Form'
 @api.route(f'/{PEOPLE}/{CREATE}/{FORM}')
 class PeopleAddForm(Resource):
     """
-    Form to add a new entry to the glossary.
+    Form to add a new person to the journal database.
     """
     def get(self):
         return {PEOPLE_ADD_FORM: form.get_form()}
@@ -334,14 +334,14 @@ class PeopleAddForm(Resource):
 @api.expect(parser)
 class PeopleAdd(Resource):
     """
-    Add an entry to the glossary: template always returns Forbidden.
+    Add a person to the journal db.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(PEOPLE_ADD_FLDS)
     def put(self):
         """
-        Add a glossary entry.
+        Add a person.
         """
         jdata = request.json
         pass_phrase = jdata.pop(PASS_PHRASE, None)
@@ -366,7 +366,7 @@ DEL_PEOPLE_FLDS = api.model('DeletePeopleEntry', {
 @api.expect(parser)
 class PeopleDelete(Resource):
     """
-    Deletes an existing entry in the template
+    Deletes an existing person.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
@@ -389,7 +389,7 @@ class PeopleDelete(Resource):
 @api.route(f'/{PEOPLE}/{RETRIEVE}/<code>')
 class PeopleRetrieve(Resource):
     """
-    Get a single template entry.
+    Get a single person.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
@@ -410,7 +410,7 @@ EDIT_PEOPLE_FLDS = api.model('EditPeopleEntry', {
 @api.expect(parser)
 class PeopleEdit(Resource):
     """
-    Edit a single template entry.
+    Edit a single person.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
