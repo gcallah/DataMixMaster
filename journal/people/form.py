@@ -19,7 +19,7 @@ FORM_FLDS = [
         ff.QSTN: 'Roles:',
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.CHOICES: rls.get_choices(),
-        ff.MULTI: True,
+        ff.MULTI: False,
         ff.OPT: True,
     },
 ]
