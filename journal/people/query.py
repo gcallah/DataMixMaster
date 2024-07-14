@@ -72,21 +72,21 @@ TEST_SAMPLE = {
 
 
 @needs_people_cache
-def add(people_dict, pass_phrase):
+def add(people_dict):
     # if not is_valid_phrase(pass_phrase):
     #     raise ValueError('Bad pass phrase.')
     return get_cache(COLLECT).add(people_dict)
 
 
 @needs_people_cache
-def delete(reg_code, pass_phrase):
+def delete(reg_code):
     # if not is_valid_phrase(pass_phrase):
     #     raise ValueError('Bad pass phrase.')
     return get_cache(COLLECT).delete(reg_code)
 
 
 @needs_people_cache
-def update(code, update_dict, pass_phrase):
+def update(code, update_dict):
     # if not is_valid_phrase(pass_phrase):
     #     raise ValueError('Bad pass phrase.')
     return get_cache(COLLECT).update(code, update_dict)

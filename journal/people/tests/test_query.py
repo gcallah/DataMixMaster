@@ -4,14 +4,12 @@ import pytest
 
 import journal.people.query as qry
 
-ANY_PHRASE = "any pass phrase will do here we don't really use it!"
 
-
-def del_test_item(code, phrase):
+def del_test_item(code):
     """
     Delete by code.
     """
-    return qry.delete(code, phrase)
+    return qry.delete(code)
 
 
 def get_person():
@@ -19,19 +17,19 @@ def get_person():
 
 
 def add_test_person():
-    return qry.add(get_person(), ANY_PHRASE)
+    return qry.add(get_person())
 
 
 @pytest.fixture(scope='function')
 def temp_person():
     try:  # in case some failed test left it hanging on...
-        del_test_item(qry.TEST_CODE, ANY_PHRASE)
+        del_test_item(qry.TEST_CODE)
     except Exception:
         print(f'{qry.TEST_CODE} was not present')
     person_dict = get_person()
-    ret = qry.add(person_dict, ANY_PHRASE)
+    ret = qry.add(person_dict)
     yield ret
-    del_test_item(qry.TEST_CODE, ANY_PHRASE)
+    del_test_item(qry.TEST_CODE)
 
 
 @pytest.fixture(scope='function')
@@ -75,35 +73,35 @@ def test_fetch_by_key_not_there():
 
 
 def test_add():
-    qry.add(get_person(), ANY_PHRASE)
+    qry.add(get_person())
     assert qry.fetch_by_key(qry.TEST_CODE) is not None
-    del_test_item(qry.TEST_CODE, ANY_PHRASE)
+    del_test_item(qry.TEST_CODE)
 
 
 def test_add_dup_term(temp_person):
     with pytest.raises(ValueError):
-        qry.add(get_person(), ANY_PHRASE)
+        qry.add(get_person())
 
 
 def test_delete(new_person):
-    qry.delete(qry.TEST_CODE, ANY_PHRASE)
+    qry.delete(qry.TEST_CODE)
     assert qry.fetch_by_key(qry.TEST_CODE) is None
 
 
 def test_delete_not_there():
     with pytest.raises(ValueError):
-        qry.delete('not an existing code', ANY_PHRASE)
+        qry.delete('not an existing code')
 
 
 def test_update(temp_person):
     NEW_NAME = 'A new name'
     update_dict = {qry.NAME: NEW_NAME}
     assert qry.fetch_by_key(qry.TEST_CODE)[qry.NAME] != NEW_NAME
-    qry.update(qry.TEST_CODE, update_dict, ANY_PHRASE)
+    qry.update(qry.TEST_CODE, update_dict)
     assert qry.fetch_by_key(qry.TEST_CODE)[qry.NAME] == NEW_NAME
 
 
 def test_update_not_there():
     update_dict = {qry.NAME: 'something'}
     with pytest.raises(ValueError):
-        qry.update('not an existing code', update_dict, ANY_PHRASE)
+        qry.update('not an existing code', update_dict)

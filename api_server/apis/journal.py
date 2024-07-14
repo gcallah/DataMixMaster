@@ -29,6 +29,7 @@ import journal.manuscripts.query as mqry
 import journal.people.fields as flds
 import journal.people.form as form
 import journal.people.query as qry
+import journal.people.roles as rls
 import journal.text.fields as tflds
 from journal.text.fields import EDITOR, TEXT
 import journal.text.form as tform
@@ -314,7 +315,12 @@ class PeopleMap(Resource):
 
 
 PEOPLE_ADD_FLDS = api.model('AddNewPeopleEntry', {
-    CODE: fields.String,
+    flds.NAME: fields.String,
+    flds.EMAIL: fields.String,
+    flds.AFFILIATION: fields.String,
+    rls.AU: fields.Boolean,
+    rls.ED: fields.Boolean,
+    rls.RE: fields.Boolean,
 })
 
 
@@ -344,13 +350,11 @@ class PeopleAdd(Resource):
         Add a person.
         """
         jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
-        # auth_key = acmn.get_auth_key_from_request(request)
-        # if not sm.is_valid_auth_key(sm.PEOPLE, sm.CREATE, auth_key):
-        if True:  # Always create auth error in template.
+        auth_key = get_auth_key_from_request(request)
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.CREATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            qry.add(jdata, pass_phrase)
+            qry.add(jdata)
         except Exception as err:
             raise wz.NotAcceptable(f'People entry initialization error: '
                                    f'{err=}')
@@ -373,14 +377,12 @@ class PeopleDelete(Resource):
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(DEL_PEOPLE_FLDS)
     def delete(self, code):
-        jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
-        # auth_key = acmn.get_auth_key_from_request(request)
+        # auth_key = get_auth_key_from_request(request)
         # if not sm.is_valid_auth_key(sm.PEOPLE, sm.DELETE, auth_key):
         if False:
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            qry.delete(code, pass_phrase)
+            qry.delete(code)
             return {MESSAGE: 'People entry deleted!'}
         except ValueError:
             raise wz.NotFound(f'Term not found: {code}')
@@ -418,15 +420,13 @@ class PeopleEdit(Resource):
     @api.expect(EDIT_PEOPLE_FLDS)
     def put(self, code):
         jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
-        print(f'{pass_phrase=}')
-        # auth_key = acmn.get_auth_key_from_request(request)
+        # auth_key = get_auth_key_from_request(request)
         # if not sm.is_valid_auth_key(sm.PEOPLE, sm.UPDATE, auth_key):
         if False:
             # Put the line two above back if you need security.
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            if not qry.update(code, jdata, pass_phrase):
+            if not qry.update(code, jdata):
                 raise wz.NotFound(f'{code=} not found for updating')
         except ValueError as e:
             raise wz.NotAcceptable(f'Error updating code: {e}')
