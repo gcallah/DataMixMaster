@@ -1,6 +1,8 @@
 from backendcore.data.form_filler import (
     DESCR,
-    DISP_NAME
+    DISP_NAME,
+    FLD_TYPE,
+    LIST,
 )
 import backendcore.data.fields as cflds
 
@@ -8,11 +10,10 @@ from common.constants import (
     EMAIL,
 )
 
-import journal.people.roles as rls
-
 AFFILIATION = 'affiliation'
 NAME = cflds.NAME
 USER_ID = 'user_id'
+ROLES = 'roles'
 
 
 TEST_FLD_NAME = NAME
@@ -33,17 +34,10 @@ FIELDS = {
     AFFILIATION: {
         DISP_NAME: 'Affiliation',
     },
-    rls.AU: {
-        DISP_NAME: rls.AUTHOR,
-        DESCR: "Is this person an author with SFJ?"
-    },
-    rls.ED: {
-        DISP_NAME: rls.EDITOR,
-        DESCR: "Is this person an editor with SFJ?"
-    },
-    rls.RE: {
-        DISP_NAME: rls.REFEREE,
-        DESCR: "Is this person a referee with SFJ?"
+    ROLES: {
+        DISP_NAME: 'Roles',
+        DESCR: 'What roles does this person play?',
+        FLD_TYPE: LIST,
     },
 }
 

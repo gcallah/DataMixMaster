@@ -8,8 +8,13 @@ from common.constants import OBJ_ID_NM
 
 from data.caching import needs_cache, get_cache
 
-from journal.people.fields import (
+# import user_data.users as usrs
+
+# import journal.people.roles as rls
+from journal.people.fields import (  # noqa 401
     NAME,
+    ROLES,
+    USER_ID,
 )
 
 DB = 'journalDB'
@@ -56,39 +61,47 @@ def fetch_codes():
 
 
 @needs_people_cache
-def fetch_by_key(term):
+def fetch_by_key(_id):
     """
     Get a single entry by term.
     """
-    return get_cache(COLLECT).fetch_by_key(term)
+    return get_cache(COLLECT).fetch_by_key(_id)
 
 
-TEST_CODE = 'GC'
+@needs_people_cache
+def select(name=None, role=None):
+    """
+    Select by name and/or role.
+    """
+    people = get_cache(COLLECT).fetch_dict()
+    return people
+
+
+TEST_ID = 'GC'
 
 TEST_SAMPLE = {
-    OBJ_ID_NM: TEST_CODE,
+    OBJ_ID_NM: TEST_ID,
     NAME: 'Region du Callahan le Magnifique',
 }
 
 
 @needs_people_cache
 def add(people_dict):
-    # if not is_valid_phrase(pass_phrase):
-    #     raise ValueError('Bad pass phrase.')
+    if not people_dict.get(NAME):
+        raise ValueError('Every person must have a name.')
+    if people_dict.get(USER_ID):
+        # the user_id must actually be in the user collection
+        pass
     return get_cache(COLLECT).add(people_dict)
 
 
 @needs_people_cache
 def delete(reg_code):
-    # if not is_valid_phrase(pass_phrase):
-    #     raise ValueError('Bad pass phrase.')
     return get_cache(COLLECT).delete(reg_code)
 
 
 @needs_people_cache
 def update(code, update_dict):
-    # if not is_valid_phrase(pass_phrase):
-    #     raise ValueError('Bad pass phrase.')
     return get_cache(COLLECT).update(code, update_dict)
 
 

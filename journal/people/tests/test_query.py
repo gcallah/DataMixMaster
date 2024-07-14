@@ -23,13 +23,13 @@ def add_test_person():
 @pytest.fixture(scope='function')
 def temp_person():
     try:  # in case some failed test left it hanging on...
-        del_test_item(qry.TEST_CODE)
+        del_test_item(qry.TEST_ID)
     except Exception:
-        print(f'{qry.TEST_CODE} was not present')
+        print(f'{qry.TEST_ID} was not present')
     person_dict = get_person()
     ret = qry.add(person_dict)
     yield ret
-    del_test_item(qry.TEST_CODE)
+    del_test_item(qry.TEST_ID)
 
 
 @pytest.fixture(scope='function')
@@ -43,7 +43,7 @@ def new_person():
 def test_fetch_codes(temp_person):
     codes = qry.fetch_codes()
     assert isinstance(codes, list)
-    assert qry.TEST_CODE in codes
+    assert qry.TEST_ID in codes
 
 
 def test_fetch_list(temp_person):
@@ -60,12 +60,12 @@ def test_fetch_dict(temp_person):
 
 def test_get_choices(temp_person):
     choices = qry.get_choices()
-    assert qry.TEST_CODE in choices
+    assert qry.TEST_ID in choices
 
 
 def test_fetch_by_key(temp_person):
-    entry = qry.fetch_by_key(qry.TEST_CODE)
-    assert entry[qry.OBJ_ID_NM] == qry.TEST_CODE
+    entry = qry.fetch_by_key(qry.TEST_ID)
+    assert entry[qry.OBJ_ID_NM] == qry.TEST_ID
 
 
 def test_fetch_by_key_not_there():
@@ -74,8 +74,8 @@ def test_fetch_by_key_not_there():
 
 def test_add():
     qry.add(get_person())
-    assert qry.fetch_by_key(qry.TEST_CODE) is not None
-    del_test_item(qry.TEST_CODE)
+    assert qry.fetch_by_key(qry.TEST_ID) is not None
+    del_test_item(qry.TEST_ID)
 
 
 def test_add_dup_term(temp_person):
@@ -84,8 +84,8 @@ def test_add_dup_term(temp_person):
 
 
 def test_delete(new_person):
-    qry.delete(qry.TEST_CODE)
-    assert qry.fetch_by_key(qry.TEST_CODE) is None
+    qry.delete(qry.TEST_ID)
+    assert qry.fetch_by_key(qry.TEST_ID) is None
 
 
 def test_delete_not_there():
@@ -96,9 +96,9 @@ def test_delete_not_there():
 def test_update(temp_person):
     NEW_NAME = 'A new name'
     update_dict = {qry.NAME: NEW_NAME}
-    assert qry.fetch_by_key(qry.TEST_CODE)[qry.NAME] != NEW_NAME
-    qry.update(qry.TEST_CODE, update_dict)
-    assert qry.fetch_by_key(qry.TEST_CODE)[qry.NAME] == NEW_NAME
+    assert qry.fetch_by_key(qry.TEST_ID)[qry.NAME] != NEW_NAME
+    qry.update(qry.TEST_ID, update_dict)
+    assert qry.fetch_by_key(qry.TEST_ID)[qry.NAME] == NEW_NAME
 
 
 def test_update_not_there():
