@@ -10,10 +10,11 @@ from common.constants import (
     EMAIL,
 )
 
+from journal.people.roles import ROLES
+
 AFFILIATION = 'affiliation'
 NAME = cflds.NAME
 USER_ID = 'user_id'
-ROLES = 'roles'
 
 
 TEST_FLD_NAME = NAME

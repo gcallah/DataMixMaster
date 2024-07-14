@@ -4,7 +4,7 @@ RE = 'RE'
 REFEREE = 'Referee'
 AU = 'AU'
 AUTHOR = 'Author'
-ROLES = 'Roles'
+ROLES = 'roles'
 
 TEST_ROLE = ED
 
