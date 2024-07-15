@@ -360,7 +360,7 @@ class PeopleAdd(Resource):
         return {MESSAGE: 'People entry added!'}
 
 
-@api.route(f'/{PEOPLE}/{DELETE}/<user_id>')
+@api.route(f'/{PEOPLE}/{DELETE}/<code>')
 @api.expect(parser)
 class PeopleDelete(Resource):
     """
@@ -369,31 +369,31 @@ class PeopleDelete(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    def delete(self, user_id):
+    def delete(self, code):
         # auth_key = get_auth_key_from_request(request)
         # if not sm.is_valid_auth_key(sm.PEOPLE, sm.DELETE, auth_key):
         if False:
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            qry.delete(user_id)
+            qry.delete(code)
             return {MESSAGE: 'People entry deleted!'}
         except ValueError:
-            raise wz.NotFound(f'Term not found: {user_id}')
+            raise wz.NotFound(f'Term not found: {code}')
 
 
-@api.route(f'/{PEOPLE}/{RETRIEVE}/<user_id>')
+@api.route(f'/{PEOPLE}/{RETRIEVE}/<code>')
 class PeopleRetrieve(Resource):
     """
     Get a single person.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    def get(self, user_id):
-        entry = qry.fetch_by_key(user_id)
+    def get(self, code):
+        entry = qry.fetch_by_key(code)
         if entry:
             return entry
         else:
-            raise wz.NotFound(f'No template entry with {user_id=}')
+            raise wz.NotFound(f'No template entry with {code=}')
 
 
 EDIT_PEOPLE_FLDS = api.model('EditPeopleEntry', {
@@ -401,7 +401,7 @@ EDIT_PEOPLE_FLDS = api.model('EditPeopleEntry', {
 })
 
 
-@api.route(f'/{PEOPLE}/{EDIT}/<user_id>')
+@api.route(f'/{PEOPLE}/{EDIT}/<code>')
 @api.expect(parser)
 class PeopleEdit(Resource):
     """
@@ -411,7 +411,7 @@ class PeopleEdit(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(EDIT_PEOPLE_FLDS)
-    def put(self, user_id):
+    def put(self, code):
         jdata = request.json
         # auth_key = get_auth_key_from_request(request)
         # if not sm.is_valid_auth_key(sm.PEOPLE, sm.UPDATE, auth_key):
@@ -419,8 +419,8 @@ class PeopleEdit(Resource):
             # Put the line two above back if you need security.
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            if not qry.update(user_id, jdata):
-                raise wz.NotFound(f'{user_id=} not found for updating')
+            if not qry.update(code, jdata):
+                raise wz.NotFound(f'{code=} not found for updating')
         except ValueError as e:
             raise wz.NotAcceptable(f'Error updating user: {e}')
         return {MESSAGE: 'People entry updated.'}
