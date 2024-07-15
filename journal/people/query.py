@@ -89,7 +89,7 @@ def validate_person(person):
 
 TEST_ID = 'GC'
 
-TEST_SAMPLE = {
+TEST_PERSON = {
     OBJ_ID_NM: TEST_ID,
     NAME: 'Region du Callahan le Magnifique',
 }

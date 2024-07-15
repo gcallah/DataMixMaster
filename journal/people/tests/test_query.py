@@ -13,7 +13,13 @@ def del_test_item(code):
 
 
 def get_person():
-    return deepcopy(qry.TEST_SAMPLE)
+    return deepcopy(qry.TEST_PERSON)
+
+
+def get_nameless_person():
+    person = get_person()
+    del person[qry.NAME]
+    return person
 
 
 def add_test_person():
@@ -78,9 +84,10 @@ def test_add():
     del_test_item(qry.TEST_ID)
 
 
-def test_add_dup_term(temp_person):
+def test_add_no_name():
+    person = get_nameless_person()
     with pytest.raises(ValueError):
-        qry.add(get_person())
+        qry.add(person)
 
 
 def test_delete(new_person):
@@ -105,3 +112,9 @@ def test_update_not_there():
     update_dict = {qry.NAME: 'something'}
     with pytest.raises(ValueError):
         qry.update('not an existing code', update_dict)
+
+
+def test_update_no_name(temp_person):
+    person = get_nameless_person()
+    with pytest.raises(ValueError):
+        qry.update(qry.TEST_ID, person)
