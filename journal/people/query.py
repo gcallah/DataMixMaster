@@ -8,7 +8,7 @@ from common.constants import OBJ_ID_NM
 
 from data.caching import needs_cache, get_cache
 
-# import user_data.users as usrs
+import user_data.users as usrs
 
 # import journal.people.roles as rls
 from journal.people.fields import (  # noqa 401
@@ -77,6 +77,16 @@ def select(name=None, role=None):
     return people
 
 
+def validate_person(person):
+    if not person.get(NAME):
+        raise ValueError('Every person must have a name.')
+    user_id = person.get(USER_ID)
+    if user_id:
+        # the user_id must actually be in the user collection
+        if not usrs.exists(user_id):
+            raise ValueError(f'Invalid {user_id=}')
+
+
 TEST_ID = 'GC'
 
 TEST_SAMPLE = {
@@ -86,23 +96,20 @@ TEST_SAMPLE = {
 
 
 @needs_people_cache
-def add(people_dict):
-    if not people_dict.get(NAME):
-        raise ValueError('Every person must have a name.')
-    if people_dict.get(USER_ID):
-        # the user_id must actually be in the user collection
-        pass
-    return get_cache(COLLECT).add(people_dict)
+def add(person: dict):
+    validate_person(person)
+    return get_cache(COLLECT).add(person)
 
 
 @needs_people_cache
-def delete(reg_code):
-    return get_cache(COLLECT).delete(reg_code)
+def delete(_id):
+    return get_cache(COLLECT).delete(_id)
 
 
 @needs_people_cache
-def update(code, update_dict):
-    return get_cache(COLLECT).update(code, update_dict)
+def update(_id, person: dict):
+    validate_person(person)
+    return get_cache(COLLECT).update(_id, person)
 
 
 def main():
