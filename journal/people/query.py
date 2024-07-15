@@ -91,7 +91,8 @@ TEST_ID = 'GC'
 
 TEST_PERSON = {
     OBJ_ID_NM: TEST_ID,
-    NAME: 'Region du Callahan le Magnifique',
+    NAME: 'Callahan le Magnifique',
+    USER_ID: 'madeup@utopia.com',
 }
 
 

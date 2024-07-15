@@ -1,8 +1,12 @@
 from copy import deepcopy
 
+from unittest.mock import patch
+
 import pytest
 
 import journal.people.query as qry
+
+USER_MOD = 'user_data.users'
 
 
 def del_test_item(code):
@@ -22,7 +26,8 @@ def get_nameless_person():
     return person
 
 
-def add_test_person():
+@patch(f'{USER_MOD}.exists', return_value=True, autospec=True)
+def add_test_person(mock_exists):
     return qry.add(get_person())
 
 
@@ -32,8 +37,7 @@ def temp_person():
         del_test_item(qry.TEST_ID)
     except Exception:
         print(f'{qry.TEST_ID} was not present')
-    person_dict = get_person()
-    ret = qry.add(person_dict)
+    ret = add_test_person()
     yield ret
     del_test_item(qry.TEST_ID)
 
@@ -78,16 +82,24 @@ def test_fetch_by_key_not_there():
     assert qry.fetch_by_key('A Very Unlikely Term') is None
 
 
-def test_add():
+@patch(f'{USER_MOD}.exists', return_value=True, autospec=True)
+def test_add(mock_exists):
     qry.add(get_person())
     assert qry.fetch_by_key(qry.TEST_ID) is not None
     del_test_item(qry.TEST_ID)
 
 
-def test_add_no_name():
+@patch(f'{USER_MOD}.exists', return_value=True, autospec=True)
+def test_add_no_name(mock_exists):
     person = get_nameless_person()
     with pytest.raises(ValueError):
         qry.add(person)
+
+
+@patch(f'{USER_MOD}.exists', return_value=False, autospec=True)
+def test_add_bad_user_id(mock_exists):
+    with pytest.raises(ValueError):
+        qry.add(get_person())
 
 
 def test_delete(new_person):
@@ -118,3 +130,9 @@ def test_update_no_name(temp_person):
     person = get_nameless_person()
     with pytest.raises(ValueError):
         qry.update(qry.TEST_ID, person)
+
+
+@patch(f'{USER_MOD}.exists', return_value=False, autospec=True)
+def test_update_bad_user_id(mock_exists):
+    with pytest.raises(ValueError):
+        qry.update(qry.TEST_ID, get_person())
