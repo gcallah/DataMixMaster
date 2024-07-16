@@ -313,7 +313,9 @@ class PeopleMap(Resource):
         Returns People data.
         """
         args = acmn.get_args_from_req(request)
-        people = qry.fetch_all_or_some(name=args.get(pflds.NAME))
+        name = args.get(pflds.NAME)
+        print(f'{name=}')
+        people = qry.fetch_all_or_some(name=name)
         return {PEOPLE: people}
 
 
