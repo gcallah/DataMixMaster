@@ -9,12 +9,17 @@ import backendcore.data.fields as cflds
 from common.constants import (
     EMAIL,
 )
+from common.fields import (
+    MAP,
+)
 
+import journal.people.roles as rls
 from journal.people.roles import ROLES
 
 AFFILIATION = 'affiliation'
 BIO = 'bio'
 NAME = cflds.NAME
+POSITION = 'position'
 USER_ID = 'user_id'
 
 
@@ -27,11 +32,8 @@ FIELDS = {
     NAME: {
         DISP_NAME: NAME_DISP,
     },
-    EMAIL: {
-        DISP_NAME: 'Email',
-    },
-    USER_ID: {
-        DISP_NAME: 'User ID',
+    POSITION: {
+        DISP_NAME: 'Position',
     },
     AFFILIATION: {
         DISP_NAME: 'Affiliation',
@@ -40,6 +42,13 @@ FIELDS = {
         DISP_NAME: 'Roles',
         DESCR: 'What roles does this person play in the journal?',
         FLD_TYPE: LIST,
+        MAP: rls.get_choices(),
+    },
+    EMAIL: {
+        DISP_NAME: 'Email',
+    },
+    USER_ID: {
+        DISP_NAME: 'User ID',
     },
     BIO: {
         DISP_NAME: 'Bio',
