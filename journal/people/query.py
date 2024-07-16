@@ -86,7 +86,7 @@ def select(people: dict, name=None, role=None):
         person_rec = people.get(person)
         if name:
             if person_rec.get(NAME) == name:
-                matches[person_rec[OBJ_ID_NM]] = person
+                matches[person_rec[OBJ_ID_NM]] = people[person]
     return matches
 
 
