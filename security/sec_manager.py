@@ -216,6 +216,7 @@ valid_lib_users = [
     'vincentlaran@gmail.com',
     'abalohubert25@gmail.com',
     'abalo.hubert87@yahoo.com',
+    'elen.callahan@StructuredFinance.org',
     'Elen.Callahan@StructuredFinance.org',
 ]
 
