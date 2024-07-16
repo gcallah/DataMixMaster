@@ -13,6 +13,7 @@ from common.constants import (
 from journal.people.roles import ROLES
 
 AFFILIATION = 'affiliation'
+BIO = 'bio'
 NAME = cflds.NAME
 USER_ID = 'user_id'
 
@@ -37,8 +38,11 @@ FIELDS = {
     },
     ROLES: {
         DISP_NAME: 'Roles',
-        DESCR: 'What roles does this person play?',
+        DESCR: 'What roles does this person play in the journal?',
         FLD_TYPE: LIST,
+    },
+    BIO: {
+        DISP_NAME: 'Bio',
     },
 }
 

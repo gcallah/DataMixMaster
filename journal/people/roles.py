@@ -1,16 +1,26 @@
-ED = 'ED'
-EDITOR = 'Editor'
-RE = 'RE'
-REFEREE = 'Referee'
 AU = 'AU'
 AUTHOR = 'Author'
+EB = 'EB'
+ED_BOARD = 'Editorial Board'
+CO = 'CO'
+COPY_ED = 'Copy Editor'
+ED = 'ED'
+EDITOR = 'Editor'
+ME = 'ME'
+MAN_ED = 'Managing Editor'
+RE = 'RE'
+REFEREE = 'Referee'
+
 ROLES = 'roles'
 
 TEST_ROLE = ED
 
 ROLE_MAP = {
     AU: AUTHOR,
+    CO: COPY_ED,
+    EB: ED_BOARD,
     ED: EDITOR,
+    ME: MAN_ED,
     RE: REFEREE,
 }
 

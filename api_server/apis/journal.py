@@ -8,8 +8,12 @@ from flask_restx import Namespace, Resource, fields
 
 import werkzeug.exceptions as wz
 
+import common.api_common as acmn
+
 from common.api_common import get_auth_key_from_request
+
 from security.auth_key import fetch_user_id_by_key
+
 from api_server.consts import (
     CREATE,
     DELETE,
@@ -25,8 +29,8 @@ from api_server.consts import (
 import journal.manuscripts.fields as mflds
 import journal.manuscripts.add_form as mafrm
 import journal.manuscripts.query as mqry
-import journal.people.fields as flds
-import journal.people.form as form
+import journal.people.fields as pflds
+import journal.people.form as pfrm
 import journal.people.query as qry
 import journal.people.roles as rls
 import journal.text.fields as tflds
@@ -278,7 +282,7 @@ class PeopleFields(Resource):
         """
         Get the People fields.
         """
-        return {PEOPLE_FIELDS: flds.get_flds()}
+        return {PEOPLE_FIELDS: pflds.get_flds()}
 
 
 PEOPLE_FORM = 'People query form'
@@ -293,7 +297,7 @@ class PeopleForm(Resource):
         """
         Get the form for querying the People data.
         """
-        return {PEOPLE_FORM: form.get_form()}
+        return {PEOPLE_FORM: pfrm.get_form()}
 
 
 @api.route(f'/{PEOPLE}/{MAP}')
@@ -303,20 +307,20 @@ class PeopleMap(Resource):
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    @api.doc(params=form.get_form_descr())
+    @api.doc(params=pfrm.get_form_descr())
     def get(self):
         """
         Returns People data.
-        Right now the possible parameter is ignored.
         """
-        people = qry.fetch_dict()
+        args = acmn.get_args_from_req(request)
+        people = qry.fetch_all_or_some(name=args.get(pflds.NAME))
         return {PEOPLE: people}
 
 
 PEOPLE_ADD_FLDS = api.model('AddNewPeopleEntry', {
-    flds.NAME: fields.String,
-    flds.EMAIL: fields.String,
-    flds.AFFILIATION: fields.String,
+    pflds.NAME: fields.String,
+    pflds.EMAIL: fields.String,
+    pflds.AFFILIATION: fields.String,
     rls.AU: fields.Boolean,
     rls.ED: fields.Boolean,
     rls.RE: fields.Boolean,
@@ -332,7 +336,7 @@ class PeopleAddForm(Resource):
     Form to add a new person to the journal database.
     """
     def get(self):
-        return {PEOPLE_ADD_FORM: form.get_form()}
+        return {PEOPLE_ADD_FORM: pfrm.get_form()}
 
 
 @api.route(f'/{PEOPLE}/{CREATE}')

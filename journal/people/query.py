@@ -69,12 +69,25 @@ def fetch_by_key(_id):
 
 
 @needs_people_cache
-def select(name=None, role=None):
+def fetch_all_or_some(name=None, role=None):
+    people = fetch_dict()
+    if not name or role:
+        return people
+    else:
+        return select(people, name=name, role=role)
+
+
+def select(people: dict, name=None, role=None):
     """
     Select by name and/or role.
     """
-    people = get_cache(COLLECT).fetch_dict()
-    return people
+    matches = {}
+    if name:
+        for person in people:
+            if name:
+                if person.get(NAME) == name:
+                    matches[person[OBJ_ID_NM]] = person
+    return matches
 
 
 def validate_person(person):
