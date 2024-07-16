@@ -82,11 +82,11 @@ def select(people: dict, name=None, role=None):
     Select by name and/or role.
     """
     matches = {}
-    if name:
-        for person in people:
-            if name:
-                if person.get(NAME) == name:
-                    matches[person[OBJ_ID_NM]] = person
+    for person in people:
+        person_rec = people.get(person)
+        if name:
+            if person_rec.get(NAME) == name:
+                matches[person_rec[OBJ_ID_NM]] = person
     return matches
 
 
