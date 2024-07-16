@@ -22,6 +22,7 @@ ROLE_MAP = {
     CO: COPY_ED,
     EB: ED_BOARD,
     ED: EDITOR,
+    JE: JUNIOR_ED,
     ME: MAN_ED,
     RE: REFEREE,
 }
