@@ -28,12 +28,15 @@ from api_server.consts import (
     RETRIEVE,
 )
 
+from journal.constants import (
+    MASTHEAD,
+)
 import journal.manuscripts.fields as mflds
 import journal.manuscripts.add_form as mafrm
 import journal.manuscripts.query as mqry
 import journal.people.fields as pflds
 import journal.people.form as pfrm
-import journal.people.query as qry
+import journal.people.query as pqry
 import journal.people.roles as rls
 import journal.text.fields as tflds
 from journal.text.fields import EDITOR, TEXT
@@ -319,7 +322,7 @@ class PeopleMap(Resource):
         role = args.get('role')
         if name:
             name = unquote(args.get(pflds.NAME))
-        people = qry.fetch_all_or_some(name=name, role=role)
+        people = pqry.fetch_all_or_some(name=name, role=role)
         return {PEOPLE: people}
 
 
@@ -363,7 +366,7 @@ class PeopleAdd(Resource):
         if not sm.is_valid_auth_key(sm.JOURNAL, sm.CREATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            qry.add(jdata)
+            pqry.add(jdata)
         except Exception as err:
             raise wz.NotAcceptable(f'People entry initialization error: '
                                    f'{err=}')
@@ -385,7 +388,7 @@ class PeopleDelete(Resource):
         if False:
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            qry.delete(code)
+            pqry.delete(code)
             return {MESSAGE: 'People entry deleted!'}
         except ValueError:
             raise wz.NotFound(f'Term not found: {code}')
@@ -399,7 +402,7 @@ class PeopleRetrieve(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, code):
-        entry = qry.fetch_by_key(code)
+        entry = pqry.fetch_by_key(code)
         if entry:
             return entry
         else:
@@ -429,8 +432,20 @@ class PeopleEdit(Resource):
             # Put the line two above back if you need security.
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            if not qry.update(code, jdata):
+            if not pqry.update(code, jdata):
                 raise wz.NotFound(f'{code=} not found for updating')
         except ValueError as e:
             raise wz.NotAcceptable(f'Error updating user: {e}')
         return {MESSAGE: 'People entry updated.'}
+
+
+@api.route(f'/{PEOPLE}/{MASTHEAD}')
+class PeopleMasthead(Resource):
+    """
+    Get the form for querying the People data.
+    """
+    def get(self):
+        """
+        Get the people data for the journal masthead.
+        """
+        return {MASTHEAD: pqry.get_masthead()}
