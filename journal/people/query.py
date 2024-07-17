@@ -10,7 +10,7 @@ from data.caching import needs_cache, get_cache
 
 import user_data.users as usrs
 
-# import journal.people.roles as rls
+import journal.people.roles as rls
 from journal.people.fields import (  # noqa 401
     NAME,
     ROLES,
@@ -68,7 +68,6 @@ def fetch_by_key(_id):
     return get_cache(COLLECT).fetch_by_key(_id)
 
 
-@needs_people_cache
 def fetch_all_or_some(name=None, role=None):
     people = fetch_dict()
     if not name or role:
@@ -77,21 +76,25 @@ def fetch_all_or_some(name=None, role=None):
         return select(people, name=name, role=role)
 
 
+def has_role(person, role):
+    roles = person.get(ROLES)
+    if not roles:
+        return False
+    return role in roles
+
+
 def select(people: dict, name=None, role=None):
     """
     Select by name and/or role.
     """
     matches = {}
-    for person in people:
-        person_rec = people.get(person)
+    for code, person in people.items():
         if name:
-            if person_rec.get(NAME) == name:
-                matches[person_rec[OBJ_ID_NM]] = people[person]
+            if person.get(NAME) == name:
+                matches[person[OBJ_ID_NM]] = people[code]
         elif role:
-            roles = person_rec.get(ROLES)
-            if roles:
-                if role in roles:
-                    matches[person_rec[OBJ_ID_NM]] = people[person]
+            if has_role(person, role):
+                matches[person[OBJ_ID_NM]] = people[code]
     return matches
 
 
@@ -104,9 +107,17 @@ def validate_person(person):
         if not usrs.exists(user_id):
             raise ValueError(f'Invalid {user_id=}')
 
+
 def get_masthead():
+    people = fetch_dict()
+    masthead = {}
     for role in rls.get_masthead_roles():
-        pass
+        descr = rls.get_descr(role)
+        masthead[descr] = []
+        for person in people.values():
+            if has_role(person, role):
+                masthead[descr].append(person.get(NAME))
+    return masthead
 
 
 TEST_ID = 'GC'
@@ -115,6 +126,7 @@ TEST_PERSON = {
     OBJ_ID_NM: TEST_ID,
     NAME: 'Callahan le Magnifique',
     USER_ID: 'madeup@utopia.com',
+    ROLES: [rls.TEST_ROLE],
 }
 
 
@@ -140,7 +152,7 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of people data module.")
-    print(f'{get_choices()=}')
+    print(f'{get_masthead()=}')
 
 
 if __name__ == '__main__':

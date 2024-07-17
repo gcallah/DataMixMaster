@@ -136,3 +136,10 @@ def test_update_no_name(temp_person):
 def test_update_bad_user_id(mock_exists):
     with pytest.raises(ValueError):
         qry.update(qry.TEST_ID, get_person())
+
+
+def test_get_masthead(temp_person):
+    masthead = qry.get_masthead()
+    assert isinstance(masthead, dict)
+    for section in masthead.values():
+        assert isinstance(section, list)

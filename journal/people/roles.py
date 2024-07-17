@@ -54,5 +54,5 @@ def get_choices():
     return ROLE_MAP
 
 
-def get_role_descr(code):
+def get_descr(code):
     return ROLE_MAP.get(code)
