@@ -85,10 +85,13 @@ def select(people: dict, name=None, role=None):
     for person in people:
         person_rec = people.get(person)
         if name:
-            print(f'{name=}')
-            print(f'{person_rec.get(NAME)=}')
             if person_rec.get(NAME) == name:
                 matches[person_rec[OBJ_ID_NM]] = people[person]
+        elif role:
+            roles = person_rec.get(ROLES)
+            if roles:
+                if role in roles:
+                    matches[person_rec[OBJ_ID_NM]] = people[person]
     return matches
 
 

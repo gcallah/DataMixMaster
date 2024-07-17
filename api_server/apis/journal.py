@@ -3,6 +3,8 @@ Endpoints for journal management.
 """
 from http import HTTPStatus
 
+from urllib.parse import unquote
+
 from flask import request
 from flask_restx import Namespace, Resource, fields
 
@@ -314,8 +316,10 @@ class PeopleMap(Resource):
         """
         args = acmn.get_args_from_req(request)
         name = args.get(pflds.NAME)
-        print(f'{name=}')
-        people = qry.fetch_all_or_some(name=name)
+        role = args.get('role')
+        if name:
+            name = unquote(args.get(pflds.NAME))
+        people = qry.fetch_all_or_some(name=name, role=role)
         return {PEOPLE: people}
 
 
