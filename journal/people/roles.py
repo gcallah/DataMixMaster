@@ -27,8 +27,13 @@ ROLE_MAP = {
     RE: REFEREE,
 }
 
+MASTHEAD_ROLES = [ED, EB, JE]
 
 VALID_ROLES = list(ROLE_MAP.keys())
+
+
+def get_masthead_roles():
+    return MASTHEAD_ROLES
 
 
 def get_valid_roles() -> list:

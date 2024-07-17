@@ -1,6 +1,10 @@
 import journal.people.roles as rls
 
 
+def test_get_masthead_roles():
+    assert isinstance(rls.get_masthead_roles(), list)
+
+
 def test_get_valid_roles():
     assert isinstance(rls.get_valid_roles(), list)
 
