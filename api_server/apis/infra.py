@@ -10,6 +10,8 @@ from flask_restx import Namespace, Resource
 
 import werkzeug.exceptions as wz
 
+from backendcore.email.user_email import normalize_email
+
 import common.api_common as acmn
 from common.constants import EMAIL
 
@@ -54,6 +56,7 @@ def format_output(result: bytes):
 def is_authorized(request):
     args = acmn.get_args_from_req(request)
     email = args.get(EMAIL, '')
+    email = normalize_email(email)
     auth_key = acmn.get_auth_key_from_request(request)
     if not sm.is_valid_user(sm.INFRASTRUCTURE, sm.READ, email, auth_key):
         raise wz.Forbidden(f'Invalid email: {email}')

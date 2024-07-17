@@ -8,6 +8,8 @@ import werkzeug.exceptions as wz
 from flask import request
 from flask_restx import Namespace, Resource
 
+from backendcore.email.user_email import normalize_email
+
 from security.auth_key import AUTH
 import security.sec_manager as sm
 
@@ -51,4 +53,5 @@ class IsValidUser(Resource):
             auth_key = acmn.get_auth_key_from_request(request)
         except ValueError as e:
             raise wz.NotAcceptable(str(e))
+        user = normalize_email(user)
         return {IS_VALID: sm.is_valid_user(protocol, action, user, auth_key)}
