@@ -52,3 +52,7 @@ def is_valid(candidate: str) -> bool:
 
 def get_choices():
     return ROLE_MAP
+
+
+def get_role_descr(code):
+    return ROLE_MAP.get(code)

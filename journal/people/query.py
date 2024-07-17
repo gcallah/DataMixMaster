@@ -104,6 +104,10 @@ def validate_person(person):
         if not usrs.exists(user_id):
             raise ValueError(f'Invalid {user_id=}')
 
+def get_masthead():
+    for role in rls.get_masthead_roles():
+        pass
+
 
 TEST_ID = 'GC'
 
