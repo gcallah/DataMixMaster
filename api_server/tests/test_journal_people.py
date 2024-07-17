@@ -1,3 +1,4 @@
+from copy import deepcopy
 from http.client import (
     FORBIDDEN,
     NOT_ACCEPTABLE,
@@ -6,10 +7,11 @@ from http.client import (
 )
 
 from unittest.mock import patch
+import pytest
 
 from security.auth_key import create_auth_key_hdr
 
-import journal.people.query as tqry
+import journal.people.query as pqry
 
 import api_server.endpoints as ep
 import api_server.apis as apis
@@ -18,19 +20,23 @@ import api_server.apis as apis
 TEST_CLIENT = ep.app.test_client()
 
 
-def test_template_fields():
+def get_person():
+    return deepcopy(pqry.TEST_PERSON)
+
+
+def test_people_fields():
     print(f'{ep.PEOPLE_FIELDS_W_NS}')
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_FIELDS_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[apis.PEOPLE_FIELDS], dict)
 
 
-def test_template_form():
+def test_people_form():
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_FORM_W_NS}')
     assert resp.status_code == OK
 
 
-def test_template_add_form():
+def test_people_add_form():
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_ADD_FORM_W_NS}')
     assert resp.status_code == OK
 
@@ -42,9 +48,9 @@ TERM = 'term'
 @patch('security.sec_manager.is_valid_auth_key',
        autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.delete', autospec=True, return_value=True)
-def test_template_del(mock_valid_auth_key, mock_del_entry):
+def test_people_del(mock_valid_auth_key, mock_del_entry):
     """
-    Can we successfully delete a template entry?
+    Can we successfully delete a people entry?
     """
     TEST_JSON = {'pwd': 'fake pswd', TERM: 'fake_term'}
     resp = TEST_CLIENT.delete(f'{ep.PEOPLE_DELETE_W_NS}/fake_term',
@@ -56,9 +62,9 @@ def test_template_del(mock_valid_auth_key, mock_del_entry):
 @patch('security.sec_manager.is_valid_auth_key',
        autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.delete', autospec=True, side_effect=ValueError)
-def test_template_del_bad_entry(mock_valid_auth_key, mock_del_entry):
+def test_people_del_bad_entry(mock_valid_auth_key, mock_del_entry):
     """
-    Does trying to delete a non existant template entry return a not found
+    Does trying to delete a non existant people entry return a not found
     error?
     """
     TEST_JSON = {ep.PASSWORD: 'fake pswd', TERM: 'fake term'}
@@ -67,36 +73,37 @@ def test_template_del_bad_entry(mock_valid_auth_key, mock_del_entry):
     assert resp.status_code == NOT_FOUND
 
 
-TEST_CODE = "1729"
-TEST_PEOPLE_ENTRY = {
-    'code': TEST_CODE,
-}
-
-
 @patch('security.sec_manager.is_valid_auth_key',
        autospec=True, return_value=False)
-def test_template_add_bad_auth(mock_valid_auth_key):
+def test_people_add_bad_auth(mock_valid_auth_key):
     """
     """
     resp = TEST_CLIENT.put(f'{ep.PEOPLE_ADD_W_NS}',
-                           json=TEST_PEOPLE_ENTRY,
+                           json=get_person(),
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == FORBIDDEN
 
 
 @patch(f'{PEOPLE_QUERY}.fetch_dict',
-       return_value={'Mortgage-Backed Security': {'acronym': 'MBS',
-                                                  'definition': 'any'}})
-def test_template_map(mock_fetch_dict):
+       return_value={pqry.TEST_ID: get_person()})
+def test_people_map(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_MAP_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[apis.PEOPLE], dict)
 
 
+@patch(f'{PEOPLE_QUERY}.fetch_dict',
+       return_value={pqry.TEST_ID: get_person()})
+def test_people_masthead(mock_fetch_dict):
+    resp = TEST_CLIENT.get(f'{ep.PEOPLE_MASTHEAD_W_NS}')
+    assert resp.status_code == OK
+    assert isinstance(resp.json[apis.MASTHEAD], dict)
+
+
 @patch('security.sec_manager.is_valid_auth_key',
        autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.update', autospec=True, return_value=True)
-def test_template_update(mock_valid_auth_key, mock_update_entry):
+def test_people_update(mock_valid_auth_key, mock_update_entry):
     """
     Can we successfull update an entry?
     """
@@ -109,9 +116,9 @@ def test_template_update(mock_valid_auth_key, mock_update_entry):
 @patch('security.sec_manager.is_valid_auth_key',
        autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.update', autospec=True, return_value=False)
-def test_template_update_no_match(mock_valid_auth_key, mock_update_entry):
+def test_people_update_no_match(mock_valid_auth_key, mock_update_entry):
     """
-    Does trying to update a non existant template entry return a not found
+    Does trying to update a non existant people entry return a not found
     error?
     """
     TEST_JSON = {ep.PASSWORD: 'Does not matter!', 'fld1': 'New def'}
