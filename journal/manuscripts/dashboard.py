@@ -6,15 +6,13 @@ from journal.manuscripts.status import (
     AUTHOR_REVIEW,
     FORMATTING,
     PUBLISHED,
-    REJECTED,
     REFEREE_REJECTED,
 )
 
-from api_server.endpoints import (
-    MANU_STATUS_EDIT_W_NS,
-)
-
-stt_ep = MANU_STATUS_EDIT_W_NS
+stt_ep = '/Journal/manuscripts/status/edit'
+# ^ This shouldn't be hardcoded but I'd like the Options to have the link
+# to the status update endpoint. Getting the proper ep from endpoints.py
+# means a circular import. So here we are. - Boaz
 TEXT = 'text'
 OPTIONS = 'options'
 
@@ -81,3 +79,25 @@ COLUMN_OPTIONS_MAP = {
         }
     },
 }
+
+VALID_COLUMNS = list(COLUMN_OPTIONS_MAP.keys())
+
+TEST_COLUMN = SUBMITTED
+
+
+def get_valid_columns() -> list:
+    """
+    For discovering the names of statuses.
+    """
+    return VALID_COLUMNS
+
+
+def is_valid(candidate: str) -> bool:
+    """
+    For checking if a status is acceptable.
+    """
+    return candidate in VALID_COLUMNS
+
+
+def get_choices():
+    return COLUMN_OPTIONS_MAP

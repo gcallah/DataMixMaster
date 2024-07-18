@@ -100,12 +100,13 @@ def update(code, update_dict):
 
 @needs_manuscripts_cache
 def fetch_by_status(status_code):
-    if status_code not in mstt.get_valid_statuses:
+    if status_code not in mstt.get_valid_statuses():
         raise ValueError(f'Invalid status code {status_code}. \
         Valid codes are {mstt.get_valid_statuses}')
     return get_cache(COLLECT).fetch_by_fld_val(STATUS, status_code)
 
 
+@needs_manuscripts_cache
 def set_status(manu_id, status_code):
     if status_code not in mstt.get_valid_statuses:
         raise ValueError(f'Invalid status code {status_code}. \
@@ -125,9 +126,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
-
-"""
-To add:
-update endpoint to accept change of status
-"""

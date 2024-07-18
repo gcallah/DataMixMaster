@@ -34,6 +34,7 @@ from journal.constants import (
 import journal.manuscripts.fields as mflds
 import journal.manuscripts.add_form as mafrm
 import journal.manuscripts.query as mqry
+import journal.manuscripts.dashboard as mdsh
 import journal.people.fields as pflds
 import journal.people.form as pfrm
 import journal.people.query as pqry
@@ -55,7 +56,6 @@ from journal.manuscripts.fields import (
     TEXT_FILE,
     TITLE,
     WCOUNT,
-    OBJ_ID_NM,
 )
 
 from journal.manuscripts.status import (
@@ -71,6 +71,7 @@ parser = api.parser()
 parser.add_argument(AUTH, location='headers')
 MANU = 'manuscripts'
 STATUS = 'status'
+DASHCOLUMNS = 'dashcolumns'
 
 
 JOURNAL_TEXT_FIELDS = 'Journal text fields'
@@ -297,7 +298,7 @@ class ManuStatusUpdate(Resource):
         # print(f'{pass_phrase=}')
         auth_key = acmn.get_auth_key_from_request(request)
         if not sm.is_valid_auth_key(sm.JOURNAL, sm.UPDATE, auth_key):
-        # if False:
+            # if False:
             # Put the line two above back if you need security.
             raise wz.Forbidden('Invalid auth-key.')
         try:
@@ -307,6 +308,25 @@ class ManuStatusUpdate(Resource):
             raise wz.NotAcceptable(f'Error updating code: {e}')
         return {MESSAGE: 'Manuscript entry updated.'}
 
+
+JOURNAL_MANU_COLUMNS_MAP = "Journal manuscript dashboard columns map"
+
+
+@api.route(f'/{MANU}/{DASHCOLUMNS}/{MAP}')
+class ManuColumnsMap(Resource):
+    """
+    This endpoint serves journal manuscript dashboard columns as a dict
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self):
+        """
+        Returns journal manuscript dashboard columns data.
+        """
+        return {JOURNAL_MANU_COLUMNS_MAP: mdsh.get_choices()}
+
+
+# People
 
 PEOPLE = 'People'
 PEOPLE_FIELDS = 'People fields'

@@ -143,3 +143,9 @@ def test_jmanu_status_map():
 def test_jmanu_fetch_status():
     resp = TEST_CLIENT.get(f'{ep.MANU_FETCH_STATUS_W_NS}/submitted')
     assert isinstance(resp.json, dict)
+
+
+def test_jmanu_columns_map():
+    resp = TEST_CLIENT.get(f'{ep.MANU_COLUMNS_MAP_W_NS}')
+    print(ep.MANU_COLUMNS_MAP_W_NS)
+    assert isinstance(resp.json[ep.JOURNAL_MANU_COLUMNS_MAP], dict)

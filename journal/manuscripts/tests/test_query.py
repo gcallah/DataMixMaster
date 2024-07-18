@@ -4,6 +4,8 @@ import pytest
 
 import journal.manuscripts.query as qry
 
+import journal.manuscripts.status as mstt
+
 def add_test_sub():
     try:  # in case some failed test left it hanging on...
         qry.delete(qry.TEST_CODE)
@@ -49,7 +51,7 @@ def test_fetch_dict(temp_sample):
 
 
 def test_fetch_by_status_success(temp_sample):
-    samples = qry.fetch_by_status(qry.SUBMITTED)
+    samples = qry.fetch_by_status(mstt.SUBMITTED)
     assert isinstance(samples, dict)
     assert len(samples) > 0
 
