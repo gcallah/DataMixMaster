@@ -129,6 +129,9 @@ from api_server.apis import (  # noqa F401
     JOURNAL_MANU_ADD_FORM,
     JOURNAL_MANU_MAP,
     JOURNAL_MANU_STATUS_MAP,
+    JOURNAL_MANU_STATUS_EDIT,
+    JOURNAL_MANU_COLUMNS_MAP,
+    DASHCOLUMNS,
     KEY_TYPES,
     KEYTYPE_MAP,
     LAST_NAME,
@@ -192,7 +195,6 @@ APISEARCH = 'search'
 HELLO = '/hello'
 CHECKOUT_SESSION = f'/checkout_session/{CREATE}'
 CUSTOMER_PORTAL = f'/customer_portal_session/{CREATE}'
-DASHBOARD = 'dashboard'
 FMT_DESCR = f'Valid formats: {dfmt.get_valid_fmts()}, default: json'
 
 endpoints = Namespace(ENDPOINTS, 'Getting data about our endpoints.')
@@ -244,6 +246,8 @@ MANU_FETCH_STATUS_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{RETRIEVE}'
 MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
 MANU_MAP_W_NS = f'/{JOURNAL}/{MANU}/{MAP}'
 MANU_STATUS_MAP_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{MAP}'
+MANU_STATUS_EDIT_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{EDIT}'
+MANU_COLUMNS_MAP_W_NS = f'/{JOURNAL}/{MANU}/{DASHCOLUMNS}/{MAP}'
 # people:
 PEOPLE_ADD_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}/{FORM}'
 PEOPLE_ADD_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}'
@@ -453,6 +457,8 @@ ENDPOINTS_MAP = {
     'JournalManuscriptAdd': MANU_ADD_W_NS,
     'JournalManuscriptStatusMap': MANU_STATUS_MAP_W_NS,
     'JournalManuscriptStatusFetch': MANU_FETCH_STATUS_W_NS,
+    'JournalManuscriptStatusEdit': MANU_STATUS_EDIT_W_NS,
+    'JournalManuscriptColumnsMap': MANU_COLUMNS_MAP_W_NS,
     'JournalPeopleAddForm': PEOPLE_ADD_FORM_W_NS,
     'JournalPeopleAdd': PEOPLE_ADD_W_NS,
     'JournalPeopleDelete': PEOPLE_DELETE_W_NS,

@@ -164,7 +164,6 @@ def delete(name):
 def is_valid_user(prot_name: str, action: str, user: str, auth_key: str):
     valid = True
     prot = fetch_by_key(prot_name)
-    print(f'{prot=}')
     if prot:
         valid = prot.is_valid_user(action, user, auth_key)
     return valid
@@ -211,6 +210,7 @@ GLOSSARY = 'Glossary'
 ADD_DSRC = 'add_dsrc'
 INFRA = 'infra'
 JOURNAL = 'journal'
+COSMOSJOURNAL = 'cosmosjournal'
 
 # Currently leaving in old in-file data format. New instantiation as follows:
 # valid_lib_users = fetch_sec_users(LIB)
@@ -301,6 +301,24 @@ journal_protocol = SecProtocol(JOURNAL,
                                read=journal_checks,
                                update=journal_checks)
 add(journal_protocol)
+
+
+valid_cosmosjournal_users = [
+    'gcallah@mac.com',
+    'kristian.d.nikolov@gmail.com',
+    'samuelmebersole@gmail.com',
+    'bk1nyc@gmail.com',
+]
+
+cosmosjournal_checks = SecChecks(valid_users=valid_cosmosjournal_users,
+                                 auth_key=True,
+                                 pass_phrase=False)
+cosmosjournal_protocol = SecProtocol(COSMOSJOURNAL,
+                                     create=cosmosjournal_checks,
+                                     delete=cosmosjournal_checks,
+                                     read=cosmosjournal_checks,
+                                     update=cosmosjournal_checks)
+add(cosmosjournal_protocol)
 
 
 # for API testing:

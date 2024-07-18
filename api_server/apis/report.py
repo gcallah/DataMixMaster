@@ -14,6 +14,7 @@ import werkzeug.exceptions as wz
 from backendcore.email.user_email import normalize_email
 
 import common.api_common as acmn
+from common.api_common import get_auth_key_from_request
 
 import data.data_fmts as dfmt
 import data.freq as frq
@@ -47,6 +48,8 @@ from api_server.consts import (
     USER,
 )
 
+import security.auth_key as ak
+
 AUTH_USERS = 'auth_users'
 IS_VALID_ED = 'is_valid_ed'
 RPT_ID = 'rpt_id'
@@ -55,15 +58,21 @@ RPT_DEST_STR = 'Report destinations'
 RPT_LIST_STR = 'Reports'
 
 api = Namespace(REPORT, 'Endpoints about generating a report.')
+parser = api.parser()
+parser.add_argument(ak.AUTH, location='headers')
 
 
 @api.route(f'/{LIST}/<user_id>')
+@api.expect(parser)
 class ListReports(Resource):
     def get(self, user_id):
         """
         Retrieves all reports for `user_id`.
         Note: Email normalization is used because user_id is email currently
         """
+        auth_key = get_auth_key_from_request(request)
+        if not ak.is_valid_key(user_id, auth_key):
+            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
         reports = rqry.fetch_rpts_by_user(normalize_email(user_id))
         return {RPT_LIST_STR: reports}
 
@@ -200,6 +209,7 @@ save_rpt_fields = api.model('Save report', {
 
 
 @api.route(f'/{SAVE}')
+@api.expect(parser)
 class SaveReport(Resource):
     """
     Save a report.
@@ -212,9 +222,13 @@ class SaveReport(Resource):
         Save a report for later viewing.
         """
         params = request.json  # just to reduce clutter!
+        user = params[rqry.USER]
+        auth_key = get_auth_key_from_request(request)
+        if not ak.is_valid_key(user, auth_key):
+            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
         try:
             return rqry.create_rpt(
-                params[rqry.QRY_PARAMS], params[rqry.USER],
+                params[rqry.QRY_PARAMS], user,
                 params[rqry.SECTIONS], params[rqry.RPT_TITLE],
                 user_cols=params.get(rqry.USER_COLS, None),
                 exp_date=params.get(rqry.EXPIRE_DATE, None),
