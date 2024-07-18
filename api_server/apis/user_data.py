@@ -11,6 +11,8 @@ import werkzeug.exceptions as wz
 from backendcore.email.user_email import normalize_email
 
 import common.api_common as acmn
+from common.api_common import get_auth_key_from_request
+from common.constants import EMAIL
 import user_data.edit_groups as egrp
 import user_data.login as lgn
 import user_data.users as usr
@@ -34,8 +36,9 @@ RPT_RECIPS = usr.RPT_RECIPS
 
 
 api = Namespace(USER_DATA, 'Data about our users.')
+parser = api.parser()
+parser.add_argument(ak.AUTH, location='headers')
 
-EMAIL = 'email'
 FIRST_NAME = 'first_name'
 FIRST_TEMP = 'first_id'
 LAST_NAME = 'last_name'
@@ -234,6 +237,7 @@ add_recip_fields = api.model('AddRecip', {
 
 
 @api.route(f'/{RPT_RECIPS}/{ADD}')
+@api.expect(parser)
 class AddRecip(Resource):
     """
     Add a report recipient to a user's account.
@@ -244,6 +248,9 @@ class AddRecip(Resource):
     def post(self):
         user_id = request.json[USER_ID]
         new_recip = normalize_email(request.json[RECIP_EMAIL])
+        auth_key = get_auth_key_from_request(request)
+        if not ak.is_valid_key(user_id, auth_key):
+            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
         try:
             if not usr.add_rpt_recip(user_id, new_recip):
                 raise wz.NotAcceptable('The user email does not exit.')
@@ -261,6 +268,7 @@ replace_recips_fields = api.model('ReplaceRecips', {
 
 
 @api.route(f'/{RPT_RECIPS}/{REPLACE}')
+@api.expect(parser)
 class ReplaceRecips(Resource):
     """
     Replace report recipients for a user's account.
@@ -271,6 +279,9 @@ class ReplaceRecips(Resource):
     def post(self):
         user_id = request.json[USER_ID]
         new_recips = request.json.get(NEW_RECIPS, [])
+        auth_key = get_auth_key_from_request(request)
+        if not ak.is_valid_key(user_id, auth_key):
+            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
         if new_recips:
             new_recips = acmn.list_from_sep_args(new_recips)
         if not usr.replace_rpt_recips(user_id, new_recips):
@@ -280,6 +291,7 @@ class ReplaceRecips(Resource):
 
 
 @api.route(f'/{RPT_RECIPS}/{LIST}/<user_id>')
+@api.expect(parser)
 class ListRecips(Resource):
     """
     List recipients associated to a user's account.
@@ -289,6 +301,9 @@ class ListRecips(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Not found')
     def get(self, user_id):
         recips = usr.get_rpt_recips(normalize_email(user_id))
+        auth_key = get_auth_key_from_request(request)
+        if not ak.is_valid_key(user_id, auth_key):
+            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
         if recips is None:
             raise wz.NotFound(f'{user_id=} not found')
         else:

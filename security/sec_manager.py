@@ -171,8 +171,10 @@ def is_valid_user(prot_name: str, action: str, user: str, auth_key: str):
 
 def is_valid_auth_key(prot_name: str, action: str, auth_key: str):
     user = aky.fetch_user_by_key(auth_key)
+    print(f'{user=}')
     if user:
         user_id = usr.get_user_id(user)
+        print(f'{user_id=}')
         return is_valid_user(prot_name, action, user_id, auth_key)
     else:
         return False
@@ -216,6 +218,7 @@ valid_lib_users = [
     'vincentlaran@gmail.com',
     'abalohubert25@gmail.com',
     'abalo.hubert87@yahoo.com',
+    'elen.callahan@structuredfinance.org',
     'Elen.Callahan@StructuredFinance.org',
 ]
 
@@ -285,6 +288,7 @@ valid_journal_users = [
     'samuelmebersole@gmail.com',
     'bk1nyc@gmail.com',
     'Elen.Callahan@StructuredFinance.org',
+    'elen.callahan@structuredfinance.org',
 ]
 
 journal_checks = SecChecks(valid_users=valid_journal_users,

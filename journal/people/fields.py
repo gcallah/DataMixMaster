@@ -1,16 +1,25 @@
 from backendcore.data.form_filler import (
     DESCR,
-    DISP_NAME
+    DISP_NAME,
+    FLD_TYPE,
+    LIST,
 )
 import backendcore.data.fields as cflds
 
 from common.constants import (
     EMAIL,
 )
+from common.fields import (
+    MAP,
+)
 
 import journal.people.roles as rls
+from journal.people.roles import ROLES
 
+AFFILIATION = 'affiliation'
+BIO = 'bio'
 NAME = cflds.NAME
+POSITION = 'position'
 USER_ID = 'user_id'
 
 
@@ -21,7 +30,19 @@ SAMPLE_NAME = 'Elen Callahan'
 
 FIELDS = {
     NAME: {
-        DISP_NAME: 'Name',
+        DISP_NAME: NAME_DISP,
+    },
+    POSITION: {
+        DISP_NAME: 'Position',
+    },
+    AFFILIATION: {
+        DISP_NAME: 'Affiliation',
+    },
+    ROLES: {
+        DISP_NAME: 'Roles',
+        DESCR: 'What roles does this person play in the journal?',
+        FLD_TYPE: LIST,
+        MAP: rls.get_choices(),
     },
     EMAIL: {
         DISP_NAME: 'Email',
@@ -29,17 +50,8 @@ FIELDS = {
     USER_ID: {
         DISP_NAME: 'User ID',
     },
-    rls.AU: {
-        DISP_NAME: rls.AUTHOR,
-        DESCR: "Is this person an author with SFJ?"
-    },
-    rls.ED: {
-        DISP_NAME: rls.EDITOR,
-        DESCR: "Is this person an editor with SFJ?"
-    },
-    rls.RE: {
-        DISP_NAME: rls.REFEREE,
-        DESCR: "Is this person a referee with SFJ?"
+    BIO: {
+        DISP_NAME: 'Bio',
     },
 }
 

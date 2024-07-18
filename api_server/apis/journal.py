@@ -3,13 +3,19 @@ Endpoints for journal management.
 """
 from http import HTTPStatus
 
+from urllib.parse import unquote
+
 from flask import request
 from flask_restx import Namespace, Resource, fields
 
 import werkzeug.exceptions as wz
 
+import common.api_common as acmn
+
 from common.api_common import get_auth_key_from_request
+
 from security.auth_key import fetch_user_id_by_key
+
 from api_server.consts import (
     CREATE,
     DELETE,
@@ -19,16 +25,19 @@ from api_server.consts import (
     JOURNAL,
     MAP,
     MESSAGE,
-    PASS_PHRASE,
     RETRIEVE,
 )
 
+from journal.constants import (
+    MASTHEAD,
+)
 import journal.manuscripts.fields as mflds
 import journal.manuscripts.add_form as mafrm
 import journal.manuscripts.query as mqry
-import journal.people.fields as flds
-import journal.people.form as form
-import journal.people.query as qry
+import journal.people.fields as pflds
+import journal.people.form as pfrm
+import journal.people.query as pqry
+import journal.people.roles as rls
 import journal.text.fields as tflds
 from journal.text.fields import EDITOR, TEXT
 import journal.text.form as tform
@@ -312,7 +321,7 @@ class PeopleFields(Resource):
         """
         Get the People fields.
         """
-        return {PEOPLE_FIELDS: flds.get_flds()}
+        return {PEOPLE_FIELDS: pflds.get_flds()}
 
 
 PEOPLE_FORM = 'People query form'
@@ -327,7 +336,7 @@ class PeopleForm(Resource):
         """
         Get the form for querying the People data.
         """
-        return {PEOPLE_FORM: form.get_form()}
+        return {PEOPLE_FORM: pfrm.get_form()}
 
 
 @api.route(f'/{PEOPLE}/{MAP}')
@@ -337,18 +346,27 @@ class PeopleMap(Resource):
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    @api.doc(params=form.get_form_descr())
+    @api.doc(params=pfrm.get_form_descr())
     def get(self):
         """
         Returns People data.
-        Right now the possible parameter is ignored.
         """
-        people = qry.fetch_dict()
+        args = acmn.get_args_from_req(request)
+        name = args.get(pflds.NAME)
+        role = args.get('role')
+        if name:
+            name = unquote(args.get(pflds.NAME))
+        people = pqry.fetch_all_or_some(name=name, role=role)
         return {PEOPLE: people}
 
 
 PEOPLE_ADD_FLDS = api.model('AddNewPeopleEntry', {
-    CODE: fields.String,
+    pflds.NAME: fields.String,
+    pflds.EMAIL: fields.String,
+    pflds.AFFILIATION: fields.String,
+    rls.AU: fields.Boolean,
+    rls.ED: fields.Boolean,
+    rls.RE: fields.Boolean,
 })
 
 
@@ -358,63 +376,53 @@ PEOPLE_ADD_FORM = 'People Add Form'
 @api.route(f'/{PEOPLE}/{CREATE}/{FORM}')
 class PeopleAddForm(Resource):
     """
-    Form to add a new entry to the glossary.
+    Form to add a new person to the journal database.
     """
     def get(self):
-        return {PEOPLE_ADD_FORM: form.get_form()}
+        return {PEOPLE_ADD_FORM: pfrm.get_form()}
 
 
 @api.route(f'/{PEOPLE}/{CREATE}')
 @api.expect(parser)
 class PeopleAdd(Resource):
     """
-    Add an entry to the glossary: template always returns Forbidden.
+    Add a person to the journal db.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(PEOPLE_ADD_FLDS)
     def put(self):
         """
-        Add a glossary entry.
+        Add a person.
         """
         jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
-        # auth_key = acmn.get_auth_key_from_request(request)
-        # if not sm.is_valid_auth_key(sm.PEOPLE, sm.CREATE, auth_key):
-        if True:  # Always create auth error in template.
+        auth_key = get_auth_key_from_request(request)
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.CREATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            qry.add(jdata, pass_phrase)
+            pqry.add(jdata)
         except Exception as err:
             raise wz.NotAcceptable(f'People entry initialization error: '
                                    f'{err=}')
         return {MESSAGE: 'People entry added!'}
 
 
-DEL_PEOPLE_FLDS = api.model('DeletePeopleEntry', {
-    PASS_PHRASE: fields.String,
-})
-
-
 @api.route(f'/{PEOPLE}/{DELETE}/<code>')
 @api.expect(parser)
 class PeopleDelete(Resource):
     """
-    Deletes an existing entry in the template
+    Deletes an existing person.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    @api.expect(DEL_PEOPLE_FLDS)
     def delete(self, code):
-        jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
-        # auth_key = acmn.get_auth_key_from_request(request)
+        # auth_key = get_auth_key_from_request(request)
         # if not sm.is_valid_auth_key(sm.PEOPLE, sm.DELETE, auth_key):
         if False:
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            qry.delete(code, pass_phrase)
+            pqry.delete(code)
             return {MESSAGE: 'People entry deleted!'}
         except ValueError:
             raise wz.NotFound(f'Term not found: {code}')
@@ -423,12 +431,12 @@ class PeopleDelete(Resource):
 @api.route(f'/{PEOPLE}/{RETRIEVE}/<code>')
 class PeopleRetrieve(Resource):
     """
-    Get a single template entry.
+    Get a single person.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, code):
-        entry = qry.fetch_by_key(code)
+        entry = pqry.fetch_by_key(code)
         if entry:
             return entry
         else:
@@ -444,7 +452,7 @@ EDIT_PEOPLE_FLDS = api.model('EditPeopleEntry', {
 @api.expect(parser)
 class PeopleEdit(Resource):
     """
-    Edit a single template entry.
+    Edit a single person.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
@@ -452,16 +460,26 @@ class PeopleEdit(Resource):
     @api.expect(EDIT_PEOPLE_FLDS)
     def put(self, code):
         jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
-        print(f'{pass_phrase=}')
-        # auth_key = acmn.get_auth_key_from_request(request)
+        # auth_key = get_auth_key_from_request(request)
         # if not sm.is_valid_auth_key(sm.PEOPLE, sm.UPDATE, auth_key):
         if False:
             # Put the line two above back if you need security.
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            if not qry.update(code, jdata, pass_phrase):
+            if not pqry.update(code, jdata):
                 raise wz.NotFound(f'{code=} not found for updating')
         except ValueError as e:
-            raise wz.NotAcceptable(f'Error updating code: {e}')
+            raise wz.NotAcceptable(f'Error updating user: {e}')
         return {MESSAGE: 'People entry updated.'}
+
+
+@api.route(f'/{PEOPLE}/{MASTHEAD}')
+class PeopleMasthead(Resource):
+    """
+    Get the form for querying the People data.
+    """
+    def get(self):
+        """
+        Get the people data for the journal masthead.
+        """
+        return {MASTHEAD: pqry.get_masthead()}

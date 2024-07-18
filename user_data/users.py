@@ -7,6 +7,7 @@ field `email` to calling it `user_id`.
 """
 import common.time_fmts as tfmt
 import common.custom_validators as vld
+from common.constants import EMAIL
 
 import backendcore.data.db_connect as dbc
 
@@ -20,7 +21,6 @@ USER_COLLECT = 'users'
 LOGIN_COLLECT = 'logins'
 FIRST_NM = 'first_name'
 LAST_NM = 'last_name'
-EMAIL = 'email'
 USER_ID = EMAIL
 SALT = 'salt'
 PASSWD = 'password'
@@ -66,7 +66,7 @@ def create_user(email: str, firstname: str, lastname: str,
     Otherwise, return the new user's id.
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
-    if user_exists(email):
+    if exists(email):
         raise ValueError(f'{email=} already exists in userDB')
     else:
         return dbc.insert_doc(db_nm, USER_COLLECT,
@@ -92,19 +92,26 @@ def del_user(user_id: str):
     Otherwise, return SUCCESS
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
-    if not user_exists(user_id):
+    if not exists(user_id):
         raise ValueError(f'{user_id=} is not in the database.')
     else:
         dbc.del_one(db_nm, USER_COLLECT, {EMAIL: user_id})
         return SUCCESS
 
 
-def user_exists(user_id: str):
+def exists(user_id: str):
     """
     Is this id already in the user DB?
     Returns True is so, else False.
     """
     return fetch_user(user_id) is not None
+
+
+def user_exists(user_id: str):
+    """
+    Deprecated: use `exists` instead.
+    """
+    return exists(user_id)
 
 
 def get_users_edit_grp(user_id: str):
@@ -122,7 +129,7 @@ def add_login(user_id: str, date=None):
     Potentially passing a date is useful for testing.
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
-    if user_exists(user_id):
+    if exists(user_id):
         print(f'adding login for {user_id=}')
         if date is None:
             date = tfmt.get_today()
@@ -135,7 +142,7 @@ def fetch_logins(user_id: str):
     """
     db_nm = dbc.setup_connection(dbc.USER_DB)
     print('Calling fetch_logins')
-    if user_exists(user_id):
+    if exists(user_id):
         return dbc.fetch_one(db_nm, LOGIN_COLLECT,
                              filters={EMAIL: user_id})
 
@@ -184,7 +191,7 @@ def replace_rpt_recips(user_id: str, recips: list):
     db_nm = dbc.setup_connection(dbc.USER_DB)
     if not isinstance(recips, list):
         raise TypeError(f'Recipients must be a list: {recips=}')
-    if user_exists(user_id):
+    if exists(user_id):
         ret = dbc.update_fld(db_nm, USER_COLLECT, {EMAIL: user_id},
                              RPT_RECIPS, recips)
         return ret

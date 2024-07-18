@@ -1,20 +1,39 @@
-ED = 'ED'
-EDITOR = 'Editor'
-RE = 'RE'
-REFEREE = 'Referee'
 AU = 'AU'
 AUTHOR = 'Author'
+EB = 'EB'
+ED_BOARD = 'Editorial Board'
+CO = 'CO'
+COPY_ED = 'Copy Editor'
+ED = 'ED'
+EDITOR = 'Editor'
+JE = 'JE'
+JUNIOR_ED = 'Junior Editor'
+ME = 'ME'
+MAN_ED = 'Managing Editor'
+RE = 'RE'
+REFEREE = 'Referee'
+
+ROLES = 'roles'
 
 TEST_ROLE = ED
 
 ROLE_MAP = {
     AU: AUTHOR,
+    CO: COPY_ED,
+    EB: ED_BOARD,
     ED: EDITOR,
+    JE: JUNIOR_ED,
+    ME: MAN_ED,
     RE: REFEREE,
 }
 
+MASTHEAD_ROLES = [ED, EB, JE]
 
 VALID_ROLES = list(ROLE_MAP.keys())
+
+
+def get_masthead_roles():
+    return MASTHEAD_ROLES
 
 
 def get_valid_roles() -> list:
@@ -33,3 +52,7 @@ def is_valid(candidate: str) -> bool:
 
 def get_choices():
     return ROLE_MAP
+
+
+def get_descr(code):
+    return ROLE_MAP.get(code)

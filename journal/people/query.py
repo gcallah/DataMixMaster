@@ -8,8 +8,13 @@ from common.constants import OBJ_ID_NM
 
 from data.caching import needs_cache, get_cache
 
-from journal.people.fields import (
+import user_data.users as usrs
+
+import journal.people.roles as rls
+from journal.people.fields import (  # noqa 401
     NAME,
+    ROLES,
+    USER_ID,
 )
 
 DB = 'journalDB'
@@ -56,40 +61,90 @@ def fetch_codes():
 
 
 @needs_people_cache
-def fetch_by_key(term):
+def fetch_by_key(_id):
     """
     Get a single entry by term.
     """
-    return get_cache(COLLECT).fetch_by_key(term)
+    return get_cache(COLLECT).fetch_by_key(_id)
 
 
-TEST_CODE = 'GC'
+def fetch_all_or_some(name=None, role=None):
+    people = fetch_dict()
+    if not name or role:
+        return people
+    else:
+        return select(people, name=name, role=role)
 
-TEST_SAMPLE = {
-    OBJ_ID_NM: TEST_CODE,
-    NAME: 'Region du Callahan le Magnifique',
+
+def has_role(person, role):
+    roles = person.get(ROLES)
+    if not roles:
+        return False
+    return role in roles
+
+
+def select(people: dict, name=None, role=None):
+    """
+    Select by name and/or role.
+    """
+    matches = {}
+    for code, person in people.items():
+        if name:
+            if person.get(NAME) == name:
+                matches[person[OBJ_ID_NM]] = people[code]
+        elif role:
+            if has_role(person, role):
+                matches[person[OBJ_ID_NM]] = people[code]
+    return matches
+
+
+def validate_person(person):
+    if not person.get(NAME):
+        raise ValueError('Every person must have a name.')
+    user_id = person.get(USER_ID)
+    if user_id:
+        # the user_id must actually be in the user collection
+        if not usrs.exists(user_id):
+            raise ValueError(f'Invalid {user_id=}')
+
+
+def get_masthead():
+    people = fetch_dict()
+    masthead = {}
+    for role in rls.get_masthead_roles():
+        descr = rls.get_descr(role)
+        masthead[descr] = []
+        for person in people.values():
+            if has_role(person, role):
+                masthead[descr].append(person.get(NAME))
+    return masthead
+
+
+TEST_ID = 'GC'
+
+TEST_PERSON = {
+    OBJ_ID_NM: TEST_ID,
+    NAME: 'Callahan le Magnifique',
+    USER_ID: 'madeup@utopia.com',
+    ROLES: [rls.TEST_ROLE],
 }
 
 
 @needs_people_cache
-def add(people_dict, pass_phrase):
-    # if not is_valid_phrase(pass_phrase):
-    #     raise ValueError('Bad pass phrase.')
-    return get_cache(COLLECT).add(people_dict)
+def add(person: dict):
+    validate_person(person)
+    return get_cache(COLLECT).add(person)
 
 
 @needs_people_cache
-def delete(reg_code, pass_phrase):
-    # if not is_valid_phrase(pass_phrase):
-    #     raise ValueError('Bad pass phrase.')
-    return get_cache(COLLECT).delete(reg_code)
+def delete(_id):
+    return get_cache(COLLECT).delete(_id)
 
 
 @needs_people_cache
-def update(code, update_dict, pass_phrase):
-    # if not is_valid_phrase(pass_phrase):
-    #     raise ValueError('Bad pass phrase.')
-    return get_cache(COLLECT).update(code, update_dict)
+def update(_id, person: dict):
+    validate_person(person)
+    return get_cache(COLLECT).update(_id, person)
 
 
 def main():
@@ -97,7 +152,7 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of people data module.")
-    print(f'{get_choices()=}')
+    print(f'{get_masthead()=}')
 
 
 if __name__ == '__main__':

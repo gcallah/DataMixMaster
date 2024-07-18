@@ -1,0 +1,83 @@
+from journal.manuscripts.status import (
+    SUBMITTED,
+    UNDER_REFEREE,
+    AUTHOR_REVISION,
+    COPY_EDITING,
+    AUTHOR_REVIEW,
+    FORMATTING,
+    PUBLISHED,
+    REJECTED,
+    REFEREE_REJECTED,
+)
+
+from api_server.endpoints import (
+    MANU_STATUS_EDIT_W_NS,
+)
+
+stt_ep = MANU_STATUS_EDIT_W_NS
+TEXT = 'text'
+OPTIONS = 'options'
+
+SUBMITTED_COL_TEXT = 'Submitted'
+UNDER_REFEREE_COL_TEXT = 'With Referees'
+AUTHOR_REVISION_COL_TEXT = 'Needs Author Revision'
+COPY_EDITING_COL_TEXT = 'Copy Editing'
+AUTHOR_REVIEW_COL_TEXT = 'Awaiting Author Approval'
+FORMATTING_COL_TEXT = 'Formatting'
+PUBLISHED_COL_TEXT = 'Published'
+
+REFEREE_REJECT_EP = f'{stt_ep}/{REFEREE_REJECTED}/'
+UNDER_REFEREE_EP = f'{stt_ep}/{UNDER_REFEREE}/'
+AUTHOR_REVISION_EP = f'{stt_ep}/{AUTHOR_REVISION}/'
+COPY_EDITING_EP = f'{stt_ep}/{COPY_EDITING}/'
+AUTHOR_REVIEW_EP = f'{stt_ep}/{AUTHOR_REVIEW}/'
+FORMATTING_EP = f'{stt_ep}/{FORMATTING}/'
+PUBLISHED_EP = f'{stt_ep}/{PUBLISHED}/'
+
+COLUMN_OPTIONS_MAP = {
+    SUBMITTED: {
+        TEXT: SUBMITTED_COL_TEXT,
+        OPTIONS: {
+            'Suitable': UNDER_REFEREE_EP,
+            'Desk Reject': REFEREE_REJECT_EP,
+        }
+    },
+    UNDER_REFEREE: {
+        TEXT: SUBMITTED_COL_TEXT,
+        OPTIONS: {
+            'Accept With Revisions': AUTHOR_REVISION_EP,
+            'Accept Without Revisions': COPY_EDITING_EP,
+            'Reject': REFEREE_REJECT_EP,
+        }
+    },
+    AUTHOR_REVISION: {
+        TEXT: SUBMITTED_COL_TEXT,
+        OPTIONS: {
+            'Accept Revisions': COPY_EDITING_EP,
+        }
+    },
+    COPY_EDITING: {
+        TEXT: SUBMITTED_COL_TEXT,
+        OPTIONS: {
+            'Complete Copy Editing': AUTHOR_REVIEW_EP,
+        }
+    },
+    AUTHOR_REVIEW: {
+        TEXT: SUBMITTED_COL_TEXT,
+        OPTIONS: {
+            'Complete Author Approval': FORMATTING_EP,
+        }
+    },
+    FORMATTING: {
+        TEXT: SUBMITTED_COL_TEXT,
+        OPTIONS: {
+            'Complete Formatting': PUBLISHED_EP,
+        }
+    },
+    PUBLISHED: {
+        TEXT: SUBMITTED_COL_TEXT,
+        OPTIONS: {
+
+        }
+    },
+}
