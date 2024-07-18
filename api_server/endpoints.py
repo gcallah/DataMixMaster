@@ -133,6 +133,7 @@ from api_server.apis import (  # noqa F401
     KEYTYPE_MAP,
     LAST_NAME,
     MANU,
+    MASTHEAD,
     MDATA_EP,
     MISSING_DATA_MAP,
     MULTI_BALANCE,
@@ -251,6 +252,7 @@ PEOPLE_EDIT_W_NS = f'{JOURNAL}/{PEOPLE}/{EDIT}'
 PEOPLE_FIELDS_W_NS = f'{JOURNAL}/{PEOPLE}/{FIELDS}'
 PEOPLE_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{FORM}'
 PEOPLE_MAP_W_NS = f'{JOURNAL}/{PEOPLE}/{MAP}'
+PEOPLE_MASTHEAD_W_NS = f'{JOURNAL}/{PEOPLE}/{MASTHEAD}'
 
 # API data
 DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'
@@ -458,6 +460,7 @@ ENDPOINTS_MAP = {
     'JournalPeopleFields': PEOPLE_FIELDS_W_NS,
     'JournalPeopleForm': PEOPLE_FORM_W_NS,
     'JournalPeopleMap': PEOPLE_MAP_W_NS,
+    'JournalPeopleMasthead': PEOPLE_MASTHEAD_W_NS,
     'Login': LOGIN_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
