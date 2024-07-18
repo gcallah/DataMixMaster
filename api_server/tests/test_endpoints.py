@@ -169,7 +169,8 @@ def test_missing_data_map():
         assert md.is_valid(mdata)
 
 
-def test_rpt_list():
+@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
+def test_rpt_list(mock_valid_key):
     resp = TEST_CLIENT.get(f'{ep.LIST_RPT_W_NS}/gcallah@mac.com')
     assert resp.status_code == OK
 
@@ -476,8 +477,9 @@ GOOD_RPT_DICT = {
 }
 
 
+@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
 @patch("data.rpt_query.create_rpt", return_value=TEST_RPT_ID)
-def test_save_report(mock_create_rpt):
+def test_save_report(mock_valid_key, mock_create_rpt):
     """
     Tests saving a report.
     """
@@ -485,8 +487,9 @@ def test_save_report(mock_create_rpt):
     assert resp.status_code == OK
 
 
+@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
 @patch("data.rpt_query.create_rpt", side_effect=ValueError())
-def test_save_report_bad_id(mock_create_rpt):
+def test_save_report_bad_id(mock_valid_key, mock_create_rpt):
     """
     Tests saving a report.
     """

@@ -36,6 +36,8 @@ RPT_RECIPS = usr.RPT_RECIPS
 
 
 api = Namespace(USER_DATA, 'Data about our users.')
+parser = api.parser()
+parser.add_argument(ak.AUTH, location='headers')
 
 FIRST_NAME = 'first_name'
 FIRST_TEMP = 'first_id'
@@ -235,6 +237,7 @@ add_recip_fields = api.model('AddRecip', {
 
 
 @api.route(f'/{RPT_RECIPS}/{ADD}')
+@api.expect(parser)
 class AddRecip(Resource):
     """
     Add a report recipient to a user's account.
@@ -265,6 +268,7 @@ replace_recips_fields = api.model('ReplaceRecips', {
 
 
 @api.route(f'/{RPT_RECIPS}/{REPLACE}')
+@api.expect(parser)
 class ReplaceRecips(Resource):
     """
     Replace report recipients for a user's account.
@@ -287,6 +291,7 @@ class ReplaceRecips(Resource):
 
 
 @api.route(f'/{RPT_RECIPS}/{LIST}/<user_id>')
+@api.expect(parser)
 class ListRecips(Resource):
     """
     List recipients associated to a user's account.
