@@ -33,20 +33,26 @@ class DataCollection(object):
         print('Clearing collections in use.')
         cls.caches: dict = {}
 
-    def __init__(self, db_nm: str, collect_nm: str, key_fld: str = CODE,
-                 sort_fld: str = NAME, sort_order=dbc.ASC, no_id=True):
+    def __init__(self, db_nm: str, collect_nm: str,
+                 cache_nm: str = None,
+                 key_fld: str = CODE,
+                 sort_fld: str = NAME,
+                 sort_order=dbc.ASC,
+                 no_id=True):
         # db_nm might be adjusted when testing.
         caches = []
         for cache in self.caches:
             caches.append(str(cache))
         print(f'{caches=}')
 
-        if collect_nm in self.caches:
+        if not cache_nm:
+            cache_nm = collect_nm
+        if cache_nm in self.caches:
             print(f'{self.caches=}')
             raise ValueError('Attempt to instantiate multiple instances of '
-                             + f'{collect_nm=}')
+                             + f'{cache_nm=}')
         else:
-            self.caches[collect_nm] = self
+            self.caches[cache_nm] = self
         self.db_nm = dbc.setup_connection(db_nm)
         self.collect_nm = collect_nm
         self.key_fld = key_fld
@@ -234,6 +240,7 @@ def needs_cache(fn, cache_nm, db_nm, collect_nm,
         if not DataCollection.is_registered(cache_nm):
             DataCollection(db_nm,
                            collect_nm,
+                           cache_nm=cache_nm,
                            key_fld=key_fld,
                            sort_order=sort_order,
                            sort_fld=sort_fld,

@@ -10,6 +10,8 @@ from data.caching import needs_cache, get_cache
 
 import user_data.users as usrs
 
+from journal.common.common import get_collect_name
+
 import journal.people.roles as rls
 from journal.people.fields import (  # noqa 401
     NAME,
@@ -19,13 +21,16 @@ from journal.people.fields import (  # noqa 401
 
 DB = 'journalDB'
 COLLECT = 'people'
+CACHE_NM = COLLECT
 
 
 def needs_people_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=OBJ_ID_NM,
+    return needs_cache(fn, CACHE_NM, DB,
+                       get_collect_name(COLLECT),
+                       key_fld=OBJ_ID_NM,
                        no_id=False)
 
 
