@@ -360,20 +360,24 @@ recip_flds = {
 }
 
 
+@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
 @patch('user_data.users.add_rpt_recip', return_value=recip_flds)
-def test_add_recip(mock_add_rpt_recip):
-    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=recip_flds)
+def test_add_recip(mock_valid_key, mock_add_rpt_recip):
+    resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=recip_flds,
+                            headers=create_auth_key_hdr('invalid key'))
     assert resp.status_code == OK
 
 
+@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
 @patch('user_data.users.add_rpt_recip', return_value=None)
-def test_add_recip_bad_user(mock_add_rpt_recip):
+def test_add_recip_bad_user(mock_valid_key, mock_add_rpt_recip):
     resp = TEST_CLIENT.post(ep.ADD_RECIP_W_NS, json=recip_flds)
     assert resp.status_code == NOT_ACCEPTABLE
 
 
+@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
 @patch('user_data.users.replace_rpt_recips', return_value=recip_flds)
-def test_replace_recips(mock_replace_rpt_recips):
+def test_replace_recips(mock_valid_key, mock_replace_rpt_recips):
     """
     Tests replacing a user's mailing list.
     """
@@ -381,15 +385,17 @@ def test_replace_recips(mock_replace_rpt_recips):
     assert resp.status_code == OK
 
 
+@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
 @patch('user_data.users.replace_rpt_recips', return_value=None)
-def test_replace_recips_invalid_user(mock_replace_rpt_recips):
+def test_replace_recips_invalid_user(mock_valid_key, mock_replace_rpt_recips):
     resp = TEST_CLIENT.post(ep.REPLACE_RECIPS_W_NS, json=recip_flds)
     assert resp.status_code == NOT_ACCEPTABLE
 
 
+@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
 @patch('user_data.users.get_rpt_recips',
        return_value=['user1@dmm.com', 'user2@dmm.com'])
-def test_list_recips(mock_get_rpt_recips):
+def test_list_recips(mock_valid_key, mock_get_rpt_recips):
     """
     Tests listing a user's mailing list.
     """
@@ -398,8 +404,9 @@ def test_list_recips(mock_get_rpt_recips):
     assert len(resp.json) == 2
 
 
+@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
 @patch('user_data.users.get_rpt_recips', return_value=[])
-def test_list_recips_no_recip(mock_get_rpt_recips):
+def test_list_recips_no_recip(mock_valid_key, mock_get_rpt_recips):
     """
     Tests listing a user's mailing list when they have no associated recipients
     After initially creating an account they should have an empty mailing list
@@ -408,8 +415,9 @@ def test_list_recips_no_recip(mock_get_rpt_recips):
     assert resp.json == []
 
 
+@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
 @patch('user_data.users.get_rpt_recips', return_value=None)
-def test_list_recips_bad_user(mock_get_rpt_recips):
+def test_list_recips_bad_user(mock_valid_key, mock_get_rpt_recips):
     """
     Tests listing a user's mailing list when they have no associated recipients
     After initially creating an account they should have an empty mailing list

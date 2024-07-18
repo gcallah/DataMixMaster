@@ -164,7 +164,6 @@ def delete(name):
 def is_valid_user(prot_name: str, action: str, user: str, auth_key: str):
     valid = True
     prot = fetch_by_key(prot_name)
-    print(f'{prot=}')
     if prot:
         valid = prot.is_valid_user(action, user, auth_key)
     return valid
