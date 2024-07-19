@@ -7,6 +7,8 @@ import common.time_fmts as tfmt
 
 from data.caching import needs_cache, get_cache
 
+from journal.common.common import get_collect_name
+
 from journal.text.fields import (
     EDITOR,
     LAST_EDIT,
@@ -16,13 +18,16 @@ from journal.text.fields import (
 
 DB = 'journalDB'
 COLLECT = 'texts'
+CACHE_NM = COLLECT
 
 
 def needs_text_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=TITLE,
+    return needs_cache(fn, CACHE_NM, DB,
+                       get_collect_name(COLLECT),
+                       key_fld=TITLE,
                        sort_fld=TITLE)
 
 

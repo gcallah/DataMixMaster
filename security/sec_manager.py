@@ -210,7 +210,7 @@ GLOSSARY = 'Glossary'
 ADD_DSRC = 'add_dsrc'
 INFRA = 'infra'
 JOURNAL = 'journal'
-COSMOSJOURNAL = 'cosmosjournal'
+COSMOS_JOURNAL = 'cosmosjournal'
 
 # Currently leaving in old in-file data format. New instantiation as follows:
 # valid_lib_users = fetch_sec_users(LIB)
@@ -303,22 +303,23 @@ journal_protocol = SecProtocol(JOURNAL,
 add(journal_protocol)
 
 
-valid_cosmosjournal_users = [
+valid_cosmos_journal_users = [
     'gcallah@mac.com',
     'kristian.d.nikolov@gmail.com',
     'samuelmebersole@gmail.com',
     'bk1nyc@gmail.com',
+    'lesliemarsh@gmail.com',
 ]
 
-cosmosjournal_checks = SecChecks(valid_users=valid_cosmosjournal_users,
-                                 auth_key=True,
-                                 pass_phrase=False)
-cosmosjournal_protocol = SecProtocol(COSMOSJOURNAL,
-                                     create=cosmosjournal_checks,
-                                     delete=cosmosjournal_checks,
-                                     read=cosmosjournal_checks,
-                                     update=cosmosjournal_checks)
-add(cosmosjournal_protocol)
+cosmos_journal_checks = SecChecks(valid_users=valid_cosmos_journal_users,
+                                  auth_key=True,
+                                  pass_phrase=False)
+cosmos_journal_protocol = SecProtocol(COSMOS_JOURNAL,
+                                      create=cosmos_journal_checks,
+                                      delete=cosmos_journal_checks,
+                                      read=cosmos_journal_checks,
+                                      update=cosmos_journal_checks)
+add(cosmos_journal_protocol)
 
 
 # for API testing:
