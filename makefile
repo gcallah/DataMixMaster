@@ -29,6 +29,10 @@ all_tests: FORCE
 	cd $(TEMPLATE_DIR); make tests
 	cd $(USER_DATA_DIR); make tests
 
+foo:
+	echo "Set the following env vars."
+	cat makefile
+
 tests: FORCE
 	echo "Run make all_tests from top level dir."
 
