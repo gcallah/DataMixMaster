@@ -11,6 +11,8 @@ from templates.fields import (
     CODE,
 )
 
+from journal.common.common import get_collect_name
+
 from journal.manuscripts.fields import (
     TITLE,
     WCOUNT,
@@ -26,14 +28,17 @@ import journal.manuscripts.status as mstt
 
 DB = 'journalDB'
 COLLECT = 'manuscripts'
+CACHE_NM = COLLECT
 
 
 def needs_manuscripts_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT,
-                       key_fld=OBJ_ID_NM, no_id=False)
+    return needs_cache(fn, CACHE_NM, DB,
+                       get_collect_name(COLLECT),
+                       key_fld=OBJ_ID_NM,
+                       no_id=False)
 
 
 def is_valid(code):
