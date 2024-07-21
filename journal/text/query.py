@@ -41,12 +41,12 @@ def fetch_list():
     """
     Fetch all texts: returns a list
     """
-    return get_cache(COLLECT).fetch_list()
+    return get_cache(CACHE_NM).fetch_list()
 
 
 @needs_text_cache
 def fetch_dict():
-    return get_cache(COLLECT).fetch_dict()
+    return get_cache(CACHE_NM).fetch_dict()
 
 
 def fetch_codes():
@@ -67,12 +67,12 @@ TEST_TEXT = {
 
 @needs_text_cache
 def add(text_dict):
-    return get_cache(COLLECT).add(text_dict)
+    return get_cache(CACHE_NM).add(text_dict)
 
 
 @needs_text_cache
 def delete(title):
-    return get_cache(COLLECT).delete(title)
+    return get_cache(CACHE_NM).delete(title)
 
 
 @needs_text_cache
@@ -81,7 +81,7 @@ def update(title, text, editor):
     update_dict[TEXT] = text
     update_dict[LAST_EDIT] = str(tfmt.today())
     update_dict[EDITOR] = editor
-    return get_cache(COLLECT).update(title, update_dict)
+    return get_cache(CACHE_NM).update(title, update_dict)
 
 
 @needs_text_cache
@@ -89,7 +89,7 @@ def fetch_by_key(title):
     """
     Get a single entry by term.
     """
-    return get_cache(COLLECT).fetch_by_key(title)
+    return get_cache(CACHE_NM).fetch_by_key(title)
 
 
 def main():

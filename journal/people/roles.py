@@ -1,9 +1,13 @@
 AU = 'AU'
 AUTHOR = 'Author'
-EB = 'EB'
-ED_BOARD = 'Editorial Board'
+CE = 'CE'
+CONSULTING_ED = 'Consulting Editor'
 CO = 'CO'
 COPY_ED = 'Copy Editor'
+DE = 'DE'
+DEPUTY_ED = 'Deputy Editor'
+EB = 'EB'
+ED_BOARD = 'Editorial Board'
 ED = 'ED'
 EDITOR = 'Editor'
 JE = 'JE'
@@ -20,6 +24,7 @@ TEST_ROLE = ED
 ROLE_MAP = {
     AU: AUTHOR,
     CO: COPY_ED,
+    DE: DEPUTY_ED,
     EB: ED_BOARD,
     ED: EDITOR,
     JE: JUNIOR_ED,
