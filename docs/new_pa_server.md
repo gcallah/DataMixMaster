@@ -8,3 +8,5 @@
 6. [Setup a virtual env.](https://help.pythonanywhere.com/pages/Virtualenvs/)
 7. Enter the virtual env.
 8. `pip install -r requirements.txt`
+
+There is one step missing here!
