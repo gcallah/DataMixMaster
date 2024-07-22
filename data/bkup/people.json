@@ -2,7 +2,7 @@
 {"_id":{"$oid":"6696a8c785e4a1e4d0ed35c7"},"name":"Mark Adelson","position":"Independent Consultant","affiliation":"","roles":["EB"]}
 {"_id":{"$oid":"6696a8dd85e4a1e4d0ed35c8"},"name":"Phil Millman","position":"Independent Consultant","affiliation":"","roles":["EB"]}
 {"_id":{"$oid":"6696a8eb85e4a1e4d0ed35c9"},"name":"Will Black","position":"Independent Consultant","affiliation":"Black Analytics","roles":["EB"]}
-{"_id":{"$oid":"6696a8f585e4a1e4d0ed35ca"},"name":"Tim Oneill","position":"Managing Director","affiliation":"Morningstar DBRS","roles":["EB"]}
+{"_id":{"$oid":"6696a8f585e4a1e4d0ed35ca"},"name":"Tim O'Neil","position":"Managing Director","affiliation":"Morningstar DBRS","roles":["EB"]}
 {"_id":{"$oid":"6696a8f585e4a1e4d0ed35cb"},"name":"Nicole Byrns","position":"Independent Consultant","affiliation":"","roles":["EB"]}
 {"_id":{"$oid":"6696a8f585e4a1e4d0ed35cc"},"name":"Chun Lin","position":"Managing Director","affiliation":"Bank of America","roles":["EB"]}
 {"_id":{"$oid":"6696a8f585e4a1e4d0ed35cd"},"name":"Debra Lofano","position":"Finance Partner","affiliation":"Alston & Bird","roles":["EB"]}
