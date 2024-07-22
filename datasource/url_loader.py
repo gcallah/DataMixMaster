@@ -8,7 +8,7 @@ import requests
 from requests.models import Response
 
 from common.custom_resp import custom_resp
-import common.custom_validators as vld
+import backendcore.common.valid as vld
 
 import data.data_fmts as dfmts
 

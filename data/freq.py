@@ -9,11 +9,19 @@ import re
 from common.api_consts import STYPE  # noqa F401
 from common.constants import FREQ  # noqa F401
 
-from common.time_fmts import WEEKS_PER_YEAR, MONTHS_PER_YEAR
-from common.time_fmts import DAYS_PER_WEEK, MONTHS_PER_QTR
-from common.time_fmts import QTRS_PER_YEAR, DAYS_PER_YEAR
-from common.time_fmts import DAYS_PER_MONTH, WEEKS_PER_MONTH
-from common.time_fmts import DAYS_PER_QTR, WEEKS_PER_QTR, period_days
+from backendcore.common.time_fmts import (
+    DAYS_PER_MONTH,
+    DAYS_PER_QTR,
+    DAYS_PER_WEEK,
+    DAYS_PER_YEAR,
+    MONTHS_PER_QTR,
+    MONTHS_PER_YEAR,
+    QTRS_PER_YEAR,
+    WEEKS_PER_MONTH,
+    WEEKS_PER_QTR,
+    WEEKS_PER_YEAR,
+    period_days,
+)
 
 VALID_DATE_UNITS = ['D', 'W', 'M', 'Q', 'Y']
 

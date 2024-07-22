@@ -4,7 +4,7 @@ Module dealing with AQL post join instructions.
 """
 
 from common.constants import SORT
-import common.time_fmts as tfmt
+import backendcore.common.time_fmts as tfmt
 import datasource.sort_order as sord
 import datasource.data_frame as dfr
 import datasource.missing_data as md

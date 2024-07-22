@@ -3,7 +3,7 @@
 Test suite for validators.
 """
 
-import common.custom_validators as vld
+import backendcore.common.valid as vld
 
 GOOD_URL = 'https://google.com/'
 GOOD_EMAIL = 'fred@sunsetpark.com'

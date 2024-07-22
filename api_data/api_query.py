@@ -29,7 +29,7 @@ from common.api_consts import (
     URL,
 )
 from common.api_consts import CAT_CODE2  # noqa F401
-import common.time_fmts as tfmt
+import backendcore.common.time_fmts as tfmt
 
 from data.data_fmts import JSON
 from data.caching import is_registered, get_cache, DataCollection

@@ -5,7 +5,7 @@ for now we just have a single OK phrase,
 since we just have a single use case.
 """
 from common.constants import CREATE_DATE
-import common.time_fmts as tfmt
+import backendcore.common.time_fmts as tfmt
 
 import backendcore.data.db_connect as dbc
 

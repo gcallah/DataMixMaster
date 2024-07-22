@@ -6,7 +6,7 @@ from common.api_consts import (
     AGE, BY_COL_NM, DEF_PK_NM, GEOGRAPHIC,
     MULTI_COL_DATE, POSTAL_CODE, TIME_SERIES
 )
-import common.time_fmts as tfmt
+import backendcore.common.time_fmts as tfmt
 
 KEY_TYPES = [BY_COL_NM, MULTI_COL_DATE]
 

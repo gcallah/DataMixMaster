@@ -5,8 +5,9 @@ We should not assume that is true forever!
 Thus, we should cut over from calling the ID
 field `email` to calling it `user_id`.
 """
-import common.time_fmts as tfmt
-import common.custom_validators as vld
+import backendcore.common.valid as vld
+
+import backendcore.common.time_fmts as tfmt
 from common.constants import EMAIL
 
 import backendcore.data.db_connect as dbc

@@ -1,7 +1,7 @@
 import os
 from datetime import timedelta
 
-import common.time_fmts as tfmt
+import backendcore.common.time_fmts as tfmt
 
 # Giving the user lots of time until we sort out what TZ we are in!
 AUTH_KEY_TTL = timedelta(minutes=int(os.getenv('AUTH_KEY_TTL',
