@@ -1,9 +1,6 @@
 """
 Aggregate all of the api namespaces.
 """
-import os
-import sys
-
 from flask_restx import Api
 
 from api_server.consts import AUTH_KEY
@@ -17,6 +14,7 @@ from api_server.apis.enums import api as enums
 # had to change module name (no _) for tests to work:
 from api_server.apis.geodata import api as geo_data
 from api_server.apis.glossary import api as glossary
+from api_server.apis.journal import api as journal
 from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
 from api_server.apis.menus import api as menu_data
@@ -25,16 +23,6 @@ from api_server.apis.sec_manager import api as sec_manager
 from api_server.apis.templates import api as templates
 from api_server.apis.user_data import api as user_data
 from api_server.apis.user_pay import api as user_pay
-
-
-def add_journal_to_path():
-    dmm_dir = os.environ.get('KOUKOU_HOME', '')
-    sys.path.insert(1, f'{dmm_dir}/journal')
-
-
-add_journal_to_path()
-
-from api_server.apis.journal import api as journal # noqa F401
 
 from api_server.apis.api_data import (  # noqa F401
     DATE_RANGE_NM,
