@@ -196,16 +196,7 @@ class DataCollection(object):
         """
         Updates a field in a single record.
         """
-        if not self.exists(key_val):
-            raise ValueError(f'Attempt to update a non-existent {key_val=}')
-        search_dict = {self.key_fld: key_val}
-        ret = dbc.update_fld(self.db_nm,
-                             self.collect_nm,
-                             search_dict,
-                             fld_nm,
-                             fld_val)
-        self.clear_cache()
-        return dbc.update_success(ret)
+        return self.update(key_val, {fld_nm: fld_val})
 
     def delete(self, key_val: str, by_id: bool = False):
         """
