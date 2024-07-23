@@ -23,7 +23,7 @@ function check_for_passwd {
 declare -a APICollections=("categories" "factors" "APIs" "api_stats" "queries" "reports" "report_destinations")
 declare -a GeoCollections=("UNCountries" "USStates" "USCounties" "MSAs" "USDivisions" "USRegions" "UNRegions" "UNSubRegions" "USStatesYearly" "CanProvinces" "CanRegions" "USCensusTracts")
 declare -a HMDACollections=("ami aggregates AL")
-declare -a JournalCollections=("manuscripts" "people" "texts")
+declare -a JournalCollections=("SFA_manuscripts" "SFA_people" "SFA_texts" "CAT_manuscripts" "CAT_people" "CAT_texts")
 declare -a SFACollections=("bibliography glossary security_types")
 declare -a TimeSeriesCollections=("time_series")
 declare -a UserCollections=("auth_keys" "users" "edit_groups" "logins")
