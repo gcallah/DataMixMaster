@@ -50,6 +50,7 @@ jobs:
 
       - name: Install necessary packages.
         run:
+          make submodules_setup
           make dev_env
 
       - name: Run Python tests.
