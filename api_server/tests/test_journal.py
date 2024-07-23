@@ -14,7 +14,7 @@ import api_server.endpoints as ep
 from api_server.apis.journal import (
     TEXT,
 )
-from journal.manuscripts.query import (
+from manuscripts.query import (
     TEST_MANU
 )
 

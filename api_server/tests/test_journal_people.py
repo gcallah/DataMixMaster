@@ -1,3 +1,5 @@
+import sys
+
 from copy import deepcopy
 from http.client import (
     FORBIDDEN,
@@ -10,6 +12,8 @@ from unittest.mock import patch
 import pytest
 
 from security.auth_key import create_auth_key_hdr
+
+import api_server.apis.journal
 
 import journal.people.query as pqry
 

@@ -1,1 +1,0 @@
-MASTHEAD = 'masthead'

@@ -1,6 +1,9 @@
 """
 Endpoints for journal management.
 """
+import os
+import sys
+
 from http import HTTPStatus
 
 from urllib.parse import unquote
@@ -28,28 +31,36 @@ from api_server.consts import (
     RETRIEVE,
 )
 
-from journal.constants import (
+
+def add_journal_to_path():
+    dmm_dir = os.environ.get('KOUKOU_HOME', '')
+    sys.path.insert(1, f'{dmm_dir}/journal')
+
+
+add_journal_to_path()
+
+
+from journal.journal_common.constants import ( # noqa E402
     MASTHEAD,
 )
-import journal.manuscripts.fields as mflds
-import journal.manuscripts.add_form as mafrm
-import journal.manuscripts.query as mqry
-import journal.manuscripts.dashboard as mdsh
-import journal.people.fields as pflds
-import journal.people.form as pfrm
-import journal.people.query as pqry
-import journal.people.roles as rls
-import journal.text.fields as tflds
-from journal.text.fields import EDITOR, TEXT
-import journal.text.form as tform
-# import journal.text.update_form as uform
-import journal.text.query as tqry
+import journal.manuscripts.fields as mflds # noqa E402
+import journal.manuscripts.add_form as mafrm # noqa E402
+import journal.manuscripts.query as mqry # noqa E402
+import journal.manuscripts.dashboard as mdsh # noqa E402
+import journal.people.fields as pflds # noqa E402
+import journal.people.form as pfrm # noqa E402
+import journal.people.query as pqry # noqa E402
+import journal.people.roles as rls # noqa E402
+import journal.text.fields as tflds # noqa E402
+from journal.text.fields import EDITOR, TEXT # noqa E402
+import journal.text.form as tform # noqa E402
+import journal.text.query as tqry # noqa E402
 
-from templates.fields import (
+from templates.fields import ( # noqa E402
     CODE,
 )
 
-from journal.manuscripts.fields import (
+from journal.manuscripts.fields import ( # noqa E402
     ABSTRACT,
     AUTHORS,
     TEXT_ENTRY,
@@ -58,13 +69,13 @@ from journal.manuscripts.fields import (
     WCOUNT,
 )
 
-from journal.manuscripts.status import (
+from journal.manuscripts.status import ( # noqa E402
     STATUS_MAP,
 )
 
 
-from security.auth_key import AUTH
-import security.sec_manager as sm
+from security.auth_key import AUTH # noqa E402
+import security.sec_manager as sm # noqa E402
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
 parser = api.parser()

@@ -7,3 +7,6 @@
 [submodule "web"]
 	path = web
 	url = git@github.com:AthenaKouKou/APIFrontEnd.git
+[submodule "journal"]
+	path = journal
+	url = git@github.com:AthenaKouKou/journal.git

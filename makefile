@@ -22,7 +22,6 @@ all_tests: FORCE
 	cd $(EMAILER_DIR); make tests
 	cd $(GLOSS_DIR); make tests
 	cd $(HMDA_DIR); make tests
-	cd $(JOURNAL_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(REPORT_DIR); make tests
 	cd $(SECURITY_DIR); make tests
@@ -70,6 +69,9 @@ new_core:
 local_core:
 	pip uninstall backendcore
 	pip install git+file://$(MIX_HOME)/BackEndCore/
+
+journal_update:
+	cd $(JOURNAL_DIR); git pull origin main
 
 create_heroku: FORCE
 	heroku login
