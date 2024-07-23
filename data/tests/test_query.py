@@ -1,9 +1,9 @@
 """
-Test module for our caching functions.
+Test module for our query functions.
 """
 from unittest.mock import patch
 
-import data.query as qry
+import backendcore.data.query as qry
 
 
 KEY1 = 'key1'

@@ -6,10 +6,10 @@ from functools import wraps
 
 import backendcore.data.db_connect as dbc
 
-from data.caching import DataCollection
-from data.query import list_to_dict_multi_key
+from backendcore.data.caching import DataCollection
+from backendcore.data.query import list_to_dict_multi_key
 
-from common.constants import (
+from backendcore.common.constants import (
     CODE,
     NAME,
 )

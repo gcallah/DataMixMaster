@@ -5,6 +5,7 @@ so we make no provisions for that.
 """
 import backendcore.data.db_connect as dbc
 from backendcore.data.fields import YEAR
+from backendcore.data.caching import get_cache
 
 from common.api_consts import (
     CITE,
@@ -14,7 +15,6 @@ from common.api_consts import (
 )
 
 
-from data.caching import get_cache
 from data.multikey_caching import needs_multikey_cache
 
 from geo_data.state_yearly_fields import (

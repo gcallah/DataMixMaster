@@ -32,7 +32,11 @@ from common.api_consts import CAT_CODE2  # noqa F401
 import backendcore.common.time_fmts as tfmt
 
 from data.data_fmts import JSON
-from data.caching import is_registered, get_cache, DataCollection
+from backendcore.data.caching import (
+    is_registered,
+    get_cache,
+    DataCollection,
+)
 from data.domain import TOTAL
 
 import datasource.data_source as dsrc

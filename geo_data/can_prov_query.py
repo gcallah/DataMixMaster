@@ -5,7 +5,7 @@ so we make no provisions for that.
 """
 from backendcore.data.db_connect import GEO_DB
 
-from data.caching import needs_cache, get_cache
+from backendcore.data.caching import needs_cache, get_cache
 
 from geo_data.can_prov_fields import (
     CAN_PROV_CODE,

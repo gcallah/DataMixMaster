@@ -4,8 +4,8 @@ This module assumes that there is only one entry per term.
 """
 import backendcore.data.db_connect as dbc
 
-import data.query as qry
-from data.caching import needs_cache, get_cache
+import backendcore.data.query as qry
+from backendcore.data.caching import needs_cache, get_cache
 
 from security.feature_password import TEST_GOOD_PHRASE
 

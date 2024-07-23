@@ -4,7 +4,7 @@ We never expect our users to add or delete county,
 so we make no provisions for that.
 """
 import backendcore.data.db_connect as dbc
-from data.caching import needs_cache, get_cache
+from backendcore.data.caching import needs_cache, get_cache
 
 from geo_data.county_fields import (
     AREA,

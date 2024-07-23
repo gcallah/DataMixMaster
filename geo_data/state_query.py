@@ -4,9 +4,9 @@ We never expect our users to add or delete state,
 so we make no provisions for that.
 """
 import backendcore.data.db_connect as dbc
+from backendcore.data.caching import needs_cache, get_cache
+import backendcore.data.query as qry
 
-from data.caching import needs_cache, get_cache
-import data.query as qry
 from geo_data.consts import (
     FIPS,
 )

@@ -4,8 +4,7 @@ We never expect our users to add or delete msa,
 so we make no provisions for that.
 """
 from backendcore.data.db_connect import GEO_DB
-
-from data.caching import needs_cache, get_cache
+from backendcore.data.caching import needs_cache, get_cache
 
 from geo_data.msa_fields import (
     FIPS, FIPS_LEN, MSA_NM, STATES,

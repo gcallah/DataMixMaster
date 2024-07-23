@@ -4,7 +4,7 @@ We never expect our users to add or delete Subregions,
 so we make no provisions for that.
 """
 import backendcore.data.db_connect as dbc
-from data.caching import needs_cache, get_cache
+from backendcore.data.caching import needs_cache, get_cache
 
 from geo_data.un_region_consts import UN_REGION
 from geo_data.un_subregion_fields import (

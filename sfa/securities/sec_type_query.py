@@ -7,8 +7,7 @@ from common.constants import (  # noqa 401
 )
 
 import backendcore.data.db_connect as dbc
-
-from data.caching import needs_cache, get_cache
+from backendcore.data.caching import needs_cache, get_cache
 
 SEC_TYPE_COLLECT = 'security_types'
 
