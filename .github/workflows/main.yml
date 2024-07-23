@@ -48,9 +48,12 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.BACKENDCORE_KEY }}
 
-      - name: Install necessary packages.
+      - name: Install submodules.
         run:
           make submodules_setup
+
+      - name: Install necessary packages.
+        run:
           make dev_env
 
       - name: Run Python tests.
