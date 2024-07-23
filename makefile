@@ -70,6 +70,10 @@ local_core:
 	pip uninstall backendcore
 	pip install git+file://$(MIX_HOME)/BackEndCore/
 
+submodules_setup:
+	git submodule init
+	git submodule update
+
 journal_update:
 	cd $(JOURNAL_DIR); git pull origin main
 
