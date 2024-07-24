@@ -1,0 +1,12 @@
+{"_id":{"$oid":"66935245be7f357360a62081"},"name":"Elen Callahan","email":"Elen.Callahan@StructuredFinance.org","user_id":"Elen.Callahan@StructuredFinance.org","affiliation":"SFA","roles":["ED","AU","RE"],"position":"Head of Rearch and Education"}
+{"_id":{"$oid":"6696a8c785e4a1e4d0ed35c7"},"name":"Mark Adelson","position":"Independent Consultant","affiliation":"","roles":["EB"]}
+{"_id":{"$oid":"6696a8dd85e4a1e4d0ed35c8"},"name":"Phil Millman","position":"Independent Consultant","affiliation":"","roles":["EB"]}
+{"_id":{"$oid":"6696a8eb85e4a1e4d0ed35c9"},"name":"Will Black","position":"Independent Consultant","affiliation":"Black Analytics","roles":["EB"]}
+{"_id":{"$oid":"6696a8f585e4a1e4d0ed35ca"},"name":"Tim O'Neil","position":"Managing Director","affiliation":"Morningstar DBRS","roles":["EB"]}
+{"_id":{"$oid":"6696a8f585e4a1e4d0ed35cb"},"name":"Nicole Byrns","position":"Independent Consultant","affiliation":"","roles":["EB"]}
+{"_id":{"$oid":"6696a8f585e4a1e4d0ed35cc"},"name":"Chun Lin","position":"Managing Director","affiliation":"Bank of America","roles":["EB"]}
+{"_id":{"$oid":"6696a8f585e4a1e4d0ed35cd"},"name":"Debra Lofano","position":"Finance Partner","affiliation":"Alston & Bird","roles":["EB"]}
+{"_id":{"$oid":"6696a8f585e4a1e4d0ed35ce"},"name":"Jeff Schwartz","position":"Independent Consultant","affiliation":"","roles":["EB"]}
+{"_id":{"$oid":"6696a8f585e4a1e4d0ed35cf"},"name":"David Reiss","position":"Clinical Professor of Law","affiliation":"Cornell Law School & Cornell Tech","roles":["EB"]}
+{"_id":{"$oid":"6696a8f685e4a1e4d0ed35d0"},"name":"Caleb Adebayo","position":"Managing Associate","affiliation":"AO Sherman","roles":["JE"]}
+{"_id":{"$oid":"6696a8f685e4a1e4d0ed35d1"},"name":"Ace Pawilkowski","position":"Associate","affiliation":"Dentons","roles":["JE"]}
