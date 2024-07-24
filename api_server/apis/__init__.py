@@ -1,7 +1,6 @@
 """
 Aggregate all of the api namespaces.
 """
-
 from flask_restx import Api
 
 from api_server.consts import AUTH_KEY
@@ -15,9 +14,9 @@ from api_server.apis.enums import api as enums
 # had to change module name (no _) for tests to work:
 from api_server.apis.geodata import api as geo_data
 from api_server.apis.glossary import api as glossary
+from api_server.apis.journal import api as journal
 from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
-from api_server.apis.journal import api as journal
 from api_server.apis.menus import api as menu_data
 from api_server.apis.report import api as report
 from api_server.apis.sec_manager import api as sec_manager
