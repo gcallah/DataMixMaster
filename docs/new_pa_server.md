@@ -8,5 +8,7 @@
 6. [Setup a virtual env.](https://help.pythonanywhere.com/pages/Virtualenvs/)
 7. Enter the virtual env.
 8. `pip install -r requirements.txt`
-
-There is one step missing here!
+9. Modify `deploy.sh` and `rebuild.sh` appropriately.
+10. Install the PA command line tools: `pip install pythonanywhere`
+11. Generate an API token in the Account tab of PA.
+12. Set that token in your login script: `export API_TOKEN=zzzzzzzzzz`

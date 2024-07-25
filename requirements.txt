@@ -1,4 +1,3 @@
-alembic
 certifi
 flask==1.1.4
 flask-cors
