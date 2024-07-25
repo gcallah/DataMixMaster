@@ -232,7 +232,7 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
 
 MANUSCRIPTS_FOLDER = f'{os.environ.get('KOUKOU_HOME')}/journal/manuscripts/'
 UPLOAD_FOLDER = f'{MANUSCRIPTS_FOLDER}original_submissions'
-ALLOWED_EXTENSIONS = {'txt', 'pdf', 'docx'}
+ALLOWED_EXTENSIONS = {'txt', 'docx'}
 
 
 def allowed_file(filename):
@@ -256,6 +256,7 @@ def parseSubmission(request):
                 filepath = f'{UPLOAD_FOLDER}/{filename}'
                 output = pdc.convert_file(filepath, 'rst')
                 return output
+            raise wz.NotAcceptable('Error: file not accepted/missing')
     except Exception as err:
         print(err)
         raise wz.NotAcceptable(f'Manuscript creation error: {err}')
