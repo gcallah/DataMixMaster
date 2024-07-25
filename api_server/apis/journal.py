@@ -12,6 +12,9 @@ from flask import request
 from flask_restx import Namespace, Resource, fields
 
 import werkzeug.exceptions as wz
+from werkzeug.utils import secure_filename
+
+import pypandoc as pdc
 
 import common.api_common as acmn
 
@@ -63,6 +66,7 @@ from templates.fields import ( # noqa E402
 from journal.manuscripts.fields import ( # noqa E402
     ABSTRACT,
     AUTHORS,
+    SUBMISSION,
     TEXT_ENTRY,
     TEXT_FILE,
     TITLE,
@@ -220,11 +224,39 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
     TITLE: fields.String,
     WCOUNT: fields.String,
     AUTHORS: fields.String,
-    TEXT_ENTRY: fields.String,
-    TEXT_FILE: fields.String,
+    SUBMISSION: fields.String,
     ABSTRACT: fields.String,
     STATUS: fields.String,
 })
+
+
+MANUSCRIPTS_FOLDER = f'{os.environ.get('KOUKOU_HOME')}/journal/manuscripts/'
+UPLOAD_FOLDER = f'{MANUSCRIPTS_FOLDER}original_submissions'
+ALLOWED_EXTENSIONS = {'txt', 'pdf', 'docx'}
+
+
+def allowed_file(filename):
+    return '.' in filename and \
+           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+
+def parseSubmission(request):
+    try:
+        if request.json and request.json.TEXT_ENTRY:
+            return request.json.TEXT_ENTRY
+        if request.files[TEXT_FILE]:
+            file = request.files[TEXT_FILE]
+            if file.filename == '':
+                raise wz.NotAcceptable(f'Manuscript creation error: no submission')
+            if file and allowed_file(file.filename):
+                filename = secure_filename(file.filename)
+                file.save(os.path.join(UPLOAD_FOLDER, filename))
+                filepath = f'{UPLOAD_FOLDER}/{filename}'
+                output = pdc.convert_file(filepath, 'rst')
+                return output
+    except Exception as err:
+        print(err)
+        raise wz.NotAcceptable(f'Manuscript creation error: {err}')
 
 
 @api.route(f'/{MANU}/{CREATE}')
@@ -245,7 +277,11 @@ class ManuAdd(Resource):
         if not sm.is_valid_auth_key(sm.JOURNAL, sm.CREATE, auth_key):
             raise wz.Forbidden('User does not have access to this feature.')
         try:
-            mqry.add(request.json)
+            submission = parseSubmission(request)
+            form = request.form.to_dict()
+            print('\n\n request form: ', form)
+            form[SUBMISSION] = submission
+            mqry.add(form)
         except Exception as err:
             print(err)
             raise wz.NotAcceptable(f'Manuscript creation error: {err}')
