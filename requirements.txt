@@ -8,6 +8,7 @@ markupsafe==2.0.1
 pandas
 propargs
 pyarrow
+pypandoc
 python-dateutil
 pyyaml
 pymongo[srv]==4.6.3
