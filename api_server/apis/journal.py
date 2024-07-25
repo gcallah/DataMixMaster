@@ -242,12 +242,14 @@ def allowed_file(filename):
 
 def parseSubmission(request):
     try:
-        if request.json and request.json.TEXT_ENTRY:
-            return request.json.TEXT_ENTRY
-        if request.files[TEXT_FILE]:
+        form = request.form.to_dict()
+        print('form', form)
+        if form.get(TEXT_ENTRY, ''):
+            return form.get(TEXT_ENTRY)
+        if request.files.get(TEXT_FILE, ''):
             file = request.files[TEXT_FILE]
             if file.filename == '':
-                raise wz.NotAcceptable(f'Manuscript creation error: no submission')
+                raise wz.NotAcceptable('Error: no submission')
             if file and allowed_file(file.filename):
                 filename = secure_filename(file.filename)
                 file.save(os.path.join(UPLOAD_FOLDER, filename))
@@ -279,7 +281,6 @@ class ManuAdd(Resource):
         try:
             submission = parseSubmission(request)
             form = request.form.to_dict()
-            print('\n\n request form: ', form)
             form[SUBMISSION] = submission
             mqry.add(form)
         except Exception as err:

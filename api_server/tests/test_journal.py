@@ -110,9 +110,9 @@ JMANU_QUERY = f'{JOURNAL_MANU}.query'
        autospec=True, return_value=True)
 @patch(f'{JMANU_QUERY}.add', return_value=True,
        autospec=True)
-def test_jmanu_add(mock_valid_auth, mock_update):
+def test_jmanu_add_text_entry(mock_valid_auth, mock_update):
     resp = TEST_CLIENT.put(f'{ep.MANU_ADD_W_NS}',
-                           json=TEST_MANU,
+                           data=TEST_MANU,
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
 
