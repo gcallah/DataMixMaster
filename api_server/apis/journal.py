@@ -35,9 +35,13 @@ from api_server.consts import (
 )
 
 
+proj_dir = None
+
+
 def add_journal_to_path():
-    dmm_dir = os.environ.get('KOUKOU_HOME', '')
-    sys.path.insert(1, f'{dmm_dir}/journal')
+    global proj_dir
+    proj_dir = os.environ.get('KOUKOU_HOME', '')
+    sys.path.insert(1, f'{proj_dir}/journal')
 
 
 add_journal_to_path()
@@ -230,9 +234,9 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
 })
 
 
-MANUSCRIPTS_FOLDER = f'{os.environ.get('KOUKOU_HOME')}/journal/manuscripts/'
-UPLOAD_FOLDER = f'{MANUSCRIPTS_FOLDER}original_submissions'
-ALLOWED_EXTENSIONS = {'txt', 'docx'}
+MANUSCRIPTS_DIR = f'{proj_dir}/journal/manuscripts'
+UPLOAD_DIR = f'{MANUSCRIPTS_DIR}/original_submissions'
+ALLOWED_EXTENSIONS = {'txt', 'docx', 'md', 'html'}
 
 
 def allowed_file(filename):
@@ -252,8 +256,8 @@ def parseSubmission(request):
                 raise wz.NotAcceptable('Error: no submission')
             if file and allowed_file(file.filename):
                 filename = secure_filename(file.filename)
-                file.save(os.path.join(UPLOAD_FOLDER, filename))
-                filepath = f'{UPLOAD_FOLDER}/{filename}'
+                file.save(os.path.join(UPLOAD_DIR, filename))
+                filepath = f'{UPLOAD_DIR}/{filename}'
                 output = pdc.convert_file(filepath, 'rst')
                 return output
             raise wz.NotAcceptable('Error: file not accepted/missing')
