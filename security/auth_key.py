@@ -7,14 +7,14 @@ import backendcore.data.db_connect as dbc
 
 import backendcore.common.time_fmts as tfmt
 
+from common.api_consts import AUTH
+
 import user_data.users as usr
 from user_data.users import (KEY, EMAIL, USER_COLLECT)
 
 from security.settings import AUTH_KEY_TTL
 import security.utils as utl
 from security.utils import naive_dt_from_db
-
-AUTH = 'Authorization'
 
 
 def _gen_auth_key():

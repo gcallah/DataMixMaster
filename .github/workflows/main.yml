@@ -16,7 +16,6 @@ env:
   LOCAL_MONGO: 1
   KOUKOU_HOME: /home/runner/work/APIMixMaster/APIMixMaster/
   PYTHONPATH: /home/runner/work/APIMixMaster/APIMixMaster/
-  MONGO_PASSWD: ${{secrets.MONGO_PASSWD}}
   SENDGRID_API_KEY: ${{secrets.SENDGRID_API_KEY}}
   DS_ADDER_KEY: ${{secrets.DS_ADDER_KEY}}
 

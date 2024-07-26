@@ -1,7 +1,7 @@
 """
 Common functions for API handling.
 """
-from security.auth_key import AUTH
+from common.api_consts import AUTH
 
 GET_FROM_JSON = ['POST', 'PUT', 'PATCH']
 

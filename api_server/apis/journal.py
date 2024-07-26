@@ -13,6 +13,7 @@ from flask_restx import Namespace, Resource, fields
 
 import werkzeug.exceptions as wz
 from werkzeug.utils import secure_filename
+from werkzeug.datastructures import FileStorage
 
 import pypandoc as pdc
 
@@ -236,34 +237,49 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
 
 MANUSCRIPTS_DIR = f'{proj_dir}/journal/manuscripts'
 UPLOAD_DIR = f'{MANUSCRIPTS_DIR}/original_submissions'
-ALLOWED_EXTENSIONS = {'txt', 'docx', 'md', 'html'}
+ALLOWED_EXTENSIONS = ['txt', 'docx', 'md', 'html']
 
 
-def allowed_file(filename):
-    return '.' in filename and \
-           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+def get_valid_exts():
+    return ALLOWED_EXTENSIONS
 
 
-def parseSubmission(request):
+def get_file_ext(filename):
+    if '.' not in filename:
+        return None
+    return filename.rsplit('.', 1)[1].lower()
+
+
+def valid_file(filename):
+    return get_file_ext(filename) in get_valid_exts()
+
+
+def is_valid_sub(form, filename=None):
     try:
-        form = request.form.to_dict()
-        print('form', form)
         if form.get(TEXT_ENTRY, ''):
             return form.get(TEXT_ENTRY)
-        if request.files.get(TEXT_FILE, ''):
-            file = request.files[TEXT_FILE]
-            if file.filename == '':
-                raise wz.NotAcceptable('Error: no submission')
-            if file and allowed_file(file.filename):
-                filename = secure_filename(file.filename)
-                file.save(os.path.join(UPLOAD_DIR, filename))
-                filepath = f'{UPLOAD_DIR}/{filename}'
-                output = pdc.convert_file(filepath, 'rst')
-                return output
-            raise wz.NotAcceptable('Error: file not accepted/missing')
+        elif filename:
+            if not valid_file(filename):
+                raise ValueError('Error: valid file types are: '
+                                 + f'{get_valid_exts()}')
+        else:
+            raise ValueError('Error: no submission')
     except Exception as err:
         print(err)
-        raise wz.NotAcceptable(f'Manuscript creation error: {err}')
+        raise ValueError(f'Manuscript creation error: {err}')
+
+
+TEST_FILE_OBJ = FileStorage(filename=f'good_name.{get_valid_exts()[0]}')
+
+
+def process_file(file):
+    output = ''
+    if file:
+        filename = secure_filename(file.filename)
+        file.save(os.path.join(UPLOAD_DIR, filename))
+        filepath = f'{UPLOAD_DIR}/{filename}'
+        output = pdc.convert_file(filepath, 'rst')
+    return output
 
 
 @api.route(f'/{MANU}/{CREATE}')
@@ -284,9 +300,17 @@ class ManuAdd(Resource):
         if not sm.is_valid_auth_key(sm.JOURNAL, sm.CREATE, auth_key):
             raise wz.Forbidden('User does not have access to this feature.')
         try:
-            submission = parseSubmission(request)
+            filename = None
             form = request.form.to_dict()
-            form[SUBMISSION] = submission
+            file = request.files.get(TEXT_FILE, None)
+            if file:
+                filename = file.filename
+            # I don't like valid returning the entry, but for now...
+            form[SUBMISSION] = is_valid_sub(form, filename)
+            if not form[SUBMISSION]:
+                if not file:
+                    wz.NotAcceptable('No file or text submitted')
+                form[SUBMISSION] = process_file(file)
             mqry.add(form)
         except Exception as err:
             print(err)
@@ -347,8 +371,6 @@ class ManuStatusUpdate(Resource):
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     # @api.expect(EDIT_MANU_FLDS)
     def put(self, manu_id, status_code):
-        # pass_phrase = jdata.pop(PASS_PHRASE, None)
-        # print(f'{pass_phrase=}')
         auth_key = acmn.get_auth_key_from_request(request)
         if not sm.is_valid_auth_key(sm.JOURNAL, sm.UPDATE, auth_key):
             # if False:

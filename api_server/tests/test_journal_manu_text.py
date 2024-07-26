@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from http.client import (
     FORBIDDEN,
     NOT_ACCEPTABLE,
@@ -9,13 +11,15 @@ from unittest.mock import patch
 
 from security.auth_key import create_auth_key_hdr
 
+from journal.manuscripts.query import (
+    TEST_MANU
+)
+
 import api_server.endpoints as ep
 
 from api_server.apis.journal import (
     TEXT,
-)
-from manuscripts.query import (
-    TEST_MANU
+    TEXT_ENTRY,
 )
 
 TEST_CLIENT = ep.app.test_client()
@@ -108,9 +112,10 @@ JMANU_QUERY = f'{JOURNAL_MANU}.query'
 
 @patch('security.sec_manager.is_valid_auth_key',
        autospec=True, return_value=True)
-@patch(f'{JMANU_QUERY}.add', return_value=True,
-       autospec=True)
-def test_jmanu_add_text_entry(mock_valid_auth, mock_update):
+@patch(f'api_server.apis.journal.is_valid_sub', autospec=True,
+       return_value='some text')
+@patch(f'{JMANU_QUERY}.add', return_value=True, autospec=True)
+def test_jmanu_add_text_entry(mock_valid_auth, mock_valid, mock_add):
     resp = TEST_CLIENT.put(f'{ep.MANU_ADD_W_NS}',
                            data=TEST_MANU,
                            headers=create_auth_key_hdr('fake auth'))
