@@ -11,7 +11,7 @@ pyarrow
 pypandoc
 python-dateutil
 pyyaml
-pymongo[srv]==4.6.3
+pymongo[srv]==4.8.0
 requests
 sendgrid
 stripe
