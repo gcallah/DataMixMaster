@@ -88,7 +88,6 @@ import security.sec_manager as sm # noqa E402
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
 parser = api.parser()
-parser.add_argument(AUTH, location='headers')
 MANU = 'manuscripts'
 STATUS = 'status'
 DASHCOLUMNS = 'dashcolumns'
