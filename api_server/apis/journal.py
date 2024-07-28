@@ -17,6 +17,10 @@ from werkzeug.datastructures import FileStorage
 
 import pypandoc as pdc
 
+from backendcore.data.fields import ( # noqa E402
+    CODE,
+)
+
 import common.api_common as acmn
 
 from common.api_common import get_auth_key_from_request
@@ -64,10 +68,6 @@ from journal.text.fields import EDITOR, TEXT # noqa E402
 import journal.text.form as tform # noqa E402
 import journal.text.query as tqry # noqa E402
 
-from templates.fields import ( # noqa E402
-    CODE,
-)
-
 from journal.manuscripts.fields import ( # noqa E402
     ABSTRACT,
     AUTHORS,
@@ -88,7 +88,6 @@ import security.sec_manager as sm # noqa E402
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
 parser = api.parser()
-parser.add_argument(AUTH, location='headers')
 MANU = 'manuscripts'
 STATUS = 'status'
 DASHCOLUMNS = 'dashcolumns'

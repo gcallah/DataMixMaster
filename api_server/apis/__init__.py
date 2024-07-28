@@ -11,6 +11,8 @@ from api_server.apis.bibliography import api as bibliography
 from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.dsrcs import api as dsrcs
 from api_server.apis.enums import api as enums
+from api_server.apis.sfa_servicer_perf import api as servicer_perf
+from api_server.apis.sfa_gross_issuance import api as gross_issuance
 # had to change module name (no _) for tests to work:
 from api_server.apis.geodata import api as geo_data
 from api_server.apis.glossary import api as glossary
@@ -110,6 +112,18 @@ from api_server.apis.report import (  # noqa F401
     RPT_ID,
 )
 
+from api_server.apis.sfa_servicer_perf import (  # noqa F401
+    SERVICER_PERF_FIELDS,
+    SERVICER_PERF_FORM,
+    SERVICER_PERFS,
+)
+
+from api_server.apis.sfa_gross_issuance import (  # noqa F401
+    GROSS_ISSUANCE_FIELDS,
+    GROSS_ISSUANCE_FORM,
+    GROSS_ISSUANCES,
+)
+
 from api_server.apis.templates import (  # noqa F401
     TEMPLATE,
     TEMPLATES,
@@ -168,12 +182,14 @@ api.add_namespace(dsrcs)
 api.add_namespace(enums)
 api.add_namespace(geo_data)
 api.add_namespace(glossary)
-api.add_namespace(sf_journal)
+api.add_namespace(gross_issuance)
 api.add_namespace(hmda_data)
 api.add_namespace(infra)
 api.add_namespace(menu_data)
 api.add_namespace(report)
 api.add_namespace(sec_manager)
+api.add_namespace(servicer_perf)
+api.add_namespace(sf_journal)
 api.add_namespace(templates)
 api.add_namespace(user_data)
 api.add_namespace(user_pay)

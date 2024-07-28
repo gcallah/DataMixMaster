@@ -100,6 +100,8 @@ REPORT = 'Reports'
 USER_DATA = 'UserData'
 USER_PAY = 'UserPayments'
 GLOSSARY = 'Glossary'
+GROSS_ISSUANCE = 'GrossIssuance'
+SERVICER_PERF = 'ServicerPerformance'
 
 # types of HMDA data
 AGGR = 'aggregate'

@@ -1,3 +1,5 @@
 #/bin/bash
 source APIMixMaster-venv/bin/activate
-export PYTHONPATH=$PYTHONPATH:/Users/gcallah/Business/BackEndCore
+export PYTHONPATH=$PYTHONPATH:$BACKENDCORE_HOME
+export PYTHONPATH=$PYTHONPATH:$KOUKOU_HOME
+export PYTHONPATH=$PYTHONPATH:${KOUKOU_HOME}/journal
