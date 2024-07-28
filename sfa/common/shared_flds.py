@@ -1,5 +1,7 @@
 from backendcore.data.form_filler import (
-    DESCR, DISP_NAME
+    CHOICES,
+    DESCR,
+    DISP_NAME,
 )
 from backendcore.data.fields import (
     FLD_TYPE,
@@ -54,6 +56,10 @@ SHARED_FLDS = {
     },
     AGENCY: {
         DISP_NAME: "Agency Bucket",
+        CHOICES: {
+            'fhloan': {DESCR:'_FHLOAN', },
+            'fnloan': {DESCR:'_FNLOAN', },
+        }
     },
     DATE: {
         DISP_NAME: 'Date Bucket',

@@ -1,5 +1,7 @@
 from backendcore.data.form_filler import (
-    DESCR, DISP_NAME
+    CHOICES,
+    DESCR,
+    DISP_NAME,
 )
 import backendcore.data.fields as cflds
 from backendcore.data.fields import (
@@ -37,6 +39,19 @@ FIELDS = {
     **shflds.SHARED_FLDS,
     SERVICER: {
         DISP_NAME: 'Servicer Bucket',
+        CHOICES: {
+            'chase': {DESCR: 'Chase', },
+            'complement': {DESCR: 'Complement', },
+            'lakeview': {DESCR: 'Lakeview', },
+            'matrix': {DESCR: 'Matrix', },
+            'newresidential': {DESCR: 'NewResidential', },
+            'pennymac': {DESCR: 'PennyMac', },
+            'quicken': {DESCR: 'Quicken', },
+            'truistbank': {DESCR: 'TruistBank', },
+            'usbank': {DESCR: 'USBank', },
+            'uwm': {DESCR: 'UWM', },
+            'wells': {DESCR: 'Wells', },
+        },
     },
     WACLS: {
         DISP_NAME: 'WACLS($)',
@@ -116,6 +131,13 @@ def get_fld_names() -> list:
 
 def get_disp_name(fld_nm: str) -> dict:
     return cflds.get_disp_name(FIELDS, fld_nm)
+
+
+def get_choices(fld_nm: str) -> dict:
+    """
+    For dropdowns for choices.
+    """
+    return cflds.get_choices(FIELDS, fld_nm)
 
 
 def main():
