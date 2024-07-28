@@ -18,8 +18,8 @@ COUPON = "coupon"
 CPR = 'conditional_prepayment_rate'
 CURRENT_COUPON = 'current_coupon'
 DATE = 'factor_date'
-DAYCOUNTADJCPR = 'day_count_adj_cpr'
-DAYCOUNTADJSMM = 'day_count_adj_smm'
+DAY_COUNT_ADJ_CPR = 'day_count_adj_cpr'
+DAY_COUNT_ADJ_SMM = 'day_count_adj_smm'
 DTI = ' debt_to_income'
 FICO = 'fico'
 FORBEARANCE = 'forbearance'
@@ -32,13 +32,13 @@ NO_WORKOUT = 'no_workout'
 NUMBER_OF_LOANS = 'number_of_loans'
 ORIGINAL_UPB = 'original_upb'
 OTHER_WORKOUT = 'other_workout'
-PREVIOUSBALANCE = 'previous_balance'
+PREVIOUS_BALANCE = 'previous_balance'
 REFIINCENTIVE = 'refinance_incentive'
-REM_TERM = 'real_earnings_management_term'
+REM_TERM = 'remaining_term'
 REPAYMENT = 'repayment'
 SATO = 'sato'
-SCHEDULEDBALANCE = 'scheduled_balance'
-SMM = 'single_monthly_mortality'
+SCHEDULED_BALANCE = 'scheduled_balance'
+SMM = 'smm'
 TEST_FLD_DISP_NM = 'Object Id'
 TEST_FLD_NM = OBJ_ID_NM
 TRIAL_PERIOD = 'trial_period'
@@ -151,12 +151,12 @@ SHARED_FLDS = {
         DESCR: 'business_days',
         FLD_TYPE: INT,
     },
-    PREVIOUSBALANCE: {
+    PREVIOUS_BALANCE: {
         DISP_NAME: 'Previous Balance',
         DESCR: 'Previous Balance in dollars',
         FLD_TYPE: FLOAT,
     },
-    SCHEDULEDBALANCE: {
+    SCHEDULED_BALANCE: {
         DISP_NAME: 'Scheduled Balance',
         DESCR: 'Scheduled Balance in dollars',
         FLD_TYPE: FLOAT,
@@ -171,12 +171,12 @@ SHARED_FLDS = {
         DESCR: 'Actice loand count in dollars',
         FLD_TYPE: INT,
     },
-    DAYCOUNTADJSMM: {
+    DAY_COUNT_ADJ_SMM: {
         DISP_NAME: 'DayCountAdjSMM',
         DESCR: 'Daycount Adjustment Single Monthly Mortality',
         FLD_TYPE: FLOAT,
     },
-    DAYCOUNTADJCPR: {
+    DAY_COUNT_ADJ_CPR: {
         DISP_NAME: 'DayCountAdjCPR',
         DESCR: 'Day Count Adjustment Conditional Payment Rate',
         FLD_TYPE: FLOAT,
