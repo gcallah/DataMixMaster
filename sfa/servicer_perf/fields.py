@@ -7,20 +7,100 @@ from backendcore.data.fields import (
     FLOAT,
 )
 
-DATE = 'date'
-DATE_DISP_NM = 'Date'
-TEST_FLD_NM = DATE
-TEST_FLD_DISP_NM = DATE_DISP_NM
-ORIGINAL_UPB = 'original_upb'
+import sfa.common.shared_flds as shflds
+from sfa.common.shared_flds import ( # noqa F401
+    TEST_FLD_NM,
+    TEST_FLD_DISP_NM,
+    OBJ_ID_NM,
+    ORIGINAL_UPB,
+    DATE,
+    AGENCY,
+    COUPON,
+)
 
+SERVICER = "servicer"
+WACLS = 'wacls'
+CURTAILMENT = 'curtailment'
+CURRENT_LTV = 'current_ltv'
+CURRENT = 'current'
+DQ_30 = 'dq_30'
+DQ_60 = 'dq_60'
+DQ_60PLS = 'dq_60pls'
+DQ_90 = 'dq_90'
+DQ_90PLS = 'dq_90pls'
+DQ_120 = 'dq_120'
+DQ_150 = 'dq_150'
+DQ_180PLS = 'dq_180pls'
+HPA = 'hpa'
 
 FIELDS = {
-    DATE: {
-        DISP_NAME: DATE_DISP_NM,
+    **shflds.SHARED_FLDS,
+    SERVICER: {
+        DISP_NAME: 'Servicer Bucket',
     },
-    ORIGINAL_UPB: {
-        DISP_NAME: 'Original Unpaid Balance',
-        DESCR: 'Original Unpaid Balance in dollars',
+    WACLS: {
+        DISP_NAME: 'WACLS($)',
+        DESCR: 'With Approved Credit Statement',
+        FLD_TYPE: FLOAT,
+    },
+    CURTAILMENT: {
+        DISP_NAME: 'Curtailmennt(CPR)',
+        DESCR: 'Curtailment(Conditional Prepayment Rate)',
+        FLD_TYPE: FLOAT,
+    },
+    CURRENT_LTV: {
+        DISP_NAME: 'Current LTV (%)',
+        DESCR: 'Current Loan-to-value (%)',
+        FLD_TYPE: FLOAT,
+    },
+    CURRENT: {
+        DISP_NAME: 'Current',
+        DESCR: 'Current',
+        FLD_TYPE: FLOAT,
+    },
+    DQ_30: {
+        DISP_NAME: 'DQ_30',
+        DESCR: '',
+        FLD_TYPE: FLOAT,
+    },
+    DQ_60: {
+        DISP_NAME: 'DQ_60',
+        DESCR: '',
+        FLD_TYPE: FLOAT,
+    },
+    DQ_60PLS: {
+        DISP_NAME: 'DQ_60pls',
+        DESCR: '',
+        FLD_TYPE: FLOAT,
+    },
+    DQ_90: {
+        DISP_NAME: 'DQ_90',
+        DESCR: '',
+        FLD_TYPE: FLOAT,
+    },
+    DQ_90PLS: {
+        DISP_NAME: 'DQ_90PLS',
+        DESCR: '',
+        FLD_TYPE: FLOAT,
+    },
+    DQ_120: {
+        DISP_NAME: 'DQ_120',
+        DESCR: '',
+        FLD_TYPE: FLOAT,
+    },
+    DQ_150: {
+        DISP_NAME: 'DQ_150',
+        DESCR: '',
+        FLD_TYPE: FLOAT,
+    },
+    DQ_180PLS: {
+        DISP_NAME: 'DQ_180PLS',
+        DESCR: '',
+        FLD_TYPE: FLOAT,
+    },
+    HPA: {
+        DISP_NAME: 'HPA',
+        DESCR: 'High Purchase Agreement (%)',
         FLD_TYPE: FLOAT,
     },
 }
