@@ -71,9 +71,6 @@ def fetch_by_fields(params):
     for key, entry in init_dict.items():
         to_add = True
         for param_key in params:
-            print(f'{param_key=}')
-            print(f'{params[param_key]=}')
-            print(f'{entry[param_key]=}')
             if str(entry[param_key]) not in params[param_key]:
                 to_add = False
         if to_add:

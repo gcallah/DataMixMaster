@@ -18,7 +18,7 @@ FORM_FLDS = [
         ff.CHOICES: get_choices(AGENCY),
         ff.MULTI: True,  # user can pick more than one field!
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.NONE,
+        ff.DEFAULT: ff.ALL,
     },
     {
         ff.FLD_NM: SERVICER,
@@ -27,7 +27,7 @@ FORM_FLDS = [
         ff.CHOICES: get_choices(SERVICER),
         ff.MULTI: True,  # user can pick more than one field!
         ff.PARAM_TYPE: ff.QUERY_STR,
-        ff.DEFAULT: ff.NONE,
+        ff.DEFAULT: ff.ALL,
     },
 ]
 

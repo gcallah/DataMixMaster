@@ -3,6 +3,8 @@ from backendcore.data.form_filler import (
 )
 import backendcore.data.fields as cflds
 
+import sfa.common.shared_flds as shflds
+
 NAME = cflds.NAME
 CODE = cflds.CODE
 
@@ -11,6 +13,7 @@ TEST_FLD_DISP_NM = 'Sample Code'
 
 
 FIELDS = {
+    **shflds.SHARED_FLDS,
     CODE: {
         DISP_NAME: TEST_FLD_DISP_NM,
     },
@@ -31,6 +34,13 @@ def get_fld_names() -> list:
 
 def get_disp_name(fld_nm: str) -> dict:
     return cflds.get_disp_name(FIELDS, fld_nm)
+
+
+def get_choices(fld_nm: str) -> dict:
+    """
+    For dropdowns for choices.
+    """
+    return cflds.get_choices(FIELDS, fld_nm)
 
 
 def main():
