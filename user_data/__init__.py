@@ -1,4 +1,4 @@
-from user_data.edit_groups import (  # noqa F401
+from backendcore.users.edit_groups import (  # noqa F401
     EDIT_GRP_FLD,
     get_users_edit_group,
 )

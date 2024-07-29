@@ -8,11 +8,10 @@ field `email` to calling it `user_id`.
 import backendcore.common.valid as vld
 
 import backendcore.common.time_fmts as tfmt
-from common.constants import EMAIL
-
 import backendcore.data.db_connect as dbc
+from backendcore.users.edit_groups import EDIT_GRP_FLD, TEST_NAME
 
-from user_data.edit_groups import EDIT_GRP_FLD, TEST_NAME
+from common.constants import EMAIL
 
 TEST_EDIT_GRP = TEST_NAME
 
