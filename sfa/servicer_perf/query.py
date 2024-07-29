@@ -62,6 +62,25 @@ def fetch_by_key(term):
     return get_cache(COLLECT).fetch_by_key(term)
 
 
+@needs_servicer_perf_cache
+def fetch_by_fields(params):
+    init_dict = fetch_dict()
+    if not params:
+        return init_dict
+    final_dict = {}
+    for key, entry in init_dict.items():
+        to_add = True
+        for param_key in params:
+            print(f'{param_key=}')
+            print(f'{params[param_key]=}')
+            print(f'{entry[param_key]=}')
+            if str(entry[param_key]) not in params[param_key]:
+                to_add = False
+        if to_add:
+            final_dict[key] = entry
+    return final_dict
+
+
 TEST_KEY_FLD = '123123'
 
 TEST_SAMPLE = {

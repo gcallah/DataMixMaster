@@ -25,7 +25,7 @@ from api_server.consts import (
 )
 
 # You might need the following pair.
-# import common.api_common as acmn
+import common.api_common as acmn
 # import security.sec_manager as sm
 
 import sfa.servicer_perf.fields as flds
@@ -83,7 +83,9 @@ class ServicerPerformanceMap(Resource):
         Returns ServicerPerformance data.
         Right now the possible parameter is ignored.
         """
-        templs = qry.fetch_dict()
+        args = acmn.get_args_from_req(request)
+        print(args)
+        templs = qry.fetch_by_fields(args)
         return {SERVICER_PERFS: templs}
 
 
@@ -98,7 +100,7 @@ SERVICER_PERF_ADD_FORM = 'ServicerPerformance Add Form'
 @api.route(f'/{CREATE}/{FORM}')
 class ServicerPerformanceAddForm(Resource):
     """
-    Form to add a new entry to the glossary.
+    Form to add a new entry to servicer perf.
     """
     def get(self):
         return {SERVICER_PERF_ADD_FORM: form.get_form()}
@@ -108,7 +110,7 @@ class ServicerPerformanceAddForm(Resource):
 @api.expect(parser)
 class ServicerPerformanceAdd(Resource):
     """
-    Add an entry to the glossary: template always returns Forbidden.
+    Add an entry to the collection: template always returns Forbidden.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
