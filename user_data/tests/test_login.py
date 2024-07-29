@@ -5,8 +5,8 @@ Tests login.py
 import pytest
 
 import backendcore.common.time_fmts as tfmt
+import backendcore.users.query as usr
 
-import user_data.users as usr
 from user_data.login import login
 
 from security.tests.helpers import gen_email, TEST_PW, create_test_user

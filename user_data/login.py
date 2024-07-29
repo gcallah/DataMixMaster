@@ -2,7 +2,7 @@
 """
 Contains login methods.
 """
-import user_data.users as usr
+import backendcore.users.query as usr
 
 from security.auth_key import set_auth_key
 from security.password import correct_pw

@@ -1,5 +1,6 @@
+import backendcore.users.query as usr
+
 from user_data.login import login
-import user_data.users as usr
 
 import security.password as pwd
 import security.utils as utils

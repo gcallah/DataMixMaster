@@ -4,13 +4,11 @@ Authorization key methods.
 import uuid
 
 import backendcore.data.db_connect as dbc
-
 import backendcore.common.time_fmts as tfmt
+import backendcore.users.query as usr
+from backendcore.users.query import (KEY, EMAIL, USER_COLLECT)
 
 from common.api_consts import AUTH
-
-import user_data.users as usr
-from user_data.users import (KEY, EMAIL, USER_COLLECT)
 
 from security.settings import AUTH_KEY_TTL
 import security.utils as utl

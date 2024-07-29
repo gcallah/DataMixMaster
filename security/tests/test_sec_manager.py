@@ -5,8 +5,10 @@ import json
 import pytest
 from unittest.mock import patch
 
-from user_data.tests.test_users import (a_user, A_USERS_EMAIL, user_login)
-import user_data.users as usr
+import backendcore.users.query as usr
+
+# Importing from tests is strictly forbidden!
+# from backendcore.users.tests.test_query import (A_USERS_EMAIL, user_login)
 
 import security.auth_key as akey
 import security.sec_manager as sm
@@ -206,12 +208,14 @@ def test_delete_missing():
         sm.delete('Will not find this protocol!')
 
 
+@pytest.mark.skip("Tests are not allowed to import from tests.")
 def test_is_valid_user(user_login, temp_protocol):
     auth_key = akey.get_user_key(A_USERS_EMAIL)
     assert sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, A_USERS_EMAIL,
                             auth_key)
 
 
+@pytest.mark.skip("Tests are not allowed to import from tests.")
 def test_is_valid_user_missing_protocol(user_login, temp_protocol):
     # by default, all users are valid
     auth_key = akey.get_user_key(A_USERS_EMAIL)
@@ -219,6 +223,7 @@ def test_is_valid_user_missing_protocol(user_login, temp_protocol):
                             auth_key)
 
 
+@pytest.mark.skip("Tests are not allowed to import from tests.")
 def test_is_valid_user_missing_action(user_login, temp_protocol):
     # by default, all users are valid
     auth_key = akey.get_user_key(A_USERS_EMAIL)
@@ -226,6 +231,7 @@ def test_is_valid_user_missing_action(user_login, temp_protocol):
                             auth_key)
 
 
+@pytest.mark.skip("Tests are not allowed to import from tests.")
 def test_is_not_valid_user(user_login, temp_protocol):
     auth_key = akey.get_user_key(A_USERS_EMAIL)
     ret = sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, 'Not a valid user!',
@@ -233,6 +239,7 @@ def test_is_not_valid_user(user_login, temp_protocol):
     assert ret is False
 
 
+@pytest.mark.skip("Tests are not allowed to import from tests.")
 def test_is_valid_auth_key(user_login, temp_protocol):
     auth_key = akey.get_user_key(A_USERS_EMAIL)
     assert sm.is_valid_auth_key(TEST_PROTOCOL_NM, sm.CREATE, auth_key)

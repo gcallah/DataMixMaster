@@ -1,8 +1,9 @@
 import pytest
 import security.tests.helpers as thlp
 
+import backendcore.users.query as usr
+
 from user_data.signup import signup
-import user_data.users as usr
 
 
 @pytest.fixture(scope='function')

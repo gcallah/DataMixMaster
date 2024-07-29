@@ -12,10 +12,11 @@ import stripe.error as stripe_error
 import os
 import copy
 
+import backendcore.users.query as usr
+
 # This user auth
 # import user_auth as ua
 import common.log as lg
-import user_data.users as usr
 
 # safe to put the public key in code; solely used to identify us with Stripe
 _STRIPE_TEST_PUB_KEY = 'pk_test_51Jcxu6Lvefq2QYR0eUOFI0XvMa3DbcT1KVTP7A4J7HOFnEAzGybUanl0Bh1ucm2u9yc9ChXAtYYV9vuhXahS6se000GcAfLIkn'  # noqa

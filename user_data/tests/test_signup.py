@@ -3,7 +3,8 @@ Tests user_data/signup.py
 """
 import pytest
 
-import user_data.users as usr
+import backendcore.users.query as usr
+
 from user_data.signup import signup
 
 from security.tests.helpers import gen_email

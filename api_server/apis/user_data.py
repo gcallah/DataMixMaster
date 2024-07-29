@@ -10,12 +10,12 @@ import werkzeug.exceptions as wz
 
 from backendcore.email.user_email import normalize_email
 import backendcore.users.edit_groups as egrp
+import backendcore.users.query as usr
 
 import common.api_common as acmn
 from common.api_common import get_auth_key_from_request
 from common.constants import EMAIL
 import user_data.login as lgn
-import user_data.users as usr
 import user_data.signup as su
 import security.password as pw
 import security.auth_key as ak

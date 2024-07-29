@@ -7,7 +7,7 @@ from unittest import mock
 
 import pytest
 
-import user_data.users as usr
+import backendcore.users.query as usr
 
 import security.password as pwd
 from security.tests.helpers import gen_email, create_test_user, TEST_PW

@@ -4,9 +4,9 @@ For testing the stripe payments module.
 import unittest.mock as mock
 import pytest
 
-import subscription.stripe_payments as sp
-import user_data.users as usr
+import backendcore.users.query as usr
 
+import subscription.stripe_payments as sp
 
 TEST_CHECKOUT_URL = ''
 TEST_EMAIL = 'test@koukoudata.com'

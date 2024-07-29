@@ -4,8 +4,9 @@ Test helpers.
 import random
 import string
 
+import backendcore.users.query as mdb_usr
+
 from user_data.signup import signup
-import user_data.users as mdb_usr
 
 TEST_PW = 'password'
 RAND_STR_LENGTH = 6

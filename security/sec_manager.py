@@ -6,13 +6,12 @@ Attempts to add a name a second time will fail with a ValueError.
 from copy import deepcopy
 
 import backendcore.data.db_connect as dbc
+import backendcore.users.query as usr
 
 from common.api_consts import (
     AUTH_KEY,
     PASS_PHRASE,
 )
-
-import user_data.users as usr
 
 import security.feature_password as ftpw
 import security.auth_key as aky

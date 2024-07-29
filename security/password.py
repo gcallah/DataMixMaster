@@ -7,7 +7,7 @@ from hashlib import sha256
 
 import uuid
 
-import user_data.users as usr
+import backendcore.users.query as usr
 
 import emailer.pw_reset as pwr
 

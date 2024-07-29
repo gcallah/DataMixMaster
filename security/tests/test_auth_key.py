@@ -5,13 +5,12 @@ Tests auth_key.py
 import os
 
 from backendcore.env.env_utils import is_cicd_env
+import backendcore.users.query as usr
 
 from datetime import datetime, timedelta
 from unittest import mock
 
 import pytest
-
-import user_data.users as usr
 
 import security.auth_key as akey
 from security.settings import AUTH_KEY_TTL
