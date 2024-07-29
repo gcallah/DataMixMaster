@@ -58,51 +58,42 @@ SHARED_FLDS = {
         DISP_NAME: 'Coupon Bucket',
     },
     DATE: {
-        DISP_NAME: 'Date Bucket',
+        DISP_NAME: 'Date',
     },
     ORIGINAL_UPB: {
         DISP_NAME: 'Original Unpaid Balance',
-        DESCR: 'Original Unpaid Balance in dollars',
         FLD_TYPE: FLOAT,
     },
     UPB: {
         DISP_NAME: 'Unpaid Balance',
-        DESCR: 'Unpaid Balance in dollars',
         FLD_TYPE: FLOAT,
     },
     NUMBER_OF_LOANS: {
         DISP_NAME: 'Number of Loans',
-        DESCR: 'Number of Loans in dollars',
         FLD_TYPE: INT,
     },
     CURRENT_COUPON: {
         DISP_NAME: 'Current Coupon',
-        DESCR: 'Current Coupon in dollars',
         FLD_TYPE: FLOAT,
     },
     CPR: {
         DISP_NAME: 'Conditional Prepayment Rate',
-        DESCR: ' Conditional Prepayment Rate in dollars',
         FLD_TYPE: FLOAT,
     },
     GROSS_COUPON: {
         DISP_NAME: 'Gross Coupon',
-        DESCR: 'Gross Coupon in dollars',
         FLD_TYPE: FLOAT,
     },
     REM_TERM: {
-        DISP_NAME: 'Rem Term',
-        DESCR: 'Real Earnings Management Term',
+        DISP_NAME: 'Remaining Term',
         FLD_TYPE: INT,
     },
     LOAN_AGE: {
         DISP_NAME: 'Loan Age',
-        DESCR: ' Loan Age',
         FLD_TYPE: INT,
     },
     VINTAGE: {
         DISP_NAME: 'Vintage',
-        DESCR: 'Vintage',
         FLD_TYPE: INT,
     },
     AOLS: {
@@ -121,18 +112,17 @@ SHARED_FLDS = {
         FLD_TYPE: FLOAT,
     },
     FICO: {
-        DISP_NAME: 'FICO',
-        DESCR: 'FICO score',
+        DISP_NAME: 'FICO score',
         FLD_TYPE: INT,
     },
     LTV: {
         DISP_NAME: 'LTV',
-        DESCR: 'Loan-to-value',
+        DESCR: 'Loan-to-value ratio',
         FLD_TYPE: FLOAT,
     },
     DTI: {
         DISP_NAME: ' DTI',
-        DESCR: ' Debt-to-Income',
+        DESCR: ' Debt-to-Income ratio',
         FLD_TYPE: FLOAT,
     },
     SATO: {
@@ -152,12 +142,10 @@ SHARED_FLDS = {
     },
     PREVIOUS_BALANCE: {
         DISP_NAME: 'Previous Balance',
-        DESCR: 'Previous Balance in dollars',
         FLD_TYPE: FLOAT,
     },
     SCHEDULED_BALANCE: {
         DISP_NAME: 'Scheduled Balance',
-        DESCR: 'Scheduled Balance in dollars',
         FLD_TYPE: FLOAT,
     },
     SMM: {
@@ -167,17 +155,17 @@ SHARED_FLDS = {
     },
     ACTIVE_LOAN_COUNT: {
         DISP_NAME: 'Active Loan Count',
-        DESCR: 'Actice loand count in dollars',
+        DESCR: 'Actice loan count in dollars',
         FLD_TYPE: INT,
     },
     DAY_COUNT_ADJ_SMM: {
         DISP_NAME: 'DayCountAdjSMM',
-        DESCR: 'Daycount Adjustment Single Monthly Mortality',
+        DESCR: 'Daycount adjustment single monthly mortality',
         FLD_TYPE: FLOAT,
     },
     DAY_COUNT_ADJ_CPR: {
         DISP_NAME: 'DayCountAdjCPR',
-        DESCR: 'Day Count Adjustment Conditional Payment Rate',
+        DESCR: 'Day count adjustment conditional payment rate',
         FLD_TYPE: FLOAT,
     },
     FORBEARANCE: {

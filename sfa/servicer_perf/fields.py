@@ -37,26 +37,26 @@ HPA = 'hpa'
 
 FIELDS = {
     AGENCY: {
-        DISP_NAME: "Agency Bucket",
+        DISP_NAME: "Agency",
         CHOICES: {
             '_FHLOAN': {DESCR: 'FH Loan', },
             '_FNLOAN': {DESCR: 'FN Loan', },
         },
     },
     SERVICER: {
-        DISP_NAME: 'Servicer Bucket',
+        DISP_NAME: 'Servicer',
         CHOICES: {
             'Chase': {DESCR: 'Chase', },
             'Complement': {DESCR: 'Complement', },
             'Lakeview': {DESCR: 'Lakeview', },
             'Matrix': {DESCR: 'Matrix', },
-            'NewResidential': {DESCR: 'NewResidential', },
+            'NewResidential': {DESCR: 'New Residential', },
             'PennyMac': {DESCR: 'PennyMac', },
             'Quicken': {DESCR: 'Quicken', },
-            'TruistBank': {DESCR: 'TruistBank', },
+            'TruistBank': {DESCR: 'Truist Bank', },
             'USBank': {DESCR: 'USBank', },
             'UWM': {DESCR: 'UWM', },
-            'Wells': {DESCR: 'Wells', },
+            'Wells': {DESCR: 'Wells Fargo', },
         },
     },
     **shflds.SHARED_FLDS,
@@ -66,8 +66,8 @@ FIELDS = {
         FLD_TYPE: FLOAT,
     },
     CURTAILMENT: {
-        DISP_NAME: 'Curtailmennt(CPR)',
-        DESCR: 'Curtailment(Conditional Prepayment Rate)',
+        DISP_NAME: 'Curtailmennt (CPR)',
+        DESCR: 'Curtailment (Conditional Prepayment Rate)',
         FLD_TYPE: FLOAT,
     },
     CURRENT_LTV: {
@@ -122,7 +122,7 @@ FIELDS = {
     },
     HPA: {
         DISP_NAME: 'HPA',
-        DESCR: 'High Purchase Agreement (%)',
+        DESCR: 'High purchase agreement (%)',
         FLD_TYPE: FLOAT,
     },
 }
