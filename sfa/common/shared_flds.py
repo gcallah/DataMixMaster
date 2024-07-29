@@ -1,8 +1,8 @@
 from backendcore.data.form_filler import (
-    CHOICES,
     DESCR,
     DISP_NAME,
 )
+
 from backendcore.data.fields import (
     FLD_TYPE,
     FLOAT,
@@ -53,13 +53,6 @@ SHARED_FLDS = {
     OBJ_ID_NM: {
         DISP_NAME: TEST_FLD_DISP_NM,
         HIDDEN: True,
-    },
-    AGENCY: {
-        DISP_NAME: "Agency Bucket",
-        CHOICES: {
-            '_FHLOAN': {DESCR:'FH Loan', },
-            '_FNLOAN': {DESCR:'FN Loan', },
-        }
     },
     DATE: {
         DISP_NAME: 'Date Bucket',

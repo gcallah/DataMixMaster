@@ -24,7 +24,7 @@ def add_test_sample():
 @pytest.fixture(scope='function')
 def temp_sample():
     try:  # in case some failed test left it hanging on...
-        del_test_item(qry.KEY_FLD)
+        del_test_item(qry.TEST_KEY_FLD)
     except Exception:
         print(f'{qry.TEST_KEY_FLD} was not present')
     sample_dict = deepcopy(qry.TEST_SAMPLE)
@@ -61,7 +61,6 @@ def test_fetch_dict(temp_sample):
 
 def test_get_choices(temp_sample):
     choices = qry.get_choices()
-    print(choices)
     assert qry.TEST_KEY_FLD in choices
 
 

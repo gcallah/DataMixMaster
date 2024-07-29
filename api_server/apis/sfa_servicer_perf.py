@@ -84,7 +84,6 @@ class ServicerPerformanceMap(Resource):
         Right now the possible parameter is ignored.
         """
         args = acmn.get_args_from_req(request)
-        print(args)
         templs = qry.fetch_by_fields(args)
         return {SERVICER_PERFS: templs}
 

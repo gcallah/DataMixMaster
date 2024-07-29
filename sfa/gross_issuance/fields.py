@@ -1,25 +1,116 @@
 from backendcore.data.form_filler import (
-    DESCR, DISP_NAME
+    CHOICES,
+    DISP_NAME,
+    DESCR,
 )
 import backendcore.data.fields as cflds
+from backendcore.data.fields import (
+    FLD_TYPE,
+    FLOAT,
+)
 
 import sfa.common.shared_flds as shflds
+from sfa.common.shared_flds import ( # noqa F401
+    TEST_FLD_NM,
+    TEST_FLD_DISP_NM,
+    OBJ_ID_NM,
+    ORIGINAL_UPB,
+    DATE,
+    AGENCY,
+    COUPON,
+)
 
-NAME = cflds.NAME
-CODE = cflds.CODE
-
-TEST_FLD_NM = CODE
-TEST_FLD_DISP_NM = 'Sample Code'
-
+CRR = 'crr'
+CBR = 'cbr'
+POOL_AGE = 'pool_age'
+POOL_COUNT = 'pool_count'
+SPECIAL_ELIGIBILITY_PRGRM_HOME_READY = 'special_eligibilty_program_home_ready'
+SPECIAL_ELIGIBILITY_PRGRM_HFA = 'special_eligibilty_program_hfa'
+SPECIAL_ELIGIBILITY_PRGRM_REFINE_NOW = 'special_eligibity_program_refine_now'
+SPECIAL_ELIGIBILITY_PRGRM_OTHER = 'special_eligibilty_program_other'
+SPECIAL_ELIGIBILITY_PRGRM_NOT_APPLICABLE = ('special_eligibility_program'
+                                            '_not_applicable')
+SOCIAL_DENSITY_SCORE_SDS = 'social_density_score'
+SOCIAL_CRITERIA_SHARE = 'social_critera_share'
+IR_BUYDOWN = 'ir_buydown'
+IR_BUYDOWN_MODERATE = 'ir_buydown_moderate'
+IR_BUYDOWN_SIGNIFICANT = "ir_buydown_significant"
+IR_BUYDOWN_OTHER = "ir_buydown_other"
+LOW_MODERATE_INCOME_PCT = 'low_moderate_income_pct'
 
 FIELDS = {
     **shflds.SHARED_FLDS,
-    CODE: {
-        DISP_NAME: TEST_FLD_DISP_NM,
+    AGENCY: {
+        DISP_NAME: "Agency Bucket",
+        CHOICES: {
+            '_FHLMC': {DESCR: 'FHLMC', },
+            '_FNMA': {DESCR: 'FNMA', },
+            '_GNMA1': {DESCR: 'GNMA1', },
+            '_GNMA2': {DESCR: 'GNMA2', },
+        },
     },
-    NAME: {
-        DISP_NAME: 'Sample Name',
-        DESCR: 'This is the field description.'
+    CBR: {
+        DISP_NAME: 'CBR',
+        FLD_TYPE: FLOAT,
+    },
+    CRR: {
+        DISP_NAME: 'CRR',
+        FLD_TYPE: FLOAT,
+    },
+    POOL_AGE: {
+        DISP_NAME: 'Pool Age Bucket',
+    },
+    POOL_COUNT: {
+        DISP_NAME: 'Pool Count',
+        FLD_TYPE: FLOAT,
+    },
+    SPECIAL_ELIGIBILITY_PRGRM_HOME_READY: {
+        DISP_NAME: 'Special Eligibility Program Home Ready',
+        FLD_TYPE: FLOAT,
+    },
+    SPECIAL_ELIGIBILITY_PRGRM_HFA: {
+        DISP_NAME: 'Special Eligibility Program HFA',
+        FLD_TYPE: FLOAT,
+    },
+    SPECIAL_ELIGIBILITY_PRGRM_REFINE_NOW: {
+        DISP_NAME: 'Special Eligibility Program Refine Now',
+        FLD_TYPE: FLOAT,
+    },
+    SPECIAL_ELIGIBILITY_PRGRM_OTHER: {
+        DISP_NAME: 'Special Eligibility Program Other',
+        FLD_TYPE: FLOAT,
+    },
+    SPECIAL_ELIGIBILITY_PRGRM_NOT_APPLICABLE: {
+        DISP_NAME: 'Special ELIGIBILITY Program Not Applicable',
+        FLD_TYPE: FLOAT,
+    },
+    SOCIAL_DENSITY_SCORE_SDS: {
+        DISP_NAME: 'Social Density Score (SDS)',
+        FLD_TYPE: FLOAT,
+    },
+    SOCIAL_CRITERIA_SHARE: {
+        DISP_NAME: "Social Criteria Share",
+        FLD_TYPE: FLOAT,
+    },
+    IR_BUYDOWN: {
+        DISP_NAME: "IR Buydown %",
+        FLD_TYPE: FLOAT,
+    },
+    IR_BUYDOWN_MODERATE: {
+        DISP_NAME: "IR Buydown Moderate %",
+        FLD_TYPE: FLOAT,
+    },
+    IR_BUYDOWN_SIGNIFICANT: {
+        DISP_NAME: 'IR Buydown Significant %',
+        FLD_TYPE: FLOAT,
+    },
+    IR_BUYDOWN_OTHER: {
+        DISP_NAME: "IR Buydown Other %",
+        FLD_TYPE: FLOAT,
+    },
+    LOW_MODERATE_INCOME_PCT: {
+        DISP_NAME: "Low Moderate Impact",
+        FLD_TYPE: FLOAT,
     },
 }
 

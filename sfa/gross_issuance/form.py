@@ -4,13 +4,20 @@ This module provides a sample query form.
 
 import backendcore.data.form_filler as ff
 
-from templates.fields import CODE
+from sfa.gross_issuance.fields import (
+    AGENCY,
+    get_choices,
+)
 
 FORM_FLDS = [
     {
-        ff.FLD_NM: CODE,
-        ff.QSTN: 'Sample:',
+        ff.FLD_NM: AGENCY,
+        ff.QSTN: 'Agency:',
         ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.CHOICES: get_choices(AGENCY),
+        ff.MULTI: True,  # user can pick more than one field!
+        ff.PARAM_TYPE: ff.QUERY_STR,
+        ff.DEFAULT: ff.ALL,
     },
 ]
 

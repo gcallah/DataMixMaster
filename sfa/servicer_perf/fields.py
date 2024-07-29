@@ -37,6 +37,13 @@ HPA = 'hpa'
 
 FIELDS = {
     **shflds.SHARED_FLDS,
+    AGENCY: {
+        DISP_NAME: "Agency Bucket",
+        CHOICES: {
+            '_FHLOAN': {DESCR: 'FH Loan', },
+            '_FNLOAN': {DESCR: 'FN Loan', },
+        },
+    },
     SERVICER: {
         DISP_NAME: 'Servicer Bucket',
         CHOICES: {

@@ -4,19 +4,23 @@ This is our interface to some gross_issuance data.
 from backendcore.data.caching import needs_cache, get_cache
 
 from sfa.gross_issuance.fields import (
-    CODE,
-    NAME,
+    OBJ_ID_NM,
+    AGENCY,
 )
+import sfa.gross_issuance.fields as flds
 
-DB = 'testDB'  # dbc.someDB
-COLLECT = 'Gross_issuance'
+DB = 'sfaDB'  # dbc.someDB
+COLLECT = 'gross_issuance'
+KEY_FLD = OBJ_ID_NM
+SORT_FLD = AGENCY
 
 
 def needs_gross_issuance_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=CODE)
+    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=KEY_FLD,
+                       sort_fld=SORT_FLD, no_id=False)
 
 
 def is_valid(code):
@@ -58,11 +62,31 @@ def fetch_by_key(term):
     return get_cache(COLLECT).fetch_by_key(term)
 
 
-TEST_CODE = 'GC'
+@needs_gross_issuance_cache
+def fetch_by_fields(params):
+    init_dict = fetch_dict()
+    if not params:
+        return init_dict
+    final_dict = {}
+    for key, entry in init_dict.items():
+        to_add = True
+        for param_key in params:
+            if str(entry[param_key]) not in params[param_key]:
+                to_add = False
+        if to_add:
+            final_dict[key] = entry
+    return final_dict
+
+
+TEST_KEY_FLD = '123123'
 
 TEST_SAMPLE = {
-    CODE: TEST_CODE,
-    NAME: 'Region du Callahan le Magnifique',
+    OBJ_ID_NM: TEST_KEY_FLD,
+    flds.ORIGINAL_UPB: 13,
+    flds.AGENCY: 'Test agency',
+    flds.POOL_AGE: '1',
+    flds.COUPON: '2',
+    flds.DATE: '2024-07-31',
 }
 
 

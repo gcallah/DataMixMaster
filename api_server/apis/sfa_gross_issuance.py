@@ -25,7 +25,7 @@ from api_server.consts import (
 )
 
 # You might need the following pair.
-# import common.api_common as acmn
+import common.api_common as acmn
 # import security.sec_manager as sm
 
 import sfa.gross_issuance.fields as flds
@@ -83,7 +83,8 @@ class GrossIssuanceMap(Resource):
         Returns GrossIssuance data.
         Right now the possible parameter is ignored.
         """
-        templs = qry.fetch_dict()
+        args = acmn.get_args_from_req(request)
+        templs = qry.fetch_by_fields(args)
         return {GROSS_ISSUANCES: templs}
 
 
