@@ -36,7 +36,6 @@ DQ_180PLS = 'dq_180pls'
 HPA = 'hpa'
 
 FIELDS = {
-    **shflds.SHARED_FLDS,
     AGENCY: {
         DISP_NAME: "Agency Bucket",
         CHOICES: {
@@ -60,6 +59,7 @@ FIELDS = {
             'Wells': {DESCR: 'Wells', },
         },
     },
+    **shflds.SHARED_FLDS,
     WACLS: {
         DISP_NAME: 'WACLS($)',
         DESCR: 'With Approved Credit Statement',

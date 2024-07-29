@@ -54,6 +54,9 @@ SHARED_FLDS = {
         DISP_NAME: TEST_FLD_DISP_NM,
         HIDDEN: True,
     },
+    COUPON: {
+        DISP_NAME: 'Coupon Bucket',
+    },
     DATE: {
         DISP_NAME: 'Date Bucket',
     },
@@ -66,9 +69,6 @@ SHARED_FLDS = {
         DISP_NAME: 'Unpaid Balance',
         DESCR: 'Unpaid Balance in dollars',
         FLD_TYPE: FLOAT,
-    },
-    COUPON: {
-        DISP_NAME: 'Coupon Bucket',
     },
     NUMBER_OF_LOANS: {
         DISP_NAME: 'Number of Loans',

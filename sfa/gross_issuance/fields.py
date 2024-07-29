@@ -39,7 +39,6 @@ IR_BUYDOWN_OTHER = "ir_buydown_other"
 LOW_MODERATE_INCOME_PCT = 'low_moderate_income_pct'
 
 FIELDS = {
-    **shflds.SHARED_FLDS,
     AGENCY: {
         DISP_NAME: "Agency Bucket",
         CHOICES: {
@@ -49,6 +48,7 @@ FIELDS = {
             '_GNMA2': {DESCR: 'GNMA2', },
         },
     },
+    **shflds.SHARED_FLDS,
     CBR: {
         DISP_NAME: 'CBR',
         FLD_TYPE: FLOAT,
