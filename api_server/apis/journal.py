@@ -282,7 +282,7 @@ def process_file(file):
         filename = secure_filename(file.filename)
         file.save(os.path.join(UPLOAD_DIR, filename))
         filepath = f'{UPLOAD_DIR}/{filename}'
-        output = pdc.convert_file(filepath, 'rst')
+        output = pdc.convert_file(filepath, 'md')
     return output
 
 
