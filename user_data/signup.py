@@ -1,9 +1,9 @@
 import backendcore.users.query as usr
+import backendcore.security.utils as utils
 
 from user_data.login import login
 
 import security.password as pwd
-import security.utils as utils
 
 
 def signup(email: str,

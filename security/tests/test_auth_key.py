@@ -50,6 +50,9 @@ def test_set_auth_key(user):
         assert time_that_should_be_ok() <= get_valid_time(user)
 
 
+NOW = 'backendcore.security.utils.now'
+
+
 def test_is_valid_key(user):
     """
     Test that we can see if a User with a given key is in the table.
@@ -57,7 +60,7 @@ def test_is_valid_key(user):
     email = user[usr.EMAIL]
     akey.set_auth_key(email)
     user = usr.fetch_user(email)
-    with mock.patch('security.utils.now') as mock_now:
+    with mock.patch(NOW) as mock_now:
         mock_now.return_value = (get_valid_time(user)
                                  + AUTH_KEY_TTL - timedelta(minutes=1))
         assert akey.is_valid_key(email, user[usr.KEY])
@@ -77,7 +80,7 @@ def test_is_expired_key(user):
     """
     email = user[usr.EMAIL]
     akey.set_auth_key(email)
-    with mock.patch('security.utils.now') as mock_now:
+    with mock.patch(NOW) as mock_now:
         mock_now.return_value = (get_valid_time(user)
                                  + AUTH_KEY_TTL + timedelta(minutes=1))
         user = usr.fetch_user(email)

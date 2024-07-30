@@ -102,7 +102,7 @@ def test_expired_pw_reset_tok():
     orig_pw = user[usr.PASSWD]
     token = pwd.create_pw_reset_token(user[usr.EMAIL])
     # TODO: The security package should not raise HTTP exceptions.
-    with pytest.raises(wz.Unauthorized), mock.patch('security.utils.now') as mock_now:
+    with pytest.raises(wz.Unauthorized), mock.patch('backendcore.security.utils.now') as mock_now:
         user = usr.fetch_user(user[usr.EMAIL])
         mock_now.return_value = user[usr.PW_RES_TOK_ISS_TIME] + PW_RESET_TOK_TTL + timedelta(
             minutes=1
