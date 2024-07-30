@@ -7,7 +7,8 @@ user_report: FORCE
 dev_env:
 	pip3 install --upgrade pip
 	pip3 install -r requirements-dev.txt
-	echo "You need to see these env vars in your startup script"
+	sudo apt-get install pandoc
+	echo "You need to set these env vars in your startup script"
 	cat docs/env_vars_to_set.txt
 
 dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
