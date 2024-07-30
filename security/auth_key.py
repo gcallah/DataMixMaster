@@ -11,8 +11,8 @@ from backendcore.users.query import (KEY, EMAIL, USER_COLLECT)
 from common.api_consts import AUTH
 
 from security.settings import AUTH_KEY_TTL
-import security.utils as utl
-from security.utils import naive_dt_from_db
+import backendcore.security.utils as utl
+from backendcore.security.utils import naive_dt_from_db
 
 
 def _gen_auth_key():

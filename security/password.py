@@ -11,7 +11,7 @@ import backendcore.users.query as usr
 
 import emailer.pw_reset as pwr
 
-import security.utils as utl
+import backendcore.security.utils as utl
 from security.settings import PW_RESET_TOK_TTL
 
 
