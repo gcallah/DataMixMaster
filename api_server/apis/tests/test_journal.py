@@ -1,4 +1,5 @@
 import pytest
+import glob, os
 
 from werkzeug.datastructures import FileStorage
 
@@ -28,7 +29,6 @@ def test_valid_file():
 
 def test_valid_file():
     for ext in jrnl.get_valid_exts():
-        print('output:', ext, jrnl.valid_file(f'filename{ext}'), jrnl.get_file_ext(f'filename{ext}'))
         assert jrnl.valid_file(f'filename{ext}')
 
 
@@ -61,12 +61,34 @@ def test_parse_file_submission():
     assert jrnl.is_valid_sub({}, A_GOOD_FILE)
 
 
-# @pytest.mark.skip('Need more work to figure out how to test this one!')
-def test_process_file():
+def test_process_file_docx():
     file = None
     with open(f'{jrnl.UPLOAD_DIR}/test_submissions/test.docx', 'rb') as file:
         TEST_FILE_OBJ_DOCX = FileStorage(file)
-        print(TEST_FILE_OBJ_DOCX)
         assert jrnl.process_file(TEST_FILE_OBJ_DOCX)
-        TEST_FILE_OBJ_DOCX.close()
-        # file.close()
+    for tf in glob.glob(f'{jrnl.UPLOAD_DIR}/*test.docx'):
+        os.remove(tf)
+
+def test_process_file_md():
+    file = None
+    with open(f'{jrnl.UPLOAD_DIR}/test_submissions/test.md', 'rb') as file:
+        TEST_FILE_OBJ_MD = FileStorage(file)
+        assert jrnl.process_file(TEST_FILE_OBJ_MD)
+    for tf in glob.glob(f'{jrnl.UPLOAD_DIR}/*test.md'):
+        os.remove(tf)
+
+
+# def test_process_file_txt():
+#     file = None
+#     with open(f'{jrnl.UPLOAD_DIR}/test_submissions/test.txt', 'rb') as file:
+#         TEST_FILE_OBJ_TXT = FileStorage(file)
+#         assert jrnl.process_file(TEST_FILE_OBJ_TXT)
+
+
+def test_process_file_html():
+    file = None
+    with open(f'{jrnl.UPLOAD_DIR}/test_submissions/test.html', 'rb') as file:
+        TEST_FILE_OBJ_HTML = FileStorage(file)
+        assert jrnl.process_file(TEST_FILE_OBJ_HTML)
+    for tf in glob.glob(f'{jrnl.UPLOAD_DIR}/*test.html'):
+        os.remove(tf)
