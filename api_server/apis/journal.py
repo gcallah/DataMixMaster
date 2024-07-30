@@ -13,12 +13,18 @@ from flask_restx import Namespace, Resource, fields
 
 import werkzeug.exceptions as wz
 from werkzeug.utils import secure_filename
-from werkzeug.datastructures import FileStorage
 
 import pypandoc as pdc
 
 from backendcore.data.fields import ( # noqa E402
     CODE,
+)
+
+from backendcore.data.form_filler import (
+    TXT,
+    HTML,
+    MD,
+    DOCX,
 )
 
 import common.api_common as acmn
@@ -236,7 +242,7 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
 
 MANUSCRIPTS_DIR = f'{proj_dir}/journal/manuscripts'
 UPLOAD_DIR = f'{MANUSCRIPTS_DIR}/original_submissions'
-ALLOWED_EXTENSIONS = ['txt', 'docx', 'md', 'html']
+ALLOWED_EXTENSIONS = [TXT, DOCX, MD, HTML]
 
 
 def get_valid_exts():
@@ -246,7 +252,7 @@ def get_valid_exts():
 def get_file_ext(filename):
     if '.' not in filename:
         return None
-    return filename.rsplit('.', 1)[1].lower()
+    return '.' + filename.rsplit('.', 1)[1].lower()
 
 
 def valid_file(filename):
@@ -261,14 +267,13 @@ def is_valid_sub(form, filename=None):
             if not valid_file(filename):
                 raise ValueError('Error: valid file types are: '
                                  + f'{get_valid_exts()}')
+            else:
+                return True
         else:
             raise ValueError('Error: no submission')
     except Exception as err:
         print(err)
         raise ValueError(f'Manuscript creation error: {err}')
-
-
-TEST_FILE_OBJ = FileStorage(filename=f'good_name.{get_valid_exts()[0]}')
 
 
 def process_file(file):
