@@ -9,7 +9,9 @@ import backendcore.common.time_fmts as tfmt
 
 import backendcore.data.db_connect as dbc
 
-from security.sec_manager import ADD_DSRC
+from security.common import (
+    ADD_DSRC,
+)
 
 MIN_PHRASE_LEN = 12
 TEST_GOOD_PHRASE = 'Come on, Beanie!'

@@ -58,7 +58,7 @@ def is_authorized(request):
     email = args.get(EMAIL, '')
     email = normalize_email(email)
     auth_key = acmn.get_auth_key_from_request(request)
-    if not sm.is_valid_user(sm.INFRASTRUCTURE, sm.READ, email, auth_key):
+    if not sm.is_valid_user(sm.INFRA, sm.READ, email, auth_key):
         raise wz.Forbidden(f'Invalid email: {email}')
 
 

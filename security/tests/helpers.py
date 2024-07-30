@@ -4,9 +4,13 @@ Test helpers.
 import random
 import string
 
-import backendcore.users.query as mdb_usr
+import pytest
+
+import backendcore.users.query as usr
 
 from user_data.signup import signup
+
+from security.sec_manager import TEST_EMAIL
 
 TEST_PW = 'password'
 RAND_STR_LENGTH = 6
@@ -35,4 +39,12 @@ def gen_rand_str():
 def create_test_user():
     email = gen_email()
     signup(email=email, pw=TEST_PW, fname='first', lname='last')
-    return mdb_usr.fetch_user(email)
+    return usr.fetch_user(email)
+
+
+@pytest.fixture(scope='function')
+def temp_user():
+    email = TEST_EMAIL
+    signup(email=email, pw=TEST_PW, fname='first', lname='last')
+    yield email
+    usr.del_user(email)

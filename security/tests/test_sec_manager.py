@@ -12,6 +12,7 @@ import backendcore.users.query as usr
 
 import security.auth_key as akey
 import security.sec_manager as sm
+from security.tests.helpers import temp_user
 
 TEST_PROTOCOL_NM = 'Test-Protocol'
 TEST_PROTOCOL = sm.SecProtocol(TEST_PROTOCOL_NM)
@@ -208,40 +209,34 @@ def test_delete_missing():
         sm.delete('Will not find this protocol!')
 
 
-@pytest.mark.skip("Tests are not allowed to import from tests.")
-def test_is_valid_user(user_login, temp_protocol):
-    auth_key = akey.get_user_key(A_USERS_EMAIL)
-    assert sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, A_USERS_EMAIL,
+def test_is_valid_user(temp_user, temp_protocol):
+    auth_key = akey.get_user_key(temp_user)
+    assert sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, temp_user,
                             auth_key)
 
 
-@pytest.mark.skip("Tests are not allowed to import from tests.")
-def test_is_valid_user_missing_protocol(user_login, temp_protocol):
+def test_is_valid_user_missing_protocol(temp_user, temp_protocol):
+    auth_key = akey.get_user_key(temp_user)
+    assert sm.is_valid_user('No such protocol', sm.CREATE, temp_user,
+                            auth_key)
+
+
+def test_is_valid_user_missing_action(temp_user, temp_protocol):
     # by default, all users are valid
-    auth_key = akey.get_user_key(A_USERS_EMAIL)
-    assert sm.is_valid_user('No such protocol', sm.CREATE, A_USERS_EMAIL,
+    auth_key = akey.get_user_key(temp_user)
+    assert sm.is_valid_user(TEST_PROTOCOL_NM, 'No such action!', temp_user,
                             auth_key)
 
 
-@pytest.mark.skip("Tests are not allowed to import from tests.")
-def test_is_valid_user_missing_action(user_login, temp_protocol):
-    # by default, all users are valid
-    auth_key = akey.get_user_key(A_USERS_EMAIL)
-    assert sm.is_valid_user(TEST_PROTOCOL_NM, 'No such action!', A_USERS_EMAIL,
-                            auth_key)
-
-
-@pytest.mark.skip("Tests are not allowed to import from tests.")
-def test_is_not_valid_user(user_login, temp_protocol):
-    auth_key = akey.get_user_key(A_USERS_EMAIL)
+def test_is_not_valid_user(temp_user, temp_protocol):
+    auth_key = akey.get_user_key(temp_user)
     ret = sm.is_valid_user(TEST_PROTOCOL_NM, sm.CREATE, 'Not a valid user!',
                             auth_key)
     assert ret is False
 
 
-@pytest.mark.skip("Tests are not allowed to import from tests.")
-def test_is_valid_auth_key(user_login, temp_protocol):
-    auth_key = akey.get_user_key(A_USERS_EMAIL)
+def test_is_valid_auth_key(temp_user, temp_protocol):
+    auth_key = akey.get_user_key(temp_user)
     assert sm.is_valid_auth_key(TEST_PROTOCOL_NM, sm.CREATE, auth_key)
 
 

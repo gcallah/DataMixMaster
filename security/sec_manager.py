@@ -15,9 +15,15 @@ from common.api_consts import (
 
 import security.feature_password as ftpw
 import security.auth_key as aky
+from security.common import (
+    ADD_DSRC,
+    BIBLIO,
+    COSMOS_JOURNAL,
+    GLOSSARY,
+    INFRA,
+    JOURNAL,
+)
 
-ADD_DSRC = 'Add a Data Source'
-INFRASTRUCTURE = 'Infrastructure'
 
 IP_ADDRESS = 'ipAddress'
 VALID_USERS = 'validUsers'
@@ -204,14 +210,6 @@ def fetch_sec_users(name):
     return dbc.fetch_one(db_nm, SEC_COLLECT, {PROT_NM: name})[USERS]
 
 
-LIB = 'library'
-BIBLIO = 'Bibliography'
-GLOSSARY = 'Glossary'
-ADD_DSRC = 'add_dsrc'
-INFRA = 'infra'
-JOURNAL = 'journal'
-COSMOS_JOURNAL = 'cosmosjournal'
-
 # Currently leaving in old in-file data format. New instantiation as follows:
 # valid_lib_users = fetch_sec_users(LIB)
 valid_lib_users = [
@@ -276,7 +274,7 @@ valid_infra_users = [
 infra_checks = SecChecks(valid_users=valid_infra_users,
                          auth_key=True,
                          pass_phrase=True)
-infra_protocol = SecProtocol(INFRASTRUCTURE,
+infra_protocol = SecProtocol(INFRA,
                              create=infra_checks,
                              delete=infra_checks,
                              read=infra_checks,
@@ -327,7 +325,7 @@ add(cosmos_journal_protocol)
 GOOD_AUTH_KEY = True
 GOOD_PASS_PHRASE = True
 GOOD_IP_ADDRESS = '127.0.0.1'
-TEST_EMAIL = 'gene@mac.com'
+TEST_EMAIL = 'test@mac.com'
 GOOD_VALID_USERS = [TEST_EMAIL, 'kris@smack.com']
 TEST_NAME = 'test name'
 

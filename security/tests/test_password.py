@@ -10,7 +10,13 @@ import pytest
 import backendcore.users.query as usr
 
 import security.password as pwd
-from security.tests.helpers import gen_email, create_test_user, TEST_PW
+from security.tests.helpers import (
+    gen_email,
+    create_test_user,
+    TEST_PW,
+    temp_user,
+)
+
 from security.settings import PW_RESET_TOK_TTL
 
 def test_hash_str_and_salt():
@@ -81,7 +87,7 @@ def test_reset_pw():
     assert pwd.correct_pw(email, 'new pw')
 
 
-def test_reset_wrong_token(user):
+def test_reset_wrong_token(temp_user):
     """
     Tests that we do not change the user's password if the token is
     invalid.
