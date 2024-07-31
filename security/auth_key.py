@@ -10,9 +10,10 @@ from backendcore.users.query import (KEY, EMAIL, USER_COLLECT)
 
 from common.api_consts import AUTH
 
-from security.settings import AUTH_KEY_TTL
 import backendcore.security.utils as utl
 from backendcore.security.utils import naive_dt_from_db
+
+from security.settings import get_auth_key_ttl
 
 
 def _gen_auth_key():
@@ -76,7 +77,7 @@ def is_key_expired(user_id, key):
     user = usr.fetch_user(user_id)
     if user:
         issue_dt = naive_dt_from_db(usr.ISSUE_TIME, user)
-        return utl.now() - issue_dt >= AUTH_KEY_TTL
+        return utl.now() - issue_dt >= get_auth_key_ttl()
     else:
         return True
 

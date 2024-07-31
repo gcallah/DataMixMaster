@@ -5,6 +5,7 @@ Tests auth_key.py
 import os
 
 from backendcore.env.env_utils import is_cicd_env
+from backendcore.security.utils import now
 import backendcore.users.query as usr
 
 from datetime import datetime, timedelta
@@ -13,11 +14,11 @@ from unittest import mock
 import pytest
 
 import security.auth_key as akey
-from security.settings import AUTH_KEY_TTL
+from security.settings import get_auth_key_ttl
 from security.tests.helpers import create_test_user
 
 
-def get_valid_time(user):
+def get_issue_time(user):
     return akey.naive_dt_from_db(usr.ISSUE_TIME, user)
 
 
@@ -29,8 +30,12 @@ def user():
 OK_MINUTES = 5
 
 
-def time_that_should_be_ok():
-    return datetime.now() - timedelta(minutes=OK_MINUTES)
+def time_that_should_be_ok(issue_time):
+    return issue_time + akey.get_auth_key_ttl() - timedelta(minutes=OK_MINUTES)
+
+
+def time_that_should_not_be_ok(issue_time):
+    return issue_time + akey.get_auth_key_ttl() + timedelta(minutes=OK_MINUTES)
 
 
 def test_set_auth_key(user):
@@ -38,16 +43,16 @@ def test_set_auth_key(user):
     Test our auth key generation adds the key and issue time fields to the
     user.
     """
-    email = user[usr.EMAIL]
-    original_key = user[usr.KEY]
+    email = user.get(usr.EMAIL)
+    original_key = user.get(usr.KEY)
     akey.set_auth_key(email)
     user = usr.fetch_user(email)
-    assert isinstance(user[usr.KEY], str)
-    assert user[usr.KEY] != original_key
+    assert isinstance(user.get(usr.KEY), str)
+    assert user.get(usr.KEY) != original_key
     if is_cicd_env():
         assert True
     else:
-        assert time_that_should_be_ok() <= get_valid_time(user)
+        assert now() >= get_issue_time(user)
 
 
 NOW = 'backendcore.security.utils.now'
@@ -61,8 +66,7 @@ def test_is_valid_key(user):
     akey.set_auth_key(email)
     user = usr.fetch_user(email)
     with mock.patch(NOW) as mock_now:
-        mock_now.return_value = (get_valid_time(user)
-                                 + AUTH_KEY_TTL - timedelta(minutes=1))
+        mock_now.return_value = time_that_should_be_ok(get_issue_time(user))
         assert akey.is_valid_key(email, user[usr.KEY])
 
 
@@ -81,10 +85,10 @@ def test_is_expired_key(user):
     email = user[usr.EMAIL]
     akey.set_auth_key(email)
     with mock.patch(NOW) as mock_now:
-        mock_now.return_value = (get_valid_time(user)
-                                 + AUTH_KEY_TTL + timedelta(minutes=1))
+        mock_now.return_value = time_that_should_not_be_ok(get_issue_time(user))
         user = usr.fetch_user(email)
         assert not akey.is_valid_key(email, user[usr.KEY])
+
 
 def test_update_key(user):
     """
@@ -92,10 +96,10 @@ def test_update_key(user):
     Any key value will do.
     """
     TEST_KEY = '55b748d1-0162-486d-90ab-0d6cd84b4201'
-    email = user[usr.EMAIL]
+    email = user.get(usr.EMAIL)
     akey.update_key(email, TEST_KEY)
     updated_user = usr.fetch_user(email)
-    assert updated_user[usr.KEY] == TEST_KEY
+    assert updated_user.get(usr.KEY) == TEST_KEY
 
 
 def test_get_user_key(user):

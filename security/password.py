@@ -8,10 +8,10 @@ from hashlib import sha256
 import uuid
 
 import backendcore.users.query as usr
+import backendcore.security.utils as utl
 
 import emailer.pw_reset as pwr
 
-import backendcore.security.utils as utl
 from security.settings import PW_RESET_TOK_TTL
 
 
