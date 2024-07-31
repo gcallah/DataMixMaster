@@ -12,8 +12,7 @@ from common.api_consts import AUTH
 
 import backendcore.security.utils as utl
 from backendcore.security.utils import naive_dt_from_db
-
-from security.settings import get_auth_key_ttl
+from backendcore.security.settings import get_auth_key_ttl
 
 
 def _gen_auth_key():

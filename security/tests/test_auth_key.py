@@ -6,6 +6,7 @@ import os
 
 from backendcore.env.env_utils import is_cicd_env
 from backendcore.security.utils import now
+from backendcore.security.settings import get_auth_key_ttl
 import backendcore.users.query as usr
 
 from datetime import datetime, timedelta
@@ -14,7 +15,6 @@ from unittest import mock
 import pytest
 
 import security.auth_key as akey
-from security.settings import get_auth_key_ttl
 from security.tests.helpers import create_test_user
 
 

@@ -8,6 +8,7 @@ from unittest import mock
 import pytest
 
 import backendcore.users.query as usr
+from backendcore.security.settings import PW_RESET_TOK_TTL
 
 import security.password as pwd
 from security.tests.helpers import (
@@ -17,7 +18,6 @@ from security.tests.helpers import (
     temp_user,
 )
 
-from security.settings import PW_RESET_TOK_TTL
 
 def test_hash_str_and_salt():
     """

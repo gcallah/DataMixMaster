@@ -12,7 +12,7 @@ import backendcore.security.utils as utl
 
 import emailer.pw_reset as pwr
 
-from security.settings import PW_RESET_TOK_TTL
+from backendcore.security.settings import PW_RESET_TOK_TTL
 
 
 def hash_str_and_salt(str_to_hash: str, salt: str) -> str:
