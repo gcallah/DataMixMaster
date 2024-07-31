@@ -1,21 +1,21 @@
 """
-This is our interface to some gross_issuance data.
+This is our interface to some servicer_perf data.
 """
 from backendcore.data.caching import needs_cache, get_cache
 
-from sfa.gross_issuance.fields import (
+from sfa.risk_span.servicer_perf.fields import (
     OBJ_ID_NM,
-    AGENCY,
+    SERVICER,
 )
-import sfa.gross_issuance.fields as flds
+import sfa.risk_span.servicer_perf.fields as flds
 
 DB = 'sfaDB'  # dbc.someDB
-COLLECT = 'gross_issuance'
+COLLECT = 'servicer_perf'
 KEY_FLD = OBJ_ID_NM
-SORT_FLD = AGENCY
+SORT_FLD = SERVICER
 
 
-def needs_gross_issuance_cache(fn):
+def needs_servicer_perf_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
@@ -24,37 +24,37 @@ def needs_gross_issuance_cache(fn):
 
 
 def is_valid(code):
-    gross_issuance = fetch_dict()
-    return code in gross_issuance
+    servicer_perf = fetch_dict()
+    return code in servicer_perf
 
 
-@needs_gross_issuance_cache
+@needs_servicer_perf_cache
 def fetch_list():
     """
-    Fetch all sfa.gross_issuance: returns a list
+    Fetch all sfa.servicer_perf: returns a list
     """
     return get_cache(COLLECT).fetch_list()
 
 
-@needs_gross_issuance_cache
+@needs_servicer_perf_cache
 def fetch_dict():
     return get_cache(COLLECT).fetch_dict()
 
 
-@needs_gross_issuance_cache
+@needs_servicer_perf_cache
 def get_choices():
     return get_cache(COLLECT).get_choices()
 
 
 def fetch_codes():
     """
-    Fetch all gross_issuance codes
+    Fetch all servicer_perf codes
     """
     choices = get_choices()
     return list(choices.keys())
 
 
-@needs_gross_issuance_cache
+@needs_servicer_perf_cache
 def fetch_by_key(term):
     """
     Get a single entry by term.
@@ -62,7 +62,7 @@ def fetch_by_key(term):
     return get_cache(COLLECT).fetch_by_key(term)
 
 
-@needs_gross_issuance_cache
+@needs_servicer_perf_cache
 def fetch_by_fields(params):
     init_dict = fetch_dict()
     if not params:
@@ -83,24 +83,24 @@ TEST_KEY_FLD = '123123'
 TEST_SAMPLE = {
     OBJ_ID_NM: TEST_KEY_FLD,
     flds.ORIGINAL_UPB: 13,
+    SERVICER: 'Test servicer',
     flds.AGENCY: 'Test agency',
-    flds.POOL_AGE: '1',
     flds.COUPON: '2',
     flds.DATE: '2024-07-31',
 }
 
 
-@needs_gross_issuance_cache
-def add(gross_issuance_dict):
-    return get_cache(COLLECT).add(gross_issuance_dict)
+@needs_servicer_perf_cache
+def add(servicer_perf_dict):
+    return get_cache(COLLECT).add(servicer_perf_dict)
 
 
-@needs_gross_issuance_cache
+@needs_servicer_perf_cache
 def delete(reg_code):
     return get_cache(COLLECT).delete(reg_code)
 
 
-@needs_gross_issuance_cache
+@needs_servicer_perf_cache
 def update(code, update_dict):
     return get_cache(COLLECT).update(code, update_dict)
 
@@ -109,7 +109,7 @@ def main():
     """
     Run this as a program to see the output formats!
     """
-    print("Interactive test of gross_issuance data module.")
+    print("Interactive test of servicer_perf data module.")
     print(f'{get_choices()=}')
 
 

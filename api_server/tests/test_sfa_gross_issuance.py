@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from security.auth_key import create_auth_key_hdr
 
-import sfa.gross_issuance.query as tqry
+import sfa.risk_span.gross_issuance.query as tqry
 
 import api_server.endpoints as ep
 import api_server.apis as apis
@@ -35,7 +35,7 @@ def test_template_add_form():
     assert resp.status_code == OK
 
 
-GROSS_ISSUANCE_QUERY = 'sfa.gross_issuance.query'
+GROSS_ISSUANCE_QUERY = 'sfa.risk_span.gross_issuance.query'
 TERM = 'term'
 
 

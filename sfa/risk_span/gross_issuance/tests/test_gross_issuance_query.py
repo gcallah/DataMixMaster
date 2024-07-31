@@ -2,8 +2,8 @@ from copy import deepcopy
 
 import pytest
 
-import sfa.gross_issuance.query as qry
-import sfa.gross_issuance.fields as flds
+import sfa.risk_span.gross_issuance.query as qry
+import sfa.risk_span.gross_issuance.fields as flds
 
 
 def del_test_item(code):

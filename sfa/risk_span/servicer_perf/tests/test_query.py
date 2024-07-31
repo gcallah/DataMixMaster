@@ -2,8 +2,8 @@ from copy import deepcopy
 
 import pytest
 
-import sfa.servicer_perf.query as qry
-import sfa.servicer_perf.fields as flds
+import sfa.risk_span.servicer_perf.query as qry
+import sfa.risk_span.servicer_perf.fields as flds
 
 
 def del_test_item(code):

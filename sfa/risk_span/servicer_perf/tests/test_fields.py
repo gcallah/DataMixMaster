@@ -1,4 +1,4 @@
-import sfa.gross_issuance.fields as flds
+import sfa.risk_span.servicer_perf.fields as flds
 
 
 def test_get_flds():

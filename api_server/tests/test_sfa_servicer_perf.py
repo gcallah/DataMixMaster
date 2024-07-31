@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from security.auth_key import create_auth_key_hdr
 
-import sfa.servicer_perf.query as tqry
+import sfa.risk_span.servicer_perf.query as tqry
 
 import api_server.endpoints as ep
 import api_server.apis as apis
@@ -35,7 +35,7 @@ def test_template_add_form():
     assert resp.status_code == OK
 
 
-SERVICER_PERF_QUERY = 'sfa.servicer_perf.query'
+SERVICER_PERF_QUERY = 'sfa.risk_span.servicer_perf.query'
 TERM = 'term'
 
 

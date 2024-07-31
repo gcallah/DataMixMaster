@@ -28,9 +28,9 @@ from api_server.consts import (
 import common.api_common as acmn
 # import security.sec_manager as sm
 
-import sfa.servicer_perf.fields as flds
-import sfa.servicer_perf.form as form
-import sfa.servicer_perf.query as qry
+import sfa.risk_span.servicer_perf.fields as flds
+import sfa.risk_span.servicer_perf.form as form
+import sfa.risk_span.servicer_perf.query as qry
 
 SERVICER_PERF = 'ServicerPerformance'
 

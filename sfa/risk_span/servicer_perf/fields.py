@@ -9,8 +9,8 @@ from backendcore.data.fields import (
     FLOAT,
 )
 
-import sfa.common.shared_flds as shflds
-from sfa.common.shared_flds import ( # noqa F401
+import sfa.risk_span.common.shared_flds as shflds
+from sfa.risk_span.common.shared_flds import ( # noqa F401
     TEST_FLD_NM,
     TEST_FLD_DISP_NM,
     OBJ_ID_NM,

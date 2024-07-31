@@ -28,9 +28,9 @@ from api_server.consts import (
 import common.api_common as acmn
 # import security.sec_manager as sm
 
-import sfa.gross_issuance.fields as flds
-import sfa.gross_issuance.form as form
-import sfa.gross_issuance.query as qry
+import sfa.risk_span.gross_issuance.fields as flds
+import sfa.risk_span.gross_issuance.form as form
+import sfa.risk_span.gross_issuance.query as qry
 
 GROSS_ISSUANCE = 'GrossIssuance'
 
