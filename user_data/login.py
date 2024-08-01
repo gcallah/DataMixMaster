@@ -3,8 +3,8 @@
 Contains login methods.
 """
 import backendcore.users.query as usr
+from backendcore.security.auth_key import set_auth_key
 
-from security.auth_key import set_auth_key
 from security.password import correct_pw
 
 

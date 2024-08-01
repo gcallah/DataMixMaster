@@ -7,7 +7,7 @@ from http.client import (
 
 from unittest.mock import patch
 
-from security.auth_key import create_auth_key_hdr
+from backendcore.security.auth_key import create_auth_key_hdr
 
 import sfa.risk_span.gross_issuance.query as tqry
 

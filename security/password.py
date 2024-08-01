@@ -3,31 +3,14 @@ Contains user password functions.
 We must devise a time strategy so we use a uniform timezone
 for all datetime objects.
 """
-from hashlib import sha256
-
 import uuid
 
+from backendcore.common.hashing import hash_str_and_salt
 import backendcore.users.query as usr
 import backendcore.security.utils as utl
-
-import emailer.pw_reset as pwr
-
 from backendcore.security.settings import PW_RESET_TOK_TTL
 
-
-def hash_str_and_salt(str_to_hash: str, salt: str) -> str:
-    """
-    Hashes a string along with some salt.
-    """
-    if not isinstance(str_to_hash, str):
-        raise TypeError('String to hash must be a string: '
-                        + f'{type(str_to_hash)=}')
-    if not isinstance(salt, str):
-        raise TypeError(f'Salt must be a string: {type(salt)=}')
-    if not str_to_hash:
-        raise ValueError('String to hash cannot be empty.')
-    salted_str = str_to_hash + salt
-    return sha256(salted_str.encode('utf-8')).hexdigest()
+import emailer.pw_reset as pwr
 
 
 def correct_pw(email: str, pw: str) -> True:
@@ -86,13 +69,11 @@ def is_valid_reset_tok(email: str, token: str) -> bool:
     if not user:
         return False
     pw_res_tok = user.get(usr.PW_RES_TOK)
-    issue_dt = utl.naive_dt_from_db(usr.PW_RES_TOK_ISS_TIME, user)
+    issue_dt = utl.naive_dt_from_db(time_rec=user.get(usr.PW_RES_TOK_ISS_TIME))
     salt = user.get(usr.PW_RES_SALT)
     if not pw_res_tok or not salt:
         return False
     hashed_token = hash_str_and_salt(token, salt)
     if hashed_token != pw_res_tok:
         return False
-    print(f'{utl.naive_now()=}')
-    print(f'{issue_dt=}')
     return utl.naive_now() - issue_dt <= PW_RESET_TOK_TTL

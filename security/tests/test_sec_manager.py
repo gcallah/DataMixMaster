@@ -5,12 +5,12 @@ import json
 import pytest
 from unittest.mock import patch
 
+import backendcore.security.auth_key as akey
 import backendcore.users.query as usr
 
 # Importing from tests is strictly forbidden!
 # from backendcore.users.tests.test_query import (A_USERS_EMAIL, user_login)
 
-import security.auth_key as akey
 import security.sec_manager as sm
 from security.tests.helpers import temp_user
 
@@ -142,18 +142,20 @@ def test_protocol_to_json():
     assert(isinstance(json_str, str))
 
 
-@patch('security.auth_key.is_valid_key', autospec=True, return_value=True)
+SEC_AUTH = 'backendcore.security.auth_key'
+
+@patch(f'{SEC_AUTH}.is_valid_key', autospec=True, return_value=True)
 def test_protocol_is_valid_user(mock_is_valid_key):
     assert GOOD_PROTOCOL.is_valid_user(sm.CREATE, sm.TEST_EMAIL, 'valid key')
 
 
-@patch('security.auth_key.is_valid_key', autospec=True, return_value=False)
+@patch(f'{SEC_AUTH}.is_valid_key', autospec=True, return_value=False)
 def test_protocol_is_not_valid_user(mock_is_valid_key):
     assert not GOOD_PROTOCOL.is_valid_user(sm.CREATE, 'Not a valid user!',
                                            'doesn\'t matter')
 
 
-@patch('security.auth_key.is_valid_key', autospec=True, return_value=True)
+@patch(f'{SEC_AUTH}.is_valid_key', autospec=True, return_value=True)
 def test_protocol_is_valid_user_no_action(mock_is_valid_key):
     # All users have access to unknown actions.
     assert GOOD_PROTOCOL.is_valid_user('Not an action!', 'User don\'t matter')

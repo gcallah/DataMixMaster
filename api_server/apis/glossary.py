@@ -9,6 +9,8 @@ from flask_restx import fields, Namespace, Resource
 
 import werkzeug.exceptions as wz
 
+from backendcore.common.constants import AUTH
+
 from api_server.consts import (
     CREATE,
     DELETE,
@@ -35,7 +37,6 @@ from glossary.fields import (
 import glossary.form as gform
 import glossary.query as gqry
 
-from security.auth_key import AUTH
 import security.sec_manager as sm
 
 api = Namespace(GLOSSARY, 'Definitions for terms, abbreviations and acronyms.')

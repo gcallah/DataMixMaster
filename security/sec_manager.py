@@ -6,7 +6,8 @@ Attempts to add a name a second time will fail with a ValueError.
 from copy import deepcopy
 
 import backendcore.data.db_connect as dbc
-import backendcore.users.query as usr
+import backendcore.security.auth_key as aky
+import backendcore.users.query as uqry
 
 from common.api_consts import (
     AUTH_KEY,
@@ -14,7 +15,6 @@ from common.api_consts import (
 )
 
 import security.feature_password as ftpw
-import security.auth_key as aky
 from security.common import (
     ADD_DSRC,
     BIBLIO,
@@ -176,10 +176,10 @@ def is_valid_user(prot_name: str, action: str, user: str, auth_key: str):
 
 
 def is_valid_auth_key(prot_name: str, action: str, auth_key: str):
-    user = aky.fetch_user_by_key(auth_key)
+    user = uqry.fetch_by_auth_key(auth_key)
     print(f'{user=}')
     if user:
-        user_id = usr.get_user_id(user)
+        user_id = uqry.get_user_id(user)
         print(f'{user_id=}')
         return is_valid_user(prot_name, action, user_id, auth_key)
     else:

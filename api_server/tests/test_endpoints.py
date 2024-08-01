@@ -20,6 +20,7 @@ from unittest.mock import patch
 import pytest
 
 from backendcore.env.env_utils import is_cicd_env
+from backendcore.security.auth_key import create_auth_key_hdr
 import backendcore.users.query as usr
 
 import api_data.api_query as aqry
@@ -39,7 +40,6 @@ import datasource.missing_data as md
 
 from report.data_set import TEST_DS1, TEST_DS1_FREQ
 from report.rpt_form import API_IDS
-from security.auth_key import create_auth_key_hdr
 import security.password as pw
 
 import api_server.endpoints as ep
@@ -51,6 +51,9 @@ GOOD_API_ID = '1201'
 BAD_API_ID = 'AVeryVeryBadAPIID!'
 
 TEST_RPT_ID = '1' * DB_ID_LEN
+
+USERS = 'backendcore.users.query'
+SEC_AUTH = 'backendcore.security.auth_key'
 
 
 def gen_email():
@@ -167,7 +170,7 @@ def test_missing_data_map():
         assert md.is_valid(mdata)
 
 
-@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
+@patch(f'{SEC_AUTH}.is_valid_key', return_value=True, autospec=True)
 def test_rpt_list(mock_valid_key):
     resp = TEST_CLIENT.get(f'{ep.LIST_RPT_W_NS}/gcallah@mac.com')
     assert resp.status_code == OK
@@ -359,10 +362,6 @@ recip_flds = {
 }
 
 
-USERS = 'backendcore.users.query'
-SEC_AUTH = 'security.auth_key'
-
-
 @patch(f'{SEC_AUTH}.is_valid_key', return_value=True, autospec=True)
 @patch(f'{USERS}.add_rpt_recip', return_value=recip_flds)
 def test_add_recip(mock_valid_key, mock_add_rpt_recip):
@@ -479,7 +478,7 @@ GOOD_RPT_DICT = {
 }
 
 
-@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
+@patch(f'{SEC_AUTH}.is_valid_key', return_value=True, autospec=True)
 @patch("data.rpt_query.create_rpt", return_value=TEST_RPT_ID)
 def test_save_report(mock_valid_key, mock_create_rpt):
     """
@@ -489,7 +488,7 @@ def test_save_report(mock_valid_key, mock_create_rpt):
     assert resp.status_code == OK
 
 
-@patch('security.auth_key.is_valid_key', return_value=True, autospec=True)
+@patch(f'{SEC_AUTH}.is_valid_key', return_value=True, autospec=True)
 @patch("data.rpt_query.create_rpt", side_effect=ValueError())
 def test_save_report_bad_id(mock_valid_key, mock_create_rpt):
     """

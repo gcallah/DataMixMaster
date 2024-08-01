@@ -9,6 +9,7 @@ from flask_restx import fields, Namespace, Resource
 import werkzeug.exceptions as wz
 
 from backendcore.email.user_email import normalize_email
+import backendcore.security.auth_key as ak
 import backendcore.users.edit_groups as egrp
 import backendcore.users.query as usr
 
@@ -18,7 +19,6 @@ from common.constants import EMAIL
 import user_data.login as lgn
 import user_data.signup as su
 import security.password as pw
-import security.auth_key as ak
 
 from api_server.consts import (
     ADD,

@@ -11,7 +11,7 @@ from http.client import (
 from unittest.mock import patch
 import pytest
 
-from security.auth_key import create_auth_key_hdr
+from backendcore.security.auth_key import create_auth_key_hdr
 
 import api_server.apis.journal
 

@@ -12,6 +12,7 @@ from flask_restx import Namespace, Resource, fields
 import werkzeug.exceptions as wz
 
 from backendcore.email.user_email import normalize_email
+import backendcore.security.auth_key as ak
 
 import common.api_common as acmn
 from common.api_common import get_auth_key_from_request
@@ -47,8 +48,6 @@ from api_server.consts import (
     SAVE,
     USER,
 )
-
-import security.auth_key as ak
 
 AUTH_USERS = 'auth_users'
 IS_VALID_ED = 'is_valid_ed'

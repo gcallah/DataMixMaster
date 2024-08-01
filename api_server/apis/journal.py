@@ -16,22 +16,21 @@ from werkzeug.utils import secure_filename
 
 import pypandoc as pdc
 
+from backendcore.common.constants import AUTH # noqa E402
 from backendcore.data.fields import ( # noqa E402
     CODE,
 )
-
 from backendcore.data.form_filler import (
     TXT,
     HTML,
     MD,
     DOCX,
 )
+from backendcore.security.auth_key import fetch_user_id_by_key
 
 import common.api_common as acmn
 
 from common.api_common import get_auth_key_from_request
-
-from security.auth_key import fetch_user_id_by_key
 
 from api_server.consts import (
     CREATE,
@@ -89,7 +88,6 @@ from journal.manuscripts.status import ( # noqa E402
 )
 
 
-from security.auth_key import AUTH # noqa E402
 import security.sec_manager as sm # noqa E402
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
