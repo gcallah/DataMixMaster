@@ -69,7 +69,7 @@ def send_pw_reset(
 </p>
 
 <p>
-- The KouKou Team
+- The DataMixMaster Team
 </p>
 """
     print('Sending password reset email.')

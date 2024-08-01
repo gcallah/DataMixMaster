@@ -176,7 +176,7 @@ reset_pw_fields = api.model('ResetPassword', {
 
 
 @api.route(f'/{RESET_PW}')
-class ResetPw(Resource):
+class ResetPassword(Resource):
     """
     Resets a user's password.
     """
