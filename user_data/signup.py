@@ -3,8 +3,6 @@ import backendcore.security.utils as utils
 
 from user_data.login import login
 
-import security.password as pwd
-
 
 def signup(email: str,
            pw: str,
@@ -54,5 +52,4 @@ def _create_user(email: str,
     Creates a user with a hashed password.
     """
     salt = utils.gen_salt()
-    usr.create_user(email.lower(), fname, lname,
-                    pwd.hash_str_and_salt(pw, salt), salt, org)
+    usr.create_user(email.lower(), fname, lname, pw, salt, org)
