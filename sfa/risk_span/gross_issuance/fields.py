@@ -42,10 +42,10 @@ FIELDS = {
     AGENCY: {
         DISP_NAME: "Agency Bucket",
         CHOICES: {
-            '_FHLMC': {DESCR: 'FHLMC', },
-            '_FNMA': {DESCR: 'FNMA', },
-            '_GNMA1': {DESCR: 'GNMA1', },
-            '_GNMA2': {DESCR: 'GNMA2', },
+            'FHLMC': {DESCR: 'FHLMC', },
+            'FNMA': {DESCR: 'FNMA', },
+            'GNMA1': {DESCR: 'GNMA1', },
+            'GNMA2': {DESCR: 'GNMA2', },
         },
     },
     **shflds.SHARED_FLDS,
