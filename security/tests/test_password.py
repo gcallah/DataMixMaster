@@ -64,7 +64,7 @@ def test_reset_wrong_token(temp_user):
     Tests that we do not change the user's password if the token is
     invalid.
     """
-    orig_pw = temp_user.get(uqry.PASSWD)
+    orig_pw = temp_user.get(uqry.PASSWORD)
     email = uqry.TEST_EMAIL
     pwd.create_pw_reset_token(email)
     with pytest.raises(ValueError):
@@ -76,7 +76,7 @@ def test_expired_pw_reset_tok(temp_user):
     """
     Test that we raise an error if the user's password reset token has expired.
     """
-    orig_pw = temp_user[uqry.PASSWD]
+    orig_pw = temp_user[uqry.PASSWORD]
     token = pwd.create_pw_reset_token(uqry.TEST_EMAIL)
     # TODO: The security package should not raise HTTP exceptions.
     with pytest.raises(wz.Unauthorized), mock.patch('backendcore.security.utils.now') as mock_now:

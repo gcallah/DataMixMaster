@@ -10,12 +10,24 @@ import werkzeug.exceptions as wz
 
 from backendcore.email.user_email import normalize_email
 import backendcore.security.auth_key as ak
+import backendcore.security.settings as secset
 import backendcore.users.edit_groups as egrp
-import backendcore.users.query as usr
+import backendcore.users.query as uqry
+
+from backendcore.users.query import (
+    FIRST_NAME,
+    LAST_NAME,
+    PASSWORD,
+    ORG,
+    RPT_RECIPS,
+)
 
 import common.api_common as acmn
 from common.api_common import get_auth_key_from_request
 from common.constants import EMAIL
+
+import emailer.pw_reset as pwr
+
 import user_data.login as lgn
 import user_data.signup as su
 import security.password as pw
@@ -32,24 +44,16 @@ from api_server.consts import (
 
 from api_server.utils import get_req_headers
 
-RPT_RECIPS = usr.RPT_RECIPS
-
-
 api = Namespace(USER_DATA, 'Data about our users.')
 parser = api.parser()
 parser.add_argument(ak.AUTH, location='headers')
 
-FIRST_NAME = 'first_name'
 FIRST_TEMP = 'first_id'
-LAST_NAME = 'last_name'
 LAST_TEMP = 'last_id'
 NEW_RECIPS_KEY = 'New recipients'
-ORG = 'org'
-PASSWORD = 'password'
 PW_RESET_TOK = 'pw_reset_token'
 RECIP_EMAIL = 'recip_email'
 RESET_PW = 'reset_pw'
-TOKEN = 'pw_reset_token'
 USER_ID = 'user_id'
 VALID_KEY = 'valid_key'
 EDIT_GRP_USERS = 'edit_grp_users'
@@ -162,7 +166,9 @@ class ReqPwReset(Resource):
         tok = pw.create_pw_reset_token(email)
         if not tok:
             raise wz.NotAcceptable(f"Can't create password reset: {email=}")
-        pw.send_pw_reset(tok, email, base_url=args.get(SERVER, None))
+        seconds = secset.get_pw_reset_ttl_seconds()
+        pwr.send_pw_reset(tok, email, seconds,
+                          base_url=args.get(SERVER, None))
 
 
 NEW_PW = 'new_password'
@@ -170,7 +176,7 @@ NEW_PW = 'new_password'
 
 reset_pw_fields = api.model('ResetPassword', {
     USER_ID: fields.String,
-    TOKEN: fields.String,
+    PW_RESET_TOK: fields.String,
     NEW_PW: fields.String,
 })
 
@@ -189,7 +195,8 @@ class ResetPassword(Resource):
         """
         try:
             args = request.json
-            return pw.reset_pw(args[USER_ID], args[TOKEN], args[NEW_PW])
+            return pw.reset_pw(args[USER_ID], args[PW_RESET_TOK],
+                               args[NEW_PW])
         except Exception as err:
             raise wz.NotAcceptable(f'Password reset error: {str(err)}')
 
@@ -252,7 +259,7 @@ class AddRecip(Resource):
         if not ak.is_valid_key(user_id, auth_key):
             raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
         try:
-            if not usr.add_rpt_recip(user_id, new_recip):
+            if not uqry.add_rpt_recip(user_id, new_recip):
                 raise wz.NotAcceptable('The user email does not exit.')
             else:
                 return {'Recipient added': new_recip}
@@ -284,7 +291,7 @@ class ReplaceRecips(Resource):
             raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
         if new_recips:
             new_recips = acmn.list_from_sep_args(new_recips)
-        if not usr.replace_rpt_recips(user_id, new_recips):
+        if not uqry.replace_rpt_recips(user_id, new_recips):
             raise wz.NotAcceptable(f'No such user: {user_id=}')
         else:
             return {NEW_RECIPS_KEY: new_recips}
@@ -300,7 +307,7 @@ class ListRecips(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Not found')
     def get(self, user_id):
-        recips = usr.get_rpt_recips(normalize_email(user_id))
+        recips = uqry.get_rpt_recips(normalize_email(user_id))
         auth_key = get_auth_key_from_request(request)
         if not ak.is_valid_key(user_id, auth_key):
             raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
