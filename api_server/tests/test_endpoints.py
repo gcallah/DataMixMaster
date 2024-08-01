@@ -31,6 +31,7 @@ from common.constants import (
     START_DATE,
 )
 import backendcore.common.time_fmts as tfmt
+import backendcore.security.password as pw
 
 import data.freq as frq
 import data.rpt_query as rqry
@@ -40,7 +41,6 @@ import datasource.missing_data as md
 
 from report.data_set import TEST_DS1, TEST_DS1_FREQ
 from report.rpt_form import API_IDS
-import security.password as pw
 
 import api_server.endpoints as ep
 

@@ -11,6 +11,7 @@ import werkzeug.exceptions as wz
 from backendcore.email.user_email import normalize_email
 import backendcore.security.auth_key as ak
 import backendcore.security.settings as secset
+import backendcore.security.password as pw
 import backendcore.users.edit_groups as egrp
 import backendcore.users.query as uqry
 
@@ -30,7 +31,6 @@ import emailer.pw_reset as pwr
 
 import user_data.login as lgn
 import user_data.signup as su
-import security.password as pw
 
 from api_server.consts import (
     ADD,
