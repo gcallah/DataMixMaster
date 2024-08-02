@@ -9,7 +9,7 @@ import backendcore.common.time_fmts as tfmt
 
 import backendcore.data.db_connect as dbc
 
-from security.common import (
+from backendcore.security.constants import (
     ADD_DSRC,
 )
 

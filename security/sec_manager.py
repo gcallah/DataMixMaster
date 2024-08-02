@@ -8,14 +8,7 @@ from copy import deepcopy
 import backendcore.data.db_connect as dbc
 import backendcore.security.auth_key as aky
 import backendcore.users.query as uqry
-
-from common.api_consts import (
-    AUTH_KEY,
-    PASS_PHRASE,
-)
-
-import security.feature_password as ftpw
-from security.common import (
+from backendcore.security.constants import (
     ADD_DSRC,
     BIBLIO,
     COSMOS_JOURNAL,
@@ -23,6 +16,13 @@ from security.common import (
     INFRA,
     JOURNAL,
 )
+
+from common.api_consts import (
+    AUTH_KEY,
+    PASS_PHRASE,
+)
+
+import security.feature_password as ftpw
 
 
 IP_ADDRESS = 'ipAddress'
