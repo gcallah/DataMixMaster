@@ -19,9 +19,11 @@ GARBAGE_API_ID = 'an api id we would never use'
 GARBAGE_API_NM = 'not a real API name'
 VERY_BIG_NUM = 10000000000
 
+SEC_FEATURE_PW = 'backendcore.security.feature_password'
+
 
 @patch('api_data.cat_query.exists', return_value=True, autospec=True)
-@patch('security.feature_password.phrase_ok', return_value=True, autospec=True)
+@patch(f'{SEC_FEATURE_PW}.phrase_ok', return_value=True, autospec=True)
 def create_test_api(mock_exists, mock_phrase_ok) -> str:
     """
     Inserts an API into our database. Returns the API's id.
@@ -74,7 +76,7 @@ def test_fetch_API(mock_exists, api):
 
 
 @patch('api_data.cat_query.exists', return_value=True, autospec=True)
-@patch('security.feature_password.phrase_ok', return_value=True, autospec=True)
+@patch(f'{SEC_FEATURE_PW}.phrase_ok', return_value=True, autospec=True)
 def test_add(mock_exists, mock_phrase_ok):
     """
     Test creating an API with everything OK.

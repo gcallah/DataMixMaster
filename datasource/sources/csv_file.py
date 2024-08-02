@@ -6,6 +6,7 @@ from random import randint
 
 import backendcore.data.form_filler as ff
 import backendcore.data.to_json as tjs
+import backendcore.security.feature_password as ftpw
 
 from common.api_consts import (
     CREATOR, DATA, HDR_LINE_NO, USER
@@ -15,8 +16,6 @@ from common.constants import SUCCESS
 import datasource.data_source as dsrc
 import datasource.file_loader as fldr
 import datasource.sources.csv_source as csvsrc
-
-import security.feature_password as ftpw
 
 # Constants for importing CSV files.
 BIG_NUM = 1000000000000

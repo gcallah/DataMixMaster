@@ -11,6 +11,8 @@ from copy import deepcopy
 import backendcore.data.db_connect as dbc
 import backendcore.data.form_filler as ff
 import backendcore.data.to_json as tjs
+import backendcore.common.time_fmts as tfmt
+import backendcore.security.feature_password as ftpw
 
 from common.api_consts import (
     ACTIVE,
@@ -46,7 +48,6 @@ from common.api_consts import (
     SOURCE,
 )
 from common.constants import START_DATE, END_DATE
-import backendcore.common.time_fmts as tfmt
 
 import api_data.cat_query as cat_qry
 
@@ -59,8 +60,6 @@ import geo_data.country_query as cqry
 import datasource.dtype as dtyp
 import datasource.url_loader as uldr
 from datasource.repo_obj import RepoObj
-
-import security.feature_password as ftpw
 
 RAND_ID_LEN = 12
 # guide number for front end forms:

@@ -3,12 +3,9 @@ Our Bibliography repo.
 We are using the mongodb is as our unique key.
 """
 import backendcore.data.db_connect as dbc
-
 import backendcore.data.query as qry
-
 from backendcore.data.caching import needs_cache, get_cache
-
-from security.feature_password import TEST_GOOD_PHRASE
+from backendcore.security.feature_password import TEST_GOOD_PHRASE
 
 from bibliography.fields import (
     AUTHORS,

@@ -724,11 +724,12 @@ Adding an API.
 """
 
 TEST_API_DATA = aqry.TEST_API_FLDS
+SEC_FEATURE_PW = 'backendcore.security.feature_password'
 
 
 @patch('api_data.cat_query.exists', return_value=True, autospec=True)
 @patch('security.sec_manager.is_action_ok', return_value=True, autospec=True)
-@patch('security.feature_password.phrase_ok', return_value=True, autospec=True)
+@patch(f'{SEC_FEATURE_PW}.phrase_ok', return_value=True, autospec=True)
 def test_add_api(mock_exists, mock_is_action_ok, mock_phrase_ok):
     aqry.empty_cache()
     resp = TEST_CLIENT.put(f'{ep.ADD_API_W_NS}/FRED',

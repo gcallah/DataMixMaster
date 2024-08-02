@@ -16,13 +16,12 @@ from backendcore.security.constants import (
     INFRA,
     JOURNAL,
 )
+import backendcore.security.feature_password as ftpw
 
 from common.api_consts import (
     AUTH_KEY,
     PASS_PHRASE,
 )
-
-import security.feature_password as ftpw
 
 
 IP_ADDRESS = 'ipAddress'
