@@ -39,8 +39,8 @@ FIELDS = {
     AGENCY: {
         DISP_NAME: "Agency",
         CHOICES: {
-            '_FHLOAN': {DESCR: 'FH Loan', },
-            '_FNLOAN': {DESCR: 'FN Loan', },
+            'FHLOAN': {DESCR: 'FH Loan', },
+            'FNLOAN': {DESCR: 'FN Loan', },
         },
     },
     SERVICER: {
