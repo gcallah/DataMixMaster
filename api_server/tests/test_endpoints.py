@@ -188,7 +188,10 @@ def test_rpt_dest_list_w_auth():
     assert isinstance(resp_json[ep.RPT_DEST_STR], list)
 
 
-@patch('security.sec_manager.is_valid_user', autospec=True, return_value=True)
+SEC_MANAGER = 'backendcore.security.sec_manager'
+
+
+@patch(f'{SEC_MANAGER}.is_valid_user', autospec=True, return_value=True)
 def test_servers_map(patch_is_valid_user):
     resp = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=gcallah@mac.com',
                            headers=create_auth_key_hdr('fake auth'))
@@ -197,7 +200,7 @@ def test_servers_map(patch_is_valid_user):
         assert svr.is_valid_server(server)
 
 
-@patch('security.sec_manager.is_valid_user', autospec=True, return_value=False)
+@patch(f'{SEC_MANAGER}.is_valid_user', autospec=True, return_value=False)
 def test_servers_map_forbidden(patch_is_valid_user):
     resp = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=BADMAIL',
                            headers=create_auth_key_hdr('fake auth'))
@@ -728,7 +731,7 @@ SEC_FEATURE_PW = 'backendcore.security.feature_password'
 
 
 @patch('api_data.cat_query.exists', return_value=True, autospec=True)
-@patch('security.sec_manager.is_action_ok', return_value=True, autospec=True)
+@patch(f'{SEC_MANAGER}.is_action_ok', return_value=True, autospec=True)
 @patch(f'{SEC_FEATURE_PW}.phrase_ok', return_value=True, autospec=True)
 def test_add_api(mock_exists, mock_is_action_ok, mock_phrase_ok):
     aqry.empty_cache()

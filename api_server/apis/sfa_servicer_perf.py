@@ -26,7 +26,6 @@ from api_server.consts import (
 
 # You might need the following pair.
 import common.api_common as acmn
-# import security.sec_manager as sm
 
 import sfa.risk_span.servicer_perf.fields as flds
 import sfa.risk_span.servicer_perf.form as form

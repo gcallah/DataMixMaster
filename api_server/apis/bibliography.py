@@ -10,6 +10,7 @@ from flask_restx import fields, Namespace, Resource
 import werkzeug.exceptions as wz
 
 from backendcore.common.constants import AUTH
+import backendcore.security.sec_manager as sm
 
 from api_server.consts import (
     BIBLIO,
@@ -34,8 +35,6 @@ from bibliography.fields import (
 )
 import bibliography.form as form
 import bibliography.query as qry
-
-import security.sec_manager as sm
 
 api = Namespace(BIBLIO, 'Bibliography.')
 parser = api.parser()

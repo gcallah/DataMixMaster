@@ -25,11 +25,9 @@ all_tests: FORCE
 	cd $(HMDA_DIR); make tests
 	cd $(LIB_DIR); make tests
 	cd $(REPORT_DIR); make tests
-	cd $(SECURITY_DIR); make tests
 	cd $(SERVER_DIR); make tests
 	cd $(SFA_DIR); make tests
 	cd $(TEMPLATE_DIR); make tests
-	cd $(USER_DATA_DIR); make tests
 
 tests: FORCE
 	echo "Run make all_tests from top level dir."

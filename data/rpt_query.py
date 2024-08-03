@@ -1,15 +1,16 @@
 """
 Handles stored reports.
 """
-import common.api_common as acmn
 import backendcore.common.time_fmts as tfmt
+import backendcore.data.db_connect as dbc
+import backendcore.users.query as uqry
+
+import common.api_common as acmn
 from common.api_consts import NAME
 
-import backendcore.data.db_connect as dbc
 import data.rpt_dest as rd
-import user_data as usr
 
-EDIT_GRP = usr.EDIT_GRP_FLD
+EDIT_GRP = uqry.EDIT_GRP_FLD
 
 RPT_COLLECT = 'reports'
 RPT_ID = '_id'
@@ -41,7 +42,7 @@ def _get_rpt_fields(qry_params: str, user: str, sections: list,
     # We will validate the query string with this:
     acmn.get_args_from_str(qry_params)  # will throw exception if invalid
     rpt[QRY_PARAMS] = qry_params
-    if not usr.user_exists(user):
+    if not uqry.user_exists(user):
         raise ValueError(f'Invalid {user=}')
     rpt[USER] = user
     rpt[CREATE_DATE] = tfmt.get_today()
@@ -74,7 +75,7 @@ def create_rpt(qry_params: str, user: str, sections: list,
             raise PermissionError(f'{user} does not have permission '
                                   + 'to save {rpt_dest}')
         else:
-            edit_grp_nm = usr.get_users_edit_group(user)
+            edit_grp_nm = uqry.get_users_edit_grp(user)
             if edit_grp_nm is not None:
                 rpt[EDIT_GRP] = edit_grp_nm
             rpt[rd.DEST_NM] = rpt_dest
@@ -136,7 +137,7 @@ def fetch_rpts_by_edit_grp(edit_grp: str):
 
 
 def fetch_rpts_by_user(user_id: str):
-    edit_grp = usr.get_users_edit_grp(user_id)
+    edit_grp = uqry.get_users_edit_grp(user_id)
     if edit_grp:
         return fetch_rpts_by_edit_grp(edit_grp)
     else:

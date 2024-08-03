@@ -8,10 +8,9 @@ import werkzeug.exceptions as wz
 from flask import request
 from flask_restx import Namespace, Resource
 
-from backendcore.email.user_email import normalize_email
 from backendcore.common.constants import AUTH
-
-import security.sec_manager as sm
+from backendcore.email.user_email import normalize_email
+import backendcore.security.sec_manager as sm
 
 from api_server.consts import (
     IS_VALID,

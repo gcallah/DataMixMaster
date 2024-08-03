@@ -47,9 +47,10 @@ def test_people_add_form():
 
 PEOPLE_QUERY = 'journal.people.query'
 TERM = 'term'
+SEC_MANAGER = 'backendcore.security.sec_manager'
 
 
-@patch('security.sec_manager.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
        autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.delete', autospec=True, return_value=True)
 def test_people_del(mock_valid_auth_key, mock_del_entry):
@@ -63,7 +64,7 @@ def test_people_del(mock_valid_auth_key, mock_del_entry):
     assert resp.status_code == OK
 
 
-@patch('security.sec_manager.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
        autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.delete', autospec=True, side_effect=ValueError)
 def test_people_del_bad_entry(mock_valid_auth_key, mock_del_entry):
@@ -77,7 +78,7 @@ def test_people_del_bad_entry(mock_valid_auth_key, mock_del_entry):
     assert resp.status_code == NOT_FOUND
 
 
-@patch('security.sec_manager.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
        autospec=True, return_value=False)
 def test_people_add_bad_auth(mock_valid_auth_key):
     """
@@ -104,7 +105,7 @@ def test_people_masthead(mock_fetch_dict):
     assert isinstance(resp.json[apis.MASTHEAD], dict)
 
 
-@patch('security.sec_manager.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
        autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.update', autospec=True, return_value=True)
 def test_people_update(mock_valid_auth_key, mock_update_entry):
@@ -117,7 +118,7 @@ def test_people_update(mock_valid_auth_key, mock_update_entry):
     assert resp.status_code == OK
 
 
-@patch('security.sec_manager.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
        autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.update', autospec=True, return_value=False)
 def test_people_update_no_match(mock_valid_auth_key, mock_update_entry):

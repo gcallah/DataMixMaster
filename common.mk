@@ -20,9 +20,7 @@ export REPORT_DIR = $(PROJ_DIR)/report
 export SERVER_DIR = $(PROJ_DIR)/api_server
 export SFA_DIR = $(PROJ_DIR)/sfa
 export SUBSCRIPTION_DIR = $(PROJ_DIR)/subscription
-export SECURITY_DIR = $(PROJ_DIR)/security
 export TEMPLATE_DIR = $(PROJ_DIR)/templates
-export USER_DATA_DIR = $(PROJ_DIR)/user_data
 
 export PANDOC = pandoc
 export HEROKU_APP = kou-kou-api

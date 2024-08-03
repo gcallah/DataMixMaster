@@ -3,11 +3,13 @@
 Provides some project-wide constants.
 """
 from backendcore.common.constants import (  # noqa 401
+    AUTH_KEY,
     CODE,
     CREATE_DATE,
     EMAIL,
     NAME,
     OBJ_ID_NM,
+    PASS_PHRASE,
     STD_DATE_FORMAT,
 )
 

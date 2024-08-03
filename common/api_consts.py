@@ -3,10 +3,12 @@ This file should contain all constants for dealing with APIs that need to
 be shared amongst multiple modules.
 """
 from common.constants import (  # noqa F401
+    AUTH_KEY,
     CREATE_DATE,
     END_DATE,
     NAME,
     OBJ_ID_NM,
+    PASS_PHRASE,
     START_DATE,
 )
 
@@ -18,7 +20,6 @@ API_KEY_FLD = 'api_key'
 API_NM = 'name'  # get rid of this soon!
 API_SUBSET = 'APIsubset'
 AUTH = 'Authorization'
-AUTH_KEY = 'Auth-Key'
 BY_COL_NM = 'BY_NAME'
 CAT_CODE = 'cat_code'
 CAT_CODE2 = 'cat_code2'
@@ -50,7 +51,6 @@ KEY_TYPE = 'key_type'
 LINK = 'link'
 MULTI_COL_DATE = 'MULTI_COL'
 PARAMS = 'params'
-PASS_PHRASE = 'pass_phrase'
 PK_NM = 'pk_nm'
 PK_FMT = 'pk_fmt'
 POSTAL_CODE = 'postal code'

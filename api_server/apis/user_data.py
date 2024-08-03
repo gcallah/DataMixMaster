@@ -14,6 +14,8 @@ import backendcore.security.settings as secset
 import backendcore.security.password as pw
 import backendcore.users.edit_groups as egrp
 import backendcore.users.query as uqry
+import backendcore.users.login as lgn
+import backendcore.users.signup as su
 
 from backendcore.users.query import (
     FIRST_NAME,
@@ -28,9 +30,6 @@ from common.api_common import get_auth_key_from_request
 from common.constants import EMAIL
 
 import emailer.pw_reset as pwr
-
-import user_data.login as lgn
-import user_data.signup as su
 
 from api_server.consts import (
     ADD,

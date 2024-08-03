@@ -22,6 +22,10 @@ from api_server.apis.journal import (
     TEXT_ENTRY,
 )
 
+from test_common.patch_locs import (
+    SEC_MANAGER,
+)
+
 TEST_CLIENT = ep.app.test_client()
 
 
@@ -54,7 +58,7 @@ JOURNAL_TEXT_QUERY = f'{JOURNAL_TEXT}.query'
 JOURNAL_TEXT_UPDATE = f'{JOURNAL_TEXT_QUERY}.update'
 
 
-@patch('security.sec_manager.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
        autospec=True, return_value=True)
 @patch(f'{JOURNAL_TEXT_UPDATE}', return_value=True,
        autospec=True)
@@ -65,7 +69,7 @@ def test_jtext_update(mock_valid_auth_key, mock_update):
     assert resp.status_code == OK
 
 
-@patch('security.sec_manager.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
        autospec=True, return_value=True)
 def test_jtext_update_missing_text(mock_valid_auth_key):
     resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
@@ -74,7 +78,7 @@ def test_jtext_update_missing_text(mock_valid_auth_key):
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-@patch('security.sec_manager.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
        autospec=True, return_value=True)
 def test_jtext_update_missing_editor(mock_valid_auth_key):
     resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
@@ -83,7 +87,7 @@ def test_jtext_update_missing_editor(mock_valid_auth_key):
     assert resp.status_code == FORBIDDEN
 
 
-@patch('security.sec_manager.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
        autospec=True, return_value=True)
 @patch(f'{JOURNAL_TEXT_UPDATE}', side_effect=ValueError,
        autospec=True)
@@ -110,8 +114,7 @@ JOURNAL_MANU = 'journal.manuscripts'
 JMANU_QUERY = f'{JOURNAL_MANU}.query'
 
 
-@patch('security.sec_manager.is_valid_auth_key',
-       autospec=True, return_value=True)
+@patch(f'{SEC_MANAGER}.is_valid_auth_key', autospec=True, return_value=True)
 @patch(f'api_server.apis.journal.is_valid_sub', autospec=True,
        return_value='some text')
 @patch(f'{JMANU_QUERY}.add', return_value=True, autospec=True)

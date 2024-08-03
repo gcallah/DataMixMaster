@@ -27,6 +27,7 @@ from backendcore.data.form_filler import (
     DOCX,
 )
 from backendcore.security.auth_key import fetch_user_id_by_key
+import backendcore.security.sec_manager as sm # noqa E402
 
 import common.api_common as acmn
 
@@ -87,15 +88,11 @@ from journal.manuscripts.status import ( # noqa E402
     STATUS_MAP,
 )
 
-
-import security.sec_manager as sm # noqa E402
-
 api = Namespace(JOURNAL, 'Web-based journal manager.')
 parser = api.parser()
 MANU = 'manuscripts'
 STATUS = 'status'
 DASHCOLUMNS = 'dashcolumns'
-
 
 JOURNAL_TEXT_FIELDS = 'Journal text fields'
 

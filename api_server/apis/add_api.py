@@ -12,14 +12,13 @@ import pymongo as pm
 import werkzeug.exceptions as wz
 
 from backendcore.common.constants import AUTH
+import backendcore.security.sec_manager as sm
 
 import api_data.api_query as aqry
 
 from common.api_common import get_auth_key_from_request
 
 import datasource.ds_adder as adder
-
-import security.sec_manager as sm
 
 from api_server.consts import (
     ADD_API,

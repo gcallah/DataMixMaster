@@ -12,11 +12,10 @@ import werkzeug.exceptions as wz
 
 from backendcore.common.constants import AUTH
 from backendcore.email.user_email import normalize_email
+import backendcore.security.sec_manager as sm
 
 import common.api_common as acmn
 from common.constants import EMAIL
-
-import security.sec_manager as sm
 
 import data.servers as srv
 
