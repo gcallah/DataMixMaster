@@ -86,12 +86,16 @@ from journal.manuscripts.fields import ( # noqa E402
 
 from journal.manuscripts.status import ( # noqa E402
     STATUS_MAP,
+    SUBMITTED,
+)
+
+from journal.manuscripts.fields import ( # noqa E402
+    STATUS,
 )
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
 parser = api.parser()
 MANU = 'manuscripts'
-STATUS = 'status'
 DASHCOLUMNS = 'dashcolumns'
 
 JOURNAL_TEXT_FIELDS = 'Journal text fields'
@@ -257,7 +261,7 @@ def valid_file(filename):
 def is_valid_sub(form, filename=None):
     try:
         if form.get(TEXT_ENTRY, ''):
-            return form.get(TEXT_ENTRY)
+            return True
         elif filename:
             if not valid_file(filename):
                 raise ValueError('Error: valid file types are: '
@@ -270,6 +274,17 @@ def is_valid_sub(form, filename=None):
         print(err)
         raise ValueError(f'Manuscript creation error: {err}')
 
+def get_sub(form, file=None):
+    try:
+        if form.get(TEXT_ENTRY, ''):
+            return form.get(TEXT_ENTRY)
+        elif file:
+            return process_file(file)
+        else:
+            raise ValueError('Error: no submission')
+    except Exception as err:
+        print(err)
+        raise ValueError(f'Manuscript creation error: {err}')
 
 def process_file(file):
     output = ''
@@ -304,12 +319,12 @@ class ManuAdd(Resource):
             file = request.files.get(TEXT_FILE, None)
             if file:
                 filename = file.filename
-            # I don't like valid returning the entry, but for now...
-            form[SUBMISSION] = is_valid_sub(form, filename)
+            if is_valid_sub(form, filename):
+                form[SUBMISSION] = get_sub(form, file)
             if not form[SUBMISSION]:
                 if not file:
                     wz.NotAcceptable('No file or text submitted')
-                form[SUBMISSION] = process_file(file)
+            form[STATUS] = SUBMITTED
             mqry.add(form)
         except Exception as err:
             print(err)
