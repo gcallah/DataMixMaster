@@ -99,6 +99,10 @@ def test_process_file_txt():
     with open(f'{jrnl.UPLOAD_DIR}/test_submissions/test.txt', 'rb') as file:
         TEST_FILE_OBJ_TXT = FileStorage(file)
         assert jrnl.process_file(TEST_FILE_OBJ_TXT)
+    for tf in glob.glob(f'{jrnl.UPLOAD_DIR}/*test.md'):
+        os.remove(tf) # .txt files will be saved as .md
+    for tf in glob.glob(f'{jrnl.UPLOAD_DIR}/*test.txt'):
+        os.remove(tf) # but to be safe
 
 
 def test_process_file_html():
