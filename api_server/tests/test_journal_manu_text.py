@@ -143,6 +143,25 @@ def test_jmanu_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.JOURNAL_MANU_MAP], dict)
 
 
+MANU_QUERY = 'journal.manuscripts.query'
+TERM = 'term'
+SEC_MANAGER = 'backendcore.security.sec_manager'
+
+
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
+       autospec=True, return_value=True)
+@patch(f'{MANU_QUERY}.delete', autospec=True, return_value=True)
+def test_jmanu_del(mock_valid_auth_key, mock_del_entry):
+    """
+    Can we successfully delete a manuscript entry?
+    """
+    TEST_JSON = {'pwd': 'fake pswd', TERM: 'fake_term'}
+    resp = TEST_CLIENT.delete(f'{ep.MANU_DELETE_W_NS}/fake_term',
+                              json=TEST_JSON,
+                              headers=create_auth_key_hdr('fake auth'))
+    assert resp.status_code == OK
+
+
 def test_jmanu_status_map():
     resp = TEST_CLIENT.get(f'{ep.MANU_STATUS_MAP_W_NS}')
     assert isinstance(resp.json[ep.JOURNAL_MANU_STATUS_MAP], dict)

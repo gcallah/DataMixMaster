@@ -342,6 +342,26 @@ class ManuAdd(Resource):
         return {MESSAGE: 'Manuscript created!'}
 
 
+@api.route(f'/{MANU}/{DELETE}/<code>')
+@api.expect(parser)
+class ManuscriptDelete(Resource):
+    """
+    Deletes an existing manuscript.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def delete(self, code):
+        auth_key = get_auth_key_from_request(request)
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.DELETE, auth_key):
+            raise wz.Forbidden('Invalid auth-key.')
+        try:
+            mqry.delete(code)
+            return {MESSAGE: 'Manuscript entry deleted!'}
+        except ValueError:
+            raise wz.NotFound(f'Term not found: {code}')
+
+
 JOURNAL_MANU_STATUS_MAP = 'Journal manuscript status map'
 
 

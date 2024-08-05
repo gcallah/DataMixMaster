@@ -247,6 +247,7 @@ MANU_ADD_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}'
 MANU_FETCH_STATUS_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{RETRIEVE}'
 MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
 MANU_MAP_W_NS = f'/{JOURNAL}/{MANU}/{MAP}'
+MANU_DELETE_W_NS = f'/{JOURNAL}/{MANU}/{DELETE}'
 MANU_STATUS_MAP_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{MAP}'
 MANU_STATUS_EDIT_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{EDIT}'
 MANU_COLUMNS_MAP_W_NS = f'/{JOURNAL}/{MANU}/{DASHCOLUMNS}/{MAP}'
@@ -479,6 +480,7 @@ ENDPOINTS_MAP = {
     'JournalManuscriptColumnsMap': MANU_COLUMNS_MAP_W_NS,
     'JournalManuscriptFields': MANU_FIELDS_W_NS,
     'JournalManuscriptMap': MANU_MAP_W_NS,
+    'JournalManuscriptDelete': MANU_DELETE_W_NS,
     'JournalManuscriptStatusEdit': MANU_STATUS_EDIT_W_NS,
     'JournalManuscriptStatusFetch': MANU_FETCH_STATUS_W_NS,
     'JournalManuscriptStatusMap': MANU_STATUS_MAP_W_NS,
