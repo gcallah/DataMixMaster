@@ -274,6 +274,7 @@ def is_valid_sub(form, filename=None):
         print(err)
         raise ValueError(f'Manuscript creation error: {err}')
 
+
 def get_sub(form, file=None):
     try:
         if form.get(TEXT_ENTRY, ''):
@@ -285,6 +286,7 @@ def get_sub(form, file=None):
     except Exception as err:
         print(err)
         raise ValueError(f'Manuscript creation error: {err}')
+
 
 def process_file(file):
     output = ''

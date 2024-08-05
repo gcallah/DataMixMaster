@@ -42,12 +42,12 @@ def test_invalid_file():
 
 
 def test_parse_text_submission():
-    assert jrnl.is_valid_sub({jrnl.TEXT_ENTRY: 'some text'}) == 'some text'
+    assert jrnl.get_sub({jrnl.TEXT_ENTRY: 'some text'}) == 'some text'
 
 
 def test_parse_file_submission_no_file():
     with pytest.raises(ValueError):
-        jrnl.is_valid_sub({})
+        jrnl.get_sub({})
 
 
 def test_parse_file_submission_bad_file():
