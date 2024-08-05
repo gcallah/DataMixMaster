@@ -254,6 +254,12 @@ def get_file_ext(filename):
     return '.' + filename.rsplit('.', 1)[1].lower()
 
 
+def get_file_base(filename):
+    if '.' not in filename:
+        return filename
+    return filename.rsplit('.', 1)[0]
+
+
 def valid_file(filename):
     return get_file_ext(filename) in get_valid_exts()
 
@@ -292,6 +298,9 @@ def process_file(file):
     output = ''
     if file:
         filename = secure_filename(file.filename)
+        if get_file_ext(filename) == TXT:
+            # If it's a .txt file, just change the extension
+            filename = get_file_base(filename) + MD
         file.save(os.path.join(UPLOAD_DIR, filename))
         filepath = f'{UPLOAD_DIR}/{filename}'
         output = pdc.convert_file(filepath, 'md')
@@ -309,8 +318,7 @@ class ManuAdd(Resource):
     @api.expect(NEW_MANU_FLDS)
     def put(self):
         """
-        Add a new manuscript entry idempotentially.
-        Is that the right word? Idempotentally.
+        Add a new manuscript entry in an idempotent kind of way.
         """
         auth_key = get_auth_key_from_request(request)
         if not sm.is_valid_auth_key(sm.JOURNAL, sm.CREATE, auth_key):

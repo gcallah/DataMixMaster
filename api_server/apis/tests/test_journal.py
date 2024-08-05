@@ -22,6 +22,22 @@ def test_get_file_ext_missing():
     assert jrnl.get_file_ext('simple') is None
 
 
+def test_get_file_base_simple():
+    assert jrnl.get_file_base('simple.md') == 'simple'
+
+
+def test_get_file_base_not_so_simple():
+    assert jrnl.get_file_base('simple.txt.md') == 'simple.txt'
+
+
+def test_get_file_base_even_less_simple():
+    assert jrnl.get_file_base('simple.docx.20240805.md') == 'simple.docx.20240805'
+
+
+def test_get_file_base_no_ext():
+    assert jrnl.get_file_base('simple') == 'simple'
+
+
 def test_valid_file():
     for ext in jrnl.get_valid_exts():
         assert jrnl.valid_file(f'filename{ext}')
@@ -78,11 +94,11 @@ def test_process_file_md():
         os.remove(tf)
 
 
-# def test_process_file_txt():
-#     file = None
-#     with open(f'{jrnl.UPLOAD_DIR}/test_submissions/test.txt', 'rb') as file:
-#         TEST_FILE_OBJ_TXT = FileStorage(file)
-#         assert jrnl.process_file(TEST_FILE_OBJ_TXT)
+def test_process_file_txt():
+    file = None
+    with open(f'{jrnl.UPLOAD_DIR}/test_submissions/test.txt', 'rb') as file:
+        TEST_FILE_OBJ_TXT = FileStorage(file)
+        assert jrnl.process_file(TEST_FILE_OBJ_TXT)
 
 
 def test_process_file_html():
