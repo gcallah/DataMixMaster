@@ -28,6 +28,7 @@ from backendcore.data.form_filler import (
 )
 from backendcore.security.auth_key import fetch_user_id_by_key
 import backendcore.security.sec_manager as sm # noqa E402
+import backendcore.common.time_fmts as tfmt
 
 import common.api_common as acmn
 
@@ -77,6 +78,7 @@ import journal.text.query as tqry # noqa E402
 from journal.manuscripts.fields import ( # noqa E402
     ABSTRACT,
     AUTHORS,
+    LAST_UPDATED,
     SUBMISSION,
     TEXT_ENTRY,
     TEXT_FILE,
@@ -335,6 +337,7 @@ class ManuAdd(Resource):
                 if not file:
                     wz.NotAcceptable('No file or text submitted')
             form[STATUS] = SUBMITTED
+            form[LAST_UPDATED] = tfmt.datetime_to_iso(tfmt.now())
             mqry.add(form)
         except Exception as err:
             print(err)
