@@ -1,1 +1,2 @@
 {"_id":{"$oid":"667dc61da876e6b8adfc1bf2"},"code":"string","title":"string","wcount":"string","authors":"string","text":"string","abstract":"string"}
+{"_id":{"$oid":"66b15aafc2e426a4a49dc694"},"title":"A real submission!","wcount":"15","authors":"Boaz Kaufman","submission":"This is my submission to the journal!\n","abstract":"Here we are!","status":"submitted"}
