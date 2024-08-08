@@ -80,8 +80,6 @@ from journal.manuscripts.fields import ( # noqa E402
     AUTHORS,
     LAST_UPDATED,
     SUBMISSION,
-    TEXT_ENTRY,
-    TEXT_FILE,
     TITLE,
     WCOUNT,
 )
@@ -268,16 +266,16 @@ def valid_file(filename):
 
 def is_valid_sub(form, filename=None):
     try:
-        if form.get(TEXT_ENTRY, ''):
+        if not form.get(SUBMISSION, ''):
+            raise ValueError('Error: no submission')
+        elif not filename:
             return True
-        elif filename:
+        else:
             if not valid_file(filename):
                 raise ValueError('Error: valid file types are: '
                                  + f'{get_valid_exts()}')
             else:
                 return True
-        else:
-            raise ValueError('Error: no submission')
     except Exception as err:
         print(err)
         raise ValueError(f'Manuscript creation error: {err}')
@@ -285,8 +283,8 @@ def is_valid_sub(form, filename=None):
 
 def get_sub(form, file=None):
     try:
-        if form.get(TEXT_ENTRY, ''):
-            return form.get(TEXT_ENTRY)
+        if form.get(SUBMISSION, '') and not file:
+            return form.get(SUBMISSION)
         elif file:
             return process_file(file)
         else:
@@ -328,7 +326,7 @@ class ManuAdd(Resource):
         try:
             filename = None
             form = request.form.to_dict()
-            file = request.files.get(TEXT_FILE, None)
+            file = request.files.get(SUBMISSION, None)
             if file:
                 filename = file.filename
             if is_valid_sub(form, filename):
