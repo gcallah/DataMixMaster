@@ -75,6 +75,7 @@ from api_server.consts import (  # noqa F401
     UNREGIONS,
     UNSUBREGION,
     UNSUBREGIONS,
+    UPDATE,
     USCNT,
     USDIVISION,
     USDIVISIONS,
@@ -131,7 +132,6 @@ from api_server.apis import (  # noqa F401
     JOURNAL_MANU_ADD_FORM,
     JOURNAL_MANU_MAP,
     JOURNAL_MANU_STATUS_MAP,
-    JOURNAL_MANU_STATUS_EDIT,
     JOURNAL_MANU_COLUMNS_MAP,
     DASHCOLUMNS,
     KEY_TYPES,
@@ -247,6 +247,7 @@ MANU_ADD_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}'
 MANU_FETCH_STATUS_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{RETRIEVE}'
 MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
 MANU_MAP_W_NS = f'/{JOURNAL}/{MANU}/{MAP}'
+MANU_UPDATE_W_NS = f'/{JOURNAL}/{MANU}/{UPDATE}'
 MANU_DELETE_W_NS = f'/{JOURNAL}/{MANU}/{DELETE}'
 MANU_STATUS_MAP_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{MAP}'
 MANU_STATUS_EDIT_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{EDIT}'
@@ -480,6 +481,7 @@ ENDPOINTS_MAP = {
     'JournalManuscriptColumnsMap': MANU_COLUMNS_MAP_W_NS,
     'JournalManuscriptFields': MANU_FIELDS_W_NS,
     'JournalManuscriptMap': MANU_MAP_W_NS,
+    'JournalManuscriptUpdate': MANU_UPDATE_W_NS,
     'JournalManuscriptDelete': MANU_DELETE_W_NS,
     'JournalManuscriptStatusEdit': MANU_STATUS_EDIT_W_NS,
     'JournalManuscriptStatusFetch': MANU_FETCH_STATUS_W_NS,

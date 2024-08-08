@@ -12,7 +12,9 @@ from unittest.mock import patch
 from backendcore.security.auth_key import create_auth_key_hdr
 
 from journal.manuscripts.query import (
-    TEST_MANU
+    TEST_MANU,
+    TITLE,
+    STATUS,
 )
 
 import api_server.endpoints as ep
@@ -140,6 +142,26 @@ def test_jmanu_map(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.MANU_MAP_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.JOURNAL_MANU_MAP], dict)
+
+
+JOURNAL_MANU = 'journal.manuscripts'
+JOURNAL_MANU_QUERY = f'{JOURNAL_MANU}.query'
+JOURNAL_MANU_UPDATE = f'{JOURNAL_MANU_QUERY}.update'
+TEST_MANU_ENTRY = {
+    TITLE: 'New title',
+    STATUS: 'published',
+}
+
+
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
+       autospec=True, return_value=True)
+@patch(f'{JOURNAL_MANU_UPDATE}', return_value=True,
+       autospec=True)
+def test_jmanu_update(mock_valid_auth_key, mock_update):
+    resp = TEST_CLIENT.put(f'{ep.MANU_UPDATE_W_NS}/fakeid',
+                           json=TEST_MANU_ENTRY,
+                           headers=create_auth_key_hdr('fake auth'))
+    assert resp.status_code == OK
 
 
 MANU_QUERY = 'journal.manuscripts.query'

@@ -1,5 +1,6 @@
 import pytest
-import glob, os
+import glob
+import os
 
 from werkzeug.datastructures import FileStorage
 
@@ -31,7 +32,7 @@ def test_get_file_base_not_so_simple():
 
 
 def test_get_file_base_even_less_simple():
-    assert jrnl.get_file_base('simple.docx.20240805.md') == 'simple.docx.20240805'
+    assert jrnl.get_file_base('simple.docx.2024.md') == 'simple.docx.2024'
 
 
 def test_get_file_base_no_ext():
