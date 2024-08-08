@@ -43,11 +43,6 @@ def test_valid_file():
         assert jrnl.valid_file(f'filename{ext}')
 
 
-def test_valid_file():
-    for ext in jrnl.get_valid_exts():
-        assert jrnl.valid_file(f'filename{ext}')
-
-
 # I think we can assume none of the following will ever be valid.
 RANDOM_EXTS = ['asdfgsd', '3qetrsfsdf', 'sfaw45w4a']
 
@@ -58,7 +53,7 @@ def test_invalid_file():
 
 
 def test_parse_text_submission():
-    assert jrnl.get_sub({jrnl.TEXT_ENTRY: 'some text'}) == 'some text'
+    assert jrnl.get_sub({jrnl.SUBMISSION: 'some text'}) == 'some text'
 
 
 def test_parse_file_submission_no_file():
@@ -73,8 +68,9 @@ def test_parse_file_submission_bad_file():
 
 A_GOOD_FILE = f'good_file{jrnl.get_valid_exts()[0]}'
 
+
 def test_parse_file_submission():
-    assert jrnl.is_valid_sub({}, A_GOOD_FILE)
+    assert jrnl.is_valid_sub({jrnl.SUBMISSION: '<a file object>'}, A_GOOD_FILE)
 
 
 def test_process_file_docx():
@@ -84,6 +80,7 @@ def test_process_file_docx():
         assert jrnl.process_file(TEST_FILE_OBJ_DOCX)
     for tf in glob.glob(f'{jrnl.UPLOAD_DIR}/*test.docx'):
         os.remove(tf)
+
 
 def test_process_file_md():
     file = None
@@ -100,9 +97,9 @@ def test_process_file_txt():
         TEST_FILE_OBJ_TXT = FileStorage(file)
         assert jrnl.process_file(TEST_FILE_OBJ_TXT)
     for tf in glob.glob(f'{jrnl.UPLOAD_DIR}/*test.md'):
-        os.remove(tf) # .txt files will be saved as .md
+        os.remove(tf)  # .txt files will be saved as .md
     for tf in glob.glob(f'{jrnl.UPLOAD_DIR}/*test.txt'):
-        os.remove(tf) # but to be safe
+        os.remove(tf)  # but to be safe
 
 
 def test_process_file_html():

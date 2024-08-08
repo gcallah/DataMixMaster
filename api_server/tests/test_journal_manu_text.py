@@ -19,7 +19,6 @@ import api_server.endpoints as ep
 
 from api_server.apis.journal import (
     TEXT,
-    TEXT_ENTRY,
 )
 
 from test_common.patch_locs import (
