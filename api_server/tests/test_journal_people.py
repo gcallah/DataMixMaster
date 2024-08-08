@@ -89,8 +89,11 @@ def test_people_add_bad_auth(mock_valid_auth_key):
     assert resp.status_code == FORBIDDEN
 
 
+TEST_ID = '66b5042ce29e935df9c3fd13'  # Nothing special about it
+
+
 @patch(f'{PEOPLE_QUERY}.fetch_dict',
-       return_value={pqry.TEST_ID: get_person()})
+       return_value={TEST_ID: get_person()})
 def test_people_map(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_MAP_W_NS}')
     assert resp.status_code == OK
@@ -98,7 +101,7 @@ def test_people_map(mock_fetch_dict):
 
 
 @patch(f'{PEOPLE_QUERY}.fetch_dict',
-       return_value={pqry.TEST_ID: get_person()})
+       return_value={TEST_ID: get_person()})
 def test_people_masthead(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_MASTHEAD_W_NS}')
     assert resp.status_code == OK
