@@ -16,7 +16,6 @@ from werkzeug.utils import secure_filename
 
 import pypandoc as pdc
 
-from backendcore.common.constants import AUTH # noqa E402
 from backendcore.data.fields import ( # noqa E402
     CODE,
 )
@@ -26,7 +25,7 @@ from backendcore.data.form_filler import (
     MD,
     DOCX,
 )
-from backendcore.security.auth_key import fetch_user_id_by_key
+from backendcore.security.auth_key import (AUTH, fetch_user_id_by_key)
 import backendcore.security.sec_manager as sm # noqa E402
 import backendcore.common.time_fmts as tfmt
 
@@ -46,7 +45,6 @@ from api_server.consts import (
     RETRIEVE,
     UPDATE,
 )
-
 
 proj_dir = None
 
@@ -96,6 +94,7 @@ from journal.manuscripts.fields import ( # noqa E402
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
 parser = api.parser()
+parser.add_argument(AUTH, location='headers')
 MANU = 'manuscripts'
 DASHCOLUMNS = 'dashcolumns'
 
@@ -558,9 +557,8 @@ class PeopleDelete(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def delete(self, code):
-        # auth_key = get_auth_key_from_request(request)
-        # if not sm.is_valid_auth_key(sm.PEOPLE, sm.DELETE, auth_key):
-        if False:
+        auth_key = get_auth_key_from_request(request)
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.DELETE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             pqry.delete(code)
@@ -601,10 +599,8 @@ class PeopleEdit(Resource):
     @api.expect(EDIT_PEOPLE_FLDS)
     def put(self, code):
         jdata = request.json
-        # auth_key = get_auth_key_from_request(request)
-        # if not sm.is_valid_auth_key(sm.PEOPLE, sm.UPDATE, auth_key):
-        if False:
-            # Put the line two above back if you need security.
+        auth_key = get_auth_key_from_request(request)
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.UPDATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             if not pqry.update(code, jdata):
