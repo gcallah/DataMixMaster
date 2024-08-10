@@ -83,7 +83,7 @@ from journal.manuscripts.fields import ( # noqa E402
     WCOUNT,
 )
 
-from journal.manuscripts.status import ( # noqa E402
+from journal.manuscripts.states import ( # noqa E402
     STATUS_MAP,
     SUBMITTED,
 )
