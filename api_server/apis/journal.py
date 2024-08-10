@@ -84,12 +84,12 @@ from journal.manuscripts.fields import ( # noqa E402
 )
 
 from journal.manuscripts.states import ( # noqa E402
-    STATUS_MAP,
+    STATE_MAP,
     SUBMITTED,
 )
 
 from journal.manuscripts.fields import ( # noqa E402
-    STATUS,
+    STATE,
 )
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
@@ -235,7 +235,7 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
     AUTHORS: fields.String,
     SUBMISSION: fields.String,
     ABSTRACT: fields.String,
-    STATUS: fields.String,
+    STATE: fields.String,
 })
 
 
@@ -334,7 +334,7 @@ class ManuAdd(Resource):
             if not form[SUBMISSION]:
                 if not file:
                     wz.NotAcceptable('No file or text submitted')
-            form[STATUS] = SUBMITTED
+            form[STATE] = SUBMITTED
             form[LAST_UPDATED] = tfmt.datetime_to_iso(tfmt.now())
             mqry.add(form)
         except Exception as err:
@@ -363,43 +363,43 @@ class ManuscriptDelete(Resource):
             raise wz.NotFound(f'Term not found: {code}')
 
 
-JOURNAL_MANU_STATUS_MAP = 'Journal manuscript status map'
+JOURNAL_MANU_STATE_MAP = 'Journal manuscript state map'
 
 
-@api.route(f'/{MANU}/{STATUS}/{MAP}')
-class ManuStatusMap(Resource):
+@api.route(f'/{MANU}/{STATE}/{MAP}')
+class ManuStateMap(Resource):
     """
-    This endpoint serves journal manuscript statuses as a dict
+    This endpoint serves journal manuscript states as a dict
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self):
         """
-        Returns journal manuscript status data.
+        Returns journal manuscript state data.
         """
-        return {JOURNAL_MANU_STATUS_MAP: STATUS_MAP}
+        return {JOURNAL_MANU_STATE_MAP: STATE_MAP}
 
 
-JOURNAL_MANU_FETCH_STATUS = 'Fetch journal manuscript by status'
+JOURNAL_MANU_FETCH_STATE = 'Fetch journal manuscript by state'
 
 
-@api.route(f'/{MANU}/{STATUS}/{RETRIEVE}/<status_code>')
-class ManuStatusFetch(Resource):
+@api.route(f'/{MANU}/{STATE}/{RETRIEVE}/<state_code>')
+class ManuStateFetch(Resource):
     """
-    This endpoint serves journal manuscripts that have a given status
+    This endpoint serves journal manuscripts that have a given state
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    def get(self, status_code):
+    def get(self, state_code):
         """
-        Returns journal manuscripts with a given status.
+        Returns journal manuscripts with a given state.
         """
-        return mqry.fetch_by_status(status_code)
+        return mqry.fetch_by_state(state_code)
 
 
 EDIT_MANU_FLDS = api.model('EditManuscriptEntry', {
     TITLE: fields.String,
-    STATUS: fields.String,
+    STATE: fields.String,
     LAST_UPDATED: fields.String,
 })
 

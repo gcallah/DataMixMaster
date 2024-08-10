@@ -14,7 +14,7 @@ from backendcore.security.auth_key import create_auth_key_hdr
 from journal.manuscripts.query import (
     TEST_MANU,
     TITLE,
-    STATUS,
+    STATE,
 )
 
 import api_server.endpoints as ep
@@ -149,7 +149,7 @@ JOURNAL_MANU_QUERY = f'{JOURNAL_MANU}.query'
 JOURNAL_MANU_UPDATE = f'{JOURNAL_MANU_QUERY}.update'
 TEST_MANU_ENTRY = {
     TITLE: 'New title',
-    STATUS: 'published',
+    STATE: 'published',
 }
 
 
@@ -183,13 +183,13 @@ def test_jmanu_del(mock_valid_auth_key, mock_del_entry):
     assert resp.status_code == OK
 
 
-def test_jmanu_status_map():
-    resp = TEST_CLIENT.get(f'{ep.MANU_STATUS_MAP_W_NS}')
-    assert isinstance(resp.json[ep.JOURNAL_MANU_STATUS_MAP], dict)
+def test_jmanu_state_map():
+    resp = TEST_CLIENT.get(f'{ep.MANU_STATE_MAP_W_NS}')
+    assert isinstance(resp.json[ep.JOURNAL_MANU_STATE_MAP], dict)
 
 
-def test_jmanu_fetch_status():
-    resp = TEST_CLIENT.get(f'{ep.MANU_FETCH_STATUS_W_NS}/submitted')
+def test_jmanu_fetch_state():
+    resp = TEST_CLIENT.get(f'{ep.MANU_FETCH_STATE_W_NS}/submitted')
     assert isinstance(resp.json, dict)
 
 
