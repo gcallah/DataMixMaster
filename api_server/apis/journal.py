@@ -13,18 +13,13 @@ from flask_restx import Namespace, Resource, fields
 
 import werkzeug.exceptions as wz
 from werkzeug.utils import secure_filename
+from werkzeug.datastructures import FileStorage
 
 import pypandoc as pdc
 
 from backendcore.common.constants import AUTH # noqa E402
 from backendcore.data.fields import ( # noqa E402
     CODE,
-)
-from backendcore.data.form_filler import (
-    TXT,
-    HTML,
-    MD,
-    DOCX,
 )
 from backendcore.security.auth_key import fetch_user_id_by_key
 import backendcore.security.sec_manager as sm # noqa E402
@@ -78,14 +73,16 @@ from journal.manuscripts.fields import ( # noqa E402
     ABSTRACT,
     AUTHORS,
     SUBMISSION,
-    TEXT_ENTRY,
-    TEXT_FILE,
     TITLE,
     WCOUNT,
 )
 
-from journal.manuscripts.status import ( # noqa E402
-    STATUS_MAP,
+from journal.manuscripts.add_form import ( # noqa E402
+    FILE,
+)
+
+from journal.manuscripts.states import ( # noqa E402
+    STATE_MAP,
 )
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
@@ -225,7 +222,7 @@ class ManuMap(Resource):
         return {JOURNAL_MANU_MAP: manuscripts}
 
 
-NEW_MANU_FLDS = api.model('JournalManuAdd', {
+MANU_CREATE_FLDS = api.model('JournalManuAdd', {
     TITLE: fields.String,
     WCOUNT: fields.String,
     AUTHORS: fields.String,
@@ -237,7 +234,7 @@ NEW_MANU_FLDS = api.model('JournalManuAdd', {
 
 MANUSCRIPTS_DIR = f'{proj_dir}/journal/manuscripts'
 UPLOAD_DIR = f'{MANUSCRIPTS_DIR}/original_submissions'
-ALLOWED_EXTENSIONS = [TXT, DOCX, MD, HTML]
+ALLOWED_EXTENSIONS = ['txt', 'docx', 'html', 'md']
 
 
 def get_valid_exts():
@@ -247,7 +244,7 @@ def get_valid_exts():
 def get_file_ext(filename):
     if '.' not in filename:
         return None
-    return '.' + filename.rsplit('.', 1)[1].lower()
+    return filename.rsplit('.', 1)[1].lower()
 
 
 def valid_file(filename):
@@ -256,19 +253,24 @@ def valid_file(filename):
 
 def is_valid_sub(form, filename=None):
     try:
-        if form.get(TEXT_ENTRY, ''):
-            return form.get(TEXT_ENTRY)
+        print(f'{form.get(TEXT)=}')
+        text_entry = form.get(TEXT)
+        if text_entry:
+            print(f'{text_entry=}')
+            return text_entry
         elif filename:
             if not valid_file(filename):
                 raise ValueError('Error: valid file types are: '
                                  + f'{get_valid_exts()}')
-            else:
-                return True
         else:
             raise ValueError('Error: no submission')
+        return None
     except Exception as err:
         print(err)
         raise ValueError(f'Manuscript creation error: {err}')
+
+
+TEST_FILE_OBJ = FileStorage(filename=f'good_name.{get_valid_exts()[0]}')
 
 
 def process_file(file):
@@ -277,40 +279,40 @@ def process_file(file):
         filename = secure_filename(file.filename)
         file.save(os.path.join(UPLOAD_DIR, filename))
         filepath = f'{UPLOAD_DIR}/{filename}'
-        output = pdc.convert_file(filepath, 'md')
+        output = pdc.convert_file(filepath, 'rst')
     return output
 
 
 @api.route(f'/{MANU}/{CREATE}')
 @api.expect(parser)
-class ManuAdd(Resource):
+class ManuCreate(Resource):
     """
     Create a new journal manuscript.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    @api.expect(NEW_MANU_FLDS)
+    @api.expect(MANU_CREATE_FLDS)
     def put(self):
-        """
-        Add a new manuscript entry idempotentially.
-        Is that the right word? Idempotentally.
-        """
-        auth_key = get_auth_key_from_request(request)
-        if not sm.is_valid_auth_key(sm.JOURNAL, sm.CREATE, auth_key):
-            raise wz.Forbidden('User does not have access to this feature.')
+        jdata = request.json
+        print(f'{jdata=}')
+        # user_id, auth_key = _get_user_info(request)
+        # if not sm.is_permitted(sm.COSMOS_JOURNAL, sm.CREATE, user_id=user_id,
+        #                        auth_key=auth_key):
+        #     raise wz.Forbidden('Action not permitted.')
         try:
             filename = None
-            form = request.form.to_dict()
-            file = request.files.get(TEXT_FILE, None)
+            file = request.files.get(FILE, None)
+            print(f'{file=}')
             if file:
                 filename = file.filename
             # I don't like valid returning the entry, but for now...
-            form[SUBMISSION] = is_valid_sub(form, filename)
-            if not form[SUBMISSION]:
+            jdata[TEXT] = is_valid_sub(jdata, filename)
+            print(f'{jdata[TEXT]=}')
+            if not jdata[TEXT]:
                 if not file:
                     wz.NotAcceptable('No file or text submitted')
-                form[SUBMISSION] = process_file(file)
-            mqry.add(form)
+                jdata[TEXT] = process_file(file)
+            mqry.add(jdata)
         except Exception as err:
             print(err)
             raise wz.NotAcceptable(f'Manuscript creation error: {err}')
@@ -331,7 +333,7 @@ class ManuStatusMap(Resource):
         """
         Returns journal manuscript status data.
         """
-        return {JOURNAL_MANU_STATUS_MAP: STATUS_MAP}
+        return {JOURNAL_MANU_STATUS_MAP: STATE_MAP}
 
 
 JOURNAL_MANU_FETCH_STATUS = 'Fetch journal manuscript by status'
@@ -456,13 +458,10 @@ class PeopleMap(Resource):
 
 PEOPLE_ADD_FLDS = api.model('AddNewPeopleEntry', {
     pflds.NAME: fields.String,
-    pflds.EMAIL: fields.String,
+    pflds.ROLES: fields.String,
     pflds.AFFILIATION: fields.String,
-    rls.AU: fields.Boolean,
-    rls.ED: fields.Boolean,
-    rls.RE: fields.Boolean,
+    pflds.BIO: fields.String,
 })
-
 
 PEOPLE_ADD_FORM = 'People Add Form'
 
@@ -473,7 +472,7 @@ class PeopleAddForm(Resource):
     Form to add a new person to the journal database.
     """
     def get(self):
-        return {PEOPLE_ADD_FORM: pfrm.get_form()}
+        return {PEOPLE_ADD_FORM: pfrm.get_add_form()}
 
 
 @api.route(f'/{PEOPLE}/{CREATE}')
@@ -537,21 +536,18 @@ class PeopleRetrieve(Resource):
             raise wz.NotFound(f'No template entry with {code=}')
 
 
-EDIT_PEOPLE_FLDS = api.model('EditPeopleEntry', {
-    CODE: fields.String,
-})
-
-
 @api.route(f'/{PEOPLE}/{EDIT}/<code>')
 @api.expect(parser)
 class PeopleEdit(Resource):
     """
     Edit a single person.
+    Fields should be the same as for add.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    @api.expect(EDIT_PEOPLE_FLDS)
+    # add and update use the same fields... for now
+    @api.expect(PEOPLE_ADD_FLDS)
     def put(self, code):
         jdata = request.json
         # auth_key = get_auth_key_from_request(request)

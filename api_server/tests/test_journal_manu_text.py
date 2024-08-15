@@ -19,7 +19,6 @@ import api_server.endpoints as ep
 
 from api_server.apis.journal import (
     TEXT,
-    TEXT_ENTRY,
 )
 
 from test_common.patch_locs import (
@@ -120,7 +119,7 @@ JMANU_QUERY = f'{JOURNAL_MANU}.query'
 @patch(f'{JMANU_QUERY}.add', return_value=True, autospec=True)
 def test_jmanu_add_text_entry(mock_valid_auth, mock_valid, mock_add):
     resp = TEST_CLIENT.put(f'{ep.MANU_ADD_W_NS}',
-                           data=TEST_MANU,
+                           json=TEST_MANU,
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
 

@@ -7,15 +7,15 @@ import api_server.apis.journal as jrnl
 
 
 def test_get_file_ext_simple():
-    assert jrnl.get_file_ext('simple.txt') == '.txt'
+    assert jrnl.get_file_ext('simple.txt') == 'txt'
 
 
 def test_get_file_ext_not_so_simple():
-    assert jrnl.get_file_ext('simple.txt.docx') == '.docx'
+    assert jrnl.get_file_ext('simple.txt.docx') == 'docx'
 
 
 def test_get_file_ext_even_less_simple():
-    assert jrnl.get_file_ext('simple.txt.20240101.docx') == '.docx'
+    assert jrnl.get_file_ext('simple.txt.20240101.docx') == 'docx'
 
 
 def test_get_file_ext_missing():
@@ -24,12 +24,12 @@ def test_get_file_ext_missing():
 
 def test_valid_file():
     for ext in jrnl.get_valid_exts():
-        assert jrnl.valid_file(f'filename{ext}')
+        assert jrnl.valid_file(f'filename.{ext}')
 
 
 def test_valid_file():
     for ext in jrnl.get_valid_exts():
-        assert jrnl.valid_file(f'filename{ext}')
+        assert jrnl.valid_file(f'filename.{ext}')
 
 
 # I think we can assume none of the following will ever be valid.
@@ -38,11 +38,11 @@ RANDOM_EXTS = ['asdfgsd', '3qetrsfsdf', 'sfaw45w4a']
 
 def test_invalid_file():
     for ext in RANDOM_EXTS:
-        assert not jrnl.valid_file(f'filename{ext}')
+        assert not jrnl.valid_file(f'filename.{ext}')
 
 
 def test_parse_text_submission():
-    assert jrnl.is_valid_sub({jrnl.TEXT_ENTRY: 'some text'}) == 'some text'
+    assert jrnl.is_valid_sub({jrnl.TEXT: 'some text'}) == 'some text'
 
 
 def test_parse_file_submission_no_file():
@@ -55,10 +55,10 @@ def test_parse_file_submission_bad_file():
         jrnl.is_valid_sub({}, 'bad_file.very_bad_ext')
 
 
-A_GOOD_FILE = f'good_file{jrnl.get_valid_exts()[0]}'
+A_GOOD_FILE = f'good_file.{jrnl.get_valid_exts()[0]}'
 
 def test_parse_file_submission():
-    assert jrnl.is_valid_sub({}, A_GOOD_FILE)
+    assert jrnl.is_valid_sub({}, A_GOOD_FILE) is None
 
 
 def test_process_file_docx():

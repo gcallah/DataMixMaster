@@ -90,7 +90,7 @@ def test_people_add_bad_auth(mock_valid_auth_key):
 
 
 @patch(f'{PEOPLE_QUERY}.fetch_dict',
-       return_value={pqry.TEST_ID: get_person()})
+       return_value={'any id will do': get_person()})
 def test_people_map(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_MAP_W_NS}')
     assert resp.status_code == OK
@@ -98,7 +98,7 @@ def test_people_map(mock_fetch_dict):
 
 
 @patch(f'{PEOPLE_QUERY}.fetch_dict',
-       return_value={pqry.TEST_ID: get_person()})
+       return_value={'any id will do': get_person()})
 def test_people_masthead(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_MASTHEAD_W_NS}')
     assert resp.status_code == OK
