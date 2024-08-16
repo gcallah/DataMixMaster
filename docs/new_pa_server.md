@@ -2,8 +2,11 @@
 
 1. Create an account
 2. [Setup ssh](https://help.pythonanywhere.com/pages/ExternalVCS/)
+    - You must not only run ssh-keygen, but also add it to the ssh-agent
+     See the [github documentation](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#generating-a-new-ssh-key)
 3. Clone the repo with ssh
 4. You need another ssh key for backendcore.
+    - See the note about keygen above
 5. Create the WSGI file, probably by copying an existing PA account's file and modifying it.
 6. [Setup a virtual env.](https://help.pythonanywhere.com/pages/Virtualenvs/)
 7. Enter the virtual env.
