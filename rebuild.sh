@@ -17,6 +17,9 @@ yes | pip uninstall backendcore
 echo "Install packages"
 pip install --upgrade -r requirements.txt
 
+echo "Getting proper journal version"
+git submodule update
+
 echo "Going to reboot the webserver using $API_TOKEN"
 pa_reload_webapp.py $PA_DOMAIN
 
