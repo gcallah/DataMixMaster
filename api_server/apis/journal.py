@@ -17,11 +17,10 @@ from werkzeug.datastructures import FileStorage
 
 import pypandoc as pdc
 
-from backendcore.common.constants import AUTH # noqa E402
 from backendcore.data.fields import ( # noqa E402
     CODE,
 )
-from backendcore.security.auth_key import fetch_user_id_by_key
+from backendcore.security.auth_key import (AUTH, fetch_user_id_by_key)
 import backendcore.security.sec_manager as sm # noqa E402
 
 import common.api_common as acmn
@@ -38,8 +37,8 @@ from api_server.consts import (
     MAP,
     MESSAGE,
     RETRIEVE,
+    UPDATE,
 )
-
 
 proj_dir = None
 
@@ -72,6 +71,7 @@ import journal.text.query as tqry # noqa E402
 from journal.manuscripts.fields import ( # noqa E402
     ABSTRACT,
     AUTHORS,
+    LAST_UPDATED,
     SUBMISSION,
     TITLE,
     WCOUNT,
@@ -83,12 +83,17 @@ from journal.manuscripts.add_form import ( # noqa E402
 
 from journal.manuscripts.states import ( # noqa E402
     STATE_MAP,
+    SUBMITTED,
+)
+
+from journal.manuscripts.fields import ( # noqa E402
+    STATE,
 )
 
 api = Namespace(JOURNAL, 'Web-based journal manager.')
 parser = api.parser()
+parser.add_argument(AUTH, location='headers')
 MANU = 'manuscripts'
-STATUS = 'status'
 DASHCOLUMNS = 'dashcolumns'
 
 JOURNAL_TEXT_FIELDS = 'Journal text fields'
@@ -228,7 +233,7 @@ MANU_CREATE_FLDS = api.model('JournalManuAdd', {
     AUTHORS: fields.String,
     SUBMISSION: fields.String,
     ABSTRACT: fields.String,
-    STATUS: fields.String,
+    STATE: fields.String,
 })
 
 
@@ -247,27 +252,29 @@ def get_file_ext(filename):
     return filename.rsplit('.', 1)[1].lower()
 
 
+def get_file_base(filename):
+    if '.' not in filename:
+        return filename
+    return filename.rsplit('.', 1)[0]
+
+
 def valid_file(filename):
     return get_file_ext(filename) in get_valid_exts()
 
 
 def is_valid_sub(form, filename=None):
-    try:
-        print(f'{form.get(TEXT)=}')
-        text_entry = form.get(TEXT)
-        if text_entry:
-            print(f'{text_entry=}')
-            return text_entry
-        elif filename:
-            if not valid_file(filename):
-                raise ValueError('Error: valid file types are: '
-                                 + f'{get_valid_exts()}')
+    text_entry = form.get(TEXT)
+    if text_entry:
+        print(f'{text_entry=}')
+        return text_entry
+    elif filename:
+        if not valid_file(filename):
+            raise ValueError('Error: valid file types are: '
+                             + f'{get_valid_exts()}')
         else:
-            raise ValueError('Error: no submission')
-        return None
-    except Exception as err:
-        print(err)
-        raise ValueError(f'Manuscript creation error: {err}')
+            return None
+    else:
+        raise ValueError('You need to pass in text or a file.')
 
 
 TEST_FILE_OBJ = FileStorage(filename=f'good_name.{get_valid_exts()[0]}')
@@ -277,6 +284,9 @@ def process_file(file):
     output = ''
     if file:
         filename = secure_filename(file.filename)
+        if get_file_ext(filename) == 'txt':
+            # If it's a .txt file, just change the extension
+            filename = f'{get_file_base(filename)}.md'
         file.save(os.path.join(UPLOAD_DIR, filename))
         filepath = f'{UPLOAD_DIR}/{filename}'
         output = pdc.convert_file(filepath, 'rst')
@@ -307,10 +317,9 @@ class ManuCreate(Resource):
                 filename = file.filename
             # I don't like valid returning the entry, but for now...
             jdata[TEXT] = is_valid_sub(jdata, filename)
-            print(f'{jdata[TEXT]=}')
             if not jdata[TEXT]:
                 if not file:
-                    wz.NotAcceptable('No file or text submitted')
+                    raise ValueError('No file or text submitted')
                 jdata[TEXT] = process_file(file)
             mqry.add(jdata)
         except Exception as err:
@@ -319,69 +328,89 @@ class ManuCreate(Resource):
         return {MESSAGE: 'Manuscript created!'}
 
 
-JOURNAL_MANU_STATUS_MAP = 'Journal manuscript status map'
-
-
-@api.route(f'/{MANU}/{STATUS}/{MAP}')
-class ManuStatusMap(Resource):
+@api.route(f'/{MANU}/{DELETE}/<code>')
+@api.expect(parser)
+class ManuscriptDelete(Resource):
     """
-    This endpoint serves journal manuscript statuses as a dict
+    Deletes an existing manuscript.
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    def delete(self, code):
+        auth_key = get_auth_key_from_request(request)
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.DELETE, auth_key):
+            raise wz.Forbidden('Invalid auth-key.')
+        try:
+            mqry.delete(code)
+            return {MESSAGE: 'Manuscript entry deleted!'}
+        except ValueError:
+            raise wz.NotFound(f'Term not found: {code}')
+
+
+JOURNAL_MANU_STATE_MAP = 'Journal manuscript state map'
+
+
+@api.route(f'/{MANU}/{STATE}/{MAP}')
+class ManuStateMap(Resource):
+    """
+    This endpoint serves journal manuscript states as a dict
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self):
         """
-        Returns journal manuscript status data.
+        Returns journal manuscript state data.
         """
-        return {JOURNAL_MANU_STATUS_MAP: STATE_MAP}
+        return {JOURNAL_MANU_STATE_MAP: STATE_MAP}
 
 
-JOURNAL_MANU_FETCH_STATUS = 'Fetch journal manuscript by status'
+JOURNAL_MANU_FETCH_STATE = 'Fetch journal manuscript by state'
 
 
-@api.route(f'/{MANU}/{STATUS}/{RETRIEVE}/<status_code>')
-class ManuStatusFetch(Resource):
+@api.route(f'/{MANU}/{STATE}/{RETRIEVE}/<state_code>')
+class ManuStateFetch(Resource):
     """
-    This endpoint serves journal manuscripts that have a given status
+    This endpoint serves journal manuscripts that have a given state
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    def get(self, status_code):
+    def get(self, state_code):
         """
-        Returns journal manuscripts with a given status.
+        Returns journal manuscripts with a given state.
         """
-        return mqry.fetch_by_status(status_code)
+        return mqry.fetch_by_state(state_code)
 
 
-JOURNAL_MANU_STATUS_EDIT = 'Set a journal manuscript state'
+EDIT_MANU_FLDS = api.model('EditManuscriptEntry', {
+    TITLE: fields.String,
+    STATE: fields.String,
+    LAST_UPDATED: fields.String,
+})
 
-# EDIT_MANU_FLDS = api.model('EditTemplateEntry', {
-#     OBJ_ID_NM: fields.String,
-#     STATUS: fields.String,
-# })
 
-
-@api.route(f'/{MANU}/{STATUS}/{EDIT}/<status_code>/<manu_id>')
+@api.route(f'/{MANU}/{UPDATE}/<manu_id>')
 @api.expect(parser)
-class ManuStatusUpdate(Resource):
+class ManuUpdate(Resource):
     """
-    Update a single manuscript's status.
+    Edit a single manuscript.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    # @api.expect(EDIT_MANU_FLDS)
-    def put(self, manu_id, status_code):
-        auth_key = acmn.get_auth_key_from_request(request)
-        if not sm.is_valid_auth_key(sm.JOURNAL, sm.UPDATE, auth_key):
-            # if False:
+    @api.expect(EDIT_MANU_FLDS)
+    def put(self, manu_id):
+        jdata = request.json
+        # auth_key = get_auth_key_from_request(request)
+        # if not sm.is_valid_auth_key(sm.JOURNAL, sm.UPDATE, auth_key):
+        if False:
             # Put the line two above back if you need security.
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            if not mqry.set_status(manu_id, status_code):
-                raise wz.NotFound(f'{status_code=} not found for updating')
+            if not mqry.update(manu_id, jdata):
+                raise wz.NotFound(f'{manu_id=} not found for updating')
         except ValueError as e:
-            raise wz.NotAcceptable(f'Error updating code: {e}')
+            raise wz.NotAcceptable(f'Error updating manuscript: {e}')
         return {MESSAGE: 'Manuscript entry updated.'}
 
 
@@ -510,9 +539,8 @@ class PeopleDelete(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def delete(self, code):
-        # auth_key = get_auth_key_from_request(request)
-        # if not sm.is_valid_auth_key(sm.PEOPLE, sm.DELETE, auth_key):
-        if False:
+        auth_key = get_auth_key_from_request(request)
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.DELETE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             pqry.delete(code)
@@ -550,10 +578,8 @@ class PeopleEdit(Resource):
     @api.expect(PEOPLE_ADD_FLDS)
     def put(self, code):
         jdata = request.json
-        # auth_key = get_auth_key_from_request(request)
-        # if not sm.is_valid_auth_key(sm.PEOPLE, sm.UPDATE, auth_key):
-        if False:
-            # Put the line two above back if you need security.
+        auth_key = get_auth_key_from_request(request)
+        if not sm.is_valid_auth_key(sm.JOURNAL, sm.UPDATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             if not pqry.update(code, jdata):

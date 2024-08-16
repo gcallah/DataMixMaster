@@ -75,6 +75,7 @@ from api_server.consts import (  # noqa F401
     UNREGIONS,
     UNSUBREGION,
     UNSUBREGIONS,
+    UPDATE,
     USCNT,
     USDIVISION,
     USDIVISIONS,
@@ -130,8 +131,7 @@ from api_server.apis import (  # noqa F401
     JOURNAL_MANU_FIELDS,
     JOURNAL_MANU_ADD_FORM,
     JOURNAL_MANU_MAP,
-    JOURNAL_MANU_STATUS_MAP,
-    JOURNAL_MANU_STATUS_EDIT,
+    JOURNAL_MANU_STATE_MAP,
     JOURNAL_MANU_COLUMNS_MAP,
     DASHCOLUMNS,
     KEY_TYPES,
@@ -156,7 +156,7 @@ from api_server.apis import (  # noqa F401
     RPT_ID,
     SAMPLE_PASSWORD,
     SAMPLE_SIGNUP_FLDS,
-    STATUS,
+    STATE,
     STYPE_MAP,
     TEMPLATE,
     TEXT,
@@ -244,11 +244,13 @@ JTEXT_MAP_W_NS = f'/{JOURNAL}/{TEXT}/{MAP}'
 # manuscripts:
 MANU_ADD_FORM_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}/{FORM}'
 MANU_ADD_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}'
-MANU_FETCH_STATUS_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{RETRIEVE}'
+MANU_FETCH_STATE_W_NS = f'/{JOURNAL}/{MANU}/{STATE}/{RETRIEVE}'
 MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
 MANU_MAP_W_NS = f'/{JOURNAL}/{MANU}/{MAP}'
-MANU_STATUS_MAP_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{MAP}'
-MANU_STATUS_EDIT_W_NS = f'/{JOURNAL}/{MANU}/{STATUS}/{EDIT}'
+MANU_UPDATE_W_NS = f'/{JOURNAL}/{MANU}/{UPDATE}'
+MANU_DELETE_W_NS = f'/{JOURNAL}/{MANU}/{DELETE}'
+MANU_STATE_MAP_W_NS = f'/{JOURNAL}/{MANU}/{STATE}/{MAP}'
+MANU_STATE_EDIT_W_NS = f'/{JOURNAL}/{MANU}/{STATE}/{EDIT}'
 MANU_COLUMNS_MAP_W_NS = f'/{JOURNAL}/{MANU}/{DASHCOLUMNS}/{MAP}'
 # people:
 PEOPLE_ADD_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}/{FORM}'
@@ -479,9 +481,11 @@ ENDPOINTS_MAP = {
     'JournalManuscriptColumnsMap': MANU_COLUMNS_MAP_W_NS,
     'JournalManuscriptFields': MANU_FIELDS_W_NS,
     'JournalManuscriptMap': MANU_MAP_W_NS,
-    'JournalManuscriptStatusEdit': MANU_STATUS_EDIT_W_NS,
-    'JournalManuscriptStatusFetch': MANU_FETCH_STATUS_W_NS,
-    'JournalManuscriptStatusMap': MANU_STATUS_MAP_W_NS,
+    'JournalManuscriptUpdate': MANU_UPDATE_W_NS,
+    'JournalManuscriptDelete': MANU_DELETE_W_NS,
+    'JournalManuscriptStatusEdit': MANU_STATE_EDIT_W_NS,
+    'JournalManuscriptStatusFetch': MANU_FETCH_STATE_W_NS,
+    'JournalManuscriptStatusMap': MANU_STATE_MAP_W_NS,
     'JournalPeopleAdd': PEOPLE_ADD_W_NS,
     'JournalPeopleAddForm': PEOPLE_ADD_FORM_W_NS,
     'JournalPeopleDelete': PEOPLE_DELETE_W_NS,

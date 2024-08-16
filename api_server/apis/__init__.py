@@ -86,11 +86,10 @@ from api_server.apis.journal import (  # noqa F401
     EDITOR,
     JOURNAL,
     JOURNAL_MANU_ADD_FORM,
-    JOURNAL_MANU_FETCH_STATUS,
+    JOURNAL_MANU_FETCH_STATE,
     JOURNAL_MANU_FIELDS,
     JOURNAL_MANU_MAP,
-    JOURNAL_MANU_STATUS_MAP,
-    JOURNAL_MANU_STATUS_EDIT,
+    JOURNAL_MANU_STATE_MAP,
     JOURNAL_MANU_COLUMNS_MAP,
     JOURNAL_TEXT_FIELDS,
     JOURNAL_TEXT_FORM,
@@ -100,7 +99,7 @@ from api_server.apis.journal import (  # noqa F401
     MASTHEAD,
     PEOPLE,
     PEOPLE_FIELDS,
-    STATUS,
+    STATE,
     TEXT,
 )
 

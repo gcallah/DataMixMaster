@@ -12,7 +12,9 @@ from unittest.mock import patch
 from backendcore.security.auth_key import create_auth_key_hdr
 
 from journal.manuscripts.query import (
-    TEST_MANU
+    TEST_MANU,
+    TITLE,
+    STATE,
 )
 
 import api_server.endpoints as ep
@@ -142,13 +144,52 @@ def test_jmanu_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.JOURNAL_MANU_MAP], dict)
 
 
-def test_jmanu_status_map():
-    resp = TEST_CLIENT.get(f'{ep.MANU_STATUS_MAP_W_NS}')
-    assert isinstance(resp.json[ep.JOURNAL_MANU_STATUS_MAP], dict)
+JOURNAL_MANU = 'journal.manuscripts'
+JOURNAL_MANU_QUERY = f'{JOURNAL_MANU}.query'
+JOURNAL_MANU_UPDATE = f'{JOURNAL_MANU_QUERY}.update'
+TEST_MANU_ENTRY = {
+    TITLE: 'New title',
+    STATE: 'published',
+}
 
 
-def test_jmanu_fetch_status():
-    resp = TEST_CLIENT.get(f'{ep.MANU_FETCH_STATUS_W_NS}/submitted')
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
+       autospec=True, return_value=True)
+@patch(f'{JOURNAL_MANU_UPDATE}', return_value=True,
+       autospec=True)
+def test_jmanu_update(mock_valid_auth_key, mock_update):
+    resp = TEST_CLIENT.put(f'{ep.MANU_UPDATE_W_NS}/fakeid',
+                           json=TEST_MANU_ENTRY,
+                           headers=create_auth_key_hdr('fake auth'))
+    assert resp.status_code == OK
+
+
+MANU_QUERY = 'journal.manuscripts.query'
+TERM = 'term'
+SEC_MANAGER = 'backendcore.security.sec_manager'
+
+
+@patch(f'{SEC_MANAGER}.is_valid_auth_key',
+       autospec=True, return_value=True)
+@patch(f'{MANU_QUERY}.delete', autospec=True, return_value=True)
+def test_jmanu_del(mock_valid_auth_key, mock_del_entry):
+    """
+    Can we successfully delete a manuscript entry?
+    """
+    TEST_JSON = {'pwd': 'fake pswd', TERM: 'fake_term'}
+    resp = TEST_CLIENT.delete(f'{ep.MANU_DELETE_W_NS}/fake_term',
+                              json=TEST_JSON,
+                              headers=create_auth_key_hdr('fake auth'))
+    assert resp.status_code == OK
+
+
+def test_jmanu_state_map():
+    resp = TEST_CLIENT.get(f'{ep.MANU_STATE_MAP_W_NS}')
+    assert isinstance(resp.json[ep.JOURNAL_MANU_STATE_MAP], dict)
+
+
+def test_jmanu_fetch_state():
+    resp = TEST_CLIENT.get(f'{ep.MANU_FETCH_STATE_W_NS}/submitted')
     assert isinstance(resp.json, dict)
 
 

@@ -89,6 +89,9 @@ def test_people_add_bad_auth(mock_valid_auth_key):
     assert resp.status_code == FORBIDDEN
 
 
+TEST_ID = '66b5042ce29e935df9c3fd13'  # Nothing special about it
+
+
 @patch(f'{PEOPLE_QUERY}.fetch_dict',
        return_value={'any id will do': get_person()})
 def test_people_map(mock_fetch_dict):

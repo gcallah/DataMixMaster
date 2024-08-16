@@ -1,5 +1,6 @@
 import pytest
-import glob, os
+import glob
+import os
 
 from werkzeug.datastructures import FileStorage
 
@@ -25,6 +26,22 @@ def test_get_file_ext_missing():
 def test_valid_file():
     for ext in jrnl.get_valid_exts():
         assert jrnl.valid_file(f'filename.{ext}')
+
+def test_get_file_base_simple():
+    assert jrnl.get_file_base('simple.md') == 'simple'
+
+
+def test_get_file_base_not_so_simple():
+    assert jrnl.get_file_base('simple.txt.md') == 'simple.txt'
+
+
+def test_get_file_base_even_less_simple():
+    assert jrnl.get_file_base('simple.docx.2024.md') == 'simple.docx.2024'
+
+
+def test_get_file_base_no_ext():
+    assert jrnl.get_file_base('simple') == 'simple'
+
 
 
 def test_valid_file():
@@ -57,6 +74,7 @@ def test_parse_file_submission_bad_file():
 
 A_GOOD_FILE = f'good_file.{jrnl.get_valid_exts()[0]}'
 
+
 def test_parse_file_submission():
     assert jrnl.is_valid_sub({}, A_GOOD_FILE) is None
 
@@ -69,6 +87,7 @@ def test_process_file_docx():
     for tf in glob.glob(f'{jrnl.UPLOAD_DIR}/*test.docx'):
         os.remove(tf)
 
+
 def test_process_file_md():
     file = None
     with open(f'{jrnl.UPLOAD_DIR}/test_submissions/test.md', 'rb') as file:
@@ -78,11 +97,15 @@ def test_process_file_md():
         os.remove(tf)
 
 
-# def test_process_file_txt():
-#     file = None
-#     with open(f'{jrnl.UPLOAD_DIR}/test_submissions/test.txt', 'rb') as file:
-#         TEST_FILE_OBJ_TXT = FileStorage(file)
-#         assert jrnl.process_file(TEST_FILE_OBJ_TXT)
+def test_process_file_txt():
+    file = None
+    with open(f'{jrnl.UPLOAD_DIR}/test_submissions/test.txt', 'rb') as file:
+        TEST_FILE_OBJ_TXT = FileStorage(file)
+        assert jrnl.process_file(TEST_FILE_OBJ_TXT)
+    for tf in glob.glob(f'{jrnl.UPLOAD_DIR}/*test.md'):
+        os.remove(tf)  # .txt files will be saved as .md
+    for tf in glob.glob(f'{jrnl.UPLOAD_DIR}/*test.txt'):
+        os.remove(tf)  # but to be safe
 
 
 def test_process_file_html():
