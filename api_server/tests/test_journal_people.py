@@ -13,7 +13,7 @@ import pytest
 
 from backendcore.security.auth_key import create_auth_key_hdr
 
-import api_server.apis.journal
+import journal.journal_api.journal
 
 import journal.people.query as pqry
 
@@ -29,7 +29,7 @@ def get_person():
 
 
 def test_people_fields():
-    print(f'{ep.PEOPLE_FIELDS_W_NS}')
+    print(f'{ep.PEOPLE_FIELDS_W_NS=}')
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_FIELDS_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[apis.PEOPLE_FIELDS], dict)
@@ -40,8 +40,8 @@ def test_people_form():
     assert resp.status_code == OK
 
 
-def test_people_add_form():
-    resp = TEST_CLIENT.get(f'{ep.PEOPLE_ADD_FORM_W_NS}')
+def test_people_create_form():
+    resp = TEST_CLIENT.get(f'{ep.PEOPLE_CREATE_FORM_W_NS}')
     assert resp.status_code == OK
 
 
@@ -83,7 +83,7 @@ def test_people_del_bad_entry(mock_valid_auth_key, mock_del_entry):
 def test_people_add_bad_auth(mock_valid_auth_key):
     """
     """
-    resp = TEST_CLIENT.put(f'{ep.PEOPLE_ADD_W_NS}',
+    resp = TEST_CLIENT.put(f'{ep.PEOPLE_CREATE_W_NS}',
                            json=get_person(),
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == FORBIDDEN
@@ -94,8 +94,8 @@ TEST_ID = '66b5042ce29e935df9c3fd13'  # Nothing special about it
 
 @patch(f'{PEOPLE_QUERY}.fetch_dict',
        return_value={'any id will do': get_person()})
-def test_people_map(mock_fetch_dict):
-    resp = TEST_CLIENT.get(f'{ep.PEOPLE_MAP_W_NS}')
+def test_people_read(mock_fetch_dict):
+    resp = TEST_CLIENT.get(f'{ep.PEOPLE_READ_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[apis.PEOPLE], dict)
 
@@ -116,7 +116,7 @@ def test_people_update(mock_valid_auth_key, mock_update_entry):
     Can we successfull update an entry?
     """
     TEST_JSON = {ep.PASSWORD: 'Does not matter!', 'fld1': 'New def'}
-    resp = TEST_CLIENT.put(f'{ep.PEOPLE_EDIT_W_NS}/term', json=TEST_JSON,
+    resp = TEST_CLIENT.put(f'{ep.PEOPLE_UPDATE_W_NS}/term', json=TEST_JSON,
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
 
@@ -130,7 +130,7 @@ def test_people_update_no_match(mock_valid_auth_key, mock_update_entry):
     error?
     """
     TEST_JSON = {ep.PASSWORD: 'Does not matter!', 'fld1': 'New def'}
-    resp = TEST_CLIENT.put(f'{ep.PEOPLE_EDIT_W_NS}/FAKE_TERM',
+    resp = TEST_CLIENT.put(f'{ep.PEOPLE_UPDATE_W_NS}/FAKE_TERM',
                            json=TEST_JSON,
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_FOUND

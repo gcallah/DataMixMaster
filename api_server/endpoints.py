@@ -12,6 +12,10 @@ from flask_cors import CORS
 from flask_restx import Resource, Namespace
 from werkzeug.routing import Rule
 
+from backendcore.api.constants import (
+    READ,
+)
+
 # We noqa this list because some of these constants are
 # not used here, but forwarded to the tests.
 from api_server.consts import (  # noqa F401
@@ -51,7 +55,6 @@ from api_server.consts import (  # noqa F401
     HMDA_DATA,
     INFRA_DATA,
     IS_VALID,
-    JOURNAL,
     LIST,
     LOGIN,
     MAP,
@@ -125,14 +128,14 @@ from api_server.apis import (  # noqa F401
     GLOSSARY_FORM,
     GLOSSARY_MAP,
     IS_VALID_ED,
+    JOURNAL,
     JOURNAL_TEXT_FIELDS,
     JOURNAL_TEXT_FORM,
-    JOURNAL_TEXT_MAP,
+    JOURNAL_TEXT_READ,
     JOURNAL_MANU_FIELDS,
-    JOURNAL_MANU_ADD_FORM,
-    JOURNAL_MANU_MAP,
-    JOURNAL_MANU_STATE_MAP,
-    JOURNAL_MANU_COLUMNS_MAP,
+    JOURNAL_MANU_CREATE_FORM,
+    JOURNAL_MANU_READ,
+    JOURNAL_MANU_COLUMNS_READ,
     DASHCOLUMNS,
     KEY_TYPES,
     KEYTYPE_MAP,
@@ -237,29 +240,27 @@ SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
 
 # Journal
 # text:
-JTEXT_EDIT_W_NS = f'/{JOURNAL}/{TEXT}/{EDIT}'
+JTEXT_UPDATE_W_NS = f'/{JOURNAL}/{TEXT}/{UPDATE}'
 JTEXT_FIELDS_W_NS = f'/{JOURNAL}/{TEXT}/{FIELDS}'
 JTEXT_FORM_W_NS = f'/{JOURNAL}/{TEXT}/{FORM}'
-JTEXT_MAP_W_NS = f'/{JOURNAL}/{TEXT}/{MAP}'
+JTEXT_READ_W_NS = f'/{JOURNAL}/{TEXT}/{READ}'
 # manuscripts:
-MANU_ADD_FORM_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}/{FORM}'
-MANU_ADD_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}'
+MANU_CREATE_FORM_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}/{FORM}'
+MANU_CREATE_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}'
 MANU_FETCH_STATE_W_NS = f'/{JOURNAL}/{MANU}/{STATE}/{RETRIEVE}'
 MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
-MANU_MAP_W_NS = f'/{JOURNAL}/{MANU}/{MAP}'
+MANU_READ_W_NS = f'/{JOURNAL}/{MANU}/{READ}'
 MANU_UPDATE_W_NS = f'/{JOURNAL}/{MANU}/{UPDATE}'
 MANU_DELETE_W_NS = f'/{JOURNAL}/{MANU}/{DELETE}'
-MANU_STATE_MAP_W_NS = f'/{JOURNAL}/{MANU}/{STATE}/{MAP}'
-MANU_STATE_EDIT_W_NS = f'/{JOURNAL}/{MANU}/{STATE}/{EDIT}'
-MANU_COLUMNS_MAP_W_NS = f'/{JOURNAL}/{MANU}/{DASHCOLUMNS}/{MAP}'
+MANU_COLUMNS_READ_W_NS = f'/{JOURNAL}/{MANU}/{DASHCOLUMNS}/{READ}'
 # people:
-PEOPLE_ADD_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}/{FORM}'
-PEOPLE_ADD_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}'
+PEOPLE_CREATE_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}/{FORM}'
+PEOPLE_CREATE_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}'
 PEOPLE_DELETE_W_NS = f'{JOURNAL}/{PEOPLE}/{DELETE}'
-PEOPLE_EDIT_W_NS = f'{JOURNAL}/{PEOPLE}/{EDIT}'
+PEOPLE_UPDATE_W_NS = f'{JOURNAL}/{PEOPLE}/{UPDATE}'
 PEOPLE_FIELDS_W_NS = f'{JOURNAL}/{PEOPLE}/{FIELDS}'
 PEOPLE_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{FORM}'
-PEOPLE_MAP_W_NS = f'{JOURNAL}/{PEOPLE}/{MAP}'
+PEOPLE_READ_W_NS = f'{JOURNAL}/{PEOPLE}/{READ}'
 PEOPLE_MASTHEAD_W_NS = f'{JOURNAL}/{PEOPLE}/{MASTHEAD}'
 
 # API data
@@ -476,28 +477,25 @@ ENDPOINTS_MAP = {
     'HMDAStateForm': HMDA_STATE_FORM_W_NS,
     'HMDAStateQuery': HMDA_STATE_LIST_W_NS,
     'IsValidUser': SEC_MANAGER_IS_VALID_W_NS,
-    'JournalManuscriptAdd': MANU_ADD_W_NS,
-    'JournalManuscriptAddForm': MANU_ADD_FORM_W_NS,
-    'JournalManuscriptColumnsMap': MANU_COLUMNS_MAP_W_NS,
+    'JournalManuscriptAdd': MANU_CREATE_W_NS,
+    'JournalManuscriptAddForm': MANU_CREATE_FORM_W_NS,
+    'JournalManuscriptColumnsMap': MANU_COLUMNS_READ_W_NS,
     'JournalManuscriptFields': MANU_FIELDS_W_NS,
-    'JournalManuscriptMap': MANU_MAP_W_NS,
+    'JournalManuscriptMap': MANU_READ_W_NS,
     'JournalManuscriptUpdate': MANU_UPDATE_W_NS,
     'JournalManuscriptDelete': MANU_DELETE_W_NS,
-    'JournalManuscriptStatusEdit': MANU_STATE_EDIT_W_NS,
-    'JournalManuscriptStatusFetch': MANU_FETCH_STATE_W_NS,
-    'JournalManuscriptStatusMap': MANU_STATE_MAP_W_NS,
-    'JournalPeopleAdd': PEOPLE_ADD_W_NS,
-    'JournalPeopleAddForm': PEOPLE_ADD_FORM_W_NS,
+    'JournalPeopleAdd': PEOPLE_CREATE_W_NS,
+    'JournalPeopleAddForm': PEOPLE_CREATE_FORM_W_NS,
     'JournalPeopleDelete': PEOPLE_DELETE_W_NS,
-    'JournalPeopleEdit': PEOPLE_EDIT_W_NS,
+    'JournalPeopleEdit': PEOPLE_UPDATE_W_NS,
     'JournalPeopleFields': PEOPLE_FIELDS_W_NS,
     'JournalPeopleForm': PEOPLE_FORM_W_NS,
-    'JournalPeopleMap': PEOPLE_MAP_W_NS,
+    'JournalPeopleMap': PEOPLE_READ_W_NS,
     'JournalPeopleMasthead': PEOPLE_MASTHEAD_W_NS,
     'JournalTextFields': JTEXT_FIELDS_W_NS,
     'JournalTextForm': JTEXT_FORM_W_NS,
-    'JournalTextMap': JTEXT_MAP_W_NS,
-    'JournalTextUpdate': JTEXT_EDIT_W_NS,
+    'JournalTextMap': JTEXT_READ_W_NS,
+    'JournalTextUpdate': JTEXT_UPDATE_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
     'Login': LOGIN_W_NS,

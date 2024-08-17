@@ -19,7 +19,7 @@ from journal.manuscripts.query import (
 
 import api_server.endpoints as ep
 
-from api_server.apis.journal import (
+from journal.journal_api.journal import (
     TEXT,
 )
 
@@ -43,9 +43,9 @@ def test_jtext_form():
 
 
 def test_jtext_map():
-    resp = TEST_CLIENT.get(f'{ep.JTEXT_MAP_W_NS}')
+    resp = TEST_CLIENT.get(f'{ep.JTEXT_READ_W_NS}')
     assert resp.status_code == OK
-    assert isinstance(resp.json[ep.JOURNAL_TEXT_MAP], dict)
+    assert isinstance(resp.json[ep.JOURNAL_TEXT_READ], dict)
 
 
 TEST_JTEXT_ENTRY = {
@@ -106,9 +106,9 @@ def test_jmanu_fields():
 
 
 def test_jmanu_add_form():
-    resp = TEST_CLIENT.get(f'{ep.MANU_ADD_FORM_W_NS}')
+    resp = TEST_CLIENT.get(f'{ep.MANU_CREATE_FORM_W_NS}')
     assert resp.status_code == OK
-    assert isinstance(resp.json[ep.JOURNAL_MANU_ADD_FORM], list)
+    assert isinstance(resp.json[ep.JOURNAL_MANU_CREATE_FORM], list)
 
 
 JOURNAL_MANU = 'journal.manuscripts'
@@ -120,7 +120,7 @@ JMANU_QUERY = f'{JOURNAL_MANU}.query'
        return_value='some text')
 @patch(f'{JMANU_QUERY}.add', return_value=True, autospec=True)
 def test_jmanu_add_text_entry(mock_valid_auth, mock_valid, mock_add):
-    resp = TEST_CLIENT.put(f'{ep.MANU_ADD_W_NS}',
+    resp = TEST_CLIENT.put(f'{ep.MANU_CREATE_W_NS}',
                            json=TEST_MANU,
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
@@ -139,9 +139,9 @@ def test_jmanu_add_text_entry(mock_valid_auth, mock_valid, mock_add):
                     }
 )
 def test_jmanu_map(mock_fetch_dict):
-    resp = TEST_CLIENT.get(f'{ep.MANU_MAP_W_NS}')
+    resp = TEST_CLIENT.get(f'{ep.MANU_READ_W_NS}')
     assert resp.status_code == OK
-    assert isinstance(resp.json[ep.JOURNAL_MANU_MAP], dict)
+    assert isinstance(resp.json[ep.JOURNAL_MANU_READ], dict)
 
 
 JOURNAL_MANU = 'journal.manuscripts'
@@ -183,17 +183,12 @@ def test_jmanu_del(mock_valid_auth_key, mock_del_entry):
     assert resp.status_code == OK
 
 
-def test_jmanu_state_map():
-    resp = TEST_CLIENT.get(f'{ep.MANU_STATE_MAP_W_NS}')
-    assert isinstance(resp.json[ep.JOURNAL_MANU_STATE_MAP], dict)
-
-
 def test_jmanu_fetch_state():
     resp = TEST_CLIENT.get(f'{ep.MANU_FETCH_STATE_W_NS}/submitted')
     assert isinstance(resp.json, dict)
 
 
 def test_jmanu_columns_map():
-    resp = TEST_CLIENT.get(f'{ep.MANU_COLUMNS_MAP_W_NS}')
-    print(ep.MANU_COLUMNS_MAP_W_NS)
-    assert isinstance(resp.json[ep.JOURNAL_MANU_COLUMNS_MAP], dict)
+    resp = TEST_CLIENT.get(f'{ep.MANU_COLUMNS_READ_W_NS}')
+    print(ep.MANU_COLUMNS_READ_W_NS)
+    assert isinstance(resp.json[ep.JOURNAL_MANU_COLUMNS_READ], dict)

@@ -5,6 +5,27 @@ from flask_restx import Api
 
 from api_server.consts import AUTH_KEY
 
+from journal.journal_api.journal import api as sf_journal
+from journal.journal_api.journal import (
+    DASHCOLUMNS,
+    EDITOR,
+    JOURNAL,
+    JOURNAL_MANU_COLUMNS_READ,
+    JOURNAL_MANU_CREATE_FORM,
+    JOURNAL_MANU_FIELDS,
+    JOURNAL_MANU_READ,
+    JOURNAL_TEXT_FIELDS,
+    JOURNAL_TEXT_FORM,
+    JOURNAL_TEXT_READ,
+    MANU,
+    MASTHEAD,
+    PEOPLE,
+    PEOPLE_FIELDS,
+    STATE,
+    TEXT,
+
+)
+
 from api_server.apis.add_api import api as add_api
 from api_server.apis.api_data import api as api_data
 from api_server.apis.bibliography import api as bibliography
@@ -17,7 +38,6 @@ from api_server.apis.sfa_gross_issuance import api as gross_issuance
 from api_server.apis.geodata import api as geo_data
 from api_server.apis.glossary import api as glossary
 # had to change module name for tests to work:
-from api_server.apis.journal import api as sf_journal
 from api_server.apis.hmda_data import api as hmda_data
 from api_server.apis.infra import api as infra
 from api_server.apis.menus import api as menu_data
@@ -80,27 +100,6 @@ from api_server.apis.glossary import (  # noqa F401
     GLOSSARY_FIELDS,
     GLOSSARY_FORM,
     GLOSSARY_MAP,
-)
-
-from api_server.apis.journal import (  # noqa F401
-    EDITOR,
-    JOURNAL,
-    JOURNAL_MANU_ADD_FORM,
-    JOURNAL_MANU_FETCH_STATE,
-    JOURNAL_MANU_FIELDS,
-    JOURNAL_MANU_MAP,
-    JOURNAL_MANU_STATE_MAP,
-    JOURNAL_MANU_COLUMNS_MAP,
-    JOURNAL_TEXT_FIELDS,
-    JOURNAL_TEXT_FORM,
-    JOURNAL_TEXT_MAP,
-    DASHCOLUMNS,
-    MANU,
-    MASTHEAD,
-    PEOPLE,
-    PEOPLE_FIELDS,
-    STATE,
-    TEXT,
 )
 
 from api_server.apis.report import (  # noqa F401

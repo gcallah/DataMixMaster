@@ -73,7 +73,7 @@ submodules_setup:
 	git submodule init
 	git submodule update
 
-journal_update:
+jupdate:
 	cd $(JOURNAL_DIR); git pull origin main
 
 create_heroku: FORCE
