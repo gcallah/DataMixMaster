@@ -52,7 +52,8 @@ TEST_JTEXT_ENTRY = {
 }
 
 
-JOURNAL_TEXT = 'journal.text'
+JOURNAL_TEXT = 'text'
+# JOURNAL_TEXT = 'journal.text'
 JOURNAL_TEXT_QUERY = f'{JOURNAL_TEXT}.query'
 JOURNAL_TEXT_UPDATE = f'{JOURNAL_TEXT_QUERY}.update'
 

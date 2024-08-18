@@ -13,6 +13,9 @@ db.UNCountries.createIndex({two_char_code: 1}, {unique: 1})
 db.CanProvinces.createIndex({code: 1}, {unique: 1})
 db.CanRegions.createIndex({code: 1}, {unique: 1})
 
+use journalDB
+db.SFA_texts.createIndex({title: 1}, {unique: 1})
+
 use userDB
 db.users.createIndex({email: 1}, {unique: 1})
 
