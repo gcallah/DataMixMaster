@@ -23,9 +23,7 @@ from journal.journal_api.journal import (
     TEXT,
 )
 
-from test_common.patch_locs import (
-    SEC_MANAGER,
-)
+from test_common.patch_locs import SEC_MANAGER2 as SEC_MANAGER
 
 TEST_CLIENT = ep.app.test_client()
 
@@ -59,41 +57,43 @@ JOURNAL_TEXT_QUERY = f'{JOURNAL_TEXT}.query'
 JOURNAL_TEXT_UPDATE = f'{JOURNAL_TEXT_QUERY}.update'
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_permitted',
        autospec=True, return_value=True)
 @patch(f'{JOURNAL_TEXT_UPDATE}', return_value=True,
        autospec=True)
 def test_jtext_update(mock_valid_auth_key, mock_update):
-    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
+    print(f'{ep.JTEXT_UPDATE_W_NS}')
+    resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
                            json=TEST_JTEXT_ENTRY,
                            headers=create_auth_key_hdr('fake auth'))
+    print(resp.status_code)
     assert resp.status_code == OK
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_permitted',
        autospec=True, return_value=True)
 def test_jtext_update_missing_text(mock_valid_auth_key):
-    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
+    resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
                            json={ep.EDITOR: 'gcallah@mac.com'},
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_permitted',
        autospec=True, return_value=True)
 def test_jtext_update_missing_editor(mock_valid_auth_key):
-    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
+    resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
                            json={TEXT: 'Some text'},
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == FORBIDDEN
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_permitted',
        autospec=True, return_value=True)
 @patch(f'{JOURNAL_TEXT_UPDATE}', side_effect=ValueError,
        autospec=True)
 def test_jtext_update_no_such_title(mock_valid_auth_key, mock_update):
-    resp = TEST_CLIENT.put(f'{ep.JTEXT_EDIT_W_NS}/some_title',
+    resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
                            json=TEST_JTEXT_ENTRY,
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_FOUND
@@ -115,7 +115,7 @@ JOURNAL_MANU = 'journal.manuscripts'
 JMANU_QUERY = f'{JOURNAL_MANU}.query'
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key', autospec=True, return_value=True)
+@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
 @patch(f'api_server.apis.journal.is_valid_sub', autospec=True,
        return_value='some text')
 @patch(f'{JMANU_QUERY}.add', return_value=True, autospec=True)
@@ -153,7 +153,7 @@ TEST_MANU_ENTRY = {
 }
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_permitted',
        autospec=True, return_value=True)
 @patch(f'{JOURNAL_MANU_UPDATE}', return_value=True,
        autospec=True)
@@ -166,10 +166,9 @@ def test_jmanu_update(mock_valid_auth_key, mock_update):
 
 MANU_QUERY = 'journal.manuscripts.query'
 TERM = 'term'
-SEC_MANAGER = 'backendcore.security.sec_manager'
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
+@patch(f'{SEC_MANAGER}.is_permitted',
        autospec=True, return_value=True)
 @patch(f'{MANU_QUERY}.delete', autospec=True, return_value=True)
 def test_jmanu_del(mock_valid_auth_key, mock_del_entry):
