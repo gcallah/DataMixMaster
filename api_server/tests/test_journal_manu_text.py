@@ -54,14 +54,12 @@ TEST_JTEXT_ENTRY = {
 
 JOURNAL_TEXT = 'text'
 # JOURNAL_TEXT = 'journal.text'
-JOURNAL_TEXT_QUERY = f'{JOURNAL_TEXT}.query'
-JOURNAL_TEXT_UPDATE = f'{JOURNAL_TEXT_QUERY}.update'
+TEXT_QUERY = f'{JOURNAL_TEXT}.query'
+TEXT_UPDATE = f'{TEXT_QUERY}.update'
 
 
-@patch(f'{SEC_MANAGER}.is_permitted',
-       autospec=True, return_value=True)
-@patch(f'{JOURNAL_TEXT_UPDATE}', return_value=True,
-       autospec=True)
+@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
+@patch(f'{TEXT_UPDATE}', return_value=True, autospec=True)
 def test_jtext_update(mock_valid_auth_key, mock_update):
     print(f'{ep.JTEXT_UPDATE_W_NS}')
     resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
@@ -71,8 +69,7 @@ def test_jtext_update(mock_valid_auth_key, mock_update):
     assert resp.status_code == OK
 
 
-@patch(f'{SEC_MANAGER}.is_permitted',
-       autospec=True, return_value=True)
+@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
 def test_jtext_update_missing_text(mock_valid_auth_key):
     resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
                            json={ep.EDITOR: 'gcallah@mac.com'},
@@ -80,8 +77,7 @@ def test_jtext_update_missing_text(mock_valid_auth_key):
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-@patch(f'{SEC_MANAGER}.is_permitted',
-       autospec=True, return_value=True)
+@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
 def test_jtext_update_missing_editor(mock_valid_auth_key):
     resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
                            json={TEXT: 'Some text'},
@@ -89,10 +85,8 @@ def test_jtext_update_missing_editor(mock_valid_auth_key):
     assert resp.status_code == FORBIDDEN
 
 
-@patch(f'{SEC_MANAGER}.is_permitted',
-       autospec=True, return_value=True)
-@patch(f'{JOURNAL_TEXT_UPDATE}', side_effect=ValueError,
-       autospec=True)
+@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
+@patch(f'{TEXT_UPDATE}', side_effect=ValueError, autospec=True)
 def test_jtext_update_no_such_title(mock_valid_auth_key, mock_update):
     resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
                            json=TEST_JTEXT_ENTRY,
@@ -112,14 +106,14 @@ def test_jmanu_add_form():
     assert isinstance(resp.json[ep.JOURNAL_MANU_CREATE_FORM], list)
 
 
-JOURNAL_MANU = 'journal.manuscripts'
-JMANU_QUERY = f'{JOURNAL_MANU}.query'
+JOURNAL_MANU = 'manuscripts'
+MANU_QUERY = f'{JOURNAL_MANU}.query'
 
 
 @patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
 @patch(f'api_server.apis.journal.is_valid_sub', autospec=True,
        return_value='some text')
-@patch(f'{JMANU_QUERY}.add', return_value=True, autospec=True)
+@patch(f'{MANU_QUERY}.add', return_value=True, autospec=True)
 def test_jmanu_add_text_entry(mock_valid_auth, mock_valid, mock_add):
     resp = TEST_CLIENT.put(f'{ep.MANU_CREATE_W_NS}',
                            json=TEST_MANU,
@@ -127,7 +121,7 @@ def test_jmanu_add_text_entry(mock_valid_auth, mock_valid, mock_add):
     assert resp.status_code == OK
 
 
-@patch(f'{JMANU_QUERY}.fetch_dict',
+@patch(f'{MANU_QUERY}.fetch_dict',
        return_value={"Journal manuscript map":
                      {"string": {"code": "string",
                                  "title": "string",
@@ -145,17 +139,14 @@ def test_jmanu_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.JOURNAL_MANU_READ], dict)
 
 
-JOURNAL_MANU = 'journal.manuscripts'
-JOURNAL_MANU_QUERY = f'{JOURNAL_MANU}.query'
-JOURNAL_MANU_UPDATE = f'{JOURNAL_MANU_QUERY}.update'
+JOURNAL_MANU_UPDATE = f'{MANU_QUERY}.update'
 TEST_MANU_ENTRY = {
     TITLE: 'New title',
     STATE: 'published',
 }
 
 
-@patch(f'{SEC_MANAGER}.is_permitted',
-       autospec=True, return_value=True)
+@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
 @patch(f'{JOURNAL_MANU_UPDATE}', return_value=True,
        autospec=True)
 def test_jmanu_update(mock_valid_auth_key, mock_update):
@@ -165,7 +156,6 @@ def test_jmanu_update(mock_valid_auth_key, mock_update):
     assert resp.status_code == OK
 
 
-MANU_QUERY = 'journal.manuscripts.query'
 TERM = 'term'
 
 
