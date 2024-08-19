@@ -81,3 +81,7 @@ create_heroku: FORCE
 	heroku git:remote -a $(HEROKU_APP)
 	# set up heroku env vars:
 	heroku config:set KOUKOU_HOME="/app"
+
+pull: new_core
+	git submodule update
+	git pull
