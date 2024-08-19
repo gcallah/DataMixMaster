@@ -25,6 +25,8 @@ from test_common.patch_locs import SEC_MANAGER2 as SEC_MANAGER
 
 TEST_CLIENT = ep.app.test_client()
 
+IS_PERMITTED = f'{SEC_MANAGER}.is_permitted'
+
 
 def get_person():
     return deepcopy(pqry.TEST_PERSON)
@@ -47,14 +49,13 @@ def test_people_create_form():
     assert resp.status_code == OK
 
 
-PEOPLE_QUERY = 'journal.people.query'
+PEOPLE_QUERY = 'people.query'
 TERM = 'term'
 
 
-@patch(f'{SEC_MANAGER}.is_permitted',
-       autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.delete', autospec=True, return_value=True)
-def test_people_del(mock_valid_auth_key, mock_del_entry):
+@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
+def test_people_del(mock_is_permitted, mock_del_entry):
     """
     Can we successfully delete a people entry?
     """
@@ -65,10 +66,9 @@ def test_people_del(mock_valid_auth_key, mock_del_entry):
     assert resp.status_code == OK
 
 
-@patch(f'{SEC_MANAGER}.is_permitted',
-       autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.delete', autospec=True, side_effect=ValueError)
-def test_people_del_bad_entry(mock_valid_auth_key, mock_del_entry):
+@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
+def test_people_del_bad_entry(mock_is_permitted, mock_del_entry):
     """
     Does trying to delete a non existant people entry return a not found
     error?
@@ -79,9 +79,9 @@ def test_people_del_bad_entry(mock_valid_auth_key, mock_del_entry):
     assert resp.status_code == NOT_FOUND
 
 
-@patch(f'{SEC_MANAGER}.is_permitted',
+@patch(f'{IS_PERMITTED}',
        autospec=True, return_value=False)
-def test_people_add_bad_auth(mock_valid_auth_key):
+def test_people_add_bad_auth(mock_is_permitted):
     """
     """
     resp = TEST_CLIENT.put(f'{ep.PEOPLE_CREATE_W_NS}',
@@ -93,26 +93,23 @@ def test_people_add_bad_auth(mock_valid_auth_key):
 TEST_ID = '66b5042ce29e935df9c3fd13'  # Nothing special about it
 
 
-@patch(f'{PEOPLE_QUERY}.fetch_dict',
-       return_value={'any id will do': get_person()})
+@patch(f'{PEOPLE_QUERY}.fetch_dict', return_value={'any id will do': get_person()})
 def test_people_read(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_READ_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[apis.PEOPLE], dict)
 
 
-@patch(f'{PEOPLE_QUERY}.fetch_dict',
-       return_value={'any id will do': get_person()})
+@patch(f'{PEOPLE_QUERY}.fetch_dict', return_value={'any id will do': get_person()})
 def test_people_masthead(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_MASTHEAD_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[apis.MASTHEAD], dict)
 
 
-@patch(f'{SEC_MANAGER}.is_permitted',
-       autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.update', autospec=True, return_value=True)
-def test_people_update(mock_valid_auth_key, mock_update_entry):
+@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
+def test_people_update(mock_is_permitted, mock_update_entry):
     """
     Can we successfull update an entry?
     """
@@ -122,10 +119,9 @@ def test_people_update(mock_valid_auth_key, mock_update_entry):
     assert resp.status_code == OK
 
 
-@patch(f'{SEC_MANAGER}.is_permitted',
-       autospec=True, return_value=True)
 @patch(f'{PEOPLE_QUERY}.update', autospec=True, return_value=False)
-def test_people_update_no_match(mock_valid_auth_key, mock_update_entry):
+@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
+def test_people_update_no_match(mock_is_permitted, mock_update_entry):
     """
     Does trying to update a non existant people entry return a not found
     error?

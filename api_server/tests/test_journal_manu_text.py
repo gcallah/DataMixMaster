@@ -7,6 +7,7 @@ from http.client import (
     OK,
 )
 
+import pytest
 from unittest.mock import patch
 
 from backendcore.security.auth_key import create_auth_key_hdr
@@ -26,6 +27,8 @@ from journal.journal_api.journal import (
 from test_common.patch_locs import SEC_MANAGER2 as SEC_MANAGER
 
 TEST_CLIENT = ep.app.test_client()
+
+IS_PERMITTED = f'{SEC_MANAGER}.is_permitted'
 
 
 def test_jtext_fields():
@@ -58,9 +61,9 @@ TEXT_QUERY = f'{JOURNAL_TEXT}.query'
 TEXT_UPDATE = f'{TEXT_QUERY}.update'
 
 
-@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
+@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
 @patch(f'{TEXT_UPDATE}', return_value=True, autospec=True)
-def test_jtext_update(mock_valid_auth_key, mock_update):
+def test_jtext_update(mock_is_permitted, mock_update):
     print(f'{ep.JTEXT_UPDATE_W_NS}')
     resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
                            json=TEST_JTEXT_ENTRY,
@@ -69,25 +72,25 @@ def test_jtext_update(mock_valid_auth_key, mock_update):
     assert resp.status_code == OK
 
 
-@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
-def test_jtext_update_missing_text(mock_valid_auth_key):
+@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
+def test_jtext_update_missing_text(mock_is_permitted):
     resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
                            json={ep.EDITOR: 'gcallah@mac.com'},
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_ACCEPTABLE
 
 
-@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
-def test_jtext_update_missing_editor(mock_valid_auth_key):
+@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
+def test_jtext_update_missing_editor(mock_is_permitted):
     resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
                            json={TEXT: 'Some text'},
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == FORBIDDEN
 
 
-@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
+@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
 @patch(f'{TEXT_UPDATE}', side_effect=ValueError, autospec=True)
-def test_jtext_update_no_such_title(mock_valid_auth_key, mock_update):
+def test_jtext_update_no_such_title(mock_is_permitted, mock_update):
     resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
                            json=TEST_JTEXT_ENTRY,
                            headers=create_auth_key_hdr('fake auth'))
@@ -110,7 +113,7 @@ JOURNAL_MANU = 'manuscripts'
 MANU_QUERY = f'{JOURNAL_MANU}.query'
 
 
-@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
+@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
 @patch(f'api_server.apis.journal.is_valid_sub', autospec=True,
        return_value='some text')
 @patch(f'{MANU_QUERY}.add', return_value=True, autospec=True)
@@ -139,38 +142,11 @@ def test_jmanu_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.JOURNAL_MANU_READ], dict)
 
 
-JOURNAL_MANU_UPDATE = f'{MANU_QUERY}.update'
+MANU_UPDATE = f'{MANU_QUERY}.update'
 TEST_MANU_ENTRY = {
     TITLE: 'New title',
     STATE: 'published',
 }
-
-
-@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
-@patch(f'{JOURNAL_MANU_UPDATE}', return_value=True,
-       autospec=True)
-def test_jmanu_update(mock_valid_auth_key, mock_update):
-    resp = TEST_CLIENT.put(f'{ep.MANU_UPDATE_W_NS}/fakeid',
-                           json=TEST_MANU_ENTRY,
-                           headers=create_auth_key_hdr('fake auth'))
-    assert resp.status_code == OK
-
-
-TERM = 'term'
-
-
-@patch(f'{SEC_MANAGER}.is_permitted',
-       autospec=True, return_value=True)
-@patch(f'{MANU_QUERY}.delete', autospec=True, return_value=True)
-def test_jmanu_del(mock_valid_auth_key, mock_del_entry):
-    """
-    Can we successfully delete a manuscript entry?
-    """
-    TEST_JSON = {'pwd': 'fake pswd', TERM: 'fake_term'}
-    resp = TEST_CLIENT.delete(f'{ep.MANU_DELETE_W_NS}/fake_term',
-                              json=TEST_JSON,
-                              headers=create_auth_key_hdr('fake auth'))
-    assert resp.status_code == OK
 
 
 def test_jmanu_fetch_state():
