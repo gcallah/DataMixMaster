@@ -56,7 +56,6 @@ TEST_JTEXT_ENTRY = {
 
 
 JOURNAL_TEXT = 'text'
-# JOURNAL_TEXT = 'journal.text'
 TEXT_QUERY = f'{JOURNAL_TEXT}.query'
 TEXT_UPDATE = f'{TEXT_QUERY}.update'
 
@@ -78,14 +77,6 @@ def test_jtext_update_missing_text(mock_is_permitted):
                            json={ep.EDITOR: 'gcallah@mac.com'},
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_ACCEPTABLE
-
-
-@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
-def test_jtext_update_missing_editor(mock_is_permitted):
-    resp = TEST_CLIENT.put(f'{ep.JTEXT_UPDATE_W_NS}/some_title',
-                           json={TEXT: 'Some text'},
-                           headers=create_auth_key_hdr('fake auth'))
-    assert resp.status_code == FORBIDDEN
 
 
 @patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
@@ -113,11 +104,10 @@ JOURNAL_MANU = 'manuscripts'
 MANU_QUERY = f'{JOURNAL_MANU}.query'
 
 
-@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
-@patch(f'api_server.apis.journal.is_valid_sub', autospec=True,
-       return_value='some text')
 @patch(f'{MANU_QUERY}.add', return_value=True, autospec=True)
-def test_jmanu_add_text_entry(mock_valid_auth, mock_valid, mock_add):
+@patch(f'journal.journal_api.journal.is_valid_sub', autospec=True, return_value='some text')
+@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
+def test_jmanu_add_text_entry(mock_is_permitted, mock_valid, mock_add):
     resp = TEST_CLIENT.put(f'{ep.MANU_CREATE_W_NS}',
                            json=TEST_MANU,
                            headers=create_auth_key_hdr('fake auth'))

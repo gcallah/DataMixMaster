@@ -6,7 +6,7 @@ from flask_restx import Api
 from api_server.consts import AUTH_KEY
 
 from journal.journal_api.journal import api as sf_journal
-from journal.journal_api.journal import (
+from journal.journal_api.journal import (  # noqa F401
     DASHCOLUMNS,
     EDITOR,
     JOURNAL,
