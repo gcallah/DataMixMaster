@@ -133,10 +133,6 @@ def test_jmanu_map(mock_fetch_dict):
 
 
 MANU_UPDATE = f'{MANU_QUERY}.update'
-TEST_MANU_ENTRY = {
-    TITLE: 'New title',
-    STATE: 'published',
-}
 
 
 def test_jmanu_fetch_state():
