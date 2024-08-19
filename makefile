@@ -4,7 +4,11 @@ include common.mk
 user_report: FORCE
 	cd $(REPORTS_DIR); make user_report
 
-dev_env:
+submod_setup:
+	git submodule init
+	git submodule update
+
+dev_env: submod_setup
 	pip3 install --upgrade pip
 	pip3 install -r requirements-dev.txt
 	sudo apt-get install pandoc
@@ -68,10 +72,6 @@ new_core:
 local_core:
 	pip uninstall backendcore
 	pip install git+file://$(MIX_HOME)/BackEndCore/
-
-submodules_setup:
-	git submodule init
-	git submodule update
 
 jupdate:
 	cd $(JOURNAL_DIR); git pull origin main
