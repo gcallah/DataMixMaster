@@ -105,9 +105,8 @@ MANU_QUERY = f'{JOURNAL_MANU}.query'
 
 
 @patch(f'{MANU_QUERY}.add', return_value=True, autospec=True)
-@patch(f'journal.journal_api.journal.is_valid_sub', autospec=True, return_value='some text')
 @patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
-def test_jmanu_add_text_entry(mock_is_permitted, mock_valid, mock_add):
+def test_jmanu_add_text_entry(mock_is_permitted, mock_add):
     resp = TEST_CLIENT.put(f'{ep.MANU_CREATE_W_NS}',
                            json=TEST_MANU,
                            headers=create_auth_key_hdr('fake auth'))
@@ -144,3 +143,4 @@ def test_jmanu_columns_map():
     resp = TEST_CLIENT.get(f'{ep.MANU_COLUMNS_READ_W_NS}')
     print(ep.MANU_COLUMNS_READ_W_NS)
     assert isinstance(resp.json[ep.JOURNAL_MANU_COLUMNS_READ], dict)
+    assert isinstance(resp.json[ep.JOURNAL_MANU_COLUMNS_ORDER], list)
