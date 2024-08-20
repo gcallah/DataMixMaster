@@ -150,6 +150,7 @@ from api_server.apis import (  # noqa F401
     PASSWORD,
     PEOPLE,
     PW_RESET_TOK,
+    RECEIVE_ACTION,
     RECIP_EMAIL,
     RES_BALANCE,
     RESET_PW,
@@ -253,6 +254,7 @@ MANU_READ_W_NS = f'/{JOURNAL}/{MANU}/{READ}'
 MANU_UPDATE_W_NS = f'/{JOURNAL}/{MANU}/{UPDATE}'
 MANU_DELETE_W_NS = f'/{JOURNAL}/{MANU}/{DELETE}'
 MANU_COLUMNS_READ_W_NS = f'/{JOURNAL}/{MANU}/{DASHCOLUMNS}/{READ}'
+MANU_RECEIVE_ACTION_W_NS = f'/{MANU}/{RECEIVE_ACTION}'
 # people:
 PEOPLE_CREATE_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}/{FORM}'
 PEOPLE_CREATE_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}'
@@ -480,6 +482,7 @@ ENDPOINTS_MAP = {
     'JournalManuscriptAdd': MANU_CREATE_W_NS,
     'JournalManuscriptAddForm': MANU_CREATE_FORM_W_NS,
     'JournalManuscriptColumnsRead': MANU_COLUMNS_READ_W_NS,
+    'JournalManuscriptSendAction': MANU_RECEIVE_ACTION_W_NS,
     'JournalManuscriptFields': MANU_FIELDS_W_NS,
     'JournalManuscriptRead': MANU_READ_W_NS,
     'JournalManuscriptUpdate': MANU_UPDATE_W_NS,

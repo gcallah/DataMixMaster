@@ -21,6 +21,7 @@ from journal_api.journal import (  # noqa F401
     MASTHEAD,
     PEOPLE,
     PEOPLE_FIELDS,
+    RECEIVE_ACTION,
     STATE,
     TEXT,
 
