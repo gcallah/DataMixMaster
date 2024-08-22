@@ -499,7 +499,7 @@ ENDPOINTS_MAP = {
     'JournalPeopleEdit': PEOPLE_UPDATE_W_NS,
     'JournalPeopleFields': PEOPLE_FIELDS_W_NS,
     'JournalPeopleForm': PEOPLE_FORM_W_NS,
-    'JournalPeopleMap': PEOPLE_READ_W_NS,
+    'JournalPeopleRead': PEOPLE_READ_W_NS,
     'JournalPeopleMasthead': PEOPLE_MASTHEAD_W_NS,
     'JournalTextFields': JTEXT_FIELDS_W_NS,
     'JournalTextForm': JTEXT_FORM_W_NS,
