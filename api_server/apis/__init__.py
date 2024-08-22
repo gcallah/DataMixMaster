@@ -7,6 +7,7 @@ from api_server.consts import AUTH_KEY
 
 from journal_api.journal import api as sf_journal
 from journal_api.journal import (  # noqa F401
+    ACTION,
     DASHCOLUMNS,
     EDITOR,
     JOURNAL,
