@@ -5,6 +5,11 @@ import pytest
 from unittest.mock import patch
 
 from common.api_consts import API_KEY_FLD
+
+from test_common.patch_locs import (
+    CAT_EXISTS,
+)
+
 import datasource.url_loader as uldr
 from datasource.data_source import (get_test_data_source, PARAMS, URL)
 
@@ -35,7 +40,7 @@ def test_make_data_req():
     ret = uldr.make_data_req(FAKE_API_INFO, mock=True)
     assert isinstance(ret, Response)
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_load(cat_mock):
     """
     json.dumps() will throw an exception if return is bad json.
@@ -44,7 +49,7 @@ def test_load(cat_mock):
     json_str = json.dumps(new_uldr.load(get_test_data_source(), mock=True))
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_bld_url_no_param(cat_mock):
     """
     Test that we can build a url with no parameters.
@@ -56,7 +61,7 @@ def test_bld_url_no_param(cat_mock):
     assert url == TEST_URL
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_bld_url_single_param(cat_mock):
     """
     Test that we can build a url with one parameter.
@@ -73,7 +78,7 @@ def test_bld_url_single_param(cat_mock):
     assert url == f"{TEST_URL}?&{API_KEY}={TEST_KEY}"
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_bld_url_w_exclude(cat_mock):
     """
     Test that we can build a url with one parameter.
@@ -90,7 +95,7 @@ def test_bld_url_w_exclude(cat_mock):
     assert url == f"{TEST_URL}"
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_bld_url_multi_param(cat_mock):
     """
     Test that we can build a url with more than one paramter.
@@ -127,7 +132,7 @@ def test_bld_url_variable_param():
     assert True
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_get_footnotes_url_get(cat_mock):
     """
     Test that the get footnotes url properly calls build_full_url if a get type
@@ -146,7 +151,7 @@ def test_get_footnotes_url_get(cat_mock):
     assert url == f'{TEST_URL}?&testParam=stuff'
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_get_footnotes_url_post(cat_mock):
     """
     Test that the get footnotes url properly returns none if a post type
