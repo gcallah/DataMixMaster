@@ -93,6 +93,7 @@ DSRC_FIELDS = {
     DESCR: {
         ff.DISP_NAME: 'Description',
         ff.DESCR: 'A description of the data when available',
+        cflds.MAX_LEN: 80,
     },
 }
 

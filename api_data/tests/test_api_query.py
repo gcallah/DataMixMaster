@@ -9,8 +9,13 @@ from unittest.mock import patch
 
 import pytest
 
+from backendcore.data.caching import DataCollection
+
+from test_common.patch_locs import (
+    CAT_EXISTS,
+)
+
 import data.freq as frq
-from data.collection import DataCollection
 
 import api_data.api_query as aqry
 
@@ -22,7 +27,7 @@ VERY_BIG_NUM = 10000000000
 SEC_FEATURE_PW = 'backendcore.security.feature_password'
 
 
-@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch(CAT_EXISTS, return_value=True, autospec=True)
 @patch(f'{SEC_FEATURE_PW}.phrase_ok', return_value=True, autospec=True)
 def create_test_api(mock_exists, mock_phrase_ok) -> str:
     """
@@ -50,32 +55,32 @@ def api():
     aqry.delete(aqry.TEST_API_ID)
 
 
-@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch(CAT_EXISTS, return_value=True, autospec=True)
 def test_get_data_source_data(mock_exists, api):
     assert isinstance(aqry.get_data_source_data(aqry.TEST_API_ID), dict)
 
 
-@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch(CAT_EXISTS, return_value=True, autospec=True)
 def test_ds_get_freq(mock_exists, api):
     assert isinstance(aqry.get_ds_freq(aqry.TEST_API_ID), str)
 
 
-@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch(CAT_EXISTS, return_value=True, autospec=True)
 def test_get_ds_start_date(mock_exists, api):
     assert isinstance(aqry.get_ds_start_date(aqry.TEST_API_ID), str)
 
 
-@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch(CAT_EXISTS, return_value=True, autospec=True)
 def test_get_ds_end_date(mock_exists, api):
     assert isinstance(aqry.get_ds_end_date(aqry.TEST_API_ID), str)
 
 
-@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch(CAT_EXISTS, return_value=True, autospec=True)
 def test_fetch_API(mock_exists, api):
     assert aqry.fetch_API(aqry.TEST_API_ID) is not None
 
 
-@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch(CAT_EXISTS, return_value=True, autospec=True)
 @patch(f'{SEC_FEATURE_PW}.phrase_ok', return_value=True, autospec=True)
 def test_add(mock_exists, mock_phrase_ok):
     """
@@ -85,7 +90,7 @@ def test_add(mock_exists, mock_phrase_ok):
     assert aqry.exists(aqry.TEST_API_ID)
 
 
-@patch('api_data.cat_query.exists', return_value=False, autospec=True)
+@patch(CAT_EXISTS, return_value=False, autospec=True)
 def test_add_bad_cat(mock_exists):
     """
     Test creating an API with a bad cat code.
@@ -94,7 +99,7 @@ def test_add_bad_cat(mock_exists):
         aqry.add(aqry.TEST_API_FLDS)
 
 
-@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch(CAT_EXISTS, return_value=True, autospec=True)
 def test_add_dup_cat2(mock_exists):
     """
     Test creating an API with a 2nd cat code the same as the 1st.

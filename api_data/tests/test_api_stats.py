@@ -4,6 +4,11 @@ from unittest.mock import patch
 
 import pytest
 
+from test_common.patch_locs import (
+    CAT_EXISTS,
+    SECURITY,
+)
+
 import api_data.api_query as aqry
 import api_data.api_stats as astats
 
@@ -16,8 +21,8 @@ def get_rand_api_id(base: str):
     return base + str(BIG_NUM) + str(randint(0, BIG_NUM))
 
 
-@patch('api_data.cat_query.cat_exists', return_value=True)
-@patch('security.feature_password.phrase_ok', return_value=True, autospec=True)
+@patch(CAT_EXISTS, return_value=True)
+@patch(f'{SECURITY}.feature_password.phrase_ok', return_value=True, autospec=True)
 def create_test_api(mock_cat_exists, mock_phrase_ok) -> str:
     """
     Inserts an API into our database. Returns the API's id.
