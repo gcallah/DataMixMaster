@@ -104,8 +104,8 @@ class APICollection(DataCollection):
         super().__init__(API_DB, API_COLLECT, key_fld=API_ID, sort_fld=API_NM)
         self.dsrcs = {}
         self.short_dsrcs = {}
-        self.fetch_dict()
-        # add cache of DataSource objs!
+        filters = _get_filters(active_only=True)
+        self.fetch_dict(filters)
         # and add cache of abbreviated records for frontend
         for api_id, api_info in self.data_dict.items():
             self.dsrcs[api_id] = self._create_dsrc(api_info)
@@ -158,8 +158,8 @@ def needs_api_cache(fn):
 
 
 def _get_filters(
-    active_only: bool,
-    subset_nm: str,
+    active_only: bool = True,
+    subset_nm: str = None,
     other_filts=None,
 ):
     """

@@ -64,6 +64,4 @@ def fetch_data(dsrc_ids,
 
 
 def format_data(ds: ds.DataSet, data_fmt: str, sort=True):
-    """
-    """
     return rpt.convert(dset=ds, fmt=data_fmt, sort=sort)
