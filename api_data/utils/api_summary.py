@@ -65,7 +65,6 @@ def prep_apis(api_list: list) -> list:
     Put APIs into a structure that will make it easy
     to assemble a CSV.
     """
-    print(f'{api_list=}')
     if not api_list:
         return []
     return [{
