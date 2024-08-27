@@ -117,7 +117,7 @@ def test_jmanu_add_text_entry(mock_is_permitted, mock_add):
        return_value={"Journal manuscript map":
                      {"string": {"code": "string",
                                  "title": "string",
-                                 "wcount": "string",
+                                 "wcount": 5,
                                  "authors": "string",
                                  "text": "string",
                                  "abstract": "string"
