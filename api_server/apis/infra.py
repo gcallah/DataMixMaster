@@ -12,7 +12,7 @@ import werkzeug.exceptions as wz
 
 from backendcore.common.constants import AUTH
 from backendcore.email.user_email import normalize_email
-import backendcore.security.sec_manager as sm
+import backendcore.security.sec_manager2 as sm
 
 import common.api_common as acmn
 from common.constants import EMAIL
@@ -57,8 +57,9 @@ def is_authorized(request):
     email = args.get(EMAIL, '')
     email = normalize_email(email)
     auth_key = acmn.get_auth_key_from_request(request)
-    if not sm.is_valid_user(sm.INFRA, sm.READ, email, auth_key):
-        raise wz.Forbidden(f'Invalid email: {email}')
+    if not sm.is_permitted(sm.INFRA, sm.READ, user_id=email,
+                           auth_key=auth_key):
+        raise wz.Forbidden(f'Invalid email: {email} or auth_key')
 
 
 @api.route(f'/{SERVERS}/{MAP}')

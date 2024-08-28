@@ -1,6 +1,6 @@
 
 """
-This is the test module for our servers module.
+This is the test suite for our servers module.
 """
 
 import backendcore.common.valid as vld
