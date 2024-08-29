@@ -9,6 +9,7 @@ from flask_restx import fields, Namespace, Resource
 
 import werkzeug.exceptions as wz
 
+import backendcore.api.common as acmn
 from backendcore.common.constants import AUTH
 import backendcore.security.sec_manager as sm
 
@@ -23,8 +24,6 @@ from api_server.consts import (
     PASS_PHRASE,
     MAP,
 )
-
-import common.api_common as acmn
 
 import bibliography.fields as flds
 from bibliography.fields import (

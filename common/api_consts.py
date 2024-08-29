@@ -2,6 +2,10 @@
 This file should contain all constants for dealing with APIs that need to
 be shared amongst multiple modules.
 """
+from backendcore.api.constants import (  # noqa F401
+    AUTH,
+)
+
 from common.constants import (  # noqa F401
     AUTH_KEY,
     CREATE_DATE,
@@ -19,7 +23,6 @@ API_ID = 'API_ID'
 API_KEY_FLD = 'api_key'
 API_NM = 'name'  # get rid of this soon!
 API_SUBSET = 'APIsubset'
-AUTH = 'Authorization'
 BY_COL_NM = 'BY_NAME'
 CAT_CODE = 'cat_code'
 CAT_CODE2 = 'cat_code2'
