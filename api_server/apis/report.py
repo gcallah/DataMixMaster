@@ -11,7 +11,7 @@ from flask_restx import Namespace, Resource, fields
 
 import werkzeug.exceptions as wz
 
-from backendcore.email.user_email import normalize_email
+from backendcore.emailer.user_email import normalize_email
 import backendcore.security.auth_key as ak
 
 import common.api_common as acmn

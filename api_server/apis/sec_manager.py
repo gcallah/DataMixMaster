@@ -9,7 +9,7 @@ from flask import request
 from flask_restx import Namespace, Resource
 
 from backendcore.common.constants import AUTH
-from backendcore.email.user_email import normalize_email
+from backendcore.emailer.user_email import normalize_email
 import backendcore.security.sec_manager as sm
 
 from api_server.consts import (

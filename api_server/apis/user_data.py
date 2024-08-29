@@ -8,7 +8,8 @@ from flask import request
 from flask_restx import fields, Namespace, Resource
 import werkzeug.exceptions as wz
 
-from backendcore.email.user_email import normalize_email
+from backendcore.emailer.user_email import normalize_email
+import backendcore.emailer.pw_reset as pwr
 import backendcore.security.auth_key as ak
 import backendcore.security.settings as secset
 import backendcore.security.password as pw
@@ -29,7 +30,6 @@ import common.api_common as acmn
 from common.api_common import get_auth_key_from_request
 from common.constants import EMAIL
 
-import emailer.pw_reset as pwr
 
 from api_server.consts import (
     ADD,
