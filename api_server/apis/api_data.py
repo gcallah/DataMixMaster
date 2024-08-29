@@ -7,7 +7,8 @@ from flask import request
 from flask_restx import Namespace, Resource
 import werkzeug.exceptions as wz
 
-import common.api_common as acmn
+import backendcore.api.common as acmn
+
 from common.constants import START_DATE, END_DATE
 
 import api_data.utils.api_summary as apisum
