@@ -1,4 +1,4 @@
-import emailer.api_send as am
+import backendcore.emailer.api_send as am
 
 
 def send_report(report: str, report_nm: str, recipients: list):
