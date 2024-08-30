@@ -9,7 +9,7 @@ from flask_restx import Namespace, Resource
 
 import werkzeug.exceptions as wz
 
-import common.api_common as acmn
+import backendcore.api.common as acmn
 
 from backendcore.data.fields import ORIGIN
 from common.api_consts import TITLE
