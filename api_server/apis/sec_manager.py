@@ -19,7 +19,7 @@ from api_server.consts import (
     SEC_MANAGER_KEY,
 )
 
-import common.api_common as acmn
+import backendcore.api.common as acmn
 
 api = Namespace(SEC_MANAGER, 'Cyber Security info.')
 parser = api.parser()

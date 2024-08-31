@@ -25,7 +25,7 @@ from api_server.consts import (
     RETRIEVE,
 )
 
-import common.api_common as acmn
+import backendcore.api.common as acmn
 
 import glossary.fields as gflds
 from glossary.fields import (

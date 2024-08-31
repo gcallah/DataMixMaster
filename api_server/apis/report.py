@@ -14,8 +14,8 @@ import werkzeug.exceptions as wz
 from backendcore.emailer.user_email import normalize_email
 import backendcore.security.auth_key as ak
 
-import common.api_common as acmn
-from common.api_common import get_auth_key_from_request
+import backendcore.api.common as acmn
+from backendcore.api.common import get_auth_key_from_request
 
 import data.data_fmts as dfmt
 import data.freq as frq

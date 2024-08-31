@@ -14,7 +14,7 @@ from backendcore.common.constants import AUTH
 from backendcore.emailer.user_email import normalize_email
 import backendcore.security.sec_manager2 as sm
 
-import common.api_common as acmn
+import backendcore.api.common as acmn
 from common.constants import EMAIL
 
 import data.servers as srv

@@ -26,8 +26,8 @@ from backendcore.users.query import (
     RPT_RECIPS,
 )
 
-import common.api_common as acmn
-from common.api_common import get_auth_key_from_request
+import backendcore.api.common as acmn
+from backendcore.api.common import get_auth_key_from_request
 from common.constants import EMAIL
 
 

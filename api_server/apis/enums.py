@@ -4,7 +4,7 @@ Endpoints describing our enumeration data types.
 from flask import request
 from flask_restx import Namespace, Resource
 
-import common.api_common as acmn
+import backendcore.api.common as acmn
 
 import api_data.api_query as aqry
 import api_data.cat_query as cqry
