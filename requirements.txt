@@ -5,7 +5,7 @@ flask-restx==1.2.0
 git+ssh://git@github.com/AthenaKouKou/BackEndCore.git
 lxml
 markupsafe==2.0.1
-pandas
+pandas==2.2.2
 propargs
 pyarrow
 pypandoc
