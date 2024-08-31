@@ -80,7 +80,9 @@ class StatCanSource(jsrc.JsonSource):
         # DATA_PATH is a list because some APIs require traversing levels:
         self.flds[DATA_PATH] = deepcopy(STATCAN_DATA_PATH)
         self.flds[API_SUBSET] = dsrc.DEF_API_SUBSET
-        self.flds[PK_NM] = 'refPerRaw'
+        # We used to use a pk_nm of refPerRaw, however it appears some statcan
+        # sources don't have this value. Using refPer for now.
+        self.flds[PK_NM] = 'refPer'
         self.flds[KEY_TYPE] = BY_COL_NM
         self.flds[METHOD] = POST
         self.flds[dsrc.COUNTRY] = 'CAN'
