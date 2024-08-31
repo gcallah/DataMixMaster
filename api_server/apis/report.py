@@ -15,7 +15,7 @@ from backendcore.emailer.user_email import normalize_email
 import backendcore.security.auth_key as ak
 
 import backendcore.api.common as acmn
-from common.api_common import get_auth_key_from_request
+from backendcore.api.common import get_auth_key_from_request
 
 import data.data_fmts as dfmt
 import data.freq as frq
