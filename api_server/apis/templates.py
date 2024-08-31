@@ -25,7 +25,7 @@ from api_server.consts import (
 )
 
 # You might need the following pair.
-# import common.api_common as acmn
+# import backendcore.api.common as acmn
 # import backendcore.security.sec_manager as sm
 
 import templates.fields as flds

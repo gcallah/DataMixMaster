@@ -27,7 +27,7 @@ from backendcore.users.query import (
 )
 
 import backendcore.api.common as acmn
-from common.api_common import get_auth_key_from_request
+from backendcore.api.common import get_auth_key_from_request
 from common.constants import EMAIL
 
 
