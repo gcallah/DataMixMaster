@@ -13,6 +13,8 @@ import numpy as np
 import pytest
 from unittest.mock import patch
 
+from test_common.patch_locs import CAT_EXISTS
+
 import data.domain as dom
 import data.freq as frq
 import datasource.dtype as dtyp
@@ -47,7 +49,7 @@ def dsrc_info():
 
 
 @pytest.fixture(scope='function')
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_dsrc(cat_mock, dsrc_info):
     return dsrc.DataSource.from_json(dsrc_info)
 
@@ -331,7 +333,7 @@ def test_not_eq():
     )
     assert dset1 != dset2
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_drop_cols(mock_cat, new_drop_dframe):
     good_dsrc_copy = dsrc.GOOD_DSRC_JSON.copy()
     good_dsrc_copy[ds.DATA_COL] = ds.TEST_COL2_NM
@@ -339,7 +341,7 @@ def test_drop_cols(mock_cat, new_drop_dframe):
     ds.drop_cols(new_ds, new_drop_dframe)
     assert ds.COL_TO_DROP not in new_drop_dframe
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_rename_cols(mock_cat, new_dframe):
     datasource = dsrc.DataSource.from_json(ds.RENAME_TEST_DSRC_INFO)
     col = ds.get_single_col(datasource, new_dframe)
