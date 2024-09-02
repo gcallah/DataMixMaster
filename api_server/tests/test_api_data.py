@@ -5,6 +5,8 @@ from http.client import (
 
 from unittest.mock import patch
 
+from test_common.patch_locs import CAT_EXISTS
+
 from api_server.apis.api_data import NUM_RESULTS
 import api_server.endpoints as ep
 from api_server.tests.test_endpoints import KOUKOU_API
@@ -12,7 +14,7 @@ from api_server.tests.test_endpoints import KOUKOU_API
 TEST_CLIENT = ep.app.test_client()
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_apis_summary(mock_cat_exists):
     """
     Test returning an API dict.
