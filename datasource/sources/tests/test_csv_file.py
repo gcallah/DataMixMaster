@@ -4,6 +4,8 @@ This file contains the tests for csv_file.py.
 from copy import deepcopy
 from unittest.mock import patch
 
+from test_common.patch_locs import CAT_EXISTS
+
 import pytest
 
 from common.api_consts import DATA
@@ -18,7 +20,7 @@ def good_csv():
     return deepcopy(csvf.GOOD_CSV_JSON)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def get_csv_file_src(mock_cat_exists):
     return csvf.CsvFileSource(csvf.GOOD_CSV_JSON)
 
@@ -28,13 +30,13 @@ def a_csv_file():
     return get_csv_file_src()
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_init_csv_file(mock_cat_exists, good_csv):
     new_csvf = csvf.CsvFileSource(good_csv)
     assert isinstance(new_csvf, csvf.CsvFileSource)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_bad_data_init_csv_file(mock_cat_exists, good_csv):
     bad_csv_json = good_csv
     del bad_csv_json[DATA]
@@ -42,7 +44,7 @@ def test_bad_data_init_csv_file(mock_cat_exists, good_csv):
         new_csvf = csvf.CsvFileSource(bad_csv_json)
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_bad_line_no_init_csv_file(mock_cat_exists, good_csv):
     bad_csv_json = good_csv
     del bad_csv_json[csvf.HDR_LINE_NO]
