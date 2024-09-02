@@ -48,8 +48,10 @@ def new_dcollect():
     return deepcopy(TEST_DCOLLECT)
 
 
-@patch('backendcore.data.db_connect.fetch_all', autospec=True,
-       return_value=TEST_LIST)
+FETCH_ALL = 'backendcore.data.db_connect.fetch_all'
+
+
+@patch(FETCH_ALL, autospec=True, return_value=TEST_LIST)
 def test_fetch_dict(mock_fetch, new_dcollect):
     ret = new_dcollect.fetch_dict()
     assert isinstance(ret, dict)
@@ -60,8 +62,7 @@ def test_fetch_dict(mock_fetch, new_dcollect):
     assert (VAL3, VAL4) in ret
 
 
-@patch('backendcore.data.db_connect.fetch_all', autospec=True,
-       return_value=TEST_LIST)
+@patch(FETCH_ALL, autospec=True, return_value=TEST_LIST)
 def test_fetch_json(mock_fetch, new_dcollect):
     ret = new_dcollect.fetch_json()
     assert isinstance(ret, dict)
@@ -72,8 +73,7 @@ def test_fetch_json(mock_fetch, new_dcollect):
     assert (VAL3 + VAL4) in ret
 
 
-@patch('backendcore.data.db_connect.fetch_all', autospec=True,
-       return_value=TEST_LIST)
+@patch(FETCH_ALL, autospec=True, return_value=TEST_LIST)
 def test_fetch_by_primary_key(mock_fetch, new_dcollect):
     ret = new_dcollect.fetch_by_primary_key(VAL1)
     assert isinstance(ret, dict)
@@ -81,24 +81,21 @@ def test_fetch_by_primary_key(mock_fetch, new_dcollect):
     assert ret[VAL2] == REC1
 
 
-@patch('backendcore.data.db_connect.fetch_all', autospec=True,
-       return_value=TEST_LIST)
+@patch(FETCH_ALL, autospec=True, return_value=TEST_LIST)
 def test_fetch_by_key(mock_fetch, new_dcollect):
     ret = new_dcollect.fetch_by_key(VAL1, VAL2)
     assert isinstance(ret, dict)
     assert ret == REC1
 
 
-@patch('backendcore.data.db_connect.fetch_all', autospec=True,
-       return_value=TEST_LIST)
+@patch(FETCH_ALL, autospec=True, return_value=TEST_LIST)
 def test_exists(mock_fetch, new_dcollect):
     ret = new_dcollect.exists(VAL1, VAL2)
     assert isinstance(ret, bool)
     assert ret == True
 
 
-@patch('backendcore.data.db_connect.fetch_all', autospec=True,
-       return_value=TEST_LIST)
+@patch(FETCH_ALL, autospec=True, return_value=TEST_LIST)
 def test_exists_false(mock_fetch, new_dcollect):
     ret = new_dcollect.exists(VAL1, 'fakeval')
     assert isinstance(ret, bool)
@@ -115,22 +112,19 @@ def test_add(new_dcollect):
     new_dcollect.delete(DIFF_KEY_VAL, VAL2)
 
 
-@patch('backendcore.data.db_connect.fetch_all', autospec=True,
-       return_value=TEST_LIST)
+@patch(FETCH_ALL, autospec=True, return_value=TEST_LIST)
 def test_add_duplicate(mock_fetch, new_dcollect):
     with pytest.raises(ValueError):
         # REC1 should be in there already.
         new_dcollect.add(REC1)
 
 
-@patch('backendcore.data.db_connect.fetch_all', autospec=True,
-       return_value=TEST_LIST)
+@patch(FETCH_ALL, autospec=True, return_value=TEST_LIST)
 def test_delete(mock_fetch, new_dcollect):
     assert new_dcollect.delete(VAL1, VAL2)
 
 
-@patch('backendcore.data.db_connect.fetch_all', autospec=True,
-       return_value=TEST_LIST)
+@patch(FETCH_ALL, autospec=True, return_value=TEST_LIST)
 def test_delete_not_there(mock_fetch, new_dcollect):
     with pytest.raises(ValueError):
         new_dcollect.delete('Not an existing key!', 'Also not an existing key')

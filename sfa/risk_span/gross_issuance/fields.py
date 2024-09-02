@@ -40,7 +40,7 @@ LOW_MODERATE_INCOME_PCT = 'low_moderate_income_pct'
 
 FIELDS = {
     AGENCY: {
-        DISP_NAME: "Agency Bucket",
+        DISP_NAME: "Agency",
         CHOICES: {
             'FHLMC': {DESCR: 'FHLMC', },
             'FNMA': {DESCR: 'FNMA', },
