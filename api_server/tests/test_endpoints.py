@@ -16,6 +16,9 @@ import csv
 from io import StringIO
 
 from unittest.mock import patch
+
+from test_common.patch_locs import CAT_EXISTS
+
 import pytest
 
 from backendcore.env.env_utils import is_cicd_env
@@ -273,7 +276,7 @@ External API endpoints.
 """
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 @patch('report.create_report', return_value=ValueError('test'))
 def test_api_not_found(mock_cat_exists, mock_create_rpt):
     """
@@ -540,7 +543,7 @@ SEC_FEATURE_PW = 'backendcore.security.feature_password'
 OLD_SEC_MANAGER = 'backendcore.security.sec_manager'
 
 
-@patch('api_data.cat_query.exists', return_value=True, autospec=True)
+@patch(CAT_EXISTS, return_value=True, autospec=True)
 @patch(f'{OLD_SEC_MANAGER}.is_action_ok', return_value=True, autospec=True)
 @patch(f'{SEC_FEATURE_PW}.phrase_ok', return_value=True, autospec=True)
 def test_add_api(mock_exists, mock_is_action_ok, mock_phrase_ok):
