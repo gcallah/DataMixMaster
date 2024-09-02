@@ -12,6 +12,8 @@ import pytest
 import numpy as np
 from unittest.mock import patch
 
+from test_common.patch_locs import CAT_EXISTS
+
 from common.api_consts import (
     DEF_PK_NM
 )
@@ -224,7 +226,7 @@ def test_add_cols(new_dframe):
     assert 'new_col' in pd_df
 
 
-@patch('api_data.cat_query.exists', return_value=True)
+@patch(CAT_EXISTS, return_value=True)
 def test_create_prim_key(cat_mock, new_dframe):
     """
     Make sure that after we make the primary key, we have a DatetimeIndex.
