@@ -59,6 +59,7 @@ USERS = 'backendcore.users.query'
 SEC_AUTH = 'backendcore.security.auth_key'
 
 FETCH_TIME_SERIES = 'data.time_series.fetch_time_series'
+GET_DS_FREQ = 'api_data.api_query.get_ds_freq'
 
 def get_test_dset():
     return deepcopy(TEST_DS1)
@@ -199,7 +200,7 @@ def test_freqs_map():
         assert frq.is_valid_freq(st)
 
 
-@patch('api_data.api_query.get_ds_freq', return_value=TEST_DS1_FREQ)
+@patch(GET_DS_FREQ, return_value=TEST_DS1_FREQ)
 def test_freqs_map_w_1_freq(patch_get_freq):
     """
     If we have one ID, only that data set's freq should be included.
@@ -210,9 +211,9 @@ def test_freqs_map_w_1_freq(patch_get_freq):
         assert freq == aqry.get_ds_freq(TEST_DS1_FREQ)
 
 
-@patch('api_data.api_query.get_ds_freq', side_effect=[frq.ANNUALLY,
-                                                      frq.MONTHLY,
-                                                      frq.DAILY])
+@patch(GET_DS_FREQ, side_effect=[frq.ANNUALLY,
+                                 frq.MONTHLY,
+                                 frq.DAILY])
 def test_freqs_map_w_many_freqs(patch_get_freq):
     """
     If we have many IDs, every data set's freq should be included.
