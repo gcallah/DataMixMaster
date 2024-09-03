@@ -45,6 +45,7 @@ TEST_RPT = {
 }
 
 USER_EXISTS = 'backendcore.users.query.exists'
+RPT_DEST_EXISTS = 'data.rpt_dest.exists'
 
 # We can do this globally here because it's not running on the server.
 db_nm = dbc.setup_connection(dbc.API_DB)
@@ -183,7 +184,7 @@ def test_create_rpt_otiose_section(mock_user_exists):
                 filters={rqry.QRY_PARAMS: TEST_RPT[rqry.QRY_PARAMS]})
 
 
-@patch('data.rpt_dest.exists', return_value=False)
+@patch(RPT_DEST_EXISTS, return_value=False)
 def test_create_rpt_w_bad_dest(mock_rpt_dest_exists, sample_sects):
     dest = 'Not a good destination!'
     with pytest.raises(ValueError):
@@ -192,7 +193,7 @@ def test_create_rpt_w_bad_dest(mock_rpt_dest_exists, sample_sects):
 
 
 @patch(USER_EXISTS, return_value=True)
-@patch('data.rpt_dest.exists', return_value=True)
+@patch(RPT_DEST_EXISTS, return_value=True)
 @patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: []})
 def test_create_rpt_w_bad_user(mock_user_exists, mock_rpt_dest_exists,
                                mock_fetch_rpt_dest, sample_sects):
@@ -205,7 +206,7 @@ def test_create_rpt_w_bad_user(mock_user_exists, mock_rpt_dest_exists,
 
 
 @patch(USER_EXISTS, return_value=True)
-@patch('data.rpt_dest.exists', return_value=True)
+@patch(RPT_DEST_EXISTS, return_value=True)
 @patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: [GOOD_USER]})
 @patch('data.rpt_dest.is_valid_user', return_value=True)
 def test_create_rpt_w_good_dest(mock_user_exists, mock_rpt_dest_exists,
@@ -228,7 +229,7 @@ def test_fetch_rpt_bad_id():
     assert rqry.fetch_rpt('Not a valid DB ID!') is None
 
 
-@patch('data.rpt_dest.exists', return_value=True)
+@patch(RPT_DEST_EXISTS, return_value=True)
 @patch('data.rpt_dest.fetch_rpt_dest', return_value={rd.AUTH_USERS: [GOOD_USER]})
 def test_fetch_report_by_dest_nm(mock_rpt_dest_exists, mock_fetch_rpt_dest,
                                  a_rpt):
