@@ -60,6 +60,7 @@ SEC_AUTH = 'backendcore.security.auth_key'
 
 FETCH_TIME_SERIES = 'data.time_series.fetch_time_series'
 GET_DS_FREQ = 'api_data.api_query.get_ds_freq'
+FETCH_LIST = 'api_data.cat_query.fetch_list' 
 
 def get_test_dset():
     return deepcopy(TEST_DS1)
@@ -239,7 +240,7 @@ TEST_CATS = [
 ]
 
 
-@patch('api_data.cat_query.fetch_list', return_value=TEST_CATS)
+@patch(FETCH_LIST, return_value=TEST_CATS)
 def test_cat_map(mock_cats):
     resp = TEST_CLIENT.get(ep.CATS_W_NS)
     cats = resp.get_json()
@@ -255,7 +256,7 @@ TEST_FACTS = [
 ]
 
 
-@patch('api_data.factor_query.fetch_list', return_value=TEST_FACTS)
+@patch(FETCH_LIST, return_value=TEST_FACTS)
 def test_fact_map(mock_facts):
     resp = TEST_CLIENT.get(f'{ep.FACTS_W_NS}/{ep.MAP}')
     assert resp.status_code == OK
@@ -265,7 +266,7 @@ def test_fact_map(mock_facts):
         assert isinstance(facts[fact], str)
 
 
-@patch('api_data.factor_query.fetch_list', return_value=TEST_FACTS)
+@patch(FETCH_LIST, return_value=TEST_FACTS)
 def test_fact_list(mock_facts):
     resp = TEST_CLIENT.get(f'{ep.FACTS_W_NS}/{ep.LIST}')
     assert resp.status_code == OK
