@@ -47,6 +47,7 @@ TEST_RPT = {
 USER_EXISTS = 'backendcore.users.query.exists'
 RPT_DEST_EXISTS = 'data.rpt_dest.exists'
 FETCH_RPT_DEST = 'data.rpt_dest.fetch_rpt_dest'
+IS_VALID_USER = 'data.rpt_dest.is_valid_user'
 
 # We can do this globally here because it's not running on the server.
 db_nm = dbc.setup_connection(dbc.API_DB)
@@ -140,7 +141,7 @@ def test_create_rpt_bad_rpt_dest(sample_sects):
 
 
 @patch(USER_EXISTS, return_value=True)
-@patch('data.rpt_dest.is_valid_user', return_value=True)
+@patch(IS_VALID_USER, return_value=True)
 def test_create_rpt(mock_user_exists, mock_is_valid_user, sample_sects):
     ret = rqry.create_rpt(TEST_QRY_PARAMS, GOOD_USER, sample_sects,
                           TEST_TITLE,
@@ -151,7 +152,7 @@ def test_create_rpt(mock_user_exists, mock_is_valid_user, sample_sects):
 
 
 @patch(USER_EXISTS, return_value=True)
-@patch('data.rpt_dest.is_valid_user', return_value=True)
+@patch(IS_VALID_USER, return_value=True)
 def test_update_rpt(mock_user_exists, mock_is_valid_user, a_rpt, sample_sects):
     """
     This is a test of create_rpt().
@@ -209,7 +210,7 @@ def test_create_rpt_w_bad_user(mock_user_exists, mock_rpt_dest_exists,
 @patch(USER_EXISTS, return_value=True)
 @patch(RPT_DEST_EXISTS, return_value=True)
 @patch(FETCH_RPT_DEST, return_value={rd.AUTH_USERS: [GOOD_USER]})
-@patch('data.rpt_dest.is_valid_user', return_value=True)
+@patch(IS_VALID_USER, return_value=True)
 def test_create_rpt_w_good_dest(mock_user_exists, mock_rpt_dest_exists,
                                 mock_fetch_rpt_dest,
                                 mock_is_valid_user, sample_sects):
