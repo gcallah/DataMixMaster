@@ -58,6 +58,7 @@ TEST_RPT_ID = '1' * DB_ID_LEN
 USERS = 'backendcore.users.query'
 SEC_AUTH = 'backendcore.security.auth_key'
 
+FETCH_TIME_SERIES = 'data.time_series.fetch_time_series'
 
 def get_test_dset():
     return deepcopy(TEST_DS1)
@@ -122,13 +123,13 @@ def test_endpoints_map():
 SOME_CSV = 'Year,Value\n2021,19'
 
 
-@patch('data.time_series.fetch_time_series', return_value=SOME_CSV)
+@patch(FETCH_TIME_SERIES, return_value=SOME_CSV)
 def test_get_dmm_data(mock_fetch_time_series):
     resp = TEST_CLIENT.get(f'{ep.DMM_DATA_W_NS}/some_data_id')
     assert resp.status_code == OK
 
 
-@patch('data.time_series.fetch_time_series', return_value=None)
+@patch(FETCH_TIME_SERIES, return_value=None)
 def test_get_dmm_data_bad_series(mock_fetch_time_series):
     resp = TEST_CLIENT.get(f'{ep.DMM_DATA_W_NS}/some_data_id')
     assert resp.status_code == NOT_FOUND
