@@ -17,7 +17,10 @@ from io import StringIO
 
 from unittest.mock import patch
 
-from test_common.patch_locs import CAT_EXISTS
+from test_common.patch_locs import (
+    CAT_EXISTS,
+    FETCH_REPORT_DATA,
+)
 
 import pytest
 
@@ -288,8 +291,7 @@ def test_api_not_found(mock_cat_exists, mock_create_rpt):
     assert result.status_code != OK
 
 
-@patch('report.create_report.fetch_data',
-       return_value=TEST_DS1, autospec=True)
+@patch(FETCH_REPORT_DATA, return_value=TEST_DS1, autospec=True)
 def test_get_api_by_id(mock_fetch_data):
     """
     Test that we can fetch from a single api from GET /fetch_data
@@ -299,8 +301,7 @@ def test_get_api_by_id(mock_fetch_data):
     assert resp.status_code == OK
 
 
-@patch('report.create_report.fetch_data',
-       return_value=TEST_DS1, autospec=True)
+@patch(FETCH_REPORT_DATA, return_value=TEST_DS1, autospec=True)
 def test_get_date_range(mock_fetch_data):
     resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}={KOUKOU_API}')
     assert resp.status_code == OK
@@ -406,9 +407,7 @@ def test_list_recips_bad_user(mock_valid_key, mock_get_rpt_recips):
     assert resp.status_code == NOT_FOUND
 
 
-@patch('report.create_report.fetch_data',
-       autospec=True,
-       return_value=get_test_dset())
+@patch(FETCH_REPORT_DATA, autospec=True, return_value=get_test_dset())
 def test_csv_fetch(mock_handle_fetch_req):
     if is_cicd_env():
         assert True
@@ -487,9 +486,7 @@ GOOD_RPT_EMAIL = 'gcallah@mac.com'
 
 
 @patch("data.rpt_query.fetch_rpt", autospec=True, return_value=GOOD_RPT_DICT)
-@patch("report.create_report.fetch_data",
-       autospec=True,
-       return_value=get_test_dset())
+@patch(FETCH_REPORT_DATA, autospec=True, return_value=get_test_dset())
 def test_retrieve_report(mock_fetch_rpt, mock_fetch_data):
     """
     Can we successfully retrieve a report we have saved?
