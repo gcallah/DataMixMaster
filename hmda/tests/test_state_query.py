@@ -8,7 +8,7 @@ TEST_STATE = 'CT'
 
 STR_INT_KEY = 'An int as str'
 STR_KEY = 'Just a string.'
-
+QUERY_STATE_EXISTS = 'geo_data.state_query.state_exists'
 
 def test_try_convert_param_int():
     assert sq.try_convert_param('45') == 45
@@ -35,11 +35,11 @@ def test_handle_special_params():
     assert new_params[fldsi.RACE] == fldsi.TEST_RACE
 
 
-@patch('geo_data.state_query.state_exists', return_value=True)
+@patch(QUERY_STATE_EXISTS, return_value=True)
 def test_fetch_loans(mock_state_exists):
     assert isinstance(sq.fetch_loans(TEST_STATE, 2021), list)
 
 
-@patch('geo_data.state_query.state_exists', return_value=False)
+@patch(QUERY_STATE_EXISTS, return_value=False)
 def test_fetch_loans_bad_state(mock_state_exists):
     assert sq.fetch_loans('BAD', 2021) is None
