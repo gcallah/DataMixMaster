@@ -17,7 +17,10 @@ from io import StringIO
 
 from unittest.mock import patch
 
-from test_common.patch_locs import CAT_EXISTS
+from test_common.patch_locs import (
+    CAT_EXISTS,
+    FETCH_REPORT_DATA,
+)
 
 import pytest
 
@@ -55,6 +58,9 @@ TEST_RPT_ID = '1' * DB_ID_LEN
 USERS = 'backendcore.users.query'
 SEC_AUTH = 'backendcore.security.auth_key'
 
+FETCH_TIME_SERIES = 'data.time_series.fetch_time_series'
+GET_DS_FREQ = 'api_data.api_query.get_ds_freq'
+FETCH_LIST = 'api_data.cat_query.fetch_list' 
 
 def get_test_dset():
     return deepcopy(TEST_DS1)
@@ -119,13 +125,13 @@ def test_endpoints_map():
 SOME_CSV = 'Year,Value\n2021,19'
 
 
-@patch('data.time_series.fetch_time_series', return_value=SOME_CSV)
+@patch(FETCH_TIME_SERIES, return_value=SOME_CSV)
 def test_get_dmm_data(mock_fetch_time_series):
     resp = TEST_CLIENT.get(f'{ep.DMM_DATA_W_NS}/some_data_id')
     assert resp.status_code == OK
 
 
-@patch('data.time_series.fetch_time_series', return_value=None)
+@patch(FETCH_TIME_SERIES, return_value=None)
 def test_get_dmm_data_bad_series(mock_fetch_time_series):
     resp = TEST_CLIENT.get(f'{ep.DMM_DATA_W_NS}/some_data_id')
     assert resp.status_code == NOT_FOUND
@@ -195,7 +201,7 @@ def test_freqs_map():
         assert frq.is_valid_freq(st)
 
 
-@patch('api_data.api_query.get_ds_freq', return_value=TEST_DS1_FREQ)
+@patch(GET_DS_FREQ, return_value=TEST_DS1_FREQ)
 def test_freqs_map_w_1_freq(patch_get_freq):
     """
     If we have one ID, only that data set's freq should be included.
@@ -206,9 +212,9 @@ def test_freqs_map_w_1_freq(patch_get_freq):
         assert freq == aqry.get_ds_freq(TEST_DS1_FREQ)
 
 
-@patch('api_data.api_query.get_ds_freq', side_effect=[frq.ANNUALLY,
-                                                      frq.MONTHLY,
-                                                      frq.DAILY])
+@patch(GET_DS_FREQ, side_effect=[frq.ANNUALLY,
+                                 frq.MONTHLY,
+                                 frq.DAILY])
 def test_freqs_map_w_many_freqs(patch_get_freq):
     """
     If we have many IDs, every data set's freq should be included.
@@ -234,7 +240,7 @@ TEST_CATS = [
 ]
 
 
-@patch('api_data.cat_query.fetch_list', return_value=TEST_CATS)
+@patch(FETCH_LIST, return_value=TEST_CATS)
 def test_cat_map(mock_cats):
     resp = TEST_CLIENT.get(ep.CATS_W_NS)
     cats = resp.get_json()
@@ -250,7 +256,7 @@ TEST_FACTS = [
 ]
 
 
-@patch('api_data.factor_query.fetch_list', return_value=TEST_FACTS)
+@patch(FETCH_LIST, return_value=TEST_FACTS)
 def test_fact_map(mock_facts):
     resp = TEST_CLIENT.get(f'{ep.FACTS_W_NS}/{ep.MAP}')
     assert resp.status_code == OK
@@ -260,7 +266,7 @@ def test_fact_map(mock_facts):
         assert isinstance(facts[fact], str)
 
 
-@patch('api_data.factor_query.fetch_list', return_value=TEST_FACTS)
+@patch(FETCH_LIST, return_value=TEST_FACTS)
 def test_fact_list(mock_facts):
     resp = TEST_CLIENT.get(f'{ep.FACTS_W_NS}/{ep.LIST}')
     assert resp.status_code == OK
@@ -288,8 +294,7 @@ def test_api_not_found(mock_cat_exists, mock_create_rpt):
     assert result.status_code != OK
 
 
-@patch('report.create_report.fetch_data',
-       return_value=TEST_DS1, autospec=True)
+@patch(FETCH_REPORT_DATA, return_value=TEST_DS1, autospec=True)
 def test_get_api_by_id(mock_fetch_data):
     """
     Test that we can fetch from a single api from GET /fetch_data
@@ -299,8 +304,7 @@ def test_get_api_by_id(mock_fetch_data):
     assert resp.status_code == OK
 
 
-@patch('report.create_report.fetch_data',
-       return_value=TEST_DS1, autospec=True)
+@patch(FETCH_REPORT_DATA, return_value=TEST_DS1, autospec=True)
 def test_get_date_range(mock_fetch_data):
     resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}={KOUKOU_API}')
     assert resp.status_code == OK
@@ -406,9 +410,7 @@ def test_list_recips_bad_user(mock_valid_key, mock_get_rpt_recips):
     assert resp.status_code == NOT_FOUND
 
 
-@patch('report.create_report.fetch_data',
-       autospec=True,
-       return_value=get_test_dset())
+@patch(FETCH_REPORT_DATA, autospec=True, return_value=get_test_dset())
 def test_csv_fetch(mock_handle_fetch_req):
     if is_cicd_env():
         assert True
@@ -487,9 +489,7 @@ GOOD_RPT_EMAIL = 'gcallah@mac.com'
 
 
 @patch("data.rpt_query.fetch_rpt", autospec=True, return_value=GOOD_RPT_DICT)
-@patch("report.create_report.fetch_data",
-       autospec=True,
-       return_value=get_test_dset())
+@patch(FETCH_REPORT_DATA, autospec=True, return_value=get_test_dset())
 def test_retrieve_report(mock_fetch_rpt, mock_fetch_data):
     """
     Can we successfully retrieve a report we have saved?

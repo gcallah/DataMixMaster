@@ -12,7 +12,8 @@ import api_server.endpoints as ep
 from api_server.tests.test_endpoints import KOUKOU_API
 
 TEST_CLIENT = ep.app.test_client()
-
+GET_DATA_SOURCE_DATA = 'api_data.api_query.get_data_source_data'
+FETCH_BY_KEY = 'api_data.api_query.fetch_by_key'
 
 @patch(CAT_EXISTS, return_value=True)
 def test_apis_summary(mock_cat_exists):
@@ -35,7 +36,7 @@ def test_apis_summary_list():
     assert len(resp_json) > 0  # should have at least 1 ds!
 
 
-@patch('api_data.api_query.get_data_source_data', return_value='Some data')
+@patch(GET_DATA_SOURCE_DATA, return_value='Some data')
 def test_get_api_data(mock_get_data_source_data):
     """
     Test that we can fetch the "raw" data from a data source.
@@ -44,8 +45,7 @@ def test_get_api_data(mock_get_data_source_data):
     assert resp.status_code == OK
 
 
-@patch('api_data.api_query.get_data_source_data',
-       return_value=None)
+@patch(GET_DATA_SOURCE_DATA, return_value=None)
 def test_get_api_data_bad_api(mock_get_data_source_data):
     """
     Test that we get the right error back fetching a 'bad' data source.
@@ -54,8 +54,7 @@ def test_get_api_data_bad_api(mock_get_data_source_data):
     assert resp.status_code == NOT_FOUND
 
 
-@patch('api_data.api_query.fetch_by_key',
-       return_value={'Some json': {'fld': 1}})
+@patch(FETCH_BY_KEY, return_value={'Some json': {'fld': 1}})
 def test_get_api_info(mock_fetch_by_key):
     """
     Test that we can fetch the info about a data source.
@@ -64,8 +63,7 @@ def test_get_api_info(mock_fetch_by_key):
     assert resp.status_code == OK
 
 
-@patch('api_data.api_query.fetch_by_key',
-       return_value=None)
+@patch(FETCH_BY_KEY, return_value=None)
 def test_get_api_info_no_such_api(mock_fetch_by_key):
     """
     Test that we can fetch the info about a data source.

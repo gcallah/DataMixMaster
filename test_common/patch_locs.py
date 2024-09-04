@@ -3,6 +3,8 @@
 CAT_QUERY = 'api_data.cat_query'
 CAT_EXISTS = f'{CAT_QUERY}.exists'
 
+FETCH_REPORT_DATA = 'report.create_report.fetch_data'
+
 SECURITY = 'backendcore.security'
 SEC_MANAGER = f'{SECURITY}.sec_manager'
 SEC_MANAGER2 = f'{SECURITY}.sec_manager2'
