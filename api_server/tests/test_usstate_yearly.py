@@ -11,7 +11,7 @@ from geo_data.state_yearly_query import (
 )
 
 TEST_CLIENT = ep.app.test_client()
-
+FETCH_BY_KEY = 'geo_data.state_yearly_query.fetch_by_key'
 
 def test_state_yearly_fields():
     resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_FLDS_W_NS}')
@@ -19,7 +19,7 @@ def test_state_yearly_fields():
     assert isinstance(resp.json[ep.USSTATE_YR_FIELDS], dict)
 
 
-@patch('geo_data.state_yearly_query.fetch_by_key',
+@patch(FETCH_BY_KEY,
        return_value=TEST_STATE_YR,
        autospec=True)
 def test_state_balance_rpt(mock_fetch_by_key):
@@ -29,7 +29,7 @@ def test_state_balance_rpt(mock_fetch_by_key):
     assert isinstance(resp.json, dict)
 
 
-@patch('geo_data.state_yearly_query.fetch_by_key',
+@patch(FETCH_BY_KEY,
        return_value=TEST_STATE_YR,
        autospec=True)
 def test_state_debt_rpt(mock_fetch_by_key):
@@ -49,7 +49,7 @@ def test_state_yearly_debt_rpt(mock_fetch_yearly_debt_rpt):
     assert isinstance(resp.json, dict)
 
 
-@patch('geo_data.state_yearly_query.fetch_by_key',
+@patch(FETCH_BY_KEY,
        return_value=TEST_STATE_YR,
        autospec=True)
 def test_state_deliq_rpt(mock_fetch_by_key):
