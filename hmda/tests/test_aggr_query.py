@@ -3,16 +3,16 @@ import hmda.flds_descrs as fldsd
 from unittest.mock import patch
 
 DATA = aq.AGGR_DATA
+QUERY_IS_VALID = 'geo_data.state_query.is_valid'
 
-
-@patch('geo_data.state_query.is_valid', return_value=True)
+@patch(QUERY_IS_VALID, return_value=True)
 def test_fetch_aggr_data(mock_is_valid_state):
     resp = aq.fetch_aggr_data(states=aq.TEST_STATE,
                               flds=aq.TEST_FLDS)
     assert isinstance(resp, list)
 
 
-@patch('geo_data.state_query.is_valid', return_value=True)
+@patch(QUERY_IS_VALID, return_value=True)
 def test_fetch_avg_aggr_data(mock_is_valid_state):
     resp = aq.fetch_aggr_data(states=aq.TEST_STATE,
                               flds=[fldsd.TEST_AGGR_FLD])
