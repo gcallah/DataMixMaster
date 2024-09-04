@@ -62,7 +62,7 @@ FETCH_TIME_SERIES = 'data.time_series.fetch_time_series'
 GET_DS_FREQ = 'api_data.api_query.get_ds_freq'
 FETCH_LIST = 'api_data.cat_query.fetch_list' 
 QUERY_CREATE_RPT = 'data.rpt_query.create_rpt'
-
+QUERY_DEL_RPT = "data.rpt_query.del_rpt"
 
 def get_test_dset():
     return deepcopy(TEST_DS1)
@@ -508,7 +508,7 @@ def test_retrieve_report_bad_id():
     assert resp.status_code == NOT_FOUND
 
 
-@patch("data.rpt_query.del_rpt", autospec=True, return_value=0)
+@patch(QUERY_DEL_RPT, autospec=True, return_value=0)
 def test_del_report(mock_del_rpt):
     """
     Can we successfully delete a report?
@@ -517,7 +517,7 @@ def test_del_report(mock_del_rpt):
     assert resp.status_code == OK
 
 
-@patch("data.rpt_query.del_rpt", autospec=True, side_effect=ValueError)
+@patch(QUERY_DEL_RPT, autospec=True, side_effect=ValueError)
 def test_del_bad_report(mock_del_rpt):
     """
     Do we return NOT_FOUND when trying to delete a report that
