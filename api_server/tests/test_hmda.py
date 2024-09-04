@@ -22,7 +22,7 @@ from hmda.aggr_query import TEST_AGGRS
 
 
 TEST_CLIENT = ep.app.test_client()
-
+QUERY_STATE_EXISTS = 'geo_data.state_query.state_exists'
 
 def add_access_token():
     return f"{ACCESS_TOKEN}={HMDA_ACCESS_TOKEN}"
@@ -57,7 +57,7 @@ def test_get_hmda_state_form(mock_get_form):
 
 
 @patch('hmda.state_query.fetch_loans', return_value=TEST_LOANS)
-@patch('geo_data.state_query.state_exists', return_value=True)
+@patch(QUERY_STATE_EXISTS, return_value=True)
 def test_get_hmda_state_list(mock_fetch_loans, mock_state_exists):
     url = f'{ep.HMDA_STATE_LIST_W_NS}/CT/2021?'
     url += add_access_token()
@@ -66,7 +66,7 @@ def test_get_hmda_state_list(mock_fetch_loans, mock_state_exists):
     assert isinstance(resp.json[MORTGAGES], list)
 
 
-@patch('geo_data.state_query.state_exists', return_value=False)
+@patch(QUERY_STATE_EXISTS, return_value=False)
 def test_get_hmda_state_list_bad_state(mock_state_exists):
     url = f'{ep.HMDA_STATE_LIST_W_NS}/ZZ/2021?'
     url += add_access_token()
