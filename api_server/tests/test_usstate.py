@@ -8,7 +8,7 @@ from unittest.mock import patch
 import api_server.endpoints as ep
 
 TEST_CLIENT = ep.app.test_client()
-
+FETCH_BY_CODE = 'geo_data.state_query.fetch_by_code'
 
 @patch('geo_data.state_form.get_form', return_value=[])
 def test_get_state_form(mock_get_form):
@@ -30,14 +30,14 @@ def test_state_map(mock_fetch_states_as_dict):
     assert isinstance(resp.json[ep.USSTATES], dict)
 
 
-@patch('geo_data.state_query.fetch_by_code',
+@patch(FETCH_BY_CODE, 
        return_value={'code': 'CT', 'name': 'Connecticut'})
 def test_retrieve_state_by_code(mock_fetch_state):
     resp = TEST_CLIENT.get(f'{ep.USSTATE_RETRIEVE_W_NS}/<CT>')
     assert resp.status_code == OK
 
 
-@patch('geo_data.state_query.fetch_by_code',
+@patch(FETCH_BY_CODE,
        return_value=None)
 def test_retrieve_state_by_bad_code(mock_fetch_state):
     resp = TEST_CLIENT.get(f'{ep.USSTATE_RETRIEVE_W_NS}/<JR>')
