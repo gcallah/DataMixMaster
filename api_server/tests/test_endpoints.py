@@ -61,6 +61,8 @@ SEC_AUTH = 'backendcore.security.auth_key'
 FETCH_TIME_SERIES = 'data.time_series.fetch_time_series'
 GET_DS_FREQ = 'api_data.api_query.get_ds_freq'
 FETCH_LIST = 'api_data.cat_query.fetch_list' 
+QUERY_CREATE_RPT = 'data.rpt_query.create_rpt'
+
 
 def get_test_dset():
     return deepcopy(TEST_DS1)
@@ -459,7 +461,7 @@ GOOD_RPT_DICT = {
 
 
 @patch(f'{SEC_AUTH}.is_valid_key', return_value=True, autospec=True)
-@patch("data.rpt_query.create_rpt", return_value=TEST_RPT_ID)
+@patch(QUERY_CREATE_RPT, return_value=TEST_RPT_ID)
 def test_save_report(mock_valid_key, mock_create_rpt):
     """
     Tests saving a report.
@@ -469,7 +471,7 @@ def test_save_report(mock_valid_key, mock_create_rpt):
 
 
 @patch(f'{SEC_AUTH}.is_valid_key', return_value=True, autospec=True)
-@patch("data.rpt_query.create_rpt", side_effect=ValueError())
+@patch(QUERY_CREATE_RPT, side_effect=ValueError())
 def test_save_report_bad_id(mock_valid_key, mock_create_rpt):
     """
     Tests saving a report.
