@@ -8,6 +8,11 @@ from unittest.mock import patch
 
 from backendcore.security.auth_key import create_auth_key_hdr
 
+from test_common.patch_locs import (
+    IS_VALID_AUTH_KEY,
+    SEC_MANAGER,
+)
+
 import api_server.endpoints as ep
 
 from api_server.apis.bibliography import (
@@ -50,11 +55,7 @@ def test_bibliography_add_form():
     assert resp.status_code == OK
 
 
-SEC_MANAGER = 'backendcore.security.sec_manager'
-
-
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
-       autospec=True, return_value=True)
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=True)
 def test_del_bibliography_entry(mock_valid_auth_key, mock_del_entry):
     """
@@ -67,8 +68,7 @@ def test_del_bibliography_entry(mock_valid_auth_key, mock_del_entry):
     assert resp.status_code == OK
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
-       autospec=True, return_value=True)
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=False)
 def test_del_bibliography_bad_entry(mock_valid_auth_key, mock_del_entry):
     """
@@ -92,8 +92,7 @@ TEST_BIBLIO_ENTRY = {
 }
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
-       autospec=True, return_value=True)
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.is_valid_phrase', return_value=True)
 def test_add_bibliography(mock_valid_auth_key, mock_phrase_ok):
     """
@@ -110,8 +109,7 @@ TEST_BIBLIO_EDIT_JSON = {ep.PASSWORD: 'Does not matter!',
                          bqry.TITLE: 'Fake title'}
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
-       autospec=True, return_value=True)
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.update', autospec=True, return_value=True)
 def test_edit_bibliography(mock_valid_auth_key, mock_edit_entry):
     """
@@ -123,8 +121,7 @@ def test_edit_bibliography(mock_valid_auth_key, mock_edit_entry):
     assert resp.status_code == OK
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
-       autospec=True, return_value=True)
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.update', autospec=True, return_value=False)
 def test_edit_bibliography_no_match(mock_valid_auth_key, mock_edit_entry):
     """
