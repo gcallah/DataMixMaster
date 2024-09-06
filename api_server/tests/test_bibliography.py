@@ -9,6 +9,7 @@ from unittest.mock import patch
 from backendcore.security.auth_key import create_auth_key_hdr
 
 from test_common.patch_locs import (
+    IS_PERMITTED,
     IS_VALID_AUTH_KEY,
     SEC_MANAGER,
 )
@@ -55,9 +56,9 @@ def test_bibliography_add_form():
     assert resp.status_code == OK
 
 
-@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=True)
-def test_del_bibliography_entry(mock_valid_auth_key, mock_del_entry):
+@patch(IS_PERMITTED, autospec=True, return_value=True)
+def test_del_bibliography_entry(mock_is_permitted, mock_del_entry):
     """
     Can we successfully delete a bibliography entry?
     """
@@ -68,9 +69,9 @@ def test_del_bibliography_entry(mock_valid_auth_key, mock_del_entry):
     assert resp.status_code == OK
 
 
-@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=False)
-def test_del_bibliography_bad_entry(mock_valid_auth_key, mock_del_entry):
+@patch(IS_PERMITTED, autospec=True, return_value=True)
+def test_del_bibliography_bad_entry(mock_is_permitted, mock_del_entry):
     """
     Does trying to delete a non existent biblio entry return a not found
     error?
@@ -93,8 +94,7 @@ TEST_BIBLIO_ENTRY = {
 
 
 @patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
-@patch(f'{BIBLIO_QUERY}.is_valid_phrase', return_value=True)
-def test_add_bibliography(mock_valid_auth_key, mock_phrase_ok):
+def test_add_bibliography(mock_valid_auth_key):
     """
     """
     resp = TEST_CLIENT.put(f'{ep.BIBLIO_ADD_W_NS}', json=TEST_BIBLIO_ENTRY,
@@ -102,7 +102,7 @@ def test_add_bibliography(mock_valid_auth_key, mock_phrase_ok):
     assert resp.status_code == OK
     srch = bqry.search_by_authors_keywords_title(authors=TEST_AUTHORS)
     _id = list(srch.keys())[0]
-    bqry.delete(_id, "fake password")
+    bqry.delete(_id)
 
 
 TEST_BIBLIO_EDIT_JSON = {ep.PASSWORD: 'Does not matter!',

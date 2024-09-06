@@ -5,7 +5,6 @@ We are using the mongodb is as our unique key.
 import backendcore.data.db_connect as dbc
 import backendcore.data.query as qry
 from backendcore.data.caching import needs_cache, get_cache
-from backendcore.security.feature_password import TEST_GOOD_PHRASE
 
 from bibliography.fields import (
     AUTHORS,
@@ -26,15 +25,6 @@ def needs_bib_cache(fn):
     """
     return needs_cache(fn, BIB_COLLECT, BIB_DB, BIB_COLLECT,
                        no_id=False, sort_fld=TITLE, key_fld=OBJ_ID_NM)
-
-
-def is_valid_phrase(pass_phrase):
-    return pass_phrase == TEST_GOOD_PHRASE
-
-
-def check_phrase(pass_phrase):
-    if not is_valid_phrase(pass_phrase):
-        raise ValueError('Bad pass phrase.')
 
 
 @needs_bib_cache
@@ -130,12 +120,11 @@ def exists(title: str, authors: str):
 
 
 @needs_bib_cache
-def add(entry, pass_phrase):
+def add(entry):
     """
     Add should be rare so we just refresh the list.
     We can make this more efficient later.
     """
-    check_phrase(pass_phrase)
     authors = entry.get(AUTHORS, None)
     title = entry.get(TITLE, None)
     if exists(title, authors):
@@ -144,15 +133,13 @@ def add(entry, pass_phrase):
 
 
 @needs_bib_cache
-def delete(mongo_id, pass_phrase):
-    check_phrase(pass_phrase)
+def delete(mongo_id):
     ret = get_cache(BIB_COLLECT).delete(mongo_id, by_id=True)
     return ret
 
 
 @needs_bib_cache
-def update(_id, update_dict, pass_phrase):
-    check_phrase(pass_phrase)
+def update(_id, update_dict):
     return get_cache(BIB_COLLECT).update(_id, update_dict, by_id=True)
 
 

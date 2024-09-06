@@ -37,7 +37,6 @@ from bibliography.fields import (
 from lib_common.shared_flds import (
     CREATE_SEC_FORM_FLD,
     INSTRUCTIONS_FLD,
-    PASS_FORM_FLD,
     SEC_SRCH_FORM_FLD,
 )
 
@@ -189,7 +188,6 @@ BIBLIO_CREATE_FORM_FLDS = [
         QSTN: 'Digital Object Identifier (DOI):',
         OPT: True,
     },
-    PASS_FORM_FLD,
 ]
 
 

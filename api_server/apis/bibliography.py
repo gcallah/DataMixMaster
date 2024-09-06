@@ -12,6 +12,7 @@ import werkzeug.exceptions as wz
 import backendcore.api.common as acmn
 from backendcore.common.constants import AUTH
 import backendcore.security.sec_manager as sm
+import backendcore.security.sec_manager2 as sm2
 
 from api_server.consts import (
     BIBLIO,
@@ -21,7 +22,6 @@ from api_server.consts import (
     FORM,
     FIELDS,
     MESSAGE,
-    PASS_PHRASE,
     MAP,
 )
 
@@ -122,7 +122,6 @@ NEW_BIBLIO_FLDS = api.model('AddBiblioEntry', {
     flds.DOI: fields.String,
     flds.URL: fields.String,
     SEC_TYPE: fields.String,
-    PASS_PHRASE: fields.String,
 })
 
 
@@ -154,20 +153,14 @@ class AddNewBibliographyEntry(Resource):
         """
         auth_key = acmn.get_auth_key_from_request(request)
         jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
         if not sm.is_valid_auth_key(sm.BIBLIO, sm.CREATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            qry.add(jdata, pass_phrase)
+            qry.add(jdata)
         except Exception as err:
             raise wz.NotAcceptable(f'Bibliography entry initialization error: '
                                    f'{err=}')
         return {MESSAGE: 'Bibliography entry added!'}
-
-
-DEL_BIBLIO_FLDS = api.model('DeleteBibliographyEntry', {
-    PASS_PHRASE: fields.String,
-})
 
 
 @api.route(f'/{DELETE}/<entry_id>')
@@ -180,15 +173,12 @@ class DeleteBibliographyEntry(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    @api.expect(DEL_BIBLIO_FLDS)
     def delete(self, entry_id):
-        jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sm.is_valid_auth_key(sm.BIBLIO, sm.DELETE, auth_key):
-            raise wz.Forbidden('Invalid auth-key.')
         try:
-            if not qry.delete(entry_id, pass_phrase):
+            if not sm2.is_permitted(sm.BIBLIO, sm.DELETE, auth_key=auth_key):
+                raise wz.Forbidden('Action not permitted.')
+            if not qry.delete(entry_id):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')
         except ValueError as e:
             raise wz.NotAcceptable(f'Error deleting entry: {e}')
@@ -217,7 +207,6 @@ UPDATE_BIBLIO_FLDS = api.model('UpdateBiblioEntry', {
     flds.DOI: fields.String,
     flds.URL: fields.String,
     SEC_TYPE: fields.String,
-    PASS_PHRASE: fields.String,
 })
 
 
@@ -234,12 +223,11 @@ class UpdateBibliographyEntry(Resource):
     @api.expect(UPDATE_BIBLIO_FLDS)
     def put(self, entry_id):
         jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
         auth_key = acmn.get_auth_key_from_request(request)
         if not sm.is_valid_auth_key(sm.BIBLIO, sm.UPDATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            if not qry.update(entry_id, jdata, pass_phrase):
+            if not qry.update(entry_id, jdata):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')
         except ValueError as e:
             raise wz.NotAcceptable(f'Error updating entry: {e}')
