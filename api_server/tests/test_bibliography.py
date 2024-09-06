@@ -20,7 +20,6 @@ from api_server.apis.bibliography import (
     TITLE,
     KEYWORDS,
 )
-from common.constants import OBJ_ID_NM
 import bibliography.query as bqry
 
 TEST_CLIENT = ep.app.test_client()

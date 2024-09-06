@@ -1,21 +1,15 @@
-from copy import deepcopy
-
 from http.client import (
-    FORBIDDEN,
     NOT_ACCEPTABLE,
     NOT_FOUND,
     OK,
 )
 
-import pytest
 from unittest.mock import patch
 
 from backendcore.security.auth_key import create_auth_key_hdr
 
 from journal.manuscripts.query import (
     TEST_MANU,
-    TITLE,
-    STATE,
 )
 
 import api_server.endpoints as ep
@@ -121,10 +115,10 @@ def test_jmanu_add_text_entry(mock_is_permitted, mock_add):
                                  "authors": "string",
                                  "text": "string",
                                  "abstract": "string"
-                                }
+                                 }
+                      }
                      }
-                    }
-)
+       )
 def test_jmanu_map(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.MANU_READ_W_NS}')
     assert resp.status_code == OK
