@@ -9,6 +9,11 @@ from unittest.mock import patch
 
 from backendcore.security.auth_key import create_auth_key_hdr
 
+from test_common.patch_locs import (
+    IS_VALID_AUTH_KEY,
+    SEC_MANAGER,
+)
+
 import sfa.risk_span.servicer_perf.query as tqry
 
 import api_server.endpoints as ep
@@ -43,8 +48,7 @@ SERVICER_PERF_QUERY = 'sfa.risk_span.servicer_perf.query'
 TERM = 'term'
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
-       autospec=True, return_value=True)
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{SERVICER_PERF_QUERY}.delete', autospec=True, return_value=True)
 def test_template_del(mock_valid_auth_key, mock_del_entry):
     """
@@ -57,8 +61,7 @@ def test_template_del(mock_valid_auth_key, mock_del_entry):
     assert resp.status_code == OK
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
-       autospec=True, return_value=True)
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{SERVICER_PERF_QUERY}.delete', autospec=True, side_effect=ValueError)
 def test_template_del_bad_entry(mock_valid_auth_key, mock_del_entry):
     """
@@ -77,8 +80,7 @@ TEST_SERVICER_PERF_ENTRY = {
 }
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
-       autospec=True, return_value=False)
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=False)
 def test_template_add_bad_auth(mock_valid_auth_key):
     """
     """
@@ -97,8 +99,7 @@ def test_template_map(mock_fetch_dict):
     assert isinstance(resp.json[apis.SERVICER_PERFS], dict)
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
-       autospec=True, return_value=True)
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{SERVICER_PERF_QUERY}.update', autospec=True, return_value=True)
 def test_template_update(mock_valid_auth_key, mock_update_entry):
     """
@@ -110,8 +111,7 @@ def test_template_update(mock_valid_auth_key, mock_update_entry):
     assert resp.status_code == OK
 
 
-@patch(f'{SEC_MANAGER}.is_valid_auth_key',
-       autospec=True, return_value=True)
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{SERVICER_PERF_QUERY}.update', autospec=True, return_value=False)
 def test_template_update_no_match(mock_valid_auth_key, mock_update_entry):
     """
