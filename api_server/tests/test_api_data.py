@@ -15,6 +15,7 @@ TEST_CLIENT = ep.app.test_client()
 GET_DATA_SOURCE_DATA = 'api_data.api_query.get_data_source_data'
 FETCH_BY_KEY = 'api_data.api_query.fetch_by_key'
 
+
 @patch(CAT_EXISTS, return_value=True)
 def test_apis_summary(mock_cat_exists):
     """

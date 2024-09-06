@@ -13,6 +13,7 @@ from geo_data.state_yearly_query import (
 TEST_CLIENT = ep.app.test_client()
 FETCH_BY_KEY = 'geo_data.state_yearly_query.fetch_by_key'
 
+
 def test_state_yearly_fields():
     resp = TEST_CLIENT.get(f'{ep.USSTATE_YR_FLDS_W_NS}')
     assert resp.status_code == OK

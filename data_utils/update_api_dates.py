@@ -1,6 +1,5 @@
 import sys
 import time
-
 from common.constants import (  # noqa F401
     END_DATE,
     ERROR,

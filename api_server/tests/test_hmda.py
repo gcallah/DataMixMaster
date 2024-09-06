@@ -24,6 +24,7 @@ from hmda.aggr_query import TEST_AGGRS
 TEST_CLIENT = ep.app.test_client()
 QUERY_STATE_EXISTS = 'geo_data.state_query.state_exists'
 
+
 def add_access_token():
     return f"{ACCESS_TOKEN}={HMDA_ACCESS_TOKEN}"
 

@@ -1,6 +1,5 @@
 from http.client import (
     FORBIDDEN,
-    NOT_ACCEPTABLE,
     NOT_FOUND,
     OK,
 )
@@ -9,20 +8,13 @@ from unittest.mock import patch
 
 from backendcore.security.auth_key import create_auth_key_hdr
 
-from test_common.patch_locs import (
-    IS_VALID_AUTH_KEY,
-    SEC_MANAGER,
-)
-
-import templates.query as tqry
-
 import api_server.endpoints as ep
 import api_server.apis as apis
 
 from test_common.patch_locs import (
+    IS_VALID_AUTH_KEY,
     SEC_MANAGER,
 )
-
 
 
 TEST_CLIENT = ep.app.test_client()

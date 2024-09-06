@@ -1,19 +1,13 @@
-import sys
-
 from copy import deepcopy
 from http.client import (
     FORBIDDEN,
-    NOT_ACCEPTABLE,
     NOT_FOUND,
     OK,
 )
 
 from unittest.mock import patch
-import pytest
 
 from backendcore.security.auth_key import create_auth_key_hdr
-
-import journal.journal_api.journal
 
 import journal.people.query as pqry
 
@@ -93,14 +87,16 @@ def test_people_add_bad_auth(mock_is_permitted):
 TEST_ID = '66b5042ce29e935df9c3fd13'  # Nothing special about it
 
 
-@patch(f'{PEOPLE_QUERY}.fetch_dict', return_value={'any id will do': get_person()})
+@patch(f'{PEOPLE_QUERY}.fetch_dict',
+       return_value={'any id will do': get_person()})
 def test_people_read(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_READ_W_NS}')
     assert resp.status_code == OK
     assert isinstance(resp.json[apis.PEOPLE], dict)
 
 
-@patch(f'{PEOPLE_QUERY}.fetch_dict', return_value={'any id will do': get_person()})
+@patch(f'{PEOPLE_QUERY}.fetch_dict',
+       return_value={'any id will do': get_person()})
 def test_people_masthead(mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.PEOPLE_MASTHEAD_W_NS}')
     assert resp.status_code == OK
