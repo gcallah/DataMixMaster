@@ -10,6 +10,7 @@ import api_server.endpoints as ep
 TEST_CLIENT = ep.app.test_client()
 FETCH_BY_CODE = 'geo_data.county_query.fetch_by_code'
 
+
 @patch(FETCH_BY_CODE, autospec=True,
        return_value={'fips': '99999', 'state': 'CT'})
 def test_retrieve_county_by_fips(mock_fetch_county):

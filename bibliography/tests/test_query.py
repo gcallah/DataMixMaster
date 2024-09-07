@@ -22,14 +22,14 @@ TEST_ENTRY = {
 }
 
 def add_test_entry():
-    return qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
+    return qry.add(TEST_ENTRY)
 
 
 def del_test_entry(mongo_id):
     """
     Delete by id, since it is the unique key here.
     """
-    return qry.delete(mongo_id, qry.TEST_GOOD_PHRASE)
+    return qry.delete(mongo_id)
 
 
 @pytest.fixture(scope='function')
@@ -50,14 +50,6 @@ def temp_entry():
     del_test_entry(ret)
 
 
-def test_is_valid_phrase():
-    assert qry.is_valid_phrase(qry.TEST_GOOD_PHRASE)
-
-
-def test_is_not_valid_phrase():
-    assert not qry.is_valid_phrase('Not the right phrase!')
-
-
 def test_fetch_list(temp_entry):
     gloss = qry.fetch_list()
     assert isinstance(gloss, list)
@@ -71,31 +63,21 @@ def test_fetch_dict(temp_entry):
 
 
 def test_delete_term(new_entry):
-    del_ret = qry.delete(new_entry, qry.TEST_GOOD_PHRASE)
+    del_ret = qry.delete(new_entry)
     assert dbc.delete_success(del_ret) == True
     ret = qry.search_by_authors_keywords_title(title=TEST_TITLE)
     assert len(ret) == 0
 
 
-def test_delete_term_bad_pass(temp_entry):
-    with pytest.raises(ValueError):
-        del_ret = qry.delete(temp_entry, 'wrong_phrase')
-
-
 def test_add_term():
-    _id = qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
+    _id = qry.add(TEST_ENTRY)
     assert qry.fetch_by_key(_id) is not None
-    qry.delete(_id, qry.TEST_GOOD_PHRASE)
-
-
-def test_add_term_bad_pass():
-    with pytest.raises(ValueError):
-        qry.add(TEST_ENTRY, 'fake password')
+    qry.delete(_id)
 
 
 def test_add_dup_term(temp_entry):
     with pytest.raises(ValueError):
-        qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
+        qry.add(TEST_ENTRY)
 
 
 def test_search_by_title(temp_entry):
@@ -145,6 +127,6 @@ def test_update(temp_entry):
     update_dict = {qry.TITLE: NEW_TITLE}
     mongo_id = temp_entry
     assert qry.fetch_by_key(mongo_id)[qry.TITLE] != NEW_TITLE
-    ret = qry.update(mongo_id, update_dict, qry.TEST_GOOD_PHRASE)
+    ret = qry.update(mongo_id, update_dict)
     assert qry.fetch_by_key(mongo_id)[qry.TITLE] == NEW_TITLE
 

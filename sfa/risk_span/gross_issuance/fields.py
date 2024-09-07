@@ -58,7 +58,7 @@ FIELDS = {
         FLD_TYPE: FLOAT,
     },
     POOL_AGE: {
-        DISP_NAME: 'Pool Age Bucket',
+        DISP_NAME: 'Pool Age',
     },
     POOL_COUNT: {
         DISP_NAME: 'Pool Count',

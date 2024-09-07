@@ -10,7 +10,9 @@ from flask_restx import fields, Namespace, Resource
 import werkzeug.exceptions as wz
 
 from backendcore.common.constants import AUTH
+from backendcore.security.constants import NOT_PERMITTED
 import backendcore.security.sec_manager as sm
+import backendcore.security.sec_manager2 as sm2
 
 from api_server.consts import (
     CREATE,
@@ -134,21 +136,15 @@ class GlossaryAdd(Resource):
         Should be idempotent!
         """
         jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
         auth_key = acmn.get_auth_key_from_request(request)
         if not sm.is_valid_auth_key(sm.GLOSSARY, sm.CREATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            gqry.add(jdata, pass_phrase)
+            gqry.add(jdata)
         except Exception as err:
             raise wz.NotAcceptable(f'Glossary entry initialization error: '
                                    f'{err=}')
         return {MESSAGE: 'Glossary entry added!'}
-
-
-DEL_GLSRY_FLDS = api.model('DeleteGlossaryEntry', {
-    PASS_PHRASE: fields.String,
-})
 
 
 @api.route(f'/{DELETE}/<term>')
@@ -160,15 +156,12 @@ class GlossaryDelete(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    @api.expect(DEL_GLSRY_FLDS)
     def delete(self, term):
-        jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sm.is_valid_auth_key(sm.GLOSSARY, sm.DELETE, auth_key):
-            raise wz.Forbidden('Invalid auth-key.')
+        if not sm2.is_permitted(sm.GLOSSARY, sm.DELETE, auth_key=auth_key):
+            raise wz.Forbidden(NOT_PERMITTED)
         try:
-            gqry.delete(term, pass_phrase)
+            gqry.delete(term)
             return {MESSAGE: 'Glossary entry deleted!'}
         except ValueError:
             raise wz.NotFound(f'Term not found: {term}')
@@ -211,12 +204,11 @@ class GlossaryEdit(Resource):
     @api.expect(EDIT_GLSRY_FLDS)
     def put(self, term):
         jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
         auth_key = acmn.get_auth_key_from_request(request)
         if not sm.is_valid_auth_key(sm.GLOSSARY, sm.UPDATE, auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            if not gqry.update(term, jdata, pass_phrase):
+            if not gqry.update(term, jdata):
                 raise wz.NotFound(f'{term=} not found for updating')
         except ValueError as e:
             raise wz.NotAcceptable(f'Error updating term: {e}')

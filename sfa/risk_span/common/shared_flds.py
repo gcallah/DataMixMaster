@@ -4,10 +4,12 @@ from backendcore.data.form_filler import (
 )
 
 from backendcore.data.fields import (
+    DATE_LEN,
     FLD_TYPE,
     FLOAT,
     HIDDEN,
     INT,
+    WIDTH,
 )
 from backendcore.common.constants import OBJ_ID_NM
 
@@ -59,6 +61,7 @@ SHARED_FLDS = {
     },
     DATE: {
         DISP_NAME: 'Date',
+        WIDTH: DATE_LEN,
     },
     ORIGINAL_UPB: {
         DISP_NAME: 'Original Unpaid Balance',

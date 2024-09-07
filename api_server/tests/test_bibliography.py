@@ -20,7 +20,6 @@ from api_server.apis.bibliography import (
     TITLE,
     KEYWORDS,
 )
-from common.constants import OBJ_ID_NM
 import bibliography.query as bqry
 
 TEST_CLIENT = ep.app.test_client()
@@ -55,8 +54,8 @@ def test_bibliography_add_form():
     assert resp.status_code == OK
 
 
-@patch(IS_PERMITTED, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=True)
+@patch(IS_PERMITTED, autospec=True, return_value=True)
 def test_del_bibliography_entry(mock_is_permitted, mock_del_entry):
     """
     Can we successfully delete a bibliography entry?
@@ -68,8 +67,8 @@ def test_del_bibliography_entry(mock_is_permitted, mock_del_entry):
     assert resp.status_code == OK
 
 
-@patch(IS_PERMITTEDIS, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=False)
+@patch(IS_PERMITTED, autospec=True, return_value=True)
 def test_del_bibliography_bad_entry(mock_is_permitted, mock_del_entry):
     """
     Does trying to delete a non existent biblio entry return a not found
@@ -93,8 +92,7 @@ TEST_BIBLIO_ENTRY = {
 
 
 @patch(IS_PERMITTED, autospec=True, return_value=True)
-@patch(f'{BIBLIO_QUERY}.is_valid_phrase', return_value=True)
-def test_add_bibliography(mock_is_permitted, mock_phrase_ok):
+def test_create_bibliography(mock_valid_auth_key):
     """
     """
     resp = TEST_CLIENT.put(f'{ep.BIBLIO_ADD_W_NS}', json=TEST_BIBLIO_ENTRY,
@@ -102,16 +100,16 @@ def test_add_bibliography(mock_is_permitted, mock_phrase_ok):
     assert resp.status_code == OK
     srch = bqry.search_by_authors_keywords_title(authors=TEST_AUTHORS)
     _id = list(srch.keys())[0]
-    bqry.delete(_id, "fake password")
+    bqry.delete(_id)
 
 
 TEST_BIBLIO_EDIT_JSON = {ep.PASSWORD: 'Does not matter!',
                          bqry.TITLE: 'Fake title'}
 
 
-@patch(IS_PERMITTED, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.update', autospec=True, return_value=True)
-def test_edit_bibliography(mock_is_permitted, mock_edit_entry):
+@patch(IS_PERMITTED, autospec=True, return_value=True)
+def test_update_bibliography(mock_is_permitted, mock_edit_entry):
     """
     Can we successfull edit an entry?
     """
