@@ -11,6 +11,7 @@ import werkzeug.exceptions as wz
 
 import backendcore.api.common as acmn
 from backendcore.common.constants import AUTH
+from backendcore.security.constants import NOT_PERMITTED
 import backendcore.security.sec_manager as sm
 import backendcore.security.sec_manager2 as sm2
 
@@ -139,7 +140,7 @@ class AddNewBibliographyForm(Resource):
 
 @api.route(f'/{CREATE}')
 @api.expect(parser)
-class AddNewBibliographyEntry(Resource):
+class CreateNewBibliographyEntry(Resource):
     """
     Add a new entry to the bibliography.
     """
@@ -153,8 +154,8 @@ class AddNewBibliographyEntry(Resource):
         """
         auth_key = acmn.get_auth_key_from_request(request)
         jdata = request.json
-        if not sm.is_valid_auth_key(sm.BIBLIO, sm.CREATE, auth_key):
-            raise wz.Forbidden('Invalid auth-key.')
+        if not sm2.is_permitted(sm.BIBLIO, sm.CREATE, auth_key=auth_key):
+            raise wz.Forbidden(NOT_PERMITTED)
         try:
             qry.add(jdata)
         except Exception as err:
@@ -177,7 +178,7 @@ class DeleteBibliographyEntry(Resource):
         auth_key = acmn.get_auth_key_from_request(request)
         try:
             if not sm2.is_permitted(sm.BIBLIO, sm.DELETE, auth_key=auth_key):
-                raise wz.Forbidden('Action not permitted.')
+                raise wz.Forbidden(NOT_PERMITTED)
             if not qry.delete(entry_id):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')
         except ValueError as e:

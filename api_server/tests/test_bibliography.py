@@ -92,8 +92,8 @@ TEST_BIBLIO_ENTRY = {
 }
 
 
-@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
-def test_add_bibliography(mock_valid_auth_key):
+@patch(IS_PERMITTED, autospec=True, return_value=True)
+def test_create_bibliography(mock_valid_auth_key):
     """
     """
     resp = TEST_CLIENT.put(f'{ep.BIBLIO_ADD_W_NS}', json=TEST_BIBLIO_ENTRY,
@@ -108,9 +108,9 @@ TEST_BIBLIO_EDIT_JSON = {ep.PASSWORD: 'Does not matter!',
                          bqry.TITLE: 'Fake title'}
 
 
-@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.update', autospec=True, return_value=True)
-def test_edit_bibliography(mock_valid_auth_key, mock_edit_entry):
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
+def test_update_bibliography(mock_valid_auth_key, mock_edit_entry):
     """
     Can we successfull edit an entry?
     """
@@ -120,9 +120,9 @@ def test_edit_bibliography(mock_valid_auth_key, mock_edit_entry):
     assert resp.status_code == OK
 
 
-@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.update', autospec=True, return_value=False)
-def test_edit_bibliography_no_match(mock_valid_auth_key, mock_edit_entry):
+@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
+def test_update_bibliography_no_match(mock_valid_auth_key, mock_edit_entry):
     """
     Does trying to edit a non existant bibliography entry return a not found
     error?

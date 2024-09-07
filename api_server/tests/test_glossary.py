@@ -10,6 +10,7 @@ from unittest.mock import patch
 from backendcore.security.auth_key import create_auth_key_hdr
 
 from test_common.patch_locs import (
+    IS_PERMITTED,
     IS_VALID_AUTH_KEY,
     SEC_MANAGER,
 )
@@ -48,13 +49,13 @@ GLOSS_QUERY = 'glossary.query'
 SEC_MANAGER = 'backendcore.security.sec_manager'
 
 
-@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
 @patch(f'{GLOSS_QUERY}.delete', autospec=True, return_value=True)
-def test_del_glossary_entry(mock_valid_auth_key, mock_del_entry):
+@patch(IS_PERMITTED, autospec=True, return_value=True)
+def test_del_glossary_entry(mock_is_permitted, mock_del_entry):
     """
     Can we successfully delete a glossary entry?
     """
-    TEST_JSON = {ep.PASSWORD: 'fake pswd', TERM: 'fake_term'}
+    TEST_JSON = {TERM: 'fake_term'}
     resp = TEST_CLIENT.delete(f'{ep.GLOSSARY_DELETE_W_NS}/fake_term',
                               json=TEST_JSON,
                               headers=create_auth_key_hdr('fake auth'))
@@ -91,7 +92,7 @@ def test_add_glossary(mock_valid_auth_key, mock_phrase_ok):
                            json=TEST_GLOSSARY_ENTRY,
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
-    gqry.delete(TEST_TERM, "fake password")
+    gqry.delete(TEST_TERM)
 
 
 @patch(f'{GLOSS_QUERY}.fetch_dict',

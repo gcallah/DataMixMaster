@@ -15,14 +15,14 @@ TEST_ENTRY = {
 
 
 def add_test_entry():
-    return qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
+    return qry.add(TEST_ENTRY)
 
 
 def del_test_entry():
     """
     Delete by term, since it is the unique key here.
     """
-    return qry.delete(TEST_TERM, qry.TEST_GOOD_PHRASE)
+    return qry.delete(TEST_TERM)
 
 
 @pytest.fixture(scope='function')
@@ -41,14 +41,6 @@ def temp_entry():
     ret = add_test_entry()
     yield ret
     del_test_entry()
-
-
-def test_is_valid_phrase():
-    assert qry.is_valid_phrase(qry.TEST_GOOD_PHRASE)
-
-
-def test_is_not_valid_phrase():
-    assert not qry.is_valid_phrase('Not the right phrase!')
 
 
 def test_fetch_list(temp_entry):
@@ -146,25 +138,25 @@ def test_fetch_by_key_not_there():
 
 def test_add():
     qry.clear_cache()
-    qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
+    qry.add(TEST_ENTRY)
     assert qry.fetch_by_key(TEST_TERM) is not None
     del_test_entry()
 
 
 def test_add_dup_term(temp_entry):
     with pytest.raises(ValueError):
-        qry.add(TEST_ENTRY, qry.TEST_GOOD_PHRASE)
+        qry.add(TEST_ENTRY)
 
 
 def test_update_entry(temp_entry):
     NEW_DEF = 'A new definition'
     update_dict = {qry.DEFINITION: NEW_DEF}
     assert qry.search_by_term(TEST_TERM)[TEST_TERM][qry.DEFINITION] != NEW_DEF
-    qry.update(TEST_TERM, update_dict, qry.TEST_GOOD_PHRASE)
+    qry.update(TEST_TERM, update_dict)
     assert qry.search_by_term(TEST_TERM)[TEST_TERM][qry.DEFINITION] == NEW_DEF
 
 
 # we need test for a failed delete
 def test_delete(new_entry):
-    qry.delete(TEST_TERM, qry.TEST_GOOD_PHRASE)
+    qry.delete(TEST_TERM)
     assert qry.fetch_by_key(TEST_TERM) is None

@@ -6,7 +6,6 @@ import backendcore.data.db_connect as dbc
 
 import backendcore.data.query as qry
 from backendcore.data.caching import needs_cache, get_cache
-from backendcore.security.feature_password import TEST_GOOD_PHRASE
 
 from glossary.fields import (  # noqa 401
     ACRONYM,
@@ -24,10 +23,6 @@ def needs_gloss_cache(fn):
     Should be used to decorate any function that uses datacollection methods.
     """
     return needs_cache(fn, GLOSS_COLLECT, SFA_DB, GLOSS_COLLECT, key_fld=TERM)
-
-
-def is_valid_phrase(pass_phrase):
-    return pass_phrase == TEST_GOOD_PHRASE
 
 
 @needs_gloss_cache
@@ -53,23 +48,17 @@ def fetch_dict():
 
 
 @needs_gloss_cache
-def add(entry, pass_phrase):
-    if not is_valid_phrase(pass_phrase):
-        raise ValueError('Bad pass phrase.')
+def add(entry):
     return get_cache(GLOSS_COLLECT).add(entry)
 
 
 @needs_gloss_cache
-def delete(term, pass_phrase):
-    if not is_valid_phrase(pass_phrase):
-        raise ValueError('Bad pass phrase.')
+def delete(term):
     return get_cache(GLOSS_COLLECT).delete(term)
 
 
 @needs_gloss_cache
-def update(term, update_dict, pass_phrase):
-    if not is_valid_phrase(pass_phrase):
-        raise ValueError('Bad pass phrase.')
+def update(term, update_dict):
     return get_cache(GLOSS_COLLECT).update(term, update_dict)
 
 
