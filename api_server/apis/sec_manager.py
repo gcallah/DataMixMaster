@@ -5,7 +5,6 @@ from http import HTTPStatus
 
 import werkzeug.exceptions as wz
 
-from flask import request
 from flask_restx import Namespace, Resource
 
 from backendcore.common.constants import AUTH
@@ -18,8 +17,6 @@ from api_server.consts import (
     SEC_MANAGER,
     SEC_MANAGER_KEY,
 )
-
-import backendcore.api.common as acmn
 
 api = Namespace(SEC_MANAGER, 'Cyber Security info.')
 parser = api.parser()
@@ -48,9 +45,5 @@ class IsValidUser(Resource):
     """
     @api.response(HTTPStatus.OK, 'Success')
     def get(self, protocol, action, user):
-        try:
-            auth_key = acmn.get_auth_key_from_request(request)
-        except ValueError as e:
-            raise wz.NotAcceptable(str(e))
         user = normalize_email(user)
         return {IS_VALID: sm2.is_valid_user(protocol, action, user)}
