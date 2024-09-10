@@ -11,12 +11,13 @@ from backendcore.security.sec_manager import GOOD_PROTOCOL
 
 from test_common.patch_locs import (
     SEC_MANAGER,
+    SEC_MANAGER2,
 )
 
 TEST_CLIENT = ep.app.test_client()
 
 
-@patch(f"{SEC_MANAGER}.fetch_by_key", autospec=True,
+@patch(f"{SEC_MANAGER2}.fetch_by_key", autospec=True,
        return_value=GOOD_PROTOCOL)
 def test_retrieve_protocol(mock_fetch_by_key):
     """
@@ -26,7 +27,7 @@ def test_retrieve_protocol(mock_fetch_by_key):
     assert resp.status_code == OK
 
 
-@patch(f"{SEC_MANAGER}.fetch_by_key", autospec=True, return_value=None)
+@patch(f"{SEC_MANAGER2}.fetch_by_key", autospec=True, return_value=None)
 def test_retrieve_protocol_not_there(mock_fetch_by_key):
     """
     Do we return NOT_FOUND when trying to fetch a protocol that

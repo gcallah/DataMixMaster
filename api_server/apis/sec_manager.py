@@ -11,6 +11,7 @@ from flask_restx import Namespace, Resource
 from backendcore.common.constants import AUTH
 from backendcore.emailer.user_email import normalize_email
 import backendcore.security.sec_manager as sm
+import backendcore.security.sec_manager2 as sm2
 
 from api_server.consts import (
     IS_VALID,
@@ -34,7 +35,7 @@ class RetrieveProtocol(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Protocol not found')
     def get(self, protocol):
-        prot = sm.fetch_by_key(protocol)
+        prot = sm2.fetch_by_key(protocol)
         if not prot:
             raise wz.NotFound(f'No security protocol with {protocol=}')
         return {SEC_MANAGER_KEY: prot.to_json()}
