@@ -37,7 +37,7 @@ def test_retrieve_protocol_not_there(mock_fetch_by_key):
     assert resp.status_code == NOT_FOUND
 
 
-@patch(f"{SEC_MANAGER}.is_valid_user", autospec=True, return_value=True)
+@patch(f"{SEC_MANAGER2}.is_valid_user", autospec=True, return_value=True)
 def test_security_manager_is_valid_user(mock_is_valid_user):
     url = ep.SEC_MANAGER_IS_VALID_W_NS
     resp = TEST_CLIENT.get(f'{url}/a_protocol/a_action/a_user')
@@ -45,7 +45,7 @@ def test_security_manager_is_valid_user(mock_is_valid_user):
     assert resp.json[ep.IS_VALID]
 
 
-@patch(f"{SEC_MANAGER}.is_valid_user", autospec=True, return_value=False)
+@patch(f"{SEC_MANAGER2}.is_valid_user", autospec=True, return_value=False)
 def test_security_manager_is_not_valid_user(mock_is_valid_user):
     url = ep.SEC_MANAGER_IS_VALID_W_NS
     resp = TEST_CLIENT.get(f'{url}/a_protocol/a_action/invalid_user')

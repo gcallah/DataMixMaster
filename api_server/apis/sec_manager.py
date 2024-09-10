@@ -10,7 +10,6 @@ from flask_restx import Namespace, Resource
 
 from backendcore.common.constants import AUTH
 from backendcore.emailer.user_email import normalize_email
-import backendcore.security.sec_manager as sm
 import backendcore.security.sec_manager2 as sm2
 
 from api_server.consts import (
@@ -54,4 +53,4 @@ class IsValidUser(Resource):
         except ValueError as e:
             raise wz.NotAcceptable(str(e))
         user = normalize_email(user)
-        return {IS_VALID: sm.is_valid_user(protocol, action, user, auth_key)}
+        return {IS_VALID: sm2.is_valid_user(protocol, action, user)}
