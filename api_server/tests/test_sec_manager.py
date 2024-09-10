@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import api_server.endpoints as ep
 
-from backendcore.security.sec_manager import GOOD_PROTOCOL
+from backendcore.security.sec_manager2 import GOOD_PROTOCOL
 
 from test_common.patch_locs import (
     SEC_MANAGER,
