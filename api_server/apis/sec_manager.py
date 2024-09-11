@@ -5,7 +5,6 @@ from http import HTTPStatus
 
 import werkzeug.exceptions as wz
 
-from flask import request
 from flask_restx import Namespace, Resource
 
 from backendcore.common.constants import AUTH
@@ -18,8 +17,6 @@ from api_server.consts import (
     SEC_MANAGER,
     SEC_MANAGER_KEY,
 )
-
-import backendcore.api.common as acmn
 
 api = Namespace(SEC_MANAGER, 'Cyber Security info.')
 parser = api.parser()
