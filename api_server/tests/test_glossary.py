@@ -12,7 +12,6 @@ from backendcore.security.auth_key import create_auth_key_hdr
 from test_common.patch_locs import (
     IS_PERMITTED,
     IS_VALID_AUTH_KEY,
-    SEC_MANAGER,
 )
 
 import api_server.endpoints as ep
@@ -45,8 +44,6 @@ def test_glossary_add_form():
 
 
 GLOSS_QUERY = 'glossary.query'
-
-SEC_MANAGER = 'backendcore.security.sec_manager'
 
 
 @patch(f'{GLOSS_QUERY}.delete', autospec=True, return_value=True)
