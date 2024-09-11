@@ -18,18 +18,33 @@ dev_env: submod_setup
 dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 	docker build -t apimm-dev $(PROJ_DIR)
 
+export HEADER = "************************"
+export MSG = "Running tests for:"
+export FOOTER = $(HEADER)
 all_tests: FORCE
+	@echo "\n$(HEADER)\n$(MSG) $(AQL_DIR)\n$(FOOTER)\n"
 	cd $(AQL_DIR); make tests
-	cd $(BIBLIOGRAPHY_DIR); make tests
+	@echo "\n$(HEADER)\n$(MSG) $(BIB_DIR)\n$(FOOTER)\n"
+	cd $(BIB_DIR); make tests
+	@echo "\n$(HEADER)\n$(MSG) $(CONV_DIR)\n$(FOOTER)\n"
 	cd $(CONV_DIR); make tests
+	@echo "\n$(HEADER)\n$(MSG) $(DATA_DIR)\n$(FOOTER)\n"
 	cd $(DATA_DIR); make tests
+	@echo "\n$(HEADER)\n$(MSG) $(DSRC_DIR)\n$(FOOTER)\n"
 	cd $(DSRC_DIR); make tests
+	@echo "\n$(HEADER)\n$(MSG) $(GLOSS_DIR)\n$(FOOTER)\n"
 	cd $(GLOSS_DIR); make tests
+	@echo "\n$(HEADER)\n$(MSG) $(HMDA_DIR)\n$(FOOTER)\n"
 	cd $(HMDA_DIR); make tests
+	@echo "\n$(HEADER)\n$(MSG) $(LIB_DIR)\n$(FOOTER)\n"
 	cd $(LIB_DIR); make tests
+	@echo "\n$(HEADER)\n$(MSG) $(REPORT_DIR)\n$(FOOTER)\n"
 	cd $(REPORT_DIR); make tests
+	@echo "\n$(HEADER)\n$(MSG) $(SERVER_DIR)\n$(FOOTER)\n"
 	cd $(SERVER_DIR); make tests
+	@echo "\n$(HEADER)\n$(MSG) $(SFA_DIR)\n$(FOOTER)\n"
 	cd $(SFA_DIR); make tests
+	@echo "\n$(HEADER)\n$(MSG) $(TEMPLATE_DIR)\n$(FOOTER)\n"
 	cd $(TEMPLATE_DIR); make tests
 
 tests: FORCE
