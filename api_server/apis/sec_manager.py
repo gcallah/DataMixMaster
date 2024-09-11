@@ -37,7 +37,6 @@ class RetrieveProtocol(Resource):
         return {SEC_MANAGER_KEY: prot.to_json()}
 
 
-
 @api.route(f'/{IS_VALID}/<protocol>/<action>/<user>')
 @api.expect(parser)
 class IsValidUser(Resource):
@@ -48,5 +47,3 @@ class IsValidUser(Resource):
     def get(self, protocol, action, user):
         user = normalize_email(user)
         return {IS_VALID: sm2.is_valid_user(protocol, action, user)}
-
-
