@@ -11,7 +11,6 @@ import werkzeug.exceptions as wz
 
 from backendcore.common.constants import AUTH
 from backendcore.security.constants import NOT_PERMITTED
-import backendcore.security.sec_manager as sm
 import backendcore.security.sec_manager2 as sm2
 
 from api_server.consts import (
@@ -137,7 +136,7 @@ class GlossaryAdd(Resource):
         """
         jdata = request.json
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sm.is_valid_auth_key(sm.GLOSSARY, sm.CREATE, auth_key):
+        if not sm2.is_permitted(sm2.GLOSSARY, sm2.CREATE, auth_key=auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             gqry.add(jdata)
@@ -158,7 +157,7 @@ class GlossaryDelete(Resource):
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def delete(self, term):
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sm2.is_permitted(sm.GLOSSARY, sm.DELETE, auth_key=auth_key):
+        if not sm2.is_permitted(sm2.GLOSSARY, sm2.DELETE, auth_key=auth_key):
             raise wz.Forbidden(NOT_PERMITTED)
         try:
             gqry.delete(term)
@@ -205,7 +204,7 @@ class GlossaryEdit(Resource):
     def put(self, term):
         jdata = request.json
         auth_key = acmn.get_auth_key_from_request(request)
-        if not sm.is_valid_auth_key(sm.GLOSSARY, sm.UPDATE, auth_key):
+        if not sm2.is_permitted(sm2.GLOSSARY, sm2.UPDATE, auth_key=auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             if not gqry.update(term, jdata):

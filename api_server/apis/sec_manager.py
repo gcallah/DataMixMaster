@@ -41,7 +41,7 @@ class RetrieveProtocol(Resource):
 @api.expect(parser)
 class IsValidUser(Resource):
     """
-    Get a map of our servers.
+    Determine if a user can access some feature!
     """
     @api.response(HTTPStatus.OK, 'Success')
     def get(self, protocol, action, user):
