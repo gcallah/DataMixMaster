@@ -63,8 +63,8 @@ def test_del_glossary_entry(mock_is_permitted, mock_del_entry):
 
 
 @patch(f'{GLOSS_QUERY}.delete', autospec=True, side_effect=ValueError)
-@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
-def test_del_glossary_bad_entry(mock_valid_auth_key, mock_del_entry):
+@patch(IS_PERMITTED, autospec=True, return_value=True)
+def test_del_glossary_bad_entry(mock_is_permitted, mock_del_entry):
     """
     Does trying to delete a non existant glossary entry return a not found
     error?
@@ -83,8 +83,8 @@ TEST_GLOSSARY_ENTRY = {
 }
 
 
-@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
-def test_add_glossary(mock_valid_key):
+@patch(IS_PERMITTED, autospec=True, return_value=True)
+def test_add_glossary(mock_is_permitted):
     """
     """
     resp = TEST_CLIENT.put(f'{ep.GLOSSARY_ADD_W_NS}',
@@ -103,19 +103,9 @@ def test_glossary_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.GLOSSARY_MAP], dict)
 
 
-@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
-def test_update_glossary_bad_phrase(mock_valid_auth_key):
-    """
-    """
-    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_EDIT_W_NS}/term',
-                           json=TEST_GLOSSARY_ENTRY,
-                           headers=create_auth_key_hdr('fake auth'))
-    assert resp.status_code == NOT_ACCEPTABLE
-
-
-@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
+@patch(IS_PERMITTED, autospec=True, return_value=True)
 @patch(f'{GLOSS_QUERY}.update', autospec=True, return_value=True)
-def test_update_glossary(mock_valid_auth_key, mock_update_entry):
+def test_update_glossary(mock_is_permitted, mock_update_entry):
     """
     Can we successfull update an entry?
     """
@@ -125,9 +115,9 @@ def test_update_glossary(mock_valid_auth_key, mock_update_entry):
     assert resp.status_code == OK
 
 
-@patch(IS_VALID_AUTH_KEY, autospec=True, return_value=True)
+@patch(IS_PERMITTED, autospec=True, return_value=True)
 @patch(f'{GLOSS_QUERY}.update', autospec=True, return_value=False)
-def test_update_glossary_no_match(mock_valid_auth_key, mock_update_entry):
+def test_update_glossary_no_match(mock_is_permitted, mock_update_entry):
     """
     Does trying to update a non existant glossary entry return a not found
     error?

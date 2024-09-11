@@ -40,17 +40,16 @@ class RetrieveProtocol(Resource):
         return {SEC_MANAGER_KEY: prot.to_json()}
 
 
+
 @api.route(f'/{IS_VALID}/<protocol>/<action>/<user>')
 @api.expect(parser)
 class IsValidUser(Resource):
     """
-    Get a map of our servers.
+    Determine if a user can access some feature!
     """
     @api.response(HTTPStatus.OK, 'Success')
     def get(self, protocol, action, user):
-        try:
-            auth_key = acmn.get_auth_key_from_request(request)
-        except ValueError as e:
-            raise wz.NotAcceptable(str(e))
         user = normalize_email(user)
         return {IS_VALID: sm2.is_valid_user(protocol, action, user)}
+
+
