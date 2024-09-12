@@ -64,13 +64,12 @@ SHARED_FLDS = {
         WIDTH: DATE_LEN,
     },
     ORIGINAL_UPB: {
-        DISP_NAME: 'Unpaid Original balance',
-        DESCR: 'Original balance',
+        DISP_NAME: 'Original Balance',
         FLD_TYPE: FLOAT,
     },
     UPB: {
         DISP_NAME: 'Unpaid Balance',
-        DESCR: 'Unpaid Principal balance',
+        DESCR: 'Unpaid principal balance',
         FLD_TYPE: FLOAT,
     },
     NUMBER_OF_LOANS: {
@@ -90,22 +89,18 @@ SHARED_FLDS = {
     },
     GROSS_COUPON: {
         DISP_NAME: 'Gross Coupon',
-        DESCR: 'Gross Coupon',
         FLD_TYPE: FLOAT,
     },
     REM_TERM: {
         DISP_NAME: 'Remaining Term',
-        DESCR: 'Remaining term',
         FLD_TYPE: INT,
     },
     LOAN_AGE: {
         DISP_NAME: 'Loan Age',
-        DESCR: 'Loan age',
         FLD_TYPE: INT,
     },
     VINTAGE: {
         DISP_NAME: 'Loan Vintage',
-        DESCR: 'Loan vintage',
         FLD_TYPE: INT,
     },
     AOLS: {
@@ -155,12 +150,12 @@ SHARED_FLDS = {
     },
     PREVIOUS_BALANCE: {
         DISP_NAME: 'Previous Balance',
-        DESCR: 'Prior-month curr balance',
+        DESCR: 'Prior-month current balance',
         FLD_TYPE: FLOAT,
     },
     SCHEDULED_BALANCE: {
         DISP_NAME: 'Scheduled Balance',
-        DESCR: 'Prior-month bal minus sched prin',
+        DESCR: 'Prior-month balance minus scheduled principal',
         FLD_TYPE: FLOAT,
     },
     SMM: {
