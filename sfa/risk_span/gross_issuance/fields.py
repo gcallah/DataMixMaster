@@ -100,18 +100,22 @@ FIELDS = {
     },
     IR_BUYDOWN: {
         DISP_NAME: "IR Buydown %",
+        DESCR: 'Interest rate buydown percentage',
         FLD_TYPE: FLOAT,
     },
     IR_BUYDOWN_MODERATE: {
         DISP_NAME: "IR Buydown Moderate %",
+        DESCR: 'Interest rate buydown percentage for moderate cases',
         FLD_TYPE: FLOAT,
     },
     IR_BUYDOWN_SIGNIFICANT: {
         DISP_NAME: 'IR Buydown Significant %',
+        DESCR: 'Interest rate buydown percentage for significant cases',
         FLD_TYPE: FLOAT,
     },
     IR_BUYDOWN_OTHER: {
         DISP_NAME: "IR Buydown Other %",
+        DESCR: 'Interest rate buydown percentage for other cases',
         FLD_TYPE: FLOAT,
     },
     LOW_MODERATE_INCOME_PCT: {
