@@ -62,26 +62,32 @@ FIELDS = {
     },
     POOL_COUNT: {
         DISP_NAME: 'Pool Count',
+        DESCR: 'Count of pool',
         FLD_TYPE: FLOAT,
     },
     SPECIAL_ELIGIBILITY_PRGRM_HOME_READY: {
         DISP_NAME: 'Special Eligibility Program Home Ready',
+        DESCR: 'Percentage of loans eligible for home ready program',
         FLD_TYPE: FLOAT,
     },
     SPECIAL_ELIGIBILITY_PRGRM_HFA: {
         DISP_NAME: 'Special Eligibility Program HFA',
+        DESCR: 'Percentage of loans eligible for HFA program',
         FLD_TYPE: FLOAT,
     },
     SPECIAL_ELIGIBILITY_PRGRM_REFINE_NOW: {
         DISP_NAME: 'Special Eligibility Program Refine Now',
+        DESCR: 'Percentage of loans eligible for refine now program',
         FLD_TYPE: FLOAT,
     },
     SPECIAL_ELIGIBILITY_PRGRM_OTHER: {
         DISP_NAME: 'Special Eligibility Program Other',
+        DESCR: 'Percentage of loans eligible for other special programs',
         FLD_TYPE: FLOAT,
     },
     SPECIAL_ELIGIBILITY_PRGRM_NOT_APPLICABLE: {
         DISP_NAME: 'Special ELIGIBILITY Program Not Applicable',
+        DESCR: 'Percentage of loans not eligible for any special program',
         FLD_TYPE: FLOAT,
     },
     SOCIAL_DENSITY_SCORE_SDS: {
