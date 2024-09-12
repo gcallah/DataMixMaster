@@ -160,7 +160,7 @@ SHARED_FLDS = {
     },
     SMM: {
         DISP_NAME: 'SMM',
-        DESCR: 'Single Monthly Mortality',
+        DESCR: 'Single monthly mortality',
         FLD_TYPE: FLOAT,
     },
     ACTIVE_LOAN_COUNT: {
@@ -170,12 +170,12 @@ SHARED_FLDS = {
     },
     DAY_COUNT_ADJ_SMM: {
         DISP_NAME: 'DayCountAdjSMM',
-        DESCR: 'Day Count Adjusted Single Monthly Mortality',
+        DESCR: 'Day count adjusted single monthly mortality',
         FLD_TYPE: FLOAT,
     },
     DAY_COUNT_ADJ_CPR: {
         DISP_NAME: 'DayCountAdjCPR',
-        DESCR: 'Day Count Adjusted Conditional Prepayment Rate',
+        DESCR: 'Day count adjusted conditional prepayment rate',
         FLD_TYPE: FLOAT,
     },
     FORBEARANCE: {
