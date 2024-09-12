@@ -1,6 +1,10 @@
 import bibliography.form as form
 
 
+def test_main():
+    assert form.main() == 0
+
+
 def test_get_form():
     assert isinstance(form.get_form(), list)
 
