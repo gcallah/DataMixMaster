@@ -11,8 +11,13 @@ import werkzeug.exceptions as wz
 
 import backendcore.api.common as acmn
 
+from common.constants import FREQ
+
 import data.data_fmts as dfmt
+import data.freq as frq
 import data.time_series as ts
+
+import datasource.sources.test_source as tsrc
 
 import geo_data.ami_fields as amiflds
 import geo_data.ami_form as amiform
@@ -144,3 +149,18 @@ class AmiMap(Resource):
         except ValueError as e:
             raise wz.BadRequest(f'Bad param: {str(e)}')
         return {AMIS: amis}
+
+
+TEST = 'TestData'
+
+
+@api.route(f'/{TEST}/<{FREQ}>')
+class TestData(Resource):
+    """
+    Returns a test dataset with the given frequency
+    """
+    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    def get(self, freq):
+        print(freq)
+        return {TEST: tsrc.get_data(FREQ)}
