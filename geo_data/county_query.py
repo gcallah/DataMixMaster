@@ -3,8 +3,23 @@ This is our interface to our county data.
 We never expect our users to add or delete county,
 so we make no provisions for that.
 """
+from functools import wraps
+
 import backendcore.data.db_connect as dbc
-from backendcore.data.caching import needs_cache, get_cache
+from backendcore.data.caching import (
+    get_cache,
+    is_registered,
+    DataCollection,
+)
+
+from common.api_consts import (
+    MISC,
+    RESULTS,
+)
+
+from common.fields import (
+    ORIGIN,
+)
 
 from geo_data.county_fields import (
     AREA,
@@ -26,17 +41,35 @@ COUNTY_COLLECT = 'USCounties'
 FIPS_CODE = FIPS
 STATE_LEN = 2
 
+CENSUS_TRACT_FLD = 'census_tract_link'
+CENSUS_TRACT_LINK = f'{ORIGIN}/{MISC}/Census_Tracts/{RESULTS}?county_code'
+
 TEST_STATE = 'CT'
 
 choices = {}
 
 
+class CountyCollection(DataCollection):
+    def __init__(self):
+        super().__init__(COUNTY_DB, COUNTY_COLLECT, key_fld=FIPS_CODE,
+                         sort_fld=COUNTY_NM)
+
+    def _post_fetch(self):
+        # fill in census tract links.
+        for county in self.data_list:
+            county[CENSUS_TRACT_FLD] = f'{CENSUS_TRACT_LINK}={county[FIPS]}'
+
+
 def needs_county_cache(fn):
     """
-    Should be used to decorate any function that uses datacollection methods.
+    Should be used to decorate any function that uses DataCollection methods.
     """
-    return needs_cache(fn, COUNTY_COLLECT, COUNTY_DB, COUNTY_COLLECT,
-                       key_fld=FIPS_CODE, sort_fld=COUNTY_NM)
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        if not is_registered(COUNTY_COLLECT):
+            CountyCollection()  # self-registers
+        return fn(*args, **kwargs)
+    return wrapper
 
 
 @needs_county_cache

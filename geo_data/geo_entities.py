@@ -1,17 +1,24 @@
-from api_server.consts import (UNCOUNTRY)
-from common.api_consts import (STATE_CODE)
+from api_server.consts import UNCOUNTRY
+from common.api_consts import (
+    MISC,
+    RESULTS,
+    STATE_CODE,
+)
+
+import hmda.utils.aggr_util_flds as agf
 
 import geo_data.division_query as dvq
 import geo_data.region_query as rgq
 import geo_data.state_query as stq
 from geo_data.un_region_consts import UN_REGION
 import geo_data.un_region_query as unrq
-from geo_data.region_consts import (REGION, REGION_CODE)
+from geo_data.region_consts import (
+    REGION,
+    REGION_CODE
+)
 import geo_data.un_subregion_query as unsrq
 import geo_data.un_subregion_fields as unsrflds
 import geo_data.country_query as cntrq
-
-import hmda.utils.aggr_util_flds as agf
 
 
 def get_all_sub_lvls(level=None, codes=None):
@@ -153,6 +160,6 @@ def add_md_link(origin, regs, level):
     sublvl_collect = get_collect_nm(sublvl)
     sublvl_url = get_url_val(sublvl)
     for reg in regs:
-        url = f'{origin}/misc/{sublvl_url}/results?{level}={reg}'
+        url = f'{origin}/{MISC}/{sublvl_url}/{RESULTS}?{level}={reg}'
         regs[reg][sublvl_collect] = f'[{sublvl_collect}]({url})'
     return regs
