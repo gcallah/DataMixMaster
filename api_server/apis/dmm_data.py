@@ -161,5 +161,4 @@ class TestData(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     def get(self, freq):
-        print(freq)
-        return {TEST: tsrc.get_data(FREQ)}
+        return {TEST: tsrc.get_data(freq)}
