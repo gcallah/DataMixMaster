@@ -97,5 +97,5 @@ create_heroku: FORCE
 	heroku config:set KOUKOU_HOME="/app"
 
 pull: new_core
-	git submodule update
 	git pull
+	git submodule update
