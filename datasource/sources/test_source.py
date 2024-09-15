@@ -48,14 +48,12 @@ ANNUAL_DATA = [
 
 
 def get_data(freq: str = frq.ALT_MONTHLY):
-    return MONTHLY_DATA
-#     match freq:
-#         case frq.ALT_MONTHLY:
-#             return MONTHLY_DATA
-#         case frq.ALT_ANNUALLY:
-#             return ANNUAL_DATA
-#         case frq.QUARTERLY:
-#             return QUARTERLY_DATA
+    if freq is frq.ALT_MONTHLY:
+        return MONTHLY_DATA
+    elif freq is frq.ALT_ANNUALLY:
+        return ANNUAL_DATA
+    else:
+        return QUARTERLY_DATA
 
 
 def main():
