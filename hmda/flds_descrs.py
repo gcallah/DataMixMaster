@@ -1,7 +1,7 @@
 from backendcore.data.form_filler import (
     CHOICES,
-    DISP_NAME,
     DESCR,
+    DISP_NAME,
     HI_VAL,
     LOW_VAL,
     MID_VAL,
@@ -14,11 +14,13 @@ from backendcore.data.fields import (
     HIDDEN,
     HOVER,
     INT,
-    STR,
+    JUSTIFICATION,
     LINE,
     LINK,
     LINK_ACTIVATE,
     NO_SORT,
+    RIGHT,
+    STR,
     VAL,
 )
 
@@ -457,7 +459,8 @@ HMDA_FIELDS = {
     },
     INC_DIV_AMI: {
         DISP_NAME: 'Income / AMI',
-        DESCR: "Applicant's income divided by the Are Median Income",
+        JUSTIFICATION: RIGHT,
+        DESCR: "Applicant's income divided by the area median income",
     },
     DEBT_TO_INC: {
         DISP_NAME: 'Debt to Income Ratio',
@@ -465,6 +468,7 @@ HMDA_FIELDS = {
                + 'or borrower’s total monthly debt to the total '
                + 'monthly income relied on in making the credit decision',
         ABREV: 'DTI',
+        JUSTIFICATION: RIGHT,
         UNITS: 'Percentage',
         CHOICES: {
             0: {

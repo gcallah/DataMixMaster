@@ -41,8 +41,11 @@ COUNTY_COLLECT = 'USCounties'
 FIPS_CODE = FIPS
 STATE_LEN = 2
 
-CENSUS_TRACT_FLD = 'census_tract_link'
+CENSUS_TRACT_FLD_NM = 'census_tract_link'
 CENSUS_TRACT_LINK = f'{ORIGIN}/{MISC}/Census_Tracts/{RESULTS}?county_code'
+# closing link paren left open!
+CT_FLD_VAL = f'[Census Tracts]({CENSUS_TRACT_LINK}'
+
 
 TEST_STATE = 'CT'
 
@@ -57,7 +60,8 @@ class CountyCollection(DataCollection):
     def _post_fetch(self):
         # fill in census tract links.
         for county in self.data_list:
-            county[CENSUS_TRACT_FLD] = f'{CENSUS_TRACT_LINK}={county[FIPS]}'
+            # closing link paren added!
+            county[CENSUS_TRACT_FLD_NM] = f'{CT_FLD_VAL}={county[FIPS]})'
 
 
 def needs_county_cache(fn):
