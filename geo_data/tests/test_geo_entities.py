@@ -31,3 +31,12 @@ def test_get_lvl_from_code():
 def test_get_lvl_from_code_fake_code():
     ret = ge.get_lvl_from_code('anything')
     assert ret is None
+
+def test_get_sub_lvl():
+    ret = ge.get_sub_lvl(ge.UN_REGION)
+    assert isinstance(ret, str)
+    assert ret == ge.unsrflds.UN_SUBREGION
+
+def test_get_sub_lvl_fake_code():
+    ret = ge.get_sub_lvl('anything')
+    assert ret is None
