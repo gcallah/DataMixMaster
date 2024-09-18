@@ -13,3 +13,12 @@ def test_get_sub_lvl_code():
 def test_get_sub_lvl_code_fake_code():
     ret = ge.get_sub_lvl_code('anything')
     assert ret is None
+
+def test_get_lvl_code():
+    ret = ge.get_lvl_code(ge.REGION)
+    assert isinstance(ret, str)
+    assert ret == ge.REGION_CODE
+
+def test_get_lvl_code_fake_code():
+    ret = ge.get_lvl_code('anything')
+    assert ret is None
