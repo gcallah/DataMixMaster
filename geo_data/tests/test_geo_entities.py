@@ -22,3 +22,12 @@ def test_get_lvl_code():
 def test_get_lvl_code_fake_code():
     ret = ge.get_lvl_code('anything')
     assert ret is None
+
+def test_get_lvl_from_code():
+    ret = ge.get_lvl_from_code(agf.CNTRY)
+    assert isinstance(ret, str)
+    assert ret == agf.CNTRY
+
+def test_get_lvl_from_code_fake_code():
+    ret = ge.get_lvl_from_code('anything')
+    assert ret is None
