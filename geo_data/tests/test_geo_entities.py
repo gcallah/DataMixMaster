@@ -40,3 +40,12 @@ def test_get_sub_lvl():
 def test_get_sub_lvl_fake_code():
     ret = ge.get_sub_lvl('anything')
     assert ret is None
+
+def test_get_collect_nm():
+    ret = ge.get_collect_nm(ge.UN_REGION)
+    assert isinstance(ret, str)
+    assert ret == ge.unrq.UN_REGION_COLLECT
+
+def test_get_collect_nm_fake_code():
+    ret = ge.get_collect_nm('anything')
+    assert ret is None
