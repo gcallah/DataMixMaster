@@ -49,3 +49,12 @@ def test_get_collect_nm():
 def test_get_collect_nm_fake_code():
     ret = ge.get_collect_nm('anything')
     assert ret is None
+
+def test_get_url_val():
+    ret = ge.get_url_val(ge.UNCOUNTRY)
+    assert isinstance(ret, str)
+    assert ret == ge.Countries
+
+def test_get_url_val():
+    ret = ge.get_url_val('anything')
+    assert ret is None
