@@ -48,11 +48,9 @@ TEST_FLD_DISP_NM = STATE_CODE_DISP_NM
 STATE_FIELDS = {
     STATE_CODE: {
         DISP_NAME: STATE_CODE_DISP_NM,
-        DESCR: 'The code for the region',
     },
     STATE_NM: {
         DISP_NAME: 'State Name',
-        DESCR: 'The name of the region',
     },
     FIPS: {
         DISP_NAME: FIPS_DISP_NM,
