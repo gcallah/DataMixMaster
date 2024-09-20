@@ -19,6 +19,9 @@ db.SFA_texts.createIndex({title: 1}, {unique: 1})
 use userDB
 db.users.createIndex({email: 1}, {unique: 1})
 
+use sfaDB
+db.crt_indices.createIndex({date: 1, index: 1}, {unique: true})
+
 use hmdaDB
 db.AK.createIndex({activity_year: 1})
 db.AL.createIndex({activity_year: 1})

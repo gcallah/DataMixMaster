@@ -50,6 +50,8 @@ UPB = "unpaid_balance"
 VINTAGE = 'vintage'
 WAOLS = 'waols'
 
+IN_MIL = '(Mil. of $)'
+IN_MILLIONS = 'in millions of US dollars'
 
 SHARED_FLDS = {
     OBJ_ID_NM: {
@@ -64,13 +66,13 @@ SHARED_FLDS = {
         WIDTH: DATE_LEN,
     },
     ORIGINAL_UPB: {
-        DISP_NAME: 'Original Balance (Mil. of $)',
-        DESCR: 'Original balance in millions of US dollars',
+        DISP_NAME: 'Original Balance ' + IN_MIL,
+        DESCR: 'Original balance ' + IN_MILLIONS,
         FLD_TYPE: FLOAT,
     },
     UPB: {
-        DISP_NAME: 'Unpaid Balance (Mil. of $)',
-        DESCR: 'Unpaid principal balance in millions of US dollars',
+        DISP_NAME: 'Unpaid Balance ' + IN_MIL,
+        DESCR: 'Unpaid principal balance ' + IN_MILLIONS,
         FLD_TYPE: FLOAT,
     },
     NUMBER_OF_LOANS: {
@@ -150,13 +152,13 @@ SHARED_FLDS = {
         FLD_TYPE: INT,
     },
     PREVIOUS_BALANCE: {
-        DISP_NAME: 'Previous Balance',
-        DESCR: 'Prior-month current balance',
+        DISP_NAME: 'Previous Balance ' + IN_MIL,
+        DESCR: 'Prior-month current balance ' + IN_MILLIONS,
         FLD_TYPE: FLOAT,
     },
     SCHEDULED_BALANCE: {
-        DISP_NAME: 'Scheduled Balance',
-        DESCR: 'Prior-month balance minus scheduled principal',
+        DISP_NAME: 'Scheduled Balance ' + IN_MIL,
+        DESCR: 'Prior-month balance minus scheduled principal ' + IN_MILLIONS,
         FLD_TYPE: FLOAT,
     },
     SMM: {

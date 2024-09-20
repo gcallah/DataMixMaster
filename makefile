@@ -18,7 +18,7 @@ dev_env: submod_setup
 dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 	docker build -t apimm-dev $(PROJ_DIR)
 
-export HEADER = "************************************************"
+export HEADER = "****************************************************"
 export MSG = "Running tests for:"
 export FOOTER = $(HEADER)
 all_tests: FORCE

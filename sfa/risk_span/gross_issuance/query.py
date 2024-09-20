@@ -1,7 +1,14 @@
 """
 This is our interface to some gross_issuance data.
 """
-from backendcore.data.caching import needs_cache, get_cache
+from functools import wraps
+
+from backendcore.data.caching import (
+    get_cache,
+    is_registered,
+)
+
+from sfa.risk_span.common.rspan_cache import RiskSpanCollection
 
 from sfa.risk_span.gross_issuance.fields import (
     OBJ_ID_NM,
@@ -18,10 +25,14 @@ SORT_FLD = AGENCY  # noqa 401
 
 def needs_gross_issuance_cache(fn):
     """
-    Should be used to decorate any function that uses datacollection methods.
+    Should be used to decorate any function that uses DataCollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=OBJ_ID_NM,
-                       sort_fld=AGENCY, no_id=False)
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        if not is_registered(COLLECT):
+            RiskSpanCollection(COLLECT, key_fld=OBJ_ID_NM, sort_fld=AGENCY)
+        return fn(*args, **kwargs)
+    return wrapper
 
 
 def is_valid(code):

@@ -7,13 +7,15 @@ from backendcore.data.caching import (
 
 from sfa.risk_span.common.shared_flds import (
     ORIGINAL_UPB,
+    PREVIOUS_BALANCE,
+    SCHEDULED_BALANCE,
     UPB,
 )
 
 DB = 'sfaDB'
 
 DIV_BY = 1_000_000
-DIV_BY_FLDS = [ORIGINAL_UPB, UPB]
+DIV_BY_FLDS = [ORIGINAL_UPB, UPB, PREVIOUS_BALANCE, SCHEDULED_BALANCE]
 
 
 class RiskSpanCollection(DataCollection):
