@@ -1,7 +1,14 @@
 """
 This is our interface to some servicer_perf data.
 """
-from backendcore.data.caching import needs_cache, get_cache
+from functools import wraps
+
+from backendcore.data.caching import (
+    get_cache,
+    is_registered,
+)
+
+from sfa.risk_span.common.rspan_cache import RiskSpanCollection
 
 from sfa.risk_span.servicer_perf.fields import (
     OBJ_ID_NM,
@@ -9,18 +16,22 @@ from sfa.risk_span.servicer_perf.fields import (
 )
 import sfa.risk_span.servicer_perf.fields as flds
 
-DB = 'sfaDB'  # dbc.someDB
 COLLECT = 'servicer_perf'
-KEY_FLD = OBJ_ID_NM
-SORT_FLD = SERVICER
+# the next two are for the tests
+KEY_FLD = OBJ_ID_NM  # noqa 401
+SORT_FLD = SERVICER  # noqa 401
 
 
-def needs_servicer_perf_cache(fn):
+def needs_serv_perf_cache(fn):
     """
-    Should be used to decorate any function that uses datacollection methods.
+    Should be used to decorate any function that uses DataCollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=KEY_FLD,
-                       sort_fld=SORT_FLD, no_id=False)
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        if not is_registered(COLLECT):
+            RiskSpanCollection(COLLECT, key_fld=OBJ_ID_NM, sort_fld=SERVICER)
+        return fn(*args, **kwargs)
+    return wrapper
 
 
 def is_valid(code):
@@ -28,7 +39,7 @@ def is_valid(code):
     return code in servicer_perf
 
 
-@needs_servicer_perf_cache
+@needs_serv_perf_cache
 def fetch_list():
     """
     Fetch all sfa.servicer_perf: returns a list
@@ -36,12 +47,12 @@ def fetch_list():
     return get_cache(COLLECT).fetch_list()
 
 
-@needs_servicer_perf_cache
+@needs_serv_perf_cache
 def fetch_dict():
     return get_cache(COLLECT).fetch_dict()
 
 
-@needs_servicer_perf_cache
+@needs_serv_perf_cache
 def get_choices():
     return get_cache(COLLECT).get_choices()
 
@@ -54,7 +65,7 @@ def fetch_codes():
     return list(choices.keys())
 
 
-@needs_servicer_perf_cache
+@needs_serv_perf_cache
 def fetch_by_key(term):
     """
     Get a single entry by term.
@@ -62,7 +73,7 @@ def fetch_by_key(term):
     return get_cache(COLLECT).fetch_by_key(term)
 
 
-@needs_servicer_perf_cache
+@needs_serv_perf_cache
 def fetch_by_fields(params):
     init_dict = fetch_dict()
     if not params:
@@ -90,17 +101,17 @@ TEST_SAMPLE = {
 }
 
 
-@needs_servicer_perf_cache
+@needs_serv_perf_cache
 def add(servicer_perf_dict):
     return get_cache(COLLECT).add(servicer_perf_dict)
 
 
-@needs_servicer_perf_cache
+@needs_serv_perf_cache
 def delete(reg_code):
     return get_cache(COLLECT).delete(reg_code)
 
 
-@needs_servicer_perf_cache
+@needs_serv_perf_cache
 def update(code, update_dict):
     return get_cache(COLLECT).update(code, update_dict)
 

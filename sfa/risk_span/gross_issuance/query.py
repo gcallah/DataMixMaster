@@ -11,16 +11,17 @@ import sfa.risk_span.gross_issuance.fields as flds
 
 DB = 'sfaDB'  # dbc.someDB
 COLLECT = 'gross_issuance'
-KEY_FLD = OBJ_ID_NM
-SORT_FLD = AGENCY
+# the next two are for the tests
+KEY_FLD = OBJ_ID_NM  # noqa 401
+SORT_FLD = AGENCY  # noqa 401
 
 
 def needs_gross_issuance_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=KEY_FLD,
-                       sort_fld=SORT_FLD, no_id=False)
+    return needs_cache(fn, COLLECT, DB, COLLECT, key_fld=OBJ_ID_NM,
+                       sort_fld=AGENCY, no_id=False)
 
 
 def is_valid(code):

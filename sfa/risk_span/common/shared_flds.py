@@ -64,12 +64,13 @@ SHARED_FLDS = {
         WIDTH: DATE_LEN,
     },
     ORIGINAL_UPB: {
-        DISP_NAME: 'Original Balance',
+        DISP_NAME: 'Original Balance (Mil. of $)',
+        DESCR: 'Original balance in millions of US dollars',
         FLD_TYPE: FLOAT,
     },
     UPB: {
-        DISP_NAME: 'Unpaid Balance',
-        DESCR: 'Unpaid principal balance',
+        DISP_NAME: 'Unpaid Balance (Mil. of $)',
+        DESCR: 'Unpaid principal balance in millions of US dollars',
         FLD_TYPE: FLOAT,
     },
     NUMBER_OF_LOANS: {
