@@ -5,7 +5,15 @@ from backendcore.data.caching import (
     DataCollection,
 )
 
+from sfa.risk_span.common.shared_flds import (
+    ORIGINAL_UPB,
+    UPB,
+)
+
 DB = 'sfaDB'
+
+DIV_BY = 1_000_000
+DIV_BY_FLDS = [ORIGINAL_UPB, UPB]
 
 
 class RiskSpanCollection(DataCollection):
@@ -13,7 +21,15 @@ class RiskSpanCollection(DataCollection):
         super().__init__(DB, collect, key_fld=key_fld,
                          sort_fld=sort_fld, no_id=False)
 
+    def _set_list(self, new_list):
+        """
+        Just to help our test of _post_fetch!
+        """
+        self.data_list = new_list
+
     def _post_fetch(self):
         for row in self.data_list:
-            # turn into millions of dollars:
-            pass
+            for fld in DIV_BY_FLDS:
+                if fld in row and isinstance(row[fld], (int, float)):
+                    # turn into div_by dollars:
+                    row[fld] = row[fld] / DIV_BY
