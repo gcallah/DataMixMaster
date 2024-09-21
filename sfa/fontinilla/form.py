@@ -4,12 +4,12 @@ This module provides a sample query form.
 
 import backendcore.data.form_filler as ff
 
-from templates.fields import CODE
+from sfa.fontinilla.fields import INDEX
 
 FORM_FLDS = [
     {
-        ff.FLD_NM: CODE,
-        ff.QSTN: 'Sample:',
+        ff.FLD_NM: INDEX,
+        ff.QSTN: 'Index:',
         ff.PARAM_TYPE: ff.QUERY_STR,
     },
 ]
