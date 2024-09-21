@@ -65,23 +65,17 @@ TEST_SAMPLE = {
 
 
 @needs_crt_indices_cache
-def add(crt_indices_dict, pass_phrase):
-    # if not is_valid_phrase(pass_phrase):
-    #     raise ValueError('Bad pass phrase.')
+def add(crt_indices_dict):
     return get_cache(COLLECT).add(crt_indices_dict)
 
 
 @needs_crt_indices_cache
-def delete(reg_code, pass_phrase):
-    # if not is_valid_phrase(pass_phrase):
-    #     raise ValueError('Bad pass phrase.')
+def delete(reg_code):
     return get_cache(COLLECT).delete(reg_code)
 
 
 @needs_crt_indices_cache
-def update(code, update_dict, pass_phrase):
-    # if not is_valid_phrase(pass_phrase):
-    #     raise ValueError('Bad pass phrase.')
+def update(code, update_dict):
     return get_cache(COLLECT).update(code, update_dict)
 
 
