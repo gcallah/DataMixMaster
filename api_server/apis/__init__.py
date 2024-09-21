@@ -35,6 +35,7 @@ from api_server.apis.bibliography import api as bibliography
 from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.dsrcs import api as dsrcs
 from api_server.apis.enums import api as enums
+from api_server.apis.sfa_fontinilla import api as crt_indexes
 from api_server.apis.sfa_servicer_perf import api as servicer_perf
 from api_server.apis.sfa_gross_issuance import api as gross_issuance
 # had to change module name (no _) for tests to work:
@@ -113,6 +114,11 @@ from api_server.apis.report import (  # noqa F401
     RPT_ID,
 )
 
+from api_server.apis.sfa_fontinilla import (  # noqa F401
+    CRT_INDICES,
+    CRT_INDICES_FIELDS,
+)
+
 from api_server.apis.sfa_servicer_perf import (  # noqa F401
     SERVICER_PERF_FIELDS,
     SERVICER_PERF_FORM,
@@ -178,6 +184,7 @@ api = Api(
 api.add_namespace(add_api)
 api.add_namespace(api_data)
 api.add_namespace(bibliography)
+api.add_namespace(crt_indexes)
 api.add_namespace(dmm_data)
 api.add_namespace(dsrcs)
 api.add_namespace(enums)

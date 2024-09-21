@@ -1,5 +1,7 @@
-# Copyright © 2020 API MixMaster LLC. All rights reserved.
 PKG = sfa
-include ../common.mk
 export TEST_DB = 1
 
+tests:
+	cd fontinilla; make tests
+	cd risk_span; make tests
+	cd securities; make tests

@@ -10,6 +10,9 @@ API_DIR=api_server
 API_MOD_DIR="$API_DIR/apis"
 API_TEST_DIR="$API_DIR/tests"
 
+echo "cd'ing into $KOUKOU_HOME"
+cd $KOUKOU_HOME
+
 echo "Enter the package for the new trio: "
 read top_dir
 
