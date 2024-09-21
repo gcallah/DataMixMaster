@@ -31,39 +31,39 @@ FIELDS = {
     },
     DAILY: {
         DISP_NAME: 'Daily',
-        DESCR: 'Day over day Index total return.'
+        DESCR: 'Day over day index total return.'
     },
     WEEKLY: {
         DISP_NAME: 'Weekly',
-        DESCR: 'Week over week Index total return.'
+        DESCR: 'Week over week index total return.'
     },
     MONTHLY: {
         DISP_NAME: 'Monthly',
-        DESCR: 'Month over month Index total return.'
+        DESCR: 'Month over month index total return.'
     },
     MTD: {
         DISP_NAME: 'Mtd',
-        DESCR: 'Month to date Index total return.'
+        DESCR: 'Month to date index total return.'
     },
     QTD: {
         DISP_NAME: 'Qtd',
-        DESCR: 'Quarter to date Index total return.'
+        DESCR: 'Quarter to date index total return.'
     },
     YTD: {
         DISP_NAME: 'Ytd',
-        DESCR: 'Year to date Index total return.'
+        DESCR: 'Year to date index total return.'
     },
     ONE_YEAR: {
         DISP_NAME: 'One_year',
-        DESCR: 'Year over year Index total return.'
+        DESCR: 'Year over year index total return.'
     },
     THREE_YEAR: {
         DISP_NAME: 'Three_year',
-        DESCR: 'Three year Index total return (annualized).'
+        DESCR: 'Three year index total return (annualized).'
     },
     EOD_INDEX: {
         DISP_NAME: 'Eod_index',
-        DESCR: 'End-of-day Index Value.'
+        DESCR: 'End-of-day index value.'
     },
 }
 
