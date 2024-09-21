@@ -25,18 +25,15 @@ FIELDS = {
     },
     DAILY: {
         DISP_NAME: 'Daily',
-        DESCR: 'Day over day Index total return. '
-               + 'CRTx is a registered trademark of Mark Fontinilla & Co.'
+        DESCR: 'Day over day Index total return.'
     },
     WEEKLY: {
         DISP_NAME: 'Weekly',
-        DESCR: 'Week over week Index total return. '
-               + 'CRTx is a registered trademark of Mark Fontinilla & Co.'
+        DESCR: 'Week over week Index total return.'
     },
     MONTHLY: {
         DISP_NAME: 'Monthly',
-        DESCR: 'Month over month Index total return. '
-               + 'CRTx is a registered trademark of Mark Fontinilla & Co.'
+        DESCR: 'Month over month Index total return.'
     },
 }
 
