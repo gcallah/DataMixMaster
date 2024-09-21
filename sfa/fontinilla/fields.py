@@ -43,15 +43,15 @@ FIELDS = {
     },
     MTD: {
         DISP_NAME: 'Mtd',
-        DESCR: 'Month to date index total return.'
+        DESCR: 'Month-to-date index total return.'
     },
     QTD: {
         DISP_NAME: 'Qtd',
-        DESCR: 'Quarter to date index total return.'
+        DESCR: 'Quarter-to-date index total return.'
     },
     YTD: {
         DISP_NAME: 'Ytd',
-        DESCR: 'Year to date index total return.'
+        DESCR: 'Year-to-date index total return.'
     },
     ONE_YEAR: {
         DISP_NAME: 'One_year',
