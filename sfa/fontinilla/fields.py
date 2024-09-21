@@ -4,7 +4,7 @@ from backendcore.data.form_filler import (
 )
 import backendcore.data.fields as cflds
 
-DATE = cflds.DATE
+DATE = 'cflds.DATE'
 INDEX = 'index'
 DAILY = 'daily'
 
@@ -23,6 +23,8 @@ FIELDS = {
     },
     DAILY: {
         DISP_NAME: 'Daily',
+        DESCR: 'Day over day Index total return. '
+               + 'CRTx is a registered trademark of Mark Fontinilla & Co.'
     },
 }
 
