@@ -72,8 +72,8 @@ class CrtIndicesMap(Resource):
         Returns CrtIndices data.
         Right now the possible parameter is ignored.
         """
-        templs = qry.fetch_dict()
-        return {CRT_INDICES: templs}
+        indices = qry.fetch_dict()
+        return {CRT_INDICES: indices}
 
 
 @api.route(f'/{RETRIEVE}/<code>')

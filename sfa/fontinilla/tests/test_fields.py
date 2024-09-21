@@ -2,7 +2,10 @@ import sfa.fontinilla.fields as flds
 
 
 def test_get_flds():
-    assert isinstance(flds.get_flds(), dict)
+    fields = flds.get_flds()
+    assert isinstance(fields, dict)
+    # This is an _id indexed data set, so:
+    assert flds.OBJ_ID_NM in fields
 
 
 def test_get_fld_names():

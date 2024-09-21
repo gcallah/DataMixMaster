@@ -1,3 +1,6 @@
+from backendcore.common.constants import (
+    OBJ_ID_NM,
+)
 from backendcore.data.form_filler import (
     DESCR,
     DISP_NAME
@@ -21,6 +24,10 @@ TEST_FLD_DISP_NM = 'Date'
 
 
 FIELDS = {
+    OBJ_ID_NM: {
+        DISP_NAME: '',
+        cflds.HIDDEN: True,
+    },
     DATE: {
         DISP_NAME: TEST_FLD_DISP_NM,
     },
