@@ -55,7 +55,7 @@ FIELDS = {
     },
     ONE_YEAR: {
         DISP_NAME: 'One_year',
-        DESCR: 'Year over year index total return.'
+        DESCR: 'Year-over-year index total return.'
     },
     THREE_YEAR: {
         DISP_NAME: 'Three_year',
