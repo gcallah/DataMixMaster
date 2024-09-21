@@ -5,22 +5,14 @@ for similar modules we want to create.
 # Real imports!
 from http import HTTPStatus
 
-from flask import request
-
-from flask_restx import fields, Namespace, Resource
+from flask_restx import Namespace, Resource
 
 import werkzeug.exceptions as wz
 
 from api_server.consts import (
-    CODE,
-    CREATE,
-    DELETE,
-    EDIT,
     FIELDS,
     FORM,
     MAP,
-    MESSAGE,
-    PASS_PHRASE,
     RETRIEVE,
 )
 
@@ -84,79 +76,6 @@ class CrtIndicesMap(Resource):
         return {CRT_INDICES: templs}
 
 
-CRT_INDICES_ADD_FLDS = api.model('AddNewCrtIndicesEntry', {
-    CODE: fields.String,
-})
-
-
-CRT_INDICES_ADD_FORM = 'CrtIndices Add Form'
-
-
-@api.route(f'/{CREATE}/{FORM}')
-class CrtIndicesAddForm(Resource):
-    """
-    Form to add a new entry to the glossary.
-    """
-    def get(self):
-        return {CRT_INDICES_ADD_FORM: form.get_form()}
-
-
-@api.route(f'/{CREATE}')
-@api.expect(parser)
-class CrtIndicesAdd(Resource):
-    """
-    Add an entry to the glossary: template always returns Forbidden.
-    """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    @api.expect(CRT_INDICES_ADD_FLDS)
-    def put(self):
-        """
-        Add a glossary entry.
-        """
-        jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
-        # auth_key = acmn.get_auth_key_from_request(request)
-        # if not sm.is_valid_auth_key(sm.CRT_INDICES, sm.CREATE, auth_key):
-        if True:  # Always create auth error in template.
-            raise wz.Forbidden('Invalid auth-key.')
-        try:
-            qry.add(jdata, pass_phrase)
-        except Exception as err:
-            raise wz.NotAcceptable(f'CrtIndices entry initialization error: '
-                                   f'{err=}')
-        return {MESSAGE: 'CrtIndices entry added!'}
-
-
-DEL_CRT_INDICES_FLDS = api.model('DeleteCrtIndicesEntry', {
-    PASS_PHRASE: fields.String,
-})
-
-
-@api.route(f'/{DELETE}/<code>')
-@api.expect(parser)
-class CrtIndicesDelete(Resource):
-    """
-    Deletes an existing entry in the template
-    """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    @api.expect(DEL_CRT_INDICES_FLDS)
-    def delete(self, code):
-        jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
-        # auth_key = acmn.get_auth_key_from_request(request)
-        # if not sm.is_valid_auth_key(sm.CRT_INDICES, sm.DELETE, auth_key):
-        if False:
-            raise wz.Forbidden('Invalid auth-key.')
-        try:
-            qry.delete(code, pass_phrase)
-            return {MESSAGE: 'CrtIndices entry deleted!'}
-        except ValueError:
-            raise wz.NotFound(f'Term not found: {code}')
-
-
 @api.route(f'/{RETRIEVE}/<code>')
 class CrtIndicesRetrieve(Resource):
     """
@@ -170,35 +89,3 @@ class CrtIndicesRetrieve(Resource):
             return entry
         else:
             raise wz.NotFound(f'No template entry with {code=}')
-
-
-EDIT_CRT_INDICES_FLDS = api.model('EditCrtIndicesEntry', {
-    CODE: fields.String,
-})
-
-
-@api.route(f'/{EDIT}/<code>')
-@api.expect(parser)
-class CrtIndicesEdit(Resource):
-    """
-    Edit a single template entry.
-    """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
-    @api.expect(EDIT_CRT_INDICES_FLDS)
-    def put(self, code):
-        jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
-        print(f'{pass_phrase=}')
-        # auth_key = acmn.get_auth_key_from_request(request)
-        # if not sm.is_valid_auth_key(sm.CRT_INDICES, sm.UPDATE, auth_key):
-        if False:
-            # Put the line two above back if you need security.
-            raise wz.Forbidden('Invalid auth-key.')
-        try:
-            if not qry.update(code, jdata, pass_phrase):
-                raise wz.NotFound(f'{code=} not found for updating')
-        except ValueError as e:
-            raise wz.NotAcceptable(f'Error updating code: {e}')
-        return {MESSAGE: 'CrtIndices entry updated.'}

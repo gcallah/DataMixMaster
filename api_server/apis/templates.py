@@ -118,13 +118,12 @@ class TemplateAdd(Resource):
         Add a glossary entry.
         """
         jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
         # auth_key = acmn.get_auth_key_from_request(request)
         # if not sm.is_valid_auth_key(sm.TEMPLATE, sm.CREATE, auth_key):
         if True:  # Always create auth error in template.
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            qry.add(jdata, pass_phrase)
+            qry.add(jdata)
         except Exception as err:
             raise wz.NotAcceptable(f'Template entry initialization error: '
                                    f'{err=}')
@@ -147,14 +146,10 @@ class TemplateDelete(Resource):
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(DEL_TEMPLATE_FLDS)
     def delete(self, code):
-        jdata = request.json
-        pass_phrase = jdata.pop(PASS_PHRASE, None)
-        # auth_key = acmn.get_auth_key_from_request(request)
-        # if not sm.is_valid_auth_key(sm.TEMPLATE, sm.DELETE, auth_key):
         if False:
-            raise wz.Forbidden('Invalid auth-key.')
+            raise wz.Forbidden('Operation not allowed.')
         try:
-            qry.delete(code, pass_phrase)
+            qry.delete(code)
             return {MESSAGE: 'Template entry deleted!'}
         except ValueError:
             raise wz.NotFound(f'Term not found: {code}')
@@ -200,7 +195,7 @@ class TemplateEdit(Resource):
             # Put the line two above back if you need security.
             raise wz.Forbidden('Invalid auth-key.')
         try:
-            if not qry.update(code, jdata, pass_phrase):
+            if not qry.update(code, jdata):
                 raise wz.NotFound(f'{code=} not found for updating')
         except ValueError as e:
             raise wz.NotAcceptable(f'Error updating code: {e}')
