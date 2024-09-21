@@ -6,12 +6,13 @@ from backendcore.common.constants import OBJ_ID_NM
 from backendcore.data.caching import needs_cache, get_cache
 
 from sfa.fontinilla.fields import (  # noqa F401
+    DAILY,
     DATE,
     INDEX,
 )
 
-DB = 'testDB'  # dbc.someDB
-COLLECT = 'Crt_indices'
+DB = 'sfaDB'
+COLLECT = 'crt_indices'
 
 
 def needs_crt_indices_cache(fn):
@@ -36,31 +37,19 @@ def fetch_dict():
 
 
 @needs_crt_indices_cache
-def get_choices():
-    return get_cache(COLLECT).get_choices()
-
-
-def fetch_codes():
-    """
-    Fetch all crt_indices codes
-    """
-    choices = get_choices()
-    return list(choices.keys())
-
-
-@needs_crt_indices_cache
-def fetch_by_key(term):
+def fetch_by_key(db_id):
     """
     Get a single entry by term.
     """
-    return get_cache(COLLECT).fetch_by_key(term)
+    return get_cache(COLLECT).fetch_by_key(db_id)
 
 
 TEST_DATE = '2024-09-20'
 
-TEST_SAMPLE = {
+TEST_INDEX_VALS = {
     DATE: TEST_DATE,
     INDEX: 'Index du Callahan le Magnifique',
+    DAILY: 2354.22,
 }
 
 
@@ -84,7 +73,8 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of crt_indices data module.")
-    print(f'{get_choices()=}')
+    print(f'{fetch_dict()=}')
+    return 0
 
 
 if __name__ == '__main__':
