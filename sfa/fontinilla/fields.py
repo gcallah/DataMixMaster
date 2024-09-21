@@ -6,9 +6,15 @@ import backendcore.data.fields as cflds
 
 DAILY = 'daily'
 DATE = 'cflds.DATE'
+EOD_INDEX = 'eod_index'
 INDEX = 'index'
 MONTHLY = 'monthly'
+MTD = 'mtd'
+ONE_YEAR = 'one_year'
+QTD = 'qtd'
+THREE_YEAR = 'three_year'
 WEEKLY = 'weekly'
+YTD = 'ytd'
 
 TEST_FLD_NM = DATE
 TEST_FLD_DISP_NM = 'Date'
@@ -34,6 +40,30 @@ FIELDS = {
     MONTHLY: {
         DISP_NAME: 'Monthly',
         DESCR: 'Month over month Index total return.'
+    },
+    MTD: {
+        DISP_NAME: 'Mtd',
+        DESCR: 'Month to date Index total return.'
+    },
+    QTD: {
+        DISP_NAME: 'Qtd',
+        DESCR: 'Quarter to date Index total return.'
+    },
+    YTD: {
+        DISP_NAME: 'Ytd',
+        DESCR: 'Year to date Index total return.'
+    },
+    ONE_YEAR: {
+        DISP_NAME: 'One_year',
+        DESCR: 'Year over year Index total return.'
+    },
+    THREE_YEAR: {
+        DISP_NAME: 'Three_year',
+        DESCR: 'Three year Index total return (annualized).'
+    },
+    EOD_INDEX: {
+        DISP_NAME: 'Eod_index',
+        DESCR: 'End-of-day Index Value.'
     },
 }
 
