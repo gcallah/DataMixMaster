@@ -4,9 +4,11 @@ from backendcore.data.form_filler import (
 )
 import backendcore.data.fields as cflds
 
+DAILY = 'daily'
 DATE = 'cflds.DATE'
 INDEX = 'index'
-DAILY = 'daily'
+MONTHLY = 'monthly'
+WEEKLY = 'weekly'
 
 TEST_FLD_NM = DATE
 TEST_FLD_DISP_NM = 'Date'
@@ -24,6 +26,16 @@ FIELDS = {
     DAILY: {
         DISP_NAME: 'Daily',
         DESCR: 'Day over day Index total return. '
+               + 'CRTx is a registered trademark of Mark Fontinilla & Co.'
+    },
+    WEEKLY: {
+        DISP_NAME: 'Weekly',
+        DESCR: 'Week over week Index total return. '
+               + 'CRTx is a registered trademark of Mark Fontinilla & Co.'
+    },
+    MONTHLY: {
+        DISP_NAME: 'Monthly',
+        DESCR: 'Month over month Index total return. '
                + 'CRTx is a registered trademark of Mark Fontinilla & Co.'
     },
 }
