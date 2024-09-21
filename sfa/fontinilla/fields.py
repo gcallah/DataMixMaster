@@ -54,15 +54,15 @@ FIELDS = {
         DESCR: 'Year-to-date index total return.'
     },
     ONE_YEAR: {
-        DISP_NAME: 'One_year',
+        DISP_NAME: 'One year',
         DESCR: 'Year-over-year index total return.'
     },
     THREE_YEAR: {
-        DISP_NAME: 'Three_year',
-        DESCR: 'Three year index total return (annualized).'
+        DISP_NAME: 'Three year',
+        DESCR: 'Three-year index total return (annualized).'
     },
     EOD_INDEX: {
-        DISP_NAME: 'Eod_index',
+        DISP_NAME: 'Eod index',
         DESCR: 'End-of-day index value.'
     },
 }
