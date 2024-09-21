@@ -27,34 +27,26 @@ def temp_index_vals():
     del_test_item(ret)
 
 
-# @pytest.fixture(scope='function')
-# def new_index_vals():
-#     """
-#     Creates a entry, but does not delete it after test runs.
-#     """
-#     return add_test_index_vals()
-
-
 def test_main():
     assert qry.main() == 0
 
 
-# def test_fetch_list(temp_index_vals):
-#     index_vals = qry.fetch_list()
-#     assert isinstance(index_vals, list)
-#     assert len(index_vals) > 0
-#
-#
-# def test_fetch_dict(temp_index_vals):
-#     index_vals = qry.fetch_dict()
-#     assert isinstance(index_vals, dict)
-#     assert len(index_vals) > 0
-#
-#
+def test_fetch_list(temp_index_vals):
+    index_list = qry.fetch_list()
+    assert isinstance(index_list, list)
+    assert len(index_list) > 0
+
+
+def test_fetch_dict(temp_index_vals):
+    index_dict = qry.fetch_dict()
+    assert isinstance(index_dict, dict)
+    assert len(index_dict) > 0
+
+
 def test_fetch_by_key(temp_index_vals):
     index = qry.fetch_by_key(temp_index_vals)
     assert index is not None
 
 
-# def test_fetch_by_key_not_there():
-#     assert qry.fetch_by_key('A Very Unlikely Term') is None
+def test_fetch_by_key_not_there():
+    assert qry.fetch_by_key('A Very Unlikely ID') is None
