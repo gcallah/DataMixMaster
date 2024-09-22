@@ -55,6 +55,12 @@ docs: $(PYTHONFILES)
 	pydoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(SERVER_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
 
 github:
+	git submodule update
+	-git commit -a
+	git push origin master
+
+new_sub_mod:
+	cd journal; git pull origin main
 	-git commit -a
 	git push origin master
 
