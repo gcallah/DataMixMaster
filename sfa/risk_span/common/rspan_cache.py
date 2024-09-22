@@ -26,7 +26,6 @@ class RiskSpanCollection(DataCollection):
 
     def _post_fetch(self):
         self.post_fetch_called = True  # for testing
-        print('in _post_fetch')
         for row in self.data_list:
             for fld in DIV_BY_FLDS:
                 if fld in row and isinstance(row[fld], (int, float)):

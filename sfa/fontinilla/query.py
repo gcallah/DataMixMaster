@@ -1,9 +1,15 @@
 """
 This is our interface to some crt_indices data.
 """
+from functools import wraps
+
 from backendcore.common.constants import OBJ_ID_NM
 
-from backendcore.data.caching import needs_cache, get_cache
+from backendcore.data.caching import (
+    DataCollection,
+    get_cache,
+    is_registered,
+)
 
 from sfa.fontinilla.fields import (  # noqa F401
     DAILY,
@@ -15,12 +21,26 @@ DB = 'sfaDB'
 COLLECT = 'crt_indices'
 
 
+class CrtIndexCollection(DataCollection):
+    def __init__(self):
+        super().__init__(DB, COLLECT, key_fld=OBJ_ID_NM,
+                         sort_fld=DATE, no_id=False)
+        self.post_fetch_called = False  # for testing
+
+    def _post_fetch(self):
+        self.post_fetch_called = True  # for testing
+
+
 def needs_crt_indices_cache(fn):
     """
-    Should be used to decorate any function that uses datacollection methods.
+    Should be used to decorate any function that uses DataCollection methods.
     """
-    return needs_cache(fn, COLLECT, DB, COLLECT,
-                       key_fld=OBJ_ID_NM, no_id=False)
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        if not is_registered(COLLECT):
+            CrtIndexCollection()
+        return fn(*args, **kwargs)
+    return wrapper
 
 
 @needs_crt_indices_cache
