@@ -5,9 +5,13 @@ for similar modules we want to create.
 # Real imports!
 from http import HTTPStatus
 
+from flask import request
+
 from flask_restx import Namespace, Resource
 
 import werkzeug.exceptions as wz
+
+import backendcore.api.common as acmn
 
 from api_server.consts import (
     FIELDS,
@@ -15,10 +19,6 @@ from api_server.consts import (
     MAP,
     RETRIEVE,
 )
-
-# You might need the following pair.
-# import backendcore.api.common as acmn
-# import backendcore.security.sec_manager as sm
 
 import sfa.fontinilla.fields as flds
 import sfa.fontinilla.form as form
@@ -72,7 +72,12 @@ class CrtIndicesMap(Resource):
         Returns CrtIndices data.
         Right now the possible parameter is ignored.
         """
-        indices = qry.fetch_dict()
+        args = acmn.get_args_from_req(request)
+        index = args.get(flds.INDEX, None)
+        if index:
+            indices = qry.fetch_by_index(index)
+        else:
+            indices = qry.fetch_dict()
         return {CRT_INDICES: indices}
 
 

@@ -18,7 +18,7 @@ DIV_BY = 1_000_000
 DIV_BY_FLDS = [ORIGINAL_UPB, UPB, PREVIOUS_BALANCE, SCHEDULED_BALANCE]
 
 
-class RiskSpanCollection():
+class RiskSpanCollection(DataCollection):
     def __init__(self, collect, key_fld, sort_fld):
         super().__init__(DB, collect, key_fld=key_fld,
                          sort_fld=sort_fld, no_id=False)

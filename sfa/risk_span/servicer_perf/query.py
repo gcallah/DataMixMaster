@@ -66,11 +66,11 @@ def fetch_codes():
 
 
 @needs_serv_perf_cache
-def fetch_by_key(term):
+def fetch_by_key(_id):
     """
     Get a single entry by term.
     """
-    return get_cache(COLLECT).fetch_by_key(term)
+    return get_cache(COLLECT).fetch_by_key(_id)
 
 
 @needs_serv_perf_cache
@@ -121,7 +121,7 @@ def main():
     Run this as a program to see the output formats!
     """
     print("Interactive test of servicer_perf data module.")
-    print(f'{get_choices()=}')
+    print(f'{fetch_dict()=}')
 
 
 if __name__ == '__main__':

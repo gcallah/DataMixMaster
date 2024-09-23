@@ -79,11 +79,17 @@ def fetch_by_key(db_id):
     return get_cache(COLLECT).fetch_by_key(db_id)
 
 
+@needs_crt_indices_cache
+def fetch_by_index(index: str) -> dict:
+    return get_cache(COLLECT).fetch_by_fld_val(INDEX, index)
+
+
 TEST_DATE = '2024-09-20'
+TEST_INDEX = 'Index du Callahan le Magnifique'
 
 TEST_INDEX_VALS = {
     DATE: TEST_DATE,
-    INDEX: 'Index du Callahan le Magnifique',
+    INDEX: TEST_INDEX,
     DAILY: 2354.22,
 }
 

@@ -50,3 +50,11 @@ def test_fetch_by_key(temp_index_vals):
 
 def test_fetch_by_key_not_there():
     assert qry.fetch_by_key('A Very Unlikely ID') is None
+
+
+def test_fetch_by_index(temp_index_vals):
+    assert qry.fetch_by_index(qry.TEST_INDEX)
+
+
+def test_fetch_by_index_not_there(temp_index_vals):
+    assert not qry.fetch_by_index('Not a good index value')
