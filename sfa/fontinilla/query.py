@@ -6,6 +6,7 @@ from functools import wraps
 from backendcore.common.constants import OBJ_ID_NM
 
 from backendcore.data.caching import (
+    can_do_math,
     DataCollection,
     get_cache,
     is_registered,
@@ -14,11 +15,21 @@ from backendcore.data.caching import (
 from sfa.fontinilla.fields import (  # noqa F401
     DAILY,
     DATE,
+    EOD_INDEX,
     INDEX,
+    OBJ_ID_NM,
+    get_fld_names,
 )
 
 DB = 'sfaDB'
 COLLECT = 'crt_indices'
+
+PCT_CONVERSION = 100
+
+PCT_COLS = get_fld_names()
+NOT_PCT_COLS = [DATE, EOD_INDEX, INDEX, OBJ_ID_NM]
+for col in NOT_PCT_COLS:
+    PCT_COLS.remove(col)
 
 
 class CrtIndexCollection(DataCollection):
@@ -29,6 +40,10 @@ class CrtIndexCollection(DataCollection):
 
     def _post_fetch(self):
         self.post_fetch_called = True  # for testing
+        for row in self.data_list:
+            for col in PCT_COLS:
+                if can_do_math(row, col):
+                    row[col] *= PCT_CONVERSION
 
 
 def needs_crt_indices_cache(fn):

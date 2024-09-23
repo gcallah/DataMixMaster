@@ -18,7 +18,7 @@ DIV_BY = 1_000_000
 DIV_BY_FLDS = [ORIGINAL_UPB, UPB, PREVIOUS_BALANCE, SCHEDULED_BALANCE]
 
 
-class RiskSpanCollection(DataCollection):
+class RiskSpanCollection():
     def __init__(self, collect, key_fld, sort_fld):
         super().__init__(DB, collect, key_fld=key_fld,
                          sort_fld=sort_fld, no_id=False)
@@ -30,4 +30,4 @@ class RiskSpanCollection(DataCollection):
             for fld in DIV_BY_FLDS:
                 if fld in row and isinstance(row[fld], (int, float)):
                     # turn into div_by dollars:
-                    row[fld] = row[fld] / DIV_BY
+                    row[fld] /= DIV_BY

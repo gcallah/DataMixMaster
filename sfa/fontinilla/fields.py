@@ -36,6 +36,10 @@ FIELDS = {
         DESCR: 'Index/Subindex name within the CRTx suite. '
                + 'CRTx is a registered trademark of Mark Fontinilla & Co.'
     },
+    EOD_INDEX: {
+        DISP_NAME: 'EOD index',
+        DESCR: 'End-of-day index value.'
+    },
     DAILY: {
         DISP_NAME: 'Daily',
         DESCR: 'Day over day index total return.'
@@ -67,10 +71,6 @@ FIELDS = {
     THREE_YEAR: {
         DISP_NAME: 'Three year',
         DESCR: 'Three-year index total return (annualized).'
-    },
-    EOD_INDEX: {
-        DISP_NAME: 'Eod index',
-        DESCR: 'End-of-day index value.'
     },
 }
 
