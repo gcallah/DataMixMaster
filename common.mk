@@ -26,6 +26,10 @@ export HEROKU_APP = kou-kou-api
 export PYLINT = flake8
 export PYLINTFLAGS = --exclude=__main__.py
 
+export HEADER = "************************************************************"
+export MSG = "Running tests for:"
+export FOOTER = $(HEADER)
+
 # make sure we test against local DB:
 export LOCAL_MONGO=1
 

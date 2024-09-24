@@ -1,6 +1,7 @@
 """
 consts.py: constants for the api_server package.
 """
+from backendcore.common.constants import EMAIL  # noqa F401
 from common.constants import CODE  # noqa F401
 from common.api_consts import AUTH_KEY  # noqa F401
 
@@ -80,6 +81,7 @@ USCNT = 'USCounty'
 USCNTS = 'US Counties'
 USDIVISION = 'USDivision'
 USDIVISIONS = 'US Divisions'
+USER_ID = 'user_id'
 USREGION = 'USRegion'
 USREGIONS = 'US Regions'
 USSTATE = 'USState'

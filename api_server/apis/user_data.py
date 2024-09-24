@@ -39,6 +39,7 @@ from api_server.consts import (
     REPLACE,
     SIGNUP,
     USER_DATA,
+    USER_ID,
 )
 
 from api_server.utils import get_req_headers
@@ -53,7 +54,6 @@ NEW_RECIPS_KEY = 'New recipients'
 PW_RESET_TOK = 'pw_reset_token'
 RECIP_EMAIL = 'recip_email'
 RESET_PW = 'reset_pw'
-USER_ID = 'user_id'
 VALID_KEY = 'valid_key'
 EDIT_GRP_USERS = 'edit_grp_users'
 

@@ -2,6 +2,7 @@
 This is the caching for our Risk Span data.
 """
 from backendcore.data.caching import (
+    can_do_math,
     DataCollection,
 )
 
@@ -28,6 +29,6 @@ class RiskSpanCollection(DataCollection):
         self.post_fetch_called = True  # for testing
         for row in self.data_list:
             for fld in DIV_BY_FLDS:
-                if fld in row and isinstance(row[fld], (int, float)):
+                if can_do_math(row, fld):
                     # turn into div_by dollars:
                     row[fld] /= DIV_BY
