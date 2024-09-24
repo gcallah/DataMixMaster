@@ -12,13 +12,12 @@ import werkzeug.exceptions as wz
 from backendcore.common.constants import AUTH
 from backendcore.security.constants import NOT_PERMITTED
 import backendcore.security.sec_manager2 as sm2
-from backendcore.users.query import fetch_id_by_auth_key
+import backendcore.api.common as acmn
 
 from api_server.consts import (
     CREATE,
     DELETE,
     EDIT,
-    EMAIL,
     FIELDS,
     FORM,
     GLOSSARY,
@@ -26,10 +25,7 @@ from api_server.consts import (
     MESSAGE,
     PASS_PHRASE,
     RETRIEVE,
-    USER_ID,
 )
-
-import backendcore.api.common as acmn
 
 import glossary.fields as gflds
 from glossary.fields import (
@@ -51,16 +47,6 @@ GLOSSARY_FORM = 'Glossary Form'
 GLOSSARY_MAP = 'Glossary Map'
 
 ACTION_NOT_PERM = 'Action not permitted.'
-
-
-def get_auth_key_and_user(jdata, request):
-    auth_key = acmn.get_auth_key_from_request(request)
-    user_id = jdata.get(USER_ID, None)
-    if not user_id:
-        user_id = jdata.get(EMAIL, None)
-    if not user_id:
-        user_id = fetch_id_by_auth_key(auth_key)
-    return (auth_key, user_id)
 
 
 @api.route(f'/{FIELDS}')
@@ -150,7 +136,7 @@ class GlossaryAdd(Resource):
         Should be idempotent!
         """
         jdata = request.json
-        (auth_key, user_id) = get_auth_key_and_user(jdata, request)
+        (auth_key, user_id) = acmn.get_auth_key_and_user(jdata, request)
         if not sm2.is_permitted(sm2.GLOSSARY, sm2.CREATE,
                                 user_id=user_id, auth_key=auth_key):
             raise wz.Forbidden(ACTION_NOT_PERM)
@@ -172,8 +158,8 @@ class GlossaryDelete(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def delete(self, term):
-        (auth_key, user_id) = get_auth_key_and_user(request.json,
-                                                    request)
+        (auth_key, user_id) = acmn.get_auth_key_and_user(request.json,
+                                                         request)
         if not sm2.is_permitted(sm2.GLOSSARY, sm2.DELETE,
                                 user_id=user_id, auth_key=auth_key):
             raise wz.Forbidden(NOT_PERMITTED)
@@ -221,7 +207,7 @@ class GlossaryUpdate(Resource):
     @api.expect(EDIT_GLSRY_FLDS)
     def put(self, term):
         jdata = request.json
-        (auth_key, user_id) = get_auth_key_and_user(jdata, request)
+        (auth_key, user_id) = acmn.get_auth_key_and_user(jdata, request)
         if not sm2.is_permitted(sm2.GLOSSARY, sm2.UPDATE,
                                 user_id=user_id, auth_key=auth_key):
             raise wz.Forbidden(ACTION_NOT_PERM)
