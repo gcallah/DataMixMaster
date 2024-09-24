@@ -48,6 +48,9 @@ FORM_FLDS = [
         ff.QSTN: 'Index:',
         ff.PARAM_TYPE: ff.QUERY_STR,
         ff.CHOICES: INDICES,
+        ff.MULTI: True,
+        ff.DEFAULT: ff.ALL,
+        ff.OPT: True,
     },
 ]
 
