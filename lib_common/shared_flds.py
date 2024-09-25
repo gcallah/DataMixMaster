@@ -1,4 +1,4 @@
-from api_server.consts import (PASS_PHRASE)
+from api_server.consts import PASS_PHRASE
 
 import backendcore.data.form_filler as ff
 import backendcore.data.fields as flds
@@ -12,7 +12,7 @@ SEC_TYPE_PROMPT = 'Security type:'
 
 INSTRUCTIONS_FLD = {
     ff.FLD_NM: 'Instructions',
-    ff.QSTN: 'Leave all fields blank to see all glossary entries.',
+    ff.QSTN: 'Leave all fields blank to see all data.',
     ff.INSTRUCTIONS: True,
 }
 

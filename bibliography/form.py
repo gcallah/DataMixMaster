@@ -1,5 +1,5 @@
 """
-This module provides the glossary query form
+This module provides the bibliography query form
 """
 
 import backendcore.data.form_filler as ff

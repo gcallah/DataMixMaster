@@ -4,6 +4,8 @@ This module provides a sample query form.
 
 import backendcore.data.form_filler as ff
 
+from lib_common.shared_flds import INSTRUCTIONS_FLD
+
 from sfa.fontinilla.fields import INDEX
 
 # Although not ideal, For the lack of a better idea, I am presently going to
@@ -43,6 +45,7 @@ INDICES = {
 }
 
 FORM_FLDS = [
+    INSTRUCTIONS_FLD,
     {
         ff.FLD_NM: INDEX,
         ff.QSTN: 'Index:',
