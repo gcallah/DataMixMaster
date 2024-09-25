@@ -46,7 +46,7 @@ BIBLIO_FIELDS = {
     TITLE: {
         DISP_NAME: 'Title',
         MARKDOWN: True,
-        WIDTH: 60,
+        WIDTH: 40,
     },
     AUTHORS: {
         DISP_NAME: 'Authors',
@@ -60,7 +60,7 @@ BIBLIO_FIELDS = {
     },
     ABSTRACT: {
         DISP_NAME: 'Abstract',
-        WIDTH: 70,
+        WIDTH: 50,
     },
     URL: {
         DISP_NAME: f'{LINK_DISP_NM}:',
