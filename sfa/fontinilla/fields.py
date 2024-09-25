@@ -43,7 +43,7 @@ FIELDS = {
     },
     DAILY: {
         DISP_NAME: 'Daily',
-        DESCR: 'Day over day index total return.'
+        DESCR: 'Day over day index total return %.'
     },
     WEEKLY: {
         DISP_NAME: 'Weekly',
