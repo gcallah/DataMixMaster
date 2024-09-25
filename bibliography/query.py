@@ -157,7 +157,7 @@ def update(_id, update_dict):
 
 
 def main():
-    print(search_by_authors_keywords_title('Fintor', 'wrong val', ''))
+    print(search('Fintor', 'wrong val', ''))
 
 
 if __name__ == '__main__':

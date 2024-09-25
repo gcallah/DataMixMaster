@@ -65,7 +65,7 @@ def test_fetch_dict(temp_entry):
 def test_delete_term(new_entry):
     del_ret = qry.delete(new_entry)
     assert dbc.delete_success(del_ret) == True
-    ret = qry.search_by_authors_keywords_title(title=TEST_TITLE)
+    ret = qry.search(title=TEST_TITLE)
     assert len(ret) == 0
 
 
@@ -81,37 +81,37 @@ def test_add_dup_term(temp_entry):
 
 
 def test_search_by_title(temp_entry):
-    ret = qry.search_by_authors_keywords_title(title=TEST_TITLE)
+    ret = qry.search(title=TEST_TITLE)
     assert len(ret) == 1
 
 
 def test_search_by_title_not_there(temp_entry):
-    ret = qry.search_by_authors_keywords_title(title='fake title')
+    ret = qry.search(title='fake title')
     assert len(ret) == 0
 
 
 def test_search_by_authors(temp_entry):
-    ret = qry.search_by_authors_keywords_title(authors=TEST_AUTHORS)
+    ret = qry.search(authors=TEST_AUTHORS)
     assert len(ret) == 1
 
 
 def test_search_by_authors_not_there(temp_entry):
-    ret = qry.search_by_authors_keywords_title(authors='fake authors')
+    ret = qry.search(authors='fake authors')
     assert len(ret) == 0
 
 
 def test_search_by_keywords(temp_entry):
-    ret = qry.search_by_authors_keywords_title(keywords=TEST_KEYWORDS)
+    ret = qry.search(keywords=TEST_KEYWORDS)
     assert len(ret) == 1
 
 
 def test_search_by_keywords_not_there(temp_entry):
-    ret = qry.search_by_authors_keywords_title(keywords='fake keywords')
+    ret = qry.search(keywords='fake keywords')
     assert len(ret) == 0
 
 
 def test_search_by_sec_type(temp_entry):
-    ret = qry.search_by_authors_keywords_title(sec_type=[TEST_SEC_TYPE])
+    ret = qry.search(sec_type=[TEST_SEC_TYPE])
     assert len(ret) == 1
 
 
