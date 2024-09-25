@@ -47,31 +47,31 @@ FIELDS = {
     },
     WEEKLY: {
         DISP_NAME: 'Weekly',
-        DESCR: 'Week over week index total return.'
+        DESCR: 'Week over week index total return %.'
     },
     MONTHLY: {
         DISP_NAME: 'Monthly',
-        DESCR: 'Month over month index total return.'
+        DESCR: 'Month over month index total return %.'
     },
     MTD: {
         DISP_NAME: 'MTD',
-        DESCR: 'Month-to-date index total return.'
+        DESCR: 'Month-to-date index total return %.'
     },
     QTD: {
         DISP_NAME: 'QTD',
-        DESCR: 'Quarter-to-date index total return.'
+        DESCR: 'Quarter-to-date index total return %.'
     },
     YTD: {
         DISP_NAME: 'YTD',
-        DESCR: 'Year-to-date index total return.'
+        DESCR: 'Year-to-date index total return %.'
     },
     ONE_YEAR: {
         DISP_NAME: 'One year',
-        DESCR: 'Year-over-year index total return.'
+        DESCR: 'Year-over-year index total return %.'
     },
     THREE_YEAR: {
         DISP_NAME: 'Three year',
-        DESCR: 'Three-year index total return (annualized).'
+        DESCR: 'Three-year index total return % (annualized).'
     },
 }
 
