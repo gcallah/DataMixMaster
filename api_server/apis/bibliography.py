@@ -151,9 +151,10 @@ class CreateNewBibliographyEntry(Resource):
         Add a new biblio entry.
         Should be idempotent!
         """
-        auth_key = acmn.get_auth_key_from_request(request)
         jdata = request.json
-        if not sm2.is_permitted(sm2.BIBLIO, sm2.CREATE, auth_key=auth_key):
+        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
+        if not sm2.is_permitted(sm2.BIBLIO, sm2.CREATE,
+                                user_id=user_id, auth_key=auth_key):
             raise wz.Forbidden(NOT_PERMITTED)
         try:
             qry.add(jdata)
@@ -174,9 +175,10 @@ class DeleteBibliographyEntry(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def delete(self, entry_id):
-        auth_key = acmn.get_auth_key_from_request(request)
+        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
         try:
-            if not sm2.is_permitted(sm2.BIBLIO, sm2.DELETE, auth_key=auth_key):
+            if not sm2.is_permitted(sm2.BIBLIO, sm2.DELETE,
+                                    user_id=user_id, auth_key=auth_key):
                 raise wz.Forbidden(NOT_PERMITTED)
             if not qry.delete(entry_id):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')
@@ -223,8 +225,9 @@ class UpdateBibliographyEntry(Resource):
     @api.expect(UPDATE_BIBLIO_FLDS)
     def put(self, entry_id):
         jdata = request.json
-        auth_key = acmn.get_auth_key_from_request(request)
-        if not sm2.is_permitted(sm2.BIBLIO, sm2.UPDATE, auth_key):
+        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
+        if not sm2.is_permitted(sm2.BIBLIO, sm2.UPDATE,
+                                user_id=user_id, auth_key=auth_key):
             raise wz.Forbidden('Invalid auth-key.')
         try:
             if not qry.update(entry_id, jdata):
