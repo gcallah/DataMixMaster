@@ -8,7 +8,7 @@ from backendcore.data.form_filler import (
 import backendcore.data.fields as cflds
 
 DAILY = 'daily'
-DATE = 'cflds.DATE'
+DATE = cflds.DATE
 EOD_INDEX = 'eod_index'
 INDEX = 'index'
 MONTHLY = 'monthly'
@@ -53,15 +53,15 @@ FIELDS = {
         DESCR: 'Month over month index total return.'
     },
     MTD: {
-        DISP_NAME: 'Mtd',
+        DISP_NAME: 'MTD',
         DESCR: 'Month-to-date index total return.'
     },
     QTD: {
-        DISP_NAME: 'Qtd',
+        DISP_NAME: 'QTD',
         DESCR: 'Quarter-to-date index total return.'
     },
     YTD: {
-        DISP_NAME: 'Ytd',
+        DISP_NAME: 'YTD',
         DESCR: 'Year-to-date index total return.'
     },
     ONE_YEAR: {
