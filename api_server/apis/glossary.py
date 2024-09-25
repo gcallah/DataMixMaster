@@ -135,13 +135,12 @@ class GlossaryAdd(Resource):
         Add a new glossary entry.
         Should be idempotent!
         """
-        jdata = request.json
-        (auth_key, user_id) = acmn.get_auth_key_and_user(jdata, request)
+        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
         if not sm2.is_permitted(sm2.GLOSSARY, sm2.CREATE,
                                 user_id=user_id, auth_key=auth_key):
             raise wz.Forbidden(ACTION_NOT_PERM)
         try:
-            gqry.add(jdata)
+            gqry.add(request.json)
         except Exception as err:
             raise wz.NotAcceptable(f'Glossary entry initialization error: '
                                    f'{err=}')
