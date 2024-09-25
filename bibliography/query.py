@@ -79,13 +79,25 @@ def get_choices():
     return get_cache(BIB_COLLECT).get_choices()
 
 
-def search_by_authors_keywords_title(authors: str = '',
-                                     keywords: str = '',
-                                     title: str = '',
-                                     sec_type: list = []) -> list:
+def search_by_author(author):
+    recs = qry.regex_search(AUTHORS, author, fetch_dict())
+    return recs
+
+
+def search_by_title(title):
+    return qry.regex_search(TITLE, title, fetch_dict())
+
+
+def search_by_sec_type(sec_type):
+    return qry.fetch_by_fld_val(SEC_TYPE, sec_type, fetch_dict())
+
+
+def search(authors: str = '',
+           keywords: str = '',
+           title: str = '',
+           sec_type: list = []) -> list:
     """
-    Makes a search based on authors, and title.
-    Result is an intersection of the matching publications.
+    This function is too complex and will be eliminated!
     """
     curr_dict = {}
     if sec_type:
@@ -128,6 +140,7 @@ def add(entry):
     authors = entry.get(AUTHORS, None)
     title = entry.get(TITLE, None)
     if exists(title, authors):
+        print('Rejecting entry as duplicate')
         raise ValueError(f'Duplicate publication: {title=}; {authors=}')
     return get_cache(BIB_COLLECT).add(entry)
 

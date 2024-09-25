@@ -64,7 +64,6 @@ def update(term, update_dict):
 
 def search_by_acronym(acronym):
     recs = qry.regex_search(ACRONYM, acronym, fetch_dict())
-    print(f'{recs=}')
     return recs
 
 

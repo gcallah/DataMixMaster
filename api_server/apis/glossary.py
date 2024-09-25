@@ -46,7 +46,7 @@ GLOSSARY_FIELDS = 'Glossary Fields'
 GLOSSARY_FORM = 'Glossary Form'
 GLOSSARY_MAP = 'Glossary Map'
 
-ACTION_NOT_PERM = 'Action not permitted.'
+NO_SUCH_TERM = 'Term not found'
 
 
 @api.route(f'/{FIELDS}')
@@ -98,7 +98,7 @@ class GlossaryMap(Resource):
         return {GLOSSARY_MAP: data}
 
 
-NEW_GLSRY_FLDS = api.model('AddNewGlossaryEntry', {
+NEW_GLSRY_FLDS = api.model('GlossaryCreate', {
     TERM: fields.String,
     ACRONYM: fields.String,
     DEFINITION: fields.String,
@@ -123,7 +123,7 @@ class GlossaryAddForm(Resource):
 
 @api.route(f'/{CREATE}')
 @api.expect(parser)
-class GlossaryAdd(Resource):
+class GlossaryCreate(Resource):
     """
     Add a new entry to the glossary.
     """
@@ -138,7 +138,7 @@ class GlossaryAdd(Resource):
         (auth_key, user_id) = acmn.get_auth_key_and_user(request)
         if not sm2.is_permitted(sm2.GLOSSARY, sm2.CREATE,
                                 user_id=user_id, auth_key=auth_key):
-            raise wz.Forbidden(ACTION_NOT_PERM)
+            raise wz.Forbidden(NOT_PERMITTED)
         try:
             gqry.add(request.json)
         except Exception as err:
@@ -154,7 +154,7 @@ class GlossaryDelete(Resource):
     Deletes an existing entry in the glossary
     """
     @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
+    @api.response(HTTPStatus.NOT_FOUND, NO_SUCH_TERM)
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def delete(self, term):
         (auth_key, user_id) = acmn.get_auth_key_and_user(request)
@@ -163,7 +163,7 @@ class GlossaryDelete(Resource):
             raise wz.Forbidden(NOT_PERMITTED)
         try:
             gqry.delete(term)
-            return {MESSAGE: 'Glossary entry deleted!'}
+            return {MESSAGE: 'Glossary term deleted!'}
         except ValueError:
             raise wz.NotFound(f'Term not found: {term}')
 
@@ -183,7 +183,7 @@ class GlossaryRetrieve(Resource):
             raise wz.NotFound(f'No glossary entry with {term=}')
 
 
-EDIT_GLSRY_FLDS = api.model('UpdateGlossaryEntry', {
+EDIT_GLSRY_FLDS = api.model('GlossaryUpdate', {
     TERM: fields.String,
     ACRONYM: fields.String,
     DEFINITION: fields.String,
@@ -200,7 +200,7 @@ class GlossaryUpdate(Resource):
     Update a single glossary entry.
     """
     @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
+    @api.response(HTTPStatus.NOT_FOUND, NO_SUCH_TERM)
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(EDIT_GLSRY_FLDS)
     def put(self, term):
@@ -208,7 +208,7 @@ class GlossaryUpdate(Resource):
         (auth_key, user_id) = acmn.get_auth_key_and_user(request)
         if not sm2.is_permitted(sm2.GLOSSARY, sm2.UPDATE,
                                 user_id=user_id, auth_key=auth_key):
-            raise wz.Forbidden(ACTION_NOT_PERM)
+            raise wz.Forbidden(NOT_PERMITTED)
         try:
             if not gqry.update(term, jdata):
                 raise wz.NotFound(f'{term=} not found for updating')

@@ -41,6 +41,7 @@ parser.add_argument(AUTH, location='headers')
 
 
 BIBLIO_FORM = 'Bibliography Form'
+ACTION_NOT_PERM = 'Action not permitted.'
 
 
 @api.route(f'/{FORM}')
@@ -82,20 +83,21 @@ class BibliographyMap(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
     @api.doc(params=form.get_form_descr())
     def get(self):
+        data = None
         args = acmn.get_args_from_req(request)
         authors = args.get(AUTHORS)
-        keywords = args.get(KEYWORDS)
-        title = args.get(TITLE)
-        sec_type = args.get(SEC_TYPE)
-        if sec_type:
-            sec_type = sec_type.split(',')
-        data = {}
-        if authors or keywords or title or sec_type:
-            data = qry.search_by_authors_keywords_title(authors,
-                                                        keywords,
-                                                        title,
-                                                        sec_type)
+        if authors:
+            data = qry.search_by_author(authors)
         else:
+            keywords = args.get(KEYWORDS)
+            title = args.get(TITLE)
+            sec_type = args.get(SEC_TYPE)
+            if sec_type:
+                sec_type = sec_type.split(',')
+            data = {}
+            if authors or keywords or title or sec_type:
+                data = qry.search(authors, keywords, title, sec_type)
+        if not data:
             data = qry.fetch_dict()
         return {BIBLIO_MAP: qry.format_for_disp(data)}
 
@@ -129,7 +131,7 @@ BIBLIO_ADD_FORM = 'Bibliography Add Form'
 
 
 @api.route(f'/{CREATE}/{FORM}')
-class AddNewBibliographyForm(Resource):
+class BibliographyCreateForm(Resource):
     """
     Form to add a new entry to the Bibliography.
     """
@@ -139,7 +141,7 @@ class AddNewBibliographyForm(Resource):
 
 @api.route(f'/{CREATE}')
 @api.expect(parser)
-class CreateNewBibliographyEntry(Resource):
+class BibliographyCreate(Resource):
     """
     Add a new entry to the bibliography.
     """
@@ -166,7 +168,7 @@ class CreateNewBibliographyEntry(Resource):
 
 @api.route(f'/{DELETE}/<entry_id>')
 @api.expect(parser)
-class DeleteBibliographyEntry(Resource):
+class BibliographyDelete(Resource):
     """
     Deletes an existing entry in the bibliography.
     Requires an exact mongo id match.
@@ -214,7 +216,7 @@ UPDATE_BIBLIO_FLDS = api.model('UpdateBiblioEntry', {
 
 @api.route(f'/{EDIT}/<entry_id>')
 @api.expect(parser)
-class UpdateBibliographyEntry(Resource):
+class BibliographyUpdate(Resource):
     """
     Update a single bibliography entry.
     Requires an exact id match.
@@ -228,7 +230,7 @@ class UpdateBibliographyEntry(Resource):
         (auth_key, user_id) = acmn.get_auth_key_and_user(request)
         if not sm2.is_permitted(sm2.BIBLIO, sm2.UPDATE,
                                 user_id=user_id, auth_key=auth_key):
-            raise wz.Forbidden('Invalid auth-key.')
+            raise wz.Forbidden(NOT_PERMITTED)
         try:
             if not qry.update(entry_id, jdata):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')

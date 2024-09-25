@@ -98,8 +98,8 @@ def test_create_bibliography(mock_valid_auth_key):
     resp = TEST_CLIENT.put(f'{ep.BIBLIO_ADD_W_NS}', json=TEST_BIBLIO_ENTRY,
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
-    srch = bqry.search_by_authors_keywords_title(authors=TEST_AUTHORS)
-    _id = list(srch.keys())[0]
+    result = bqry.search_by_author(TEST_AUTHORS)
+    _id = list(result.keys())[0]
     bqry.delete(_id)
 
 
