@@ -157,8 +157,7 @@ class GlossaryDelete(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     def delete(self, term):
-        (auth_key, user_id) = acmn.get_auth_key_and_user(request.json,
-                                                         request)
+        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
         if not sm2.is_permitted(sm2.GLOSSARY, sm2.DELETE,
                                 user_id=user_id, auth_key=auth_key):
             raise wz.Forbidden(NOT_PERMITTED)
@@ -206,7 +205,7 @@ class GlossaryUpdate(Resource):
     @api.expect(EDIT_GLSRY_FLDS)
     def put(self, term):
         jdata = request.json
-        (auth_key, user_id) = acmn.get_auth_key_and_user(jdata, request)
+        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
         if not sm2.is_permitted(sm2.GLOSSARY, sm2.UPDATE,
                                 user_id=user_id, auth_key=auth_key):
             raise wz.Forbidden(ACTION_NOT_PERM)
