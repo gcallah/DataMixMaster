@@ -30,6 +30,7 @@ FIELDS = {
     },
     DATE: {
         DISP_NAME: TEST_FLD_DISP_NM,
+        cflds.WIDTH: cflds.DATE_LEN,
     },
     INDEX: {
         DISP_NAME: 'Index',
