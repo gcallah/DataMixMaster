@@ -58,3 +58,22 @@ def test_fetch_by_index(temp_index_vals):
 
 def test_fetch_by_index_not_there(temp_index_vals):
     assert not qry.fetch_by_index('Not a good index value')
+
+
+def test_fetch_time_series(temp_index_vals):
+    time_series = qry.fetch_time_series(qry.TEST_INDEX, qry.TEST_FIELD)
+    assert isinstance(time_series, dict)
+    assert qry.TEST_DATE in time_series
+    assert qry.TEST_FIELD in time_series[qry.TEST_DATE]
+
+
+def test_fetch_time_series_no_such_field(temp_index_vals):
+    time_series = qry.fetch_time_series(qry.TEST_INDEX, 'Not a field name')
+    assert isinstance(time_series, dict)
+    assert len(time_series) == 0
+
+
+def test_fetch_time_series_no_such_index(temp_index_vals):
+    time_series = qry.fetch_time_series('Not an index name', qry.TEST_FIELD)
+    assert isinstance(time_series, dict)
+    assert len(time_series) == 0

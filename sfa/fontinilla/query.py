@@ -84,14 +84,33 @@ def fetch_by_index(index: str) -> dict:
     return get_cache(COLLECT).fetch_by_fld_val(INDEX, index)
 
 
+def fetch_time_series(index: str, field: str) -> dict:
+    time_series = {}
+    all_recs = fetch_list()
+    for rec in all_recs:
+        print(rec)
+        if rec[INDEX] == index:
+            if field in rec:
+                time_series[rec[DATE]] = {
+                    field: rec[field]
+                }
+    return time_series
+
+
 TEST_DATE = '2024-09-20'
 TEST_INDEX = 'Index du Callahan le Magnifique'
+TEST_FIELD = DAILY
 
 TEST_INDEX_VALS = {
     DATE: TEST_DATE,
     INDEX: TEST_INDEX,
-    DAILY: 2354.22,
+    TEST_FIELD: 2354.22,
 }
+
+
+"""
+The following are for testing.
+"""
 
 
 @needs_crt_indices_cache
