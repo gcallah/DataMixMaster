@@ -87,6 +87,10 @@ def search_by_title(title):
     return qry.regex_search(TITLE, title, fetch_dict())
 
 
+def search_by_keyword(keyword):
+    return qry.regex_search(KEYWORDS, keyword, fetch_dict())
+
+
 def search_by_sec_type(sec_type):
     return qry.fetch_by_fld_val(SEC_TYPE, sec_type, fetch_dict())
 
