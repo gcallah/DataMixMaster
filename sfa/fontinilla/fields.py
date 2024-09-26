@@ -19,6 +19,20 @@ THREE_YEAR = 'three_year'
 WEEKLY = 'weekly'
 YTD = 'ytd'
 
+# The fields we can choose for a time series plot:
+NUMERIC_FIELDS = [
+    DAILY,
+    EOD_INDEX,
+    INDEX,
+    MONTHLY,
+    MTD,
+    ONE_YEAR,
+    QTD,
+    THREE_YEAR,
+    WEEKLY,
+    YTD,
+]
+
 TEST_FLD_NM = DATE
 TEST_FLD_DISP_NM = 'Date'
 
