@@ -93,9 +93,9 @@ class BibliographyRead(Resource):
         if authors:
             data = qry.search_by_author(authors)
         elif title:
-            pass
+            data = qry.search_by_title(title)
         elif keywords:
-            pass
+            data = qry.search_by_keyword(keywords)
         # Not sure how to handle sec_type.
         if not data:
             data = qry.fetch_dict()
