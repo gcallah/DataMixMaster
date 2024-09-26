@@ -9,15 +9,12 @@ from flask import request
 
 from flask_restx import Namespace, Resource
 
-import werkzeug.exceptions as wz
-
 import backendcore.api.common as acmn
 
 from api_server.consts import (
     FIELDS,
     FORM,
     MAP,
-    RETRIEVE,
 )
 
 import sfa.fontinilla.fields as flds
@@ -25,6 +22,7 @@ import sfa.fontinilla.form as form
 import sfa.fontinilla.query as qry
 
 CRT_INDICES = 'CRTxIndices'
+TIME_SERIES = 'TimeSeries'
 
 api = Namespace(CRT_INDICES, 'Mark Fontinilla & Co. indexes.')
 parser = api.parser()
@@ -65,7 +63,6 @@ class CrtIndicesMap(Resource):
     This endpoint serves CrtIndices data as a dict.
     """
     @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
     @api.doc(params=form.get_form_descr())
     def get(self):
         """
@@ -81,16 +78,12 @@ class CrtIndicesMap(Resource):
         return {CRT_INDICES: indices}
 
 
-@api.route(f'/{RETRIEVE}/<code>')
-class CrtIndicesRetrieve(Resource):
+@api.route(f'/{TIME_SERIES}/<index>/<field>')
+class CrtIndicesTimeSeries(Resource):
     """
-    Get a single template entry.
+    Create a time series out of complex CRT table.
     """
     @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    def get(self, code):
-        entry = qry.fetch_by_key(code)
-        if entry:
-            return entry
-        else:
-            raise wz.NotFound(f'No template entry with {code=}')
+    def get(self, index, field):
+        time_series = qry.fetch_time_series(index, field)
+        return {f'{index}: {field}': time_series}

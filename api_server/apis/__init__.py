@@ -117,6 +117,7 @@ from api_server.apis.report import (  # noqa F401
 from api_server.apis.sfa_fontinilla import (  # noqa F401
     CRT_INDICES,
     CRT_INDICES_FIELDS,
+    TIME_SERIES,
 )
 
 from api_server.apis.sfa_servicer_perf import (  # noqa F401
