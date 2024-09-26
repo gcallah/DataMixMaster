@@ -89,12 +89,13 @@ def fetch_time_series(index: str, field: str) -> dict:
     time_series = {}
     all_recs = fetch_list()
     for rec in all_recs:
-        print(rec)
-        if rec[INDEX] == index:
+        if rec.get(INDEX) == index:
             if field in rec:
-                time_series[rec[DATE]] = {
-                    field: rec[field]
-                }
+                date = rec.get(DATE)
+                if date:
+                    time_series[date] = {
+                        field: rec[field]
+                    }
     return time_series
 
 
