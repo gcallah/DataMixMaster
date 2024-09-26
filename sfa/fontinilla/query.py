@@ -44,6 +44,7 @@ class CrtIndexCollection(DataCollection):
             for fld in PCT_FLDS:
                 if can_do_math(row, fld):
                     row[fld] *= PCT_CONVERSION
+                    row[fld] = round(row[fld], 2)
 
 
 def needs_crt_indices_cache(fn):
