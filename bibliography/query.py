@@ -80,8 +80,7 @@ def get_choices():
 
 
 def search_by_author(author):
-    recs = qry.regex_search(AUTHORS, author, fetch_dict())
-    return recs
+    return qry.regex_search(AUTHORS, author, fetch_dict())
 
 
 def search_by_title(title):

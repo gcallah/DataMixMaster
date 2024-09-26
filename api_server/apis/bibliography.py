@@ -75,7 +75,7 @@ BIBLIO_MAP = 'Bibliography Map'
 
 
 @api.route(f'/{MAP}')
-class BibliographyMap(Resource):
+class BibliographyRead(Resource):
     """
     Returns all bibliography entries in a dictionary
     """
@@ -86,17 +86,17 @@ class BibliographyMap(Resource):
         data = None
         args = acmn.get_args_from_req(request)
         authors = args.get(AUTHORS)
+        keywords = args.get(KEYWORDS)
+        title = args.get(TITLE)
+        # sec_type = args.get(SEC_TYPE)
+        data = {}
         if authors:
             data = qry.search_by_author(authors)
-        else:
-            keywords = args.get(KEYWORDS)
-            title = args.get(TITLE)
-            sec_type = args.get(SEC_TYPE)
-            if sec_type:
-                sec_type = sec_type.split(',')
-            data = {}
-            if authors or keywords or title or sec_type:
-                data = qry.search(authors, keywords, title, sec_type)
+        elif title:
+            pass
+        elif keywords:
+            pass
+        # Not sure how to handle sec_type.
         if not data:
             data = qry.fetch_dict()
         return {BIBLIO_MAP: qry.format_for_disp(data)}

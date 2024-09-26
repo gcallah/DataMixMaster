@@ -3,12 +3,13 @@ Report on signed-up users.
 """
 from datetime import date
 
-import common.log as lg
+from common.constants import STD_DATE_FORMAT
+
 import admin.email_report as email_rep
+
 import data.email_notify_db as en
 
 FAILED_EXT_STATUS = 1
-DATE_FMT = '%Y-%m-%d'
 
 
 def run():
@@ -28,14 +29,14 @@ def _get_recipients():
 
 def _todays_date_fmt():
     # todo: put in time format module
-    return date.today().strftime(DATE_FMT)
+    return date.today().strftime(STD_DATE_FORMAT)
 
 
 def _get_report():
-    lg.log_info("Assembling user info report ...")
+    print("Assembling user info report ...")
     user_json = {}  # uam.get_all_users_json()
     if len(user_json) == 0:
-        lg.log_error("No users found.")
+        print("No users found.")
         return ''
     return _col_headers(user_json) + _body(user_json)
 
