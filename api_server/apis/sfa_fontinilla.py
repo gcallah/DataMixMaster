@@ -27,46 +27,61 @@ TIME_SERIES = 'TimeSeries'
 api = Namespace(CRT_INDICES, 'Mark Fontinilla & Co. indexes.')
 parser = api.parser()
 
-CRT_INDICES_FIELDS = 'CrtIndices fields'
+CRT_INDICES_FIELDS = 'CRTIndices fields'
 
 
 @api.route(f'/{FIELDS}')
-class CrtIndicesFields(Resource):
+class CRTIndicesFields(Resource):
     """
-    Get the CrtIndices fields.
+    Get the CRTIndices fields.
     """
     def get(self):
         """
-        Get the CrtIndices fields.
+        Get the CRTIndices fields.
         """
         return {CRT_INDICES_FIELDS: flds.get_flds()}
 
 
-CRT_INDICES_FORM = 'CrtIndices query form'
+CRT_INDICES_FORM = 'CRTIndices query form'
 
 
 @api.route(f'/{FORM}')
-class CrtIndicesForm(Resource):
+class CRTIndicesForm(Resource):
     """
-    Get the form for querying the CrtIndices data.
+    Get the form for querying the CRTIndices data.
     """
     def get(self):
         """
-        Get the form for querying the CrtIndices data.
+        Get the form for querying the CRTIndices data.
         """
         return {CRT_INDICES_FORM: form.get_form()}
 
 
-@api.route(f'/{MAP}')
-class CrtIndicesMap(Resource):
+CRT_TIME_SERIES_FORM = 'CRTIndices time series form'
+
+
+@api.route(f'/{TIME_SERIES}/{FORM}')
+class CRTTimeSeriesForm(Resource):
     """
-    This endpoint serves CrtIndices data as a dict.
+    Get the form for querying the CRTIndices data.
+    """
+    def get(self):
+        """
+        Get the form for querying the CRTIndices data.
+        """
+        return {CRT_TIME_SERIES_FORM: form.get_time_series_form()}
+
+
+@api.route(f'/{MAP}')
+class CRTIndicesMap(Resource):
+    """
+    This endpoint serves CRTIndices data as a dict.
     """
     @api.response(HTTPStatus.OK, 'Success')
     @api.doc(params=form.get_form_descr())
     def get(self):
         """
-        Returns CrtIndices data.
+        Returns CRTIndices data.
         Right now the possible parameter is ignored.
         """
         args = acmn.get_args_from_req(request)
@@ -79,7 +94,7 @@ class CrtIndicesMap(Resource):
 
 
 @api.route(f'/{TIME_SERIES}/<index>/<field>')
-class CrtIndicesTimeSeries(Resource):
+class CRTIndicesTimeSeries(Resource):
     """
     Create a time series out of complex CRT table.
     """
