@@ -11,7 +11,6 @@
 {"_id":{"$oid":"6696a8f685e4a1e4d0ed35d0"},"name":"Caleb Adebayo","position":"Managing Associate","affiliation":"AO Sherman","roles":["JE","RE"],"bio":"Caleb is an Associate at Allen Overy Shearman Sterling LLP, advising U.S. and foreign underwriters, issuers, and asset managers on complex securitizations and structured finance transactions. His expertise includes Collateralized Loan Obligations (CLOs), leveraged loan warehouse financings, and Asset-Backed Securities (ABS) across sectors such as data centers, renewables, credit cards, and auto loans. Caleb is experienced in New York and U.S. federal securities law, including Rule 144A and Reg S issuances, as well as U.S. credit risk retention and Volcker Rule compliance. He has also worked on cross-border energy financings in West Africa, advising on syndicated lending and project finance deals. Caleb is passionate about ESG and securitization in emerging markets and serves as a Junior Editor for the SFA’s SF Journal. In his spare time, he volunteers with Earthplus Sustainability Network, focusing on environmental preservation."}
 {"_id":{"$oid":"6696a8f685e4a1e4d0ed35d1"},"name":"Ace Pawlikowski","position":"Associate","affiliation":"Dentons","roles":["JE","AU","RE"],"bio":"Ace Pawlikowski is a Managing Associate in Dentons' Capital Markets practice group. Ace focuses primarily on structured finance products, advising multinational banks and industry leading companies on a wide range of debt offerings, asset backed securitizations, lease financings and secured lending transactions."}
 {"_id":{"$oid":"66d5290a86060ff79f55820f"},"name":"Boaz Kaufman","user_id":"","email":"bk1nyc@gmail.com","affiliation":"DataMixMaster","roles":["RE","AU"]}
-{"_id":{"$oid":"66e28351c91da3a1224e2d1b"},"name":"Claude Calame","roles":["AU","RE"]}
 {"_id":{"$oid":"66e39642da5ad2b2be190a01"},"name":"Gary Zhu","affiliation":"Alliance Bernstein","roles":["SE"],"position":"Senior Vice President and Deputy Chief Investment Officer of Insurance"}
 {"_id":{"$oid":"66e39668da5ad2b2be190a02"},"name":"Matt Bisanz","affiliation":"Mayer Brown LLP","position":"Partner","roles":["SP"]}
 {"_id":{"$oid":"66e39713da5ad2b2be190a03"},"name":"Caroline Chen","affiliation":"Allspring Global Investments","position":"Managing Director","roles":["SP","RE"]}
@@ -20,14 +19,8 @@
 {"_id":{"$oid":"66e397cfda5ad2b2be190a06"},"name":"Frank Vetrano","affiliation":"CFA","position":"","roles":["SP"]}
 {"_id":{"$oid":"66e397f9da5ad2b2be190a07"},"name":"Vadim Verkhoglyad","affiliation":"dv01","position":"Vice President and Head of Research and Publications","roles":["SP"]}
 {"_id":{"$oid":"66e39837da5ad2b2be190a08"},"name":"Joy Zhang","affiliation":"MSCI","position":"Managing Director","roles":["SP"]}
-{"_id":{"$oid":"66ef499e7158bd8b9a8d3272"},"name":"Bret Devereaux","roles":["AU","RE"]}
 {"_id":{"$oid":"66ef54177158bd8b9a8d3274"},"name":"Samuel Ebersole","roles":["AU"]}
-{"_id":{"$oid":"66f06e200f18bf39bcf3805f"},"name":"Doug Tygar","roles":["AU"]}
-{"_id":{"$oid":"66f07defc645496bf60a7055"},"name":"Leo Kaufman","roles":["RE"]}
-{"_id":{"$oid":"66f07f9b4ea2bb1b5742cb7d"},"name":"Leo Kaufman","roles":["RE"]}
 {"_id":{"$oid":"66f08dd1abf7a7f35fcdc99f"},"name":"George Balanchine","roles":["RE"]}
-{"_id":{"$oid":"66f10af85f8cb27956570ec3"},"name":" wd","roles":["AU"]}
-{"_id":{"$oid":"66f10af85f8cb27956570ec4"},"name":"build me","roles":["AU"]}
 {"_id":{"$oid":"66f35277e28d69f40efba387"},"name":"Gene Callahan","roles":["AU"]}
 {"_id":{"$oid":"66f3530b3ec5c1c7cbfba388"},"name":"Bob Murphy","roles":["RE"],"email":"bob.murphy.ancap@gmail.com","affiliation":"Mises Institute"}
 {"_id":{"$oid":"66f41d5acd036820f8803b25"},"name":"Jim Aronoff","roles":["SP"],"email":"jim.aronoff@cohnreznick.com","affiliation":"Cohn Reznick","position":"Managing Director Restructuring and Dispute Resolution Services"}

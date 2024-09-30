@@ -9,7 +9,7 @@
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11d"},"name":"Per Bylund","affiliation":"Oklahoma State University","roles":["CE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11e"},"name":"Gene Callahan","affiliation":"New York University","roles":["CE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11f"},"name":"Chor-Yung Cheung","affiliation":"City University of Hong Kong","roles":["CE","RE"]}
-{"_id":{"$oid":"669b2ba59a1ce565eeeee120"},"name":"Francesco Di Iorio","affiliation":"Nankai University","roles":["CE"]}
+{"_id":{"$oid":"669b2ba59a1ce565eeeee120"},"name":"Francesco Di Iorio","affiliation":"Nankai University","roles":["CE","RE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee121"},"name":"Gus diZerega","affiliation":"Taos, NM","roles":["CE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee122"},"name":"Lenore T. Ealy","affiliation":"Universidad Francisco Marroquín ","roles":["CE"]}
 {"_id":{"$oid":"669b2ba69a1ce565eeeee123"},"name":"Péter Érdi","affiliation":"Kalamazoo College","roles":["CE"]}
