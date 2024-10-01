@@ -119,3 +119,4 @@
 {"_id":{"$oid":"66f5a9b77d36b6b2d4e47507"},"email":"tester@test.com","logins":["2024-09-26"]}
 {"_id":{"$oid":"66f615817d36b6b2d4aa76d1"},"email":"ivince0318@google.com","logins":["2024-09-27"]}
 {"_id":{"$oid":"66f6c8387d36b6b2d4047fba"},"email":"lesliemarsh@gmail.com","logins":["2024-09-27"]}
+{"_id":{"$oid":"66fac6d0c2cb2b18b4795618"},"email":"bedoyajuandavid@gmail.com","logins":["2024-09-30"]}
