@@ -2,6 +2,7 @@ import pytest
 
 import hmda.utils.aggr_util_flds as agf
 
+from geo_data.consts import COUNTRIES
 import geo_data.geo_entities as ge
 
 
@@ -62,10 +63,16 @@ def test_get_collect_nm_fake_code():
 
 def test_get_url_val():
     ret = ge.get_url_val(ge.UNCOUNTRY)
+    print(f'{ret=}')
     assert isinstance(ret, str)
-    assert ret == ge.Countries
+    assert ret == COUNTRIES
 
 
-def test_get_url_val():
+def test_get_url_val_bad():
     ret = ge.get_url_val('anything')
     assert ret is None
+
+
+def test_new():
+    # write as new test here
+    assert True

@@ -1,6 +1,7 @@
 CAPITAL = 'capital'
 CAPITAL_DESCR = 'The capital city of this entity.'
 CAPITAL_DISP_NAME = 'Capital'
+COUNTRIES = 'Countries'
 FIPS = 'fips'
 FIPS_DISP_NM = 'FIPS'
 MED_INC2020 = 'median_income2020'

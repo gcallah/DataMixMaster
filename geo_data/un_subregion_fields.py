@@ -2,7 +2,7 @@ from backendcore.data.form_filler import (
     DESCR, DISP_NAME, MARKDOWN,
 )
 import backendcore.data.fields as cflds
-
+from geo_data.consts import COUNTRIES
 from geo_data.un_region_consts import UN_REGION
 
 UN_SUB_REG_NM = 'name'
@@ -15,7 +15,6 @@ TEST_FLD_NM = UN_SUB_REG_CODE
 TEST_FLD_DISP_NM = SUBREG_CODE_DISP
 
 COUNTRY_LINK = 'country_link'
-COUNTRIES = 'Countries'
 
 UN_SUB_REG_FIELDS = {
     UN_SUB_REG_CODE: {
