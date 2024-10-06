@@ -101,6 +101,7 @@ from api_server.apis import (  # noqa F401
     api,
     signup,
     ACTION,
+    ADD_FILE,
     AUTH_USERS,
     BALANCE,
     BIBLIO_FIELDS,
@@ -255,6 +256,7 @@ MANU_ACTION_READ_W_NS = f'/{JOURNAL}/{MANU}/{ACTION}/{READ}'
 MANU_COLUMNS_READ_W_NS = f'/{JOURNAL}/{MANU}/{DASHCOLUMNS}/{READ}'
 MANU_CREATE_FORM_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}/{FORM}'
 MANU_CREATE_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}'
+MANU_ADD_FILE_W_NS = f'{JOURNAL}/{MANU}/{ADD_FILE}'
 MANU_DELETE_W_NS = f'/{JOURNAL}/{MANU}/{DELETE}'
 MANU_FETCH_STATE_W_NS = f'/{JOURNAL}/{MANU}/{STATE}/{RETRIEVE}'
 MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
@@ -488,6 +490,7 @@ ENDPOINTS_MAP = {
     'IsValidUser': SEC_MANAGER_IS_VALID_W_NS,
     'JournalManuscriptActionsRead': MANU_ACTION_READ_W_NS,
     'JournalManuscriptAdd': MANU_CREATE_W_NS,
+    'JournalManuscriptAddFile': MANU_ADD_FILE_W_NS,
     'JournalManuscriptAddForm': MANU_CREATE_FORM_W_NS,
     'JournalManuscriptColumnsRead': MANU_COLUMNS_READ_W_NS,
     'JournalManuscriptDelete': MANU_DELETE_W_NS,
