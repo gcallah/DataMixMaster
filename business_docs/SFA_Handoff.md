@@ -28,7 +28,7 @@ the monthly payments.
 
 The MongoDB database will be copied to a new MongoDB database instance, and passed on to SFA.
 The entire current database, including all datasources and the 200 million HMDA
-mortgage records.
+mortgage records will be turned over.
 
 **Estimated time: 2 hours.**
 
