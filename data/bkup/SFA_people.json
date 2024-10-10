@@ -25,3 +25,5 @@
 {"_id":{"$oid":"66f3530b3ec5c1c7cbfba388"},"name":"Bob Murphy","roles":["RE"],"email":"bob.murphy.ancap@gmail.com","affiliation":"Mises Institute"}
 {"_id":{"$oid":"66f41d5acd036820f8803b25"},"name":"Jim Aronoff","roles":["SP"],"email":"jim.aronoff@cohnreznick.com","affiliation":"Cohn Reznick","position":"Managing Director Restructuring and Dispute Resolution Services"}
 {"_id":{"$oid":"66f41e44cd036820f8803b26"},"name":"Bernadette Kogler","roles":["SP"],"email":"bkogler@riskspan.com","affiliation":"RiskSpan","position":"CEO"}
+{"_id":{"$oid":"6707d6a2a8e1e909bd379289"},"name":"Richard Koss","roles":["SP"],"email":"rkoss@recursionco..com","affiliation":"Recursion","position":"Chief Research Officer"}
+{"_id":{"$oid":"6707d6eda8e1e909bd37928a"},"name":"Mary Kane","roles":["SP"],"affiliation":"Independent"}
