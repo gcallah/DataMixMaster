@@ -13,6 +13,7 @@ from flask_restx import Resource, Namespace
 from werkzeug.routing import Rule
 
 from backendcore.api.constants import (
+    FILE,
     READ,
 )
 
@@ -264,6 +265,7 @@ MANU_READ_W_NS = f'/{JOURNAL}/{MANU}/{READ}'
 MANU_RECEIVE_ACTION_W_NS = f'/{JOURNAL}/{MANU}/{RECEIVE_ACTION}'
 MANU_STATES_READ_W_NS = f'/{JOURNAL}/{MANU}/{STATE}/{READ}'
 MANU_UPDATE_W_NS = f'/{JOURNAL}/{MANU}/{UPDATE}'
+MANU_FETCH_FILE_W_NS = f'/{JOURNAL}{MANU}/{FILE}/{RETRIEVE}'
 # people:
 PEOPLE_CREATE_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}/{FORM}'
 PEOPLE_CREATE_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}'

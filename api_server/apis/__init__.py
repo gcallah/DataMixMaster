@@ -11,6 +11,7 @@ from journal_api.journal import (  # noqa F401
     ADD_FILE,
     DASHCOLUMNS,
     EDITOR,
+    FILE,
     JOURNAL,
     JOURNAL_MANU_COLUMNS_READ,
     JOURNAL_MANU_COLUMNS_ORDER,
