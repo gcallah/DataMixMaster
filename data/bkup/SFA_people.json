@@ -17,7 +17,7 @@
 {"_id":{"$oid":"66e3976cda5ad2b2be190a04"},"name":"Kayvan Darouian","affiliation":"Deutsche Bank Research","position":"Director","roles":["SP"]}
 {"_id":{"$oid":"66e39799da5ad2b2be190a05"},"name":"Dorothy Giobbe","affiliation":"Alston & Bird","position":"Counsel","roles":["SP"]}
 {"_id":{"$oid":"66e397cfda5ad2b2be190a06"},"name":"Frank Vetrano","affiliation":"CFA","position":"","roles":["SP"]}
-{"_id":{"$oid":"66e397f9da5ad2b2be190a07"},"name":"Vadim Verkhoglyad","affiliation":"dv01","position":"Vice President and Head of Research and Publications","roles":["SP"]}
+{"_id":{"$oid":"66e397f9da5ad2b2be190a07"},"name":"Vadim Verkhoglyad","affiliation":"dv01","position":"Vice President and Head of Research and Publications","roles":["SP","AU"]}
 {"_id":{"$oid":"66e39837da5ad2b2be190a08"},"name":"Joy Zhang","affiliation":"MSCI","position":"Managing Director","roles":["SP"]}
 {"_id":{"$oid":"66ef54177158bd8b9a8d3274"},"name":"Samuel Ebersole","roles":["AU"]}
 {"_id":{"$oid":"66f08dd1abf7a7f35fcdc99f"},"name":"George Balanchine","roles":["RE"]}
