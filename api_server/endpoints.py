@@ -185,6 +185,8 @@ from api_server.apis import (  # noqa F401
 app = Flask(__name__)
 app.config['RESTX_ERROR_404_HELP'] = False
 app.config['JSON_SORT_KEYS'] = False
+# Uncomment when working on file sending to disable cache
+# app.config['SEND_FILE_MAX_AGE_DEFAULT'] = -1
 
 CORS(app)
 api.init_app(app)
