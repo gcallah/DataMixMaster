@@ -53,7 +53,7 @@
 {"_id":{"$oid":"63e67ade08ac3634c86b2930"},"API_ID":"AUS.SE.PRM.ENRR","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63f3bd7d693b1b02edce8621"},"API_ID":"PHL.IT.NET.USER.ZS","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63fb006402e99ccdb7baf19b"},"API_ID":"AMVPNO","fetches":8,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63fea16e326c9295dd45a002"},"API_ID":"199","fetches":21496,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63fea16e326c9295dd45a002"},"API_ID":"199","fetches":21643,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6400359efa2bac1bbd1fff6a"},"API_ID":"PHL.SI.DST.FRST.20","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6400436a0ef4af9dfeec1432"},"API_ID":"212","fetches":10,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"640043c2f482d4d94b35250e"},"API_ID":"215","fetches":8,"errors":0,"consec_errors":0}
@@ -178,10 +178,10 @@
 {"_id":{"$oid":"641679eb3dadeec60e81d42d"},"API_ID":"UNRATE","fetches":713,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"641a758aa54b7d692408ac9e"},"API_ID":"130","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"641cb815fc1fa3a25048d4ba"},"API_ID":"IHLIDXNEWNSADE","fetches":6,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"641fd50aa407385c9e1f85d1"},"API_ID":"IHLIDXAUTPSOFTDEVE","fetches":2238,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"641fd56aa407385c9e1f85d4"},"API_ID":"IHLIDXCATPSOFTDEVE","fetches":2235,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"641fd56aa407385c9e1f85d5"},"API_ID":"IHLIDXFRTPSOFTDEVE","fetches":2236,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6427bff9e63a00c88fbb3245"},"API_ID":"IHLIDXDETPSOFTDEVE","fetches":2219,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd50aa407385c9e1f85d1"},"API_ID":"IHLIDXAUTPSOFTDEVE","fetches":2239,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd56aa407385c9e1f85d4"},"API_ID":"IHLIDXCATPSOFTDEVE","fetches":2236,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd56aa407385c9e1f85d5"},"API_ID":"IHLIDXFRTPSOFTDEVE","fetches":2237,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6427bff9e63a00c88fbb3245"},"API_ID":"IHLIDXDETPSOFTDEVE","fetches":2220,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"645ae34c13773baa688a4c21"},"API_ID":"IIPFINAAGQ","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64713dd3f4d46d51e4ed8341"},"API_ID":"PCU48214821","fetches":7,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"639bbc2c6edc1ece2c4d3901"},"API_ID":"GFDEBTN","fetches":6,"errors":0,"consec_errors":0}
@@ -262,7 +262,7 @@
 {"_id":{"$oid":"641371d5fed3d72183b9c509"},"API_ID":"AUT.SI.POV.GINI","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6413bf9bac1536cbff6d90ef"},"API_ID":"USA.IC.BUS.EASE.XQ","fetches":1,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"641cd3e6fc1fa3a25048d4bc"},"API_ID":"ALB.EN.ATM.CO2E.PC","fetches":5,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"641fd50aa407385c9e1f85d2"},"API_ID":"IHLIDXUSTPSOFTDEVE","fetches":2236,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"641fd50aa407385c9e1f85d2"},"API_ID":"IHLIDXUSTPSOFTDEVE","fetches":2237,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64231c0d83f4770cb08a44cd"},"API_ID":"26","fetches":14,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64247e6c7ddcd62ccedc3b08"},"API_ID":"BOL.IT.NET.USER.ZS","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"645b1897ce6f1707c4515415"},"API_ID":"TTLCONS","fetches":7,"errors":0,"consec_errors":0}
