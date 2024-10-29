@@ -142,7 +142,7 @@ class GlossaryCreate(Resource):
         try:
             gqry.add(request.json)
         except Exception as err:
-            raise wz.NotAcceptable(f'Glossary entry initialization error: '
+            raise wz.NotAcceptable(f'Error creating glossary entry: '
                                    f'{err=}')
         return {MESSAGE: 'Glossary entry added!'}
 
