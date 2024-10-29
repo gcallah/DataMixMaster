@@ -120,7 +120,8 @@ def test_jmanu_add_text_entry(mock_is_permitted, mock_add):
                      }
        )
 def test_jmanu_map(mock_fetch_dict):
-    resp = TEST_CLIENT.get(f'{ep.MANU_READ_W_NS}')
+    resp = TEST_CLIENT.get(f'{ep.MANU_READ_W_NS}',
+                           headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
     assert isinstance(resp.json[ep.JOURNAL_MANU_READ], dict)
 
