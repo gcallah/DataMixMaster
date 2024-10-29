@@ -56,8 +56,13 @@ github:
 	-git commit -a
 	git push origin master
 
-new_sub_mod:
+pull_journal:
 	cd journal; git pull origin main
+
+integration_tests:
+	cd $(SERVER_DIR); make tests
+
+new_sub_mod: pull_journal integration_tests
 	-git commit -a
 	git push origin master
 
