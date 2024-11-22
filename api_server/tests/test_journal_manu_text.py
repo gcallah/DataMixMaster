@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from backendcore.security.auth_key import create_auth_key_hdr
 
-from journal.manuscripts.query import (
+from journal.manuscripts.core.query import (
     TEST_MANU,
 )
 
@@ -95,7 +95,7 @@ def test_jmanu_add_form():
 
 
 JOURNAL_MANU = 'manuscripts'
-MANU_QUERY = f'{JOURNAL_MANU}.query'
+MANU_QUERY = f'{JOURNAL_MANU}.core.query'
 
 
 @patch(f'{MANU_QUERY}.add', return_value=True, autospec=True)
@@ -107,7 +107,7 @@ def test_jmanu_add_text_entry(mock_is_permitted, mock_add):
     assert resp.status_code == OK
 
 
-@patch(f'{MANU_QUERY}.fetch_dict',
+@patch(f'{MANU_QUERY}.fetch_manuscripts',
        return_value={"Journal manuscript map":
                      {"string": {"code": "string",
                                  "title": "string",
@@ -119,7 +119,8 @@ def test_jmanu_add_text_entry(mock_is_permitted, mock_add):
                       }
                      }
        )
-def test_jmanu_map(mock_fetch_dict):
+@patch(f'{IS_PERMITTED}', autospec=True, return_value=True)
+def test_jmanu_map(mock_is_permitted, mock_fetch_dict):
     resp = TEST_CLIENT.get(f'{ep.MANU_READ_W_NS}',
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == OK
