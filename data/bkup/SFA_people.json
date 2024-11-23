@@ -28,3 +28,4 @@
 {"_id":{"$oid":"6707d6a2a8e1e909bd379289"},"name":"Richard Koss","roles":["SP"],"email":"rkoss@recursionco..com","affiliation":"Recursion","position":"Chief Research Officer"}
 {"_id":{"$oid":"6707d6eda8e1e909bd37928a"},"name":"Mary Kane","roles":["SP"],"affiliation":"Independent"}
 {"_id":{"$oid":"6722844c422a0594b61415dc"},"name":"Boaz Kaufman","email":"boaz@donthardcorestrings.com","roles":["AU"]}
+{"_id":{"$oid":"673ffe18d0040b8e9fc1c18c"},"name":"Kris","email":"kristian.d.nikolov@gmail.com","roles":["ED"]}
