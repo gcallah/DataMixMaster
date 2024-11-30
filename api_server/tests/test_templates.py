@@ -13,7 +13,7 @@ import api_server.apis as apis
 
 from test_common.patch_locs import (
     IS_VALID_AUTH_KEY,
-    SEC_MANAGER,
+    SEC_MANAGER2,
 )
 
 
