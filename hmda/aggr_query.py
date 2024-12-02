@@ -244,7 +244,7 @@ def fetch_aggr_data(flds: list = [], states: list = [], nation: bool = False,
     Updating the aggregate format to match the form/field/data format of
     geo data
     """
-    dbc.connectDB()
+    # dbc.connectDB()
 
     temp_def = 'default'
 
