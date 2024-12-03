@@ -12,6 +12,8 @@ import backendcore.data.db_connect as dbc
 import data.rpt_query as rqry
 import data.rpt_dest as rd
 
+from common.constants import DB_ID_LEN
+
 # The "bad" user needs to be in the db, but not have permission to write
 # to a home page. This should be made more sophisticated down the road by
 # adding the user in the test.
@@ -20,7 +22,7 @@ GOOD_USER = 'george123@mac.com'
 GOOD_GRP = 'DMM'
 TEST_QRY_PARAMS = 'api_ids=200'
 OTIOSE = 'otiose'
-BAD_ID = '0' * dbc.DB_ID_LEN
+BAD_ID = '0' * DB_ID_LEN
 
 SAMPLE_SECT = {rqry.NAME: rqry.GRAPH, rqry.TEXT: 'Yo graph!',
                rqry.ENABLED: True}
