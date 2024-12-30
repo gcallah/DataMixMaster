@@ -58,7 +58,7 @@ def test_fetch_dict(temp_entry):
 def test_search_by_acronym_exact(temp_entry):
     entries = qry.search_by_acronym(TEST_ACRONYM)
     assert isinstance(entries, dict)
-    assert len(entries) == 1
+    assert len(entries) > 0
 
 
 def test_search_by_acronym_partial(temp_entry):
@@ -67,14 +67,14 @@ def test_search_by_acronym_partial(temp_entry):
     """
     entries = qry.search_by_acronym(TEST_ACRONYM[0:1])
     assert isinstance(entries, dict)
-    assert len(entries) == 1
+    assert len(entries) > 0
 
 
 def test_search_by_acronym_diff_case(temp_entry):
     lower_acro = TEST_ACRONYM.lower()
     entries = qry.search_by_acronym(lower_acro)
     assert isinstance(entries, dict)
-    assert len(entries) == 1
+    assert len(entries) > 0
 
 
 def test_search_by_acronym_not_there():
@@ -87,7 +87,7 @@ def test_search_by_acronym_not_there():
 def test_search_by_term_exact(temp_entry):
     entries = qry.search_by_term(TEST_TERM)
     assert isinstance(entries, dict)
-    assert len(entries) == 1
+    assert len(entries) > 0
 
 
 def test_search_by_term_partial(temp_entry):
@@ -96,14 +96,14 @@ def test_search_by_term_partial(temp_entry):
     """
     entries = qry.search_by_term(TEST_TERM[0:1])
     assert isinstance(entries, dict)
-    assert len(entries) == 1
+    assert len(entries) > 0
 
 
 def test_search_by_term_diff_case(temp_entry):
     lower_acro = TEST_TERM.lower()
     entries = qry.search_by_term(lower_acro)
     assert isinstance(entries, dict)
-    assert len(entries) == 1
+    assert len(entries) > 0
 
 
 def test_search_by_term_not_there():

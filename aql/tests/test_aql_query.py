@@ -26,7 +26,7 @@ def test_source_id_exec_good_id():
     assert isinstance(src_id.exec(), ds.DataSet)
 
 
-@patch('api_data.api_query.fetch_by_key', return_value=None,
+@patch('api_data.api_query.fetch_obj_by_key', return_value=None,
        autospec=True)
 def test_source_id_exec_bad_id(mock_get_data_source):
     src_id = aqry.SourceID('Surely this is a bad ID')

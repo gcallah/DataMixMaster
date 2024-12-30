@@ -305,6 +305,7 @@ def test_get_api_by_id(mock_fetch_data):
     assert resp.status_code == OK
 
 
+@pytest.mark.skip('Must be rewritten not to rely on KOUKOU_API!')
 @patch(FETCH_REPORT_DATA, return_value=TEST_DS1, autospec=True)
 def test_get_date_range(mock_fetch_data):
     resp = TEST_CLIENT.get(f'{ep.DATE_RANGE_W_NS}?{API_IDS}={KOUKOU_API}')
