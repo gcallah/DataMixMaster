@@ -4,7 +4,7 @@ from common.api_consts import (
     API_ID, COLS, DATA_COL, LEGACY, DATA_COL_LEGACY, ACTIVE,
 )
 
-from icecream import ic
+# from icecream import ic
 
 
 def main():
@@ -27,10 +27,12 @@ def main():
         for col in cols:
             if (cols[col].get('drop', False) is False and
                (cols[col].get('rename') != 'Year')):
+                """
                 if (api_has_col) is True:
                     ic(f'DOUBLE COL IN API:{api}')
                     ic(cols[col])
                     ic(cols[prev_col])
+                """
                 api_has_col = True
                 prev_col = col
                 count_col += 1
@@ -44,8 +46,8 @@ def main():
                        update_dict=update_dict)
         print("after")
 
-    ic(count_api)
-    ic(count_col)
+    # ic(count_api)
+    # ic(count_col)
 
 
 if __name__ == '__main__':

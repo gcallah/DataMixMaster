@@ -9,7 +9,6 @@ from http.client import (
     NOT_FOUND,
     OK,
 )
-import html5lib
 import csv
 from io import StringIO
 
@@ -425,19 +424,6 @@ def test_csv_fetch(mock_handle_fetch_req):
         reader = csv.reader(f)
         for row in reader:
             assert isinstance(row, list)
-
-
-@pytest.mark.skip("We don't do any HTML fetching at present.")
-def test_html_fetch():
-    if is_cicd_env():
-        assert True
-    else:
-        resp = TEST_CLIENT.get(
-            f'{ep.CREATE_RPT_W_NS}?{API_IDS}={KOUKOU_API}&fmt=html')
-        assert resp.status_code == OK
-        parser = html5lib.HTMLParser(strict=True)
-        # The parser will raise an exception for bad HTML.
-        parser.parse(resp.get_data())
 
 
 BAD_ID = '0' * DB_ID_LEN
