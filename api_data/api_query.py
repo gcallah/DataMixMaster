@@ -19,6 +19,7 @@ from common.api_consts import (
     COL_HDR_PATH,
     CREATE_DATE,
     CREATOR,
+    DATA_COL,
     DATA_PATH,
     DESCR,
     DOMAIN,
@@ -351,8 +352,40 @@ TEST_API_NM = 'Personal Saving Rate'
 TEST_DESCR = 'Personal Saving Rate'
 TEST_DTYPE = 'time series'
 TEST_STYPE = '1M'
-TEST_COL_HDR_PATH = ['observations']
-TEST_DATA_PATH = ['observations']
+TEST_COL_HDR_PATH = [
+    {
+        "struct": "dict",
+        "type": "value",
+        "pos_type": "single",
+        "pos": "observations"
+    },
+    {
+        "struct": "list",
+        "pos_type": "any"
+    },
+    {
+        "struct": "dict",
+        "type": "key",
+        "pos_type": "all"
+    }
+]
+TEST_DATA_PATH = [
+    {
+        "struct": "dict",
+        "type": "value",
+        "pos_type": "single",
+        "pos": "observations"
+    },
+    {
+        "struct": "list",
+        "pos_type": "all"
+    },
+    {
+        "struct": "dict",
+        "type": "value",
+        "pos_type": "all"
+    }
+]
 TEST_URL = 'https://api.stlouisfed.org/fred/series/observations'
 TEST_PARAMS = {
     fsrc.SERIES_ID: TEST_SERIES_ID,
@@ -377,4 +410,27 @@ TEST_API_FLDS = {
     PARAMS: TEST_PARAMS,
     fsrc.SERIES_ID: TEST_SERIES_ID,
     URL: TEST_URL,
+    DATA_COL: 'value',
+}
+
+TEST_API_DATA = {
+    'realtime_start': '2025-01-14',
+    'realtime_end': '2025-01-14',
+    'observation_start': '1600-01-01',
+    'observation_end': '9999-12-31',
+    'units': 'lin', 'output_type': 1,
+    'file_type': 'json',
+    'order_by': 'observation_date',
+    'sort_order': 'asc',
+    'count': 791,
+    'offset': 0,
+    'limit': 10000,
+    'observations': [
+        {'realtime_start': '2025-01-14', 'realtime_end': '2025-01-14',
+         'date': '1959-01-01', 'value': '11.3'},
+        {'realtime_start': '2025-01-14', 'realtime_end': '2025-01-14',
+         'date': '1959-02-01', 'value': '10.6'},
+        {'realtime_start': '2025-01-14', 'realtime_end': '2025-01-14',
+         'date': '1959-03-01', 'value': '10.3'}
+    ]
 }

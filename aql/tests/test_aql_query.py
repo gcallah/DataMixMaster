@@ -1,4 +1,3 @@
-
 from unittest.mock import patch
 
 import pytest
@@ -7,22 +6,22 @@ import report.data_set as ds
 
 import aql.aql_entities as aent
 import aql.aql_query as aqry
+from api_data.tests.test_api_query import api
+from api_data.api_query import TEST_API_DATA
 
-STABLE_TEST_API = 'CSVURL1576134195'
 TEST_SHIFT = '1D'
-
 
 def test_source_id_init():
     assert isinstance(aqry.SourceID('Some API ID'), aqry.SourceID)
 
 
-@pytest.mark.skip("We can't have test failures just because a server is down!")
-def test_source_id_exec_good_id():
+@patch('api_data.api_query.get_data_source_data', return_value=TEST_API_DATA,
+    autospec=True)
+def test_source_id_exec_good_id(mock_get_data_source_data, api):
     """
     We should get a DataSet back!
     """
-    print('in test_source_id_exec_good_id')
-    src_id = aqry.SourceID(STABLE_TEST_API)
+    src_id = aqry.SourceID(api)
     assert isinstance(src_id.exec(), ds.DataSet)
 
 
