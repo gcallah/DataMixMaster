@@ -50,8 +50,7 @@ def api():
     """
     Creates an active API for the tests. Deletes it after the test is finished.
     """
-    create_test_api()
-    yield
+    yield create_test_api()
     aqry.delete(aqry.TEST_API_ID)
 
 

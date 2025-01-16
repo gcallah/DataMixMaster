@@ -791,6 +791,9 @@ def dset_from_raw_data(api_id, api_data, datasource):
         Constructed from the API's configuration and API's data.
     """
     try:
+        print(f'{api_data=}')
+        print(f'{api_id=}')
+        print(f'{datasource=}')
         dframe = prsp.extract_df(api_id, api_data, datasource)
     except Exception as e:
         raise ValueError(f'Unable to extract dataframe for {api_id=};'
