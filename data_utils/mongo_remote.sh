@@ -4,7 +4,7 @@
 
 if [ -z $MONGO_USER ]
 then
-    export MONGO_USER=gcallah
+    export MONGO_USER=datamixmaster
 fi
 
-mongosh $CONNECT_STR --apiVersion 1 --db=sfaDB --username $MONGO_USER --password $MONGO_PASSWD
+mongosh $CONNECT_STR --apiVersion 1 --username $MONGO_USER --password $MONGO_PASSWD

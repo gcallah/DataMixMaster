@@ -1,8 +1,8 @@
 #!/bin/bash
 
-USER=gcallah
+USER=datamixmaster
 # CONNECT_STR="mongodb+srv://vectorcluster.i8wds.mongodb.net/"
-CONNECT_STR="mongodb+srv://koukoumongo1.yud9b.mongodb.net/"
+CONNECT_STR="mongodb+srv://datamixmaster.26rvk.mongodb.net/"
 if [ -z $DATA_DIR ]
 then
     DATA_DIR=/Users/gcallah/Business/APIMixMaster/data
