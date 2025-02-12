@@ -1,5 +1,5 @@
+{"_id":{"$oid":"6651581e8951294c4bec7015"},"code":"QUE","name":"Quebec","pop2022":8672185,"province_link":"[Provinces]($ORIGIN/misc/Canadian_Provinces/results?region_code=QUE)"}
+{"_id":{"$oid":"6651584e8951294c4bec7017"},"code":"PRA","name":"Prairie Region","pop2022":7102722,"province_link":"[Provinces]($ORIGIN/misc/Canadian_Provinces/results?region_code=PRA)"}
 {"_id":{"$oid":"6651582e8951294c4bec7016"},"code":"ONT","name":"Ontario","pop2022":15145006,"province_link":"[Provinces]($ORIGIN/misc/Canadian_Provinces/results?region_code=ONT)"}
 {"_id":{"$oid":"66515dd88951294c4bec7019"},"code":"BCT","name":"British Columbia and Territories","pop2022":5485359,"province_link":"[Provinces]($ORIGIN/misc/Canadian_Provinces/results?region_code=BCT)"}
-{"_id":{"$oid":"6651584e8951294c4bec7017"},"code":"PRA","name":"Prairie Region","pop2022":7102722,"province_link":"[Provinces]($ORIGIN/misc/Canadian_Provinces/results?region_code=PRA)"}
 {"_id":{"$oid":"665158108951294c4bec7014"},"code":"ATL","name":"Atlantic Region","pop2022":2533784,"province_link":"[Provinces]($ORIGIN/misc/Canadian_Provinces/results?region_code=ATL)"}
-{"_id":{"$oid":"6651581e8951294c4bec7015"},"code":"QUE","name":"Quebec","pop2022":8672185,"province_link":"[Provinces]($ORIGIN/misc/Canadian_Provinces/results?region_code=QUE)"}
