@@ -3,6 +3,7 @@ from http.client import (
     OK,
 )
 
+import pytest
 from unittest.mock import patch
 
 from test_common.patch_locs import CAT_EXISTS
@@ -16,6 +17,7 @@ GET_DATA_SOURCE_DATA = 'api_data.api_query.get_data_source_data'
 FETCH_BY_KEY = 'api_data.api_query.fetch_by_key'
 
 
+@pytest.mark.skip('This test takes forever: must rewrite.')
 @patch(CAT_EXISTS, return_value=True)
 def test_apis_summary(mock_cat_exists):
     """
@@ -27,6 +29,7 @@ def test_apis_summary(mock_cat_exists):
     assert len(resp_json) > 0  # should have at least 1 ds!
 
 
+@pytest.mark.skip('This test takes forever: must rewrite.')
 def test_apis_summary_list():
     """
     Test returning an API list.

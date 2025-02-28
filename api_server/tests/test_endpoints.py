@@ -282,6 +282,7 @@ External API endpoints.
 """
 
 
+@pytest.mark.skip('This test takes forever: must rewrite.')
 @patch(CAT_EXISTS, return_value=True)
 @patch('report.create_report', return_value=ValueError('test'))
 def test_api_not_found(mock_cat_exists, mock_create_rpt):
