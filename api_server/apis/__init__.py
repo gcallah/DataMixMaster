@@ -13,7 +13,7 @@ from api_server.apis.enums import api as enums
 # had to change module name (no _) for tests to work:
 from api_server.apis.geodata import api as geo_data
 # had to change module name for tests to work:
-from api_server.apis.infra import api as infra
+from api_server.apis.infra import api as infra_struct
 from api_server.apis.menus import api as menu_data
 from api_server.apis.report import api as report
 from api_server.apis.sec_manager import api as sec_manager
@@ -128,7 +128,7 @@ api.add_namespace(dmm_data)
 api.add_namespace(dsrcs)
 api.add_namespace(enums)
 api.add_namespace(geo_data)
-api.add_namespace(infra)
+api.add_namespace(infra_struct)
 api.add_namespace(menu_data)
 api.add_namespace(report)
 api.add_namespace(sec_manager)
