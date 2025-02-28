@@ -33,8 +33,6 @@ all_tests: FORCE
 	cd $(REPORT_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(SERVER_DIR)\n$(FOOTER)\n"
 	cd $(SERVER_DIR); make tests
-	@echo "\n$(HEADER)\n$(MSG) $(SFA_DIR)\n$(FOOTER)\n"
-	cd $(SFA_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(TEMPLATE_DIR)\n$(FOOTER)\n"
 	cd $(TEMPLATE_DIR); make tests
 

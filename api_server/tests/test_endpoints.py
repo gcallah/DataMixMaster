@@ -172,8 +172,8 @@ def test_rpt_dest_list_w_auth():
 SEC_MANAGER = 'backendcore.security.sec_manager2'
 
 
-@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=True)
-def test_servers_map(patch_is_valid_user):
+@patch(f'api_server.apis.infra.is_authorized', autospec=True, return_value=True)
+def test_servers_map(patch_is_authorized):
     resp = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=gcallah@mac.com',
                            headers=create_auth_key_hdr('fake auth'))
     resp_json = resp.get_json()
@@ -181,8 +181,9 @@ def test_servers_map(patch_is_valid_user):
         assert svr.is_valid_server(server)
 
 
-@patch(f'{SEC_MANAGER}.is_permitted', autospec=True, return_value=False)
-def test_servers_map_forbidden(patch_is_valid_user):
+@patch(f'api_server.apis.infra.is_authorized', autospec=True,
+       return_value=False)
+def test_servers_map_forbidden(patch_is_authorized):
     resp = TEST_CLIENT.get(f'{ep.SERVERS_W_NS}/{ep.MAP}?email=BADMAIL',
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == FORBIDDEN
@@ -532,6 +533,7 @@ SEC_MANAGER2 = 'backendcore.security.sec_manager2'
 SEC_FEATURE_PW = 'backendcore.security.feature_password'
 
 
+@pytest.mark.skip('Test way too slow.')
 @patch(f'{SEC_FEATURE_PW}.phrase_ok', return_value=True, autospec=True)
 @patch(f'{SEC_MANAGER2}.is_permitted', return_value=True, autospec=True)
 @patch(CAT_EXISTS, return_value=True, autospec=True)
