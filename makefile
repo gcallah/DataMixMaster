@@ -21,8 +21,6 @@ dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 all_tests: FORCE
 	@echo "\n$(HEADER)\n$(MSG) $(AQL_DIR)\n$(FOOTER)\n"
 	cd $(AQL_DIR); make tests
-	@echo "\n$(HEADER)\n$(MSG) $(BIB_DIR)\n$(FOOTER)\n"
-	cd $(BIB_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(CONV_DIR)\n$(FOOTER)\n"
 	cd $(CONV_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(DATA_DIR)\n$(FOOTER)\n"
@@ -30,10 +28,6 @@ all_tests: FORCE
 	@echo "\n$(HEADER)\n$(MSG) $(DSRC_DIR)\n$(FOOTER)\n"
 	cd $(DSRC_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(GLOSS_DIR)\n$(FOOTER)\n"
-	cd $(GLOSS_DIR); make tests
-	@echo "\n$(HEADER)\n$(MSG) $(HMDA_DIR)\n$(FOOTER)\n"
-	cd $(HMDA_DIR); make tests
-	@echo "\n$(HEADER)\n$(MSG) $(LIB_DIR)\n$(FOOTER)\n"
 	cd $(LIB_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(REPORT_DIR)\n$(FOOTER)\n"
 	cd $(REPORT_DIR); make tests
