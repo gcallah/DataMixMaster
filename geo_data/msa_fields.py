@@ -17,11 +17,11 @@ FIPS_LEN = 5
 MSA_FIELDS = {
     FIPS: {
         DISP_NAME: 'FIPS',
-        DESCR: 'FIPS code for the MSA',
+        DESCR: 'Federal Information Processing Standards code',
     },
     MSA_NM: {
         DISP_NAME: 'MSA',
-        DESCR: 'The name of the MSA',
+        DESCR: 'Metropolitan Statistical Area',
     },
     STATES: {
         DESCR: 'The state(s) the MSA is in',
