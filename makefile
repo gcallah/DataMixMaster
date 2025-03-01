@@ -44,19 +44,11 @@ docs: $(PYTHONFILES)
 	pydoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(SERVER_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
 
 github:
-	git submodule update
 	-git commit -a
 	git push origin master
-
-pull_journal:
-	cd journal; git pull origin main
 
 integration_tests:
 	cd $(SERVER_DIR); make tests
-
-new_sub_mod: pull_journal integration_tests
-	-git commit -a
-	git push origin master
 
 # GitHub Actions deploys the staging branch for us.
 staging: all_tests github

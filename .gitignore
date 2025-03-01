@@ -8,6 +8,7 @@ __pycache__/
 
 # text files
 *.txt
+*.out
 
 # Excel
 *.xlsx
