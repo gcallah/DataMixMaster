@@ -22,6 +22,9 @@ db.users.createIndex({email: 1}, {unique: 1})
 use sfaDB
 db.crt_indices.createIndex({date: 1, index: 1}, {unique: true})
 
+use userDB
+db.security_protocols.createIndex({protocol_name:1},{unique:true})
+
 use hmdaDB
 db.AK.createIndex({activity_year: 1})
 db.AL.createIndex({activity_year: 1})
