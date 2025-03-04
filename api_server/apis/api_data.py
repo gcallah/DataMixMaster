@@ -129,9 +129,11 @@ class APIData(Resource):
         Fetches data from api_id with no processing.
         """
         data = aqry.get_data_source_data(api_id)
+        url = aqry.get_data_source_url(api_id)
         if not data:
             raise wz.NotFound(f'No data for {api_id=}')
-        return {"API data": data}
+        return {"URL": url,
+                "API data": data}
 
 # Commenting this out for now, but I'll delete it when I
 # copy it into the new flask server. -Boaz 5.11.24
