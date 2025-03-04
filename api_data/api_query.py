@@ -49,6 +49,7 @@ import datasource.sources.intrinio_source as isrc
 import datasource.sources.ncei_source as nsrc
 import datasource.sources.statcan_source as scsrc
 import datasource.sources.wbank_source as wsrc
+import datasource.url_loader as uldr
 
 import api_data.api_stats as astats
 import api_data.api_fields as aflds
@@ -332,6 +333,18 @@ def get_data_source_data(dsrc_id: str) -> dict:
         if not data_src.is_temp_data():
             astats.update_stats_for_api(dsrc_id, error=error)
         return data
+
+
+@needs_api_cache
+def get_data_source_url(dsrc_id: str) -> str:
+    """
+    Calls url loader to get the complete url fetched by a datasource
+    """
+    data_src = get_cache(API_COLLECT).fetch_obj_by_key(dsrc_id)
+    if not data_src:
+        return None
+    else:
+        return uldr.build_full_url(data_src)
 
 
 def main():
