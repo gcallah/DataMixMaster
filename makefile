@@ -21,8 +21,6 @@ dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 all_tests: FORCE
 	@echo "\n$(HEADER)\n$(MSG) $(AQL_DIR)\n$(FOOTER)\n"
 	cd $(AQL_DIR); make tests
-	@echo "\n$(HEADER)\n$(MSG) $(BIB_DIR)\n$(FOOTER)\n"
-	cd $(BIB_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(CONV_DIR)\n$(FOOTER)\n"
 	cd $(CONV_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(DATA_DIR)\n$(FOOTER)\n"
@@ -30,17 +28,11 @@ all_tests: FORCE
 	@echo "\n$(HEADER)\n$(MSG) $(DSRC_DIR)\n$(FOOTER)\n"
 	cd $(DSRC_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(GLOSS_DIR)\n$(FOOTER)\n"
-	cd $(GLOSS_DIR); make tests
-	@echo "\n$(HEADER)\n$(MSG) $(HMDA_DIR)\n$(FOOTER)\n"
-	cd $(HMDA_DIR); make tests
-	@echo "\n$(HEADER)\n$(MSG) $(LIB_DIR)\n$(FOOTER)\n"
 	cd $(LIB_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(REPORT_DIR)\n$(FOOTER)\n"
 	cd $(REPORT_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(SERVER_DIR)\n$(FOOTER)\n"
 	cd $(SERVER_DIR); make tests
-	@echo "\n$(HEADER)\n$(MSG) $(SFA_DIR)\n$(FOOTER)\n"
-	cd $(SFA_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(TEMPLATE_DIR)\n$(FOOTER)\n"
 	cd $(TEMPLATE_DIR); make tests
 
@@ -52,19 +44,11 @@ docs: $(PYTHONFILES)
 	pydoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(SERVER_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
 
 github:
-	git submodule update
 	-git commit -a
 	git push origin master
-
-pull_journal:
-	cd journal; git pull origin main
 
 integration_tests:
 	cd $(SERVER_DIR); make tests
-
-new_sub_mod: pull_journal integration_tests
-	-git commit -a
-	git push origin master
 
 # GitHub Actions deploys the staging branch for us.
 staging: all_tests github

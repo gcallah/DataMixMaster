@@ -51,13 +51,12 @@ def format_output(result: bytes):
 
 
 def is_authorized(request):
+    print('Authorizing server map access.')
     args = acmn.get_args_from_req(request)
     email = args.get(EMAIL, '')
     email = normalize_email(email)
     phrase = args.get(PASS_PHRASE, '')
-    if not sm.is_permitted(sm.INFRA, sm.READ, user_id=email,
-                           phrase=phrase):
-        raise wz.Forbidden(f'Invalid email: {email} or phrase')
+    return sm.is_permitted(sm.INFRA, sm.READ, user_id=email, phrase=phrase)
 
 
 @api.route(f'/{SERVERS}/{MAP}')
@@ -69,7 +68,8 @@ class ServerMap(Resource):
     @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
     @api.doc(params={EMAIL: 'Email address'})
     def get(self):
-        is_authorized(request)
+        if not is_authorized(request):
+            raise wz.Forbidden('Access forbidden')
         servers = srv.get_servers_map()
         return {SERVERS_KEY: servers}
 
@@ -83,7 +83,8 @@ class AccessLog(Resource):
     @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
     @api.doc(params={EMAIL: 'Email address', PASS_PHRASE: 'Pass phrase'})
     def get(self):
-        is_authorized(request)
+        if not is_authorized(request):
+            raise wz.Forbidden('Access forbidden')
         result = subprocess.run(f'tail {ALOG_LOC}', shell=True,
                                 stdout=subprocess.PIPE)
         return {ALOG_KEY: format_output(result)}
@@ -98,7 +99,8 @@ class ErrorLog(Resource):
     @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
     @api.doc(params={EMAIL: 'Email address', PASS_PHRASE: 'Pass phrase'})
     def get(self):
-        is_authorized(request)
+        if not is_authorized(request):
+            raise wz.Forbidden('Access forbidden')
         result = subprocess.run(f'tail {ELOG_LOC}', shell=True,
                                 stdout=subprocess.PIPE)
         return {ELOG_KEY: format_output(result)}
@@ -113,7 +115,8 @@ class ServerLog(Resource):
     @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
     @api.doc(params={EMAIL: 'Email address', PASS_PHRASE: 'Pass phrase'})
     def get(self):
-        is_authorized(request)
+        if not is_authorized(request):
+            raise wz.Forbidden('Access forbidden')
         result = subprocess.run(f'tail {SLOG_LOC}', shell=True,
                                 stdout=subprocess.PIPE)
         return {SLOG_KEY: format_output(result)}

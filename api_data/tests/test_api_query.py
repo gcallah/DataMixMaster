@@ -53,7 +53,6 @@ def api():
     yield create_test_api()
     aqry.delete(aqry.TEST_API_ID)
 
-
 @patch(CAT_EXISTS, return_value=True, autospec=True)
 def test_get_data_source_data(mock_exists, api):
     assert isinstance(aqry.get_data_source_data(aqry.TEST_API_ID), dict)
@@ -196,3 +195,8 @@ def test_fetch_dict_by_subset(api):
     api_dict = aqry.fetch_dict(subset_nm=aqry.TEST_SUBSET)
     assert isinstance(api_dict, dict)
     assert len(api_dict) > 0
+
+
+@patch(CAT_EXISTS, return_value=True, autospec=True)
+def test_get_data_source_url(mock_exists, api):
+    assert isinstance(aqry.get_data_source_url(aqry.TEST_API_ID), str)

@@ -53,7 +53,6 @@ DSRC_FIELDS = {
     },
     NAME: {
         ff.DISP_NAME: 'Name',
-        ff.DESCR: 'The name of the data source',
     },
     CAT_CODE: {
         ff.DISP_NAME: CATEGORY,
@@ -92,7 +91,6 @@ DSRC_FIELDS = {
     },
     DESCR: {
         ff.DISP_NAME: 'Description',
-        ff.DESCR: 'A description of the data when available',
         cflds.MAX_LEN: 80,
     },
 }

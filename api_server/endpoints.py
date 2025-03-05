@@ -12,11 +12,6 @@ from flask_cors import CORS
 from flask_restx import Resource, Namespace
 from werkzeug.routing import Rule
 
-from backendcore.api.constants import (
-    FILE,
-    READ,
-)
-
 # We noqa this list because some of these constants are
 # not used here, but forwarded to the tests.
 from api_server.consts import (  # noqa F401
@@ -101,13 +96,8 @@ import report.data_set as ds
 from api_server.apis import (  # noqa F401
     api,
     signup,
-    ACTION,
-    ADD_FILE,
     AUTH_USERS,
     BALANCE,
-    BIBLIO_FIELDS,
-    BIBLIO_FORM,
-    BIBLIO_MAP,
     CAN_PROV_FIELDS,
     CAN_PROV_FORM,
     CAN_REGION_FIELDS,
@@ -116,47 +106,27 @@ from api_server.apis import (  # noqa F401
     CENSUS_TRACT_FIELDS,
     CENSUS_TRACT_FORM,
     COUNTRIES,
-    CRT_INDICES,
-    CRT_INDICES_FIELDS,
     DATE_RANGE_NM,
     DEBT,
     DELIQ,
     DSRC_FIELDS,
     DSRC_FORM,
     DOMAINS,
-    EDITOR,
     EMAIL,
     FACTS,
     FACTORS,
     FIRST_NAME,
-    GLOSSARY_FIELDS,
-    GLOSSARY_FORM,
-    GLOSSARY_MAP,
     IS_VALID_ED,
-    JOURNAL,
-    JOURNAL_TEXT_FIELDS,
-    JOURNAL_TEXT_FORM,
-    JOURNAL_TEXT_READ,
-    JOURNAL_MANU_FIELDS,
-    JOURNAL_MANU_CREATE_FORM,
-    JOURNAL_MANU_READ,
-    JOURNAL_MANU_COLUMNS_READ,
-    JOURNAL_MANU_COLUMNS_ORDER,
-    DASHCOLUMNS,
     KEY_TYPES,
     KEYTYPE_MAP,
     LAST_NAME,
-    MANU,
-    MASTHEAD,
     MDATA_EP,
     MISSING_DATA_MAP,
     MULTI_BALANCE,
     NEW_PW,
     ORG,
     PASSWORD,
-    PEOPLE,
     PW_RESET_TOK,
-    RECEIVE_ACTION,
     RECIP_EMAIL,
     RES_BALANCE,
     RESET_PW,
@@ -166,20 +136,13 @@ from api_server.apis import (  # noqa F401
     RPT_ID,
     SAMPLE_PASSWORD,
     SAMPLE_SIGNUP_FLDS,
-    STATE,
     STYPE_MAP,
     TEMPLATE,
-    TEXT,
-    TIME_SERIES,
     USDIVISION_FIELDS,
     USREGION_FIELDS,
     USSTATE_FIELDS,
-    USSTATE_YR,
-    USSTATE_YR_FIELDS,
     USER_ID,
     VALID_KEY,
-    YRLY_DEBT,
-    YRLY_DELIQ,
 )
 
 app = Flask(__name__)
@@ -248,36 +211,6 @@ STYPES_W_NS = f'/{ENUMS}/{STYPES}'
 # Infrastructure
 SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
 
-# Journal
-# text:
-JTEXT_FIELDS_W_NS = f'/{JOURNAL}/{TEXT}/{FIELDS}'
-JTEXT_FORM_W_NS = f'/{JOURNAL}/{TEXT}/{FORM}'
-JTEXT_READ_W_NS = f'/{JOURNAL}/{TEXT}/{READ}'
-JTEXT_UPDATE_W_NS = f'/{JOURNAL}/{TEXT}/{UPDATE}'
-# manuscripts:
-MANU_ACTION_READ_W_NS = f'/{JOURNAL}/{MANU}/{ACTION}/{READ}'
-MANU_COLUMNS_READ_W_NS = f'/{JOURNAL}/{MANU}/{DASHCOLUMNS}/{READ}'
-MANU_CREATE_FORM_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}/{FORM}'
-MANU_CREATE_W_NS = f'/{JOURNAL}/{MANU}/{CREATE}'
-MANU_ADD_FILE_W_NS = f'{JOURNAL}/{MANU}/{ADD_FILE}'
-MANU_DELETE_W_NS = f'/{JOURNAL}/{MANU}/{DELETE}'
-MANU_FETCH_STATE_W_NS = f'/{JOURNAL}/{MANU}/{STATE}/{RETRIEVE}'
-MANU_FIELDS_W_NS = f'/{JOURNAL}/{MANU}/{FIELDS}'
-MANU_READ_W_NS = f'/{JOURNAL}/{MANU}/{READ}'
-MANU_RECEIVE_ACTION_W_NS = f'/{JOURNAL}/{MANU}/{RECEIVE_ACTION}'
-MANU_STATES_READ_W_NS = f'/{JOURNAL}/{MANU}/{STATE}/{READ}'
-MANU_UPDATE_W_NS = f'/{JOURNAL}/{MANU}/{UPDATE}'
-MANU_FETCH_FILE_W_NS = f'/{JOURNAL}/{MANU}/{FILE}/{RETRIEVE}'
-# people:
-PEOPLE_CREATE_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}/{FORM}'
-PEOPLE_CREATE_W_NS = f'{JOURNAL}/{PEOPLE}/{CREATE}'
-PEOPLE_DELETE_W_NS = f'{JOURNAL}/{PEOPLE}/{DELETE}'
-PEOPLE_FIELDS_W_NS = f'{JOURNAL}/{PEOPLE}/{FIELDS}'
-PEOPLE_FORM_W_NS = f'{JOURNAL}/{PEOPLE}/{FORM}'
-PEOPLE_MASTHEAD_W_NS = f'{JOURNAL}/{PEOPLE}/{MASTHEAD}'
-PEOPLE_READ_W_NS = f'{JOURNAL}/{PEOPLE}/{READ}'
-PEOPLE_UPDATE_W_NS = f'{JOURNAL}/{PEOPLE}/{UPDATE}'
-
 # API data
 DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'
 
@@ -289,15 +222,6 @@ ADD_API_FORM_LIST_W_NS = f'/{ADD_API}/{FORM}/{LIST}'
 # Data sources
 DSRC_FIELDS_W_NS = f'/{DSRCS}/{FIELDS}'
 DSRC_FORM_W_NS = f'/{DSRCS}/{FORM}'
-
-# HMDA
-HMDA_STATE_FORM_W_NS = f'/{HMDA_DATA}/{STATE}/{FORM}'
-HMDA_STATE_LIST_W_NS = f'/{HMDA_DATA}/{STATE}/{LIST}'
-HMDA_AGGR_FIELDS_W_NS = f'/{HMDA_DATA}/{AGGR}/{FIELDS}'
-HMDA_AGGR_FORM_W_NS = f'/{HMDA_DATA}/{AGGR}/{FORM}'
-HMDA_AGGR_LIST_W_NS = f'/{HMDA_DATA}/{AGGR}/{LIST}'
-HMDA_AGGR_MAP_W_NS = f'/{HMDA_DATA}/{AGGR}/{MAP}'
-HMDA_FIELDS_W_NS = f'/{HMDA_DATA}/{FIELDS}'
 
 # DMM
 AMI_FORM_W_NS = f'/{DMM_DATA}/{AMI}/{FORM}'
@@ -354,15 +278,6 @@ USSTATE_FIELDS_W_NS = f'/{GEO_DATA}/{USSTATE}/{FIELDS}'
 USSTATE_MAP_W_NS = f'/{GEO_DATA}/{USSTATE}/{MAP}'
 USSTATE_CHOICES_W_NS = f'/{GEO_DATA}/{USSTATE}/{CHOICES}'
 USSTATE_RETRIEVE_W_NS = f'/{GEO_DATA}/{USSTATE}/{RETRIEVE}'
-STATE_YR = f'{GEO_DATA}/{USSTATE_YR}'
-USSTATE_YR_FLDS_W_NS = f'/{STATE_YR}/{FIELDS}'
-USSTATE_YR_DEBT_RPT_W_NS = f'/{STATE_YR}/{REPORT}/{DEBT}'
-USSTATE_YR_YRLY_DEBT_RPT_W_NS = f'/{STATE_YR}/{REPORT}/{YRLY_DEBT}'
-USSTATE_YR_DELIQ_RPT_W_NS = f'/{STATE_YR}/{REPORT}/{DELIQ}'
-USSTATE_YR_YRLY_DELIQ_RPT_W_NS = f'/{STATE_YR}/{REPORT}/{YRLY_DELIQ}'
-USSTATE_YR_BALANCE_RPT_W_NS = f'/{STATE_YR}/{REPORT}/{BALANCE}'
-USSTATE_YR_RES_BALANCE_RPT_W_NS = f'/{STATE_YR}/{REPORT}/{RES_BALANCE}'
-USSTATE_YR_MULTI_BALANCE_RPT_W_NS = f'/{STATE_YR}/{REPORT}/{MULTI_BALANCE}'
 
 # UN Regions
 UNREGION_FORM_W_NS = f'/{GEO_DATA}/{UN_REGION}/{FORM}'
@@ -377,41 +292,6 @@ UNCOUNTRIES_FORM_W_NS = f'/{GEO_DATA}/{UNSUBREGION}/{FORM}'
 UNCOUNTRIES_FIELDS_W_NS = f'/{GEO_DATA}/{UNCOUNTRY}/{FIELDS}'
 UNCOUNTRIES_MAP_W_NS = f'/{GEO_DATA}/{UNCOUNTRY}/{MAP}'
 
-# Glossary
-GLOSSARY_ADD_FORM_W_NS = f'/{GLOSSARY}/{CREATE}/{FORM}'
-GLOSSARY_ADD_W_NS = f'/{GLOSSARY}/{CREATE}'
-GLOSSARY_DELETE_W_NS = f'/{GLOSSARY}/{DELETE}'
-GLOSSARY_EDIT_W_NS = f'/{GLOSSARY}/{EDIT}'
-GLOSSARY_FIELDS_W_NS = f'/{GLOSSARY}/{FIELDS}'
-GLOSSARY_MAP_W_NS = f'/{GLOSSARY}/{MAP}'
-GLOSSARY_FORM_W_NS = f'/{GLOSSARY}/{FORM}'
-
-# Bibliography
-BIBLIO_ADD_FORM_W_NS = f'/{BIBLIO}/{CREATE}/{FORM}'
-BIBLIO_ADD_W_NS = f'/{BIBLIO}/{CREATE}'
-BIBLIO_DELETE_W_NS = f'/{BIBLIO}/{DELETE}'
-BIBLIO_EDIT_W_NS = f'/{BIBLIO}/{EDIT}'
-BIBLIO_FIELDS_W_NS = f'/{BIBLIO}/{FIELDS}'
-BIBLIO_FORM_W_NS = f'/{BIBLIO}/{FORM}'
-BIBLIO_MAP_W_NS = f'/{BIBLIO}/{MAP}'
-
-# CRTx Indices
-CRT_INDICES_FIELDS_W_NS = f'/{CRT_INDICES}/{FIELDS}'
-CRT_INDICES_FORM_W_NS = f'/{CRT_INDICES}/{FORM}'
-CRT_INDICES_MAP_W_NS = f'/{CRT_INDICES}/{MAP}'
-CRT_INDICES_TIME_SERIES_W_NS = f'/{CRT_INDICES}/{TIME_SERIES}'
-CRT_INDICES_TIME_SERIES_FORM_W_NS = f'/{CRT_INDICES}/{TIME_SERIES}/{FORM}'
-
-# Gross Issuance
-GROSS_ISSUANCE_FIELDS_W_NS = f'/{GROSS_ISSUANCE}/{FIELDS}'
-GROSS_ISSUANCE_FORM_W_NS = f'/{GROSS_ISSUANCE}/{FORM}'
-GROSS_ISSUANCE_MAP_W_NS = f'/{GROSS_ISSUANCE}/{MAP}'
-
-# Servicer Performance
-SERVICER_PERF_FIELDS_W_NS = f'/{SERVICER_PERF}/{FIELDS}'
-SERVICER_PERF_FORM_W_NS = f'/{SERVICER_PERF}/{FORM}'
-SERVICER_PERF_MAP_W_NS = f'/{SERVICER_PERF}/{MAP}'
-
 # Security Manager
 SEC_MANAGER_RETRIEVE_W_NS = f'/{SEC_MANAGER}/{RETRIEVE}'
 SEC_MANAGER_IS_VALID_W_NS = f'/{SEC_MANAGER}/{IS_VALID}'
@@ -425,28 +305,15 @@ TEMPLATE_FIELDS_W_NS = f'/{TEMPLATE}/{FIELDS}'
 TEMPLATE_MAP_W_NS = f'/{TEMPLATE}/{MAP}'
 TEMPLATE_FORM_W_NS = f'/{TEMPLATE}/{FORM}'
 
-
 MENUS_W_NS = f'{MENUS}'
 
 # For the frontend:
 ENDPOINTS_MAP = {
-    # These first two are being re-considered:
-    'AMIFields': AMI_FIELDS_W_NS,
-    'AMIForm': AMI_FORM_W_NS,
-    'AMIList': AMI_LIST_W_NS,
-    'AMIMap': AMI_MAP_W_NS,
     'APIs': f'/{API_DATA}',
     'AddAPI-form': ADD_API_FORM_W_NS,
     'AddAPI-form-list': ADD_API_FORM_LIST_W_NS,
     'AddRecip': ADD_RECIP_W_NS,
     'AuthKey': VALID_KEY_W_NS,
-    'BibliographyAdd': BIBLIO_ADD_W_NS,
-    'BibliographyAddForm': BIBLIO_ADD_FORM_W_NS,
-    'BibliographyDelete': BIBLIO_DELETE_W_NS,
-    'BibliographyFields': BIBLIO_FIELDS_W_NS,
-    'BibliographyForm': BIBLIO_FORM_W_NS,
-    'BibliographyMap': BIBLIO_MAP_W_NS,
-    'BibliographyUpdate': BIBLIO_EDIT_W_NS,
     'CanProvinceFields': CAN_PROV_FIELDS_W_NS,
     'CanProvinceForm': CAN_PROV_FORM_W_NS,
     'CanProvinceMap': CAN_PROV_MAP_W_NS,
@@ -463,59 +330,13 @@ ENDPOINTS_MAP = {
     'CountryMap': COUNTRY_MAP_W_NS,
     'CreateAPI': ADD_API_W_NS,
     'CreateReport': CREATE_RPT_W_NS,
-    'CRTFields': CRT_INDICES_FIELDS_W_NS,
-    'CRTForm': CRT_INDICES_FORM_W_NS,
-    'CRTMap': CRT_INDICES_MAP_W_NS,
-    'CRTTimeSeries': CRT_INDICES_TIME_SERIES_W_NS,
-    'CRTTimeSeriesForm': CRT_INDICES_TIME_SERIES_FORM_W_NS,
     'DataSourceFields': DSRC_FIELDS_W_NS,
     'DataSourceForm': DSRC_FORM_W_NS,
     'DateRange': DATE_RANGE_W_NS,
     'DeleteReport': DELETE_RPT_W_NS,
     'Factors': FACTS_W_NS,
     'GenAIChat': GEN_AI_CHAT_W_NS,
-    'GlossaryAdd': GLOSSARY_ADD_W_NS,
-    'GlossaryAddForm': GLOSSARY_ADD_FORM_W_NS,
-    'GlossaryDelete': GLOSSARY_DELETE_W_NS,
-    'GlossaryFields': GLOSSARY_FIELDS_W_NS,
-    'GlossaryForm': GLOSSARY_FORM_W_NS,
-    'GlossaryQuery': GLOSSARY_MAP_W_NS,
-    'GlossaryUpdate': GLOSSARY_EDIT_W_NS,
-    'GrossIssuanceFields': GROSS_ISSUANCE_FIELDS_W_NS,
-    'GrossIssuanceForm': GROSS_ISSUANCE_FORM_W_NS,
-    'GrossIssuanceMap': GROSS_ISSUANCE_MAP_W_NS,
-    'HMDAAggrFields': HMDA_AGGR_FIELDS_W_NS,
-    'HMDAAggrForm': HMDA_AGGR_FORM_W_NS,
-    'HMDAAggrQuery': HMDA_AGGR_LIST_W_NS,
-    'HMDAAggrQueryMap': HMDA_AGGR_MAP_W_NS,
-    'HMDAFieldsList': HMDA_FIELDS_W_NS,
-    'HMDAStateForm': HMDA_STATE_FORM_W_NS,
-    'HMDAStateQuery': HMDA_STATE_LIST_W_NS,
     'IsValidUser': SEC_MANAGER_IS_VALID_W_NS,
-    'JournalManuscriptActionsRead': MANU_ACTION_READ_W_NS,
-    'JournalManuscriptAdd': MANU_CREATE_W_NS,
-    'JournalManuscriptAddFile': MANU_ADD_FILE_W_NS,
-    'JournalManuscriptAddForm': MANU_CREATE_FORM_W_NS,
-    'JournalManuscriptColumnsRead': MANU_COLUMNS_READ_W_NS,
-    'JournalManuscriptDelete': MANU_DELETE_W_NS,
-    'JournalManuscriptFields': MANU_FIELDS_W_NS,
-    'JournalManuscriptRead': MANU_READ_W_NS,
-    'JournalManuscriptSendAction': MANU_RECEIVE_ACTION_W_NS,
-    'JournalManuscriptStatesRead': MANU_STATES_READ_W_NS,
-    'JournalManuscriptUpdate': MANU_UPDATE_W_NS,
-    'JournalManuscriptFetchFile': MANU_FETCH_FILE_W_NS,
-    'JournalPeopleAdd': PEOPLE_CREATE_W_NS,
-    'JournalPeopleAddForm': PEOPLE_CREATE_FORM_W_NS,
-    'JournalPeopleDelete': PEOPLE_DELETE_W_NS,
-    'JournalPeopleEdit': PEOPLE_UPDATE_W_NS,
-    'JournalPeopleFields': PEOPLE_FIELDS_W_NS,
-    'JournalPeopleForm': PEOPLE_FORM_W_NS,
-    'JournalPeopleMasthead': PEOPLE_MASTHEAD_W_NS,
-    'JournalPeopleRead': PEOPLE_READ_W_NS,
-    'JournalTextFields': JTEXT_FIELDS_W_NS,
-    'JournalTextForm': JTEXT_FORM_W_NS,
-    'JournalTextMap': JTEXT_READ_W_NS,
-    'JournalTextUpdate': JTEXT_UPDATE_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
     'Login': LOGIN_W_NS,
@@ -534,9 +355,6 @@ ENDPOINTS_MAP = {
     'Search': f'/{APISEARCH}',
     'SecurityManager': SEC_MANAGER_RETRIEVE_W_NS,
     'ServerMap': f'{SERVERS_W_NS}/{MAP}',
-    'ServicerPerfomanceFields': SERVICER_PERF_FIELDS_W_NS,
-    'ServicerPerfomanceForm': SERVICER_PERF_FORM_W_NS,
-    'ServicerPerfomanceMap': SERVICER_PERF_MAP_W_NS,
     'Signup': SIGNUP_W_NS,
     'UNCountriesFields': UNCOUNTRIES_FIELDS_W_NS,
     'UNCountriesForm': UNCOUNTRIES_FORM_W_NS,
@@ -558,19 +376,11 @@ ENDPOINTS_MAP = {
     'USRegionFields': USREGION_FIELDS_W_NS,
     'USRegionForm': USREGION_FORM_W_NS,
     'USRegionMap': USREGION_MAP_W_NS,
-    'USStateBalanceReport': USSTATE_YR_BALANCE_RPT_W_NS,
     'USStateChoices': USSTATE_CHOICES_W_NS,
-    'USStateDebtReport': USSTATE_YR_DEBT_RPT_W_NS,
-    'USStateDeliqReport': USSTATE_YR_DELIQ_RPT_W_NS,
     'USStateFields': USSTATE_FIELDS_W_NS,
     'USStateForm': USSTATE_FORM_W_NS,
     'USStateMap': USSTATE_MAP_W_NS,
-    'USStateMultiBalanceReport': USSTATE_YR_MULTI_BALANCE_RPT_W_NS,
-    'USStateResBalanceReport': USSTATE_YR_RES_BALANCE_RPT_W_NS,
     'USStateRetrieve': USSTATE_RETRIEVE_W_NS,
-    'USStateYearlyDebtReport': USSTATE_YR_YRLY_DEBT_RPT_W_NS,
-    'USStateYearlyDeliq': USSTATE_YR_YRLY_DELIQ_RPT_W_NS,
-    'USStateYearlyFields': USSTATE_YR_FLDS_W_NS,
     'ValidEditor': IS_VALID_ED_W_NS,
 }
 
