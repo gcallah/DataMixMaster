@@ -26,5 +26,12 @@ def update_gross_issuance():
 
 def update_servicer_perf():
   sp_data = fetch_json(SERVICER_PERFORMANCE_URL)
+  sp_loans = sp_data[COLLATERAL_RESULTS][LOAN_BUCKETING][LOAN_BUCKET]
+  spq.delete_many({})
+  for record in sp_loans:
+    spq.add(record)
 
-ic(fetch_json(GROSS_ISSUANCE_URL)['CollateralResults']['LoanBucketing']['LoanBucket'][0])
+
+update_gross_issuance()
+
+# ic(fetch_json(GROSS_ISSUANCE_URL)['CollateralResults']['LoanBucketing']['LoanBucket'][0])
