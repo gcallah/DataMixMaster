@@ -33,5 +33,6 @@ def update_servicer_perf():
 
 
 update_gross_issuance()
+update_servicer_perf()
 
 # ic(fetch_json(GROSS_ISSUANCE_URL)['CollateralResults']['LoanBucketing']['LoanBucket'][0])
