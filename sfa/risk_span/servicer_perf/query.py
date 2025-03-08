@@ -112,6 +112,11 @@ def delete(reg_code):
 
 
 @needs_serv_perf_cache
+def delete_many(filters={}):
+    return get_cache(COLLECT).delete_many(filters)
+
+
+@needs_serv_perf_cache
 def update(code, update_dict):
     return get_cache(COLLECT).update(code, update_dict)
 

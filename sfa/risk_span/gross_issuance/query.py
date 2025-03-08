@@ -113,6 +113,11 @@ def delete(reg_code):
 
 
 @needs_gross_issuance_cache
+def delete_many(filters={}):
+    return get_cache(COLLECT).delete_many(filters)
+
+
+@needs_gross_issuance_cache
 def update(code, update_dict):
     return get_cache(COLLECT).update(code, update_dict)
 
