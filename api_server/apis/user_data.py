@@ -8,6 +8,7 @@ from flask import request
 from flask_restx import fields, Namespace, Resource
 import werkzeug.exceptions as wz
 
+from backendcore.api.constants import MESSAGE
 from backendcore.emailer.user_email import normalize_email
 import backendcore.emailer.pw_reset as pwr
 import backendcore.security.auth_key as ak
@@ -165,7 +166,12 @@ class ReqPwReset(Resource):
         if not tok:
             raise wz.NotAcceptable(f"Can't create password reset: {email=}")
         seconds = secset.get_pw_reset_ttl_seconds()
-        pwr.send_pw_reset(tok, email, seconds)
+        try:
+            pwr.send_pw_reset(tok, email, seconds)
+        except ValueError as e:
+            raise wz.NotAcceptable('Perhaps you forgot to set base url env '
+                                   + f'var? {e}')
+        return {MESSAGE: 'Password reset token sent.'}
 
 
 NEW_PW = 'new_password'
