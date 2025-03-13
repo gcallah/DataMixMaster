@@ -128,7 +128,11 @@ class APIData(Resource):
         """
         Fetches data from api_id with no processing.
         """
-        data = aqry.get_data_source_data(api_id)
+        try:
+            data = aqry.get_data_source_data(api_id)
+        except Exception as e:
+            raise wz.BadRequest("An error occured when fetching the data:"
+                                f"{e.response.status_code}")
         url = aqry.get_data_source_url(api_id)
         if not data:
             raise wz.NotFound(f'No data for {api_id=}')

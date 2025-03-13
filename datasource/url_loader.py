@@ -57,11 +57,12 @@ class UrlLoader():
         """
         The loader for data that comes from a URL.
         """
-        req = make_data_req(datasource, mock=mock)
+        resp = make_data_req(datasource, mock=mock)
+        resp.raise_for_status()
         if datasource.get_format() == JSON:
-            return req.json()
+            return resp.json()
         else:
-            return req.text
+            return resp.text
 
 
 def make_data_req(datasource, mock=False) -> Response:
