@@ -1,10 +1,10 @@
 """
 Endpoints describing our infrastructure.
 """
-from http import HTTPStatus
-
 from flask import request
 from flask_restx import Namespace, Resource
+from http import HTTPStatus
+import requests.exceptions as reqe
 import werkzeug.exceptions as wz
 
 import backendcore.api.common as acmn
@@ -12,8 +12,8 @@ import backendcore.api.common as acmn
 from common.constants import START_DATE, END_DATE
 
 import api_data.utils.api_summary as apisum
-
 import api_data.api_query as aqry
+
 
 from api_server.consts import (
     API_DATA,
@@ -124,14 +124,21 @@ class APIData(Resource):
     """
     Fetch data from an API with no processing.
     """
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.BAD_REQUEST.value, 'Bad Request')
     def get(self, api_id):
         """
         Fetches data from api_id with no processing.
         """
-        data = aqry.get_data_source_data(api_id)
+        try:
+            data = aqry.get_data_source_data(api_id)
+            if not data:
+                raise wz.NotFound(f'No data for {api_id=}')
+        except reqe.RequestException as e:
+            e = e.response
+            raise wz.BadRequest("An error occured when fetching the data: "
+                                f"{e.status_code} {e.reason}")
         url = aqry.get_data_source_url(api_id)
-        if not data:
-            raise wz.NotFound(f'No data for {api_id=}')
         return {"URL": url,
                 "API data": data}
 
