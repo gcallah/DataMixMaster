@@ -75,8 +75,8 @@ class TemplateMap(Resource):
     """
     This endpoint serves Template data as a dict.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=form.get_form_descr())
     def get(self):
         """
@@ -110,8 +110,8 @@ class TemplateAdd(Resource):
     """
     Add an entry to the glossary: template always returns Forbidden.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE.value, 'Not acceptable')
     @api.expect(TEMPLATE_ADD_FLDS)
     def put(self):
         """
@@ -141,9 +141,9 @@ class TemplateDelete(Resource):
     """
     Deletes an existing entry in the template
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Entry not found')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE.value, 'Not acceptable')
     @api.expect(DEL_TEMPLATE_FLDS)
     def delete(self, code):
         if False:
@@ -160,8 +160,8 @@ class TemplateRetrieve(Resource):
     """
     Get a single template entry.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, code):
         entry = qry.fetch_by_key(code)
         if entry:
@@ -181,9 +181,9 @@ class TemplateEdit(Resource):
     """
     Edit a single template entry.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Entry not found')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE.value, 'Not acceptable')
     @api.expect(EDIT_TEMPLATE_FLDS)
     def put(self, code):
         jdata = request.json

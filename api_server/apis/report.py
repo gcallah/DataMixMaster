@@ -170,8 +170,8 @@ class DeleteReport(Resource):
     """
     Delete a report.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Report not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Report not found')
     def delete(self, rpt_id):
         """
         Delete a previously saved api.
@@ -214,8 +214,8 @@ class SaveReport(Resource):
     Save a report.
     """
     @api.expect(save_rpt_fields)
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE.value, 'Not acceptable')
     def post(self):
         """
         Save a report for later viewing.
@@ -245,9 +245,9 @@ class RetrieveReport(Resource):
     """
     Retrieve a report.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
-    @api.response(HTTPStatus.BAD_REQUEST, 'Bad Request')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Not Found')
+    @api.response(HTTPStatus.BAD_REQUEST.value, 'Bad Request')
     def get(self, rpt_key):
         """
         Retrieve a report.
@@ -276,8 +276,8 @@ class IsValidEditor(Resource):
     """
     Can user edit rpt_id?
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.FORBIDDEN, 'Forbidden')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN.value, 'Forbidden')
     @api.doc(params={RPT_ID: 'Report ID',
                      USER: 'User ID'})
     def get(self):

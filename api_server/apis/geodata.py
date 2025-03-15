@@ -157,8 +157,8 @@ class CanProvinceMap(Resource):
     """
     This endpoint serves CanProvince data as a dict.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=cpform.get_form_descr())
     def get(self):
         """
@@ -210,8 +210,8 @@ class CanRegionMap(Resource):
     This endpoint serves CanRegion data as a dict.
     """
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=crform.get_form_descr())
     def get(self):
         """
@@ -258,8 +258,8 @@ class CensusTractMap(Resource):
     This endpoint serves US County data as a dict.
     """
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params={ctflds.COUNTY_CODE: 'County code'})
     def get(self):
         """
@@ -284,8 +284,8 @@ class CensusTractRetrieve(Resource):
     """
     Get a single US census tract.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, code):
         ctract = ctqry.fetch_by_code(code)
         if ctract:
@@ -330,8 +330,8 @@ class CountryMap(Resource):
     This endpoint serves country data as a dict.
     """
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=ctrform.get_form_descr())
     def get(self):
         """
@@ -365,8 +365,8 @@ class USCountyRetrieve(Resource):
     """
     Get a single US county.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, fips):
         county = cntqry.fetch_by_code(fips)
         if county:
@@ -411,8 +411,8 @@ class USCountyMap(Resource):
     This endpoint serves US County data as a dict.
     """
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=cntform.get_form_descr())
     def get(self):
         """
@@ -485,8 +485,8 @@ class MSAMap(Resource):
     This endpoint serves MSA data as a dict.
     """
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=msaform.get_form_descr())
     def get(self):
         """
@@ -541,8 +541,8 @@ class USRegionMap(Resource):
     """
     This endpoint serves USRegion data as a dict.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=regform.get_form_descr())
     def get(self):
         """
@@ -589,8 +589,8 @@ class USDivisionMap(Resource):
     This endpoint serves USDivision data as a dict.
     """
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=divform.get_form_descr())
     def get(self):
         """
@@ -611,8 +611,8 @@ class USDivisionRetrieve(Resource):
     """
     Get a single US division.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, code):
         div = divqry.fetch_by_code(code)
         if div:
@@ -668,7 +668,7 @@ class USStateMap(Resource):
     """
     This endpoint serves USState data as a dict.
     """
-    @api.response(HTTPStatus.OK, 'Success')
+    @api.response(HTTPStatus.OK.value, 'Success')
     @api.doc(params=staform.get_form_descr())
     def get(self):
         """
@@ -690,8 +690,8 @@ class USStateRetrieve(Resource):
     """
     Get a single US state.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, code):
         state = staqry.fetch_by_code(code)
         if state:
@@ -720,8 +720,8 @@ class USStateBalanceReport(Resource):
     """
     Get the loan balance report for a state.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, state, year):
         balance_rpt = syqry.state_balance_rpt(state, year)
         if balance_rpt:
@@ -735,8 +735,8 @@ class USStateResBalanceReport(Resource):
     """
     Get the loan balance report for a state.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, state, year):
         balance_rpt = syqry.state_res_balance_rpt(state, year)
         if balance_rpt:
@@ -751,8 +751,8 @@ class USStateMultiBalanceReport(Resource):
     """
     Get the loan balance report for a state.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, state, year):
         balance_rpt = syqry.state_multi_balance_rpt(state, year)
         if balance_rpt:
@@ -767,8 +767,8 @@ class USStateDeliqReport(Resource):
     """
     Get the loan deliquency report for a state.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, state, year):
         deliq_rpt = syqry.state_deliq_rpt(state, year)
         if deliq_rpt:
@@ -783,8 +783,8 @@ class USStateDebtReport(Resource):
     """
     Get the debt report for a state.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, state, year):
         debt_rpt = syqry.state_debt_rpt(state, year)
         if debt_rpt:
@@ -799,8 +799,8 @@ class USStateYearlyDebtReport(Resource):
     """
     Get the yearly debt report for a state.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, state):
         debt_rpt = syqry.state_yearly_debt_rpt(state)
         if debt_rpt:
@@ -814,8 +814,8 @@ class USStateYearlyDeliqReport(Resource):
     """
     Get the yearly delinquency report for a state.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, state):
         deliq_rpt = syqry.state_yearly_deliq_rpt(state)
         if deliq_rpt:
@@ -860,8 +860,8 @@ class UNRegionMap(Resource):
     This endpoint serves UNRegion data as a dict.
     """
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=unregform.get_form_descr())
     def get(self):
         """
@@ -910,8 +910,8 @@ class UNSubRegionMap(Resource):
     This endpoint serves UNSubRegion data as a dict.
     """
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=unsregform.get_form_descr())
     def get(self):
         """

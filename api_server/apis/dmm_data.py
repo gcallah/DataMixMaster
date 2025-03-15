@@ -109,8 +109,8 @@ class AmiList(Resource):
     """
     params = get_ami_params()
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=params)
     def get(self):
         """
@@ -133,8 +133,8 @@ class AmiMap(Resource):
     """
     params = get_ami_params()
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     @api.doc(params=params)
     def get(self):
         """
@@ -158,7 +158,7 @@ class TestData(Resource):
     """
     Returns a test dataset with the given frequency
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
     def get(self, freq):
         return {TEST: tsrc.get_data(freq)}

@@ -94,9 +94,9 @@ class HMDAAggrMap(Resource):
     params = aqf.get_form_descr()
     params = add_access_token(params)
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.BAD_REQUEST, 'Bad request')
-    @api.response(HTTPStatus.NOT_FOUND, 'State not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.BAD_REQUEST.value, 'Bad request')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'State not found')
     @api.doc(params=params)
     def get(self):
         """
@@ -169,10 +169,10 @@ class HMDAStateList(Resource):
     params.update(sqf.get_special_params())
     params = add_access_token(params)
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    @api.response(HTTPStatus.BAD_REQUEST, 'Parameter not found')
-    @api.response(HTTPStatus.FORBIDDEN,
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
+    @api.response(HTTPStatus.BAD_REQUEST.value, 'Parameter not found')
+    @api.response(HTTPStatus.FORBIDDEN.value,
                   'You are not allowed access to this data.')
     @api.doc(params=params)
     def get(self, state_code, year):
@@ -199,10 +199,10 @@ class HMDAAvgAggr(Resource):
     params = {}
     params = add_access_token(params)
 
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Data not found')
-    @api.response(HTTPStatus.BAD_REQUEST, 'Parameter not found')
-    @api.response(HTTPStatus.FORBIDDEN,
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Data not found')
+    @api.response(HTTPStatus.BAD_REQUEST.value, 'Parameter not found')
+    @api.response(HTTPStatus.FORBIDDEN.value,
                   'You are not allowed access to this data.')
     @api.doc(params=params)
     def get(self, geo_level, geo_code, aggr_fld):

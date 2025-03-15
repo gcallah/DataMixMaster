@@ -154,8 +154,8 @@ class ReqPwReset(Resource):
     """
     Handles requests for a token to reset a user's password.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE.value, 'Not acceptable')
     @api.doc(params={SERVER: 'Optional server to use in reset link.'})
     def get(self, email):
         """
@@ -190,8 +190,8 @@ class ResetPassword(Resource):
     Resets a user's password.
     """
     @api.expect(reset_pw_fields)
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE.value, 'Not acceptable')
     def patch(self):
         """
         Resets the user's password if they have a valid token.
@@ -253,8 +253,8 @@ class AddRecip(Resource):
     Add a report recipient to a user's account.
     """
     @api.expect(add_recip_fields)
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE.value, 'Not acceptable')
     def post(self):
         user_id = request.json[USER_ID]
         new_recip = normalize_email(request.json[RECIP_EMAIL])
@@ -284,8 +284,8 @@ class ReplaceRecips(Resource):
     Replace report recipients for a user's account.
     """
     @api.expect(replace_recips_fields)
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE.value, 'Not acceptable')
     def post(self):
         user_id = request.json[USER_ID]
         new_recips = request.json.get(NEW_RECIPS, [])
@@ -307,8 +307,8 @@ class ListRecips(Resource):
     List recipients associated to a user's account.
     Note: Email normalization is used because user_id is email currently
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Not found')
     def get(self, user_id):
         recips = uqry.get_rpt_recips(normalize_email(user_id))
         auth_key = get_auth_key_from_request(request)
