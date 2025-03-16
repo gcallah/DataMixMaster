@@ -28,8 +28,8 @@ class RetrieveProtocol(Resource):
     """
     Get a map of our servers.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Protocol not found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Protocol not found')
     def get(self, protocol):
         prot = sm2.fetch_by_key(protocol)
         if not prot:

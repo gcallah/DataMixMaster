@@ -31,8 +31,8 @@ class GetAnalysis(Resource):
     Get a map of our servers.
     """
     @api.expect(gen_ai_fields)
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.BAD_REQUEST, 'Bad request')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.BAD_REQUEST.value, 'Bad request')
     def post(self):
         prompt = 'Please write a research report on this JSON data.\n'
         data = request.json.get(DATA)

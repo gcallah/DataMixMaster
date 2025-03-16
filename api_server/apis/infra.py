@@ -64,8 +64,8 @@ class ServerMap(Resource):
     """
     Get a map of our servers.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN.value, 'User has no access rights')
     @api.doc(params={EMAIL: 'Email address'})
     def get(self):
         if not is_authorized(request):
@@ -79,8 +79,8 @@ class AccessLog(Resource):
     """
     See the end of the access log.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN.value, 'User has no access rights')
     @api.doc(params={EMAIL: 'Email address', PASS_PHRASE: 'Pass phrase'})
     def get(self):
         if not is_authorized(request):
@@ -95,8 +95,8 @@ class ErrorLog(Resource):
     """
     See the end of our error log.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN.value, 'User has no access rights')
     @api.doc(params={EMAIL: 'Email address', PASS_PHRASE: 'Pass phrase'})
     def get(self):
         if not is_authorized(request):
@@ -111,8 +111,8 @@ class ServerLog(Resource):
     """
     See the end of our server log.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.FORBIDDEN, 'User has no access rights')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.FORBIDDEN.value, 'User has no access rights')
     @api.doc(params={EMAIL: 'Email address', PASS_PHRASE: 'Pass phrase'})
     def get(self):
         if not is_authorized(request):

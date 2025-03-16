@@ -40,8 +40,8 @@ class APIs(Resource):
     @api.doc(params={
         NUM_RESULTS: "If None, return all APIs. Mainly used for swagger.",
     })
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Not Found')
     def get(self):
         """
         Responds with a full listing of all active APIs, or
@@ -61,8 +61,8 @@ class APISummary(Resource):
     """
     This endpoint summarizes all available external APIs.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Not Found')
     def get(self):
         """
         Responds with summary information on all APIs.

@@ -56,8 +56,8 @@ class AddNewDataSource(Resource):
     """
     Add a new data source to the db and cache.
     """
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_ACCEPTABLE.value, 'Not acceptable')
     @api.expect(NEW_DS_FLDS)
     def put(self, source):
         """

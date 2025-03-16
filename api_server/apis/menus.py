@@ -166,8 +166,8 @@ def get_menu(menu_name):
 
 @api.route('/<menu_name>')
 class Menus(Resource):
-    @api.response(HTTPStatus.OK, 'Success')
-    @api.response(HTTPStatus.NOT_FOUND, 'Not Found')
+    @api.response(HTTPStatus.OK.value, 'Success')
+    @api.response(HTTPStatus.NOT_FOUND.value, 'Not Found')
     def get(self, menu_name):
         """
         Get a menu based upon an agreed menu name.
