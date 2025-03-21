@@ -80,11 +80,9 @@ from api_server.apis.templates import (  # noqa F401
 )
 
 from api_server.apis.user_data import (  # noqa F401
-    signup,
     EMAIL,
     FIRST_NAME,
     LAST_NAME,
-    NEW_PW,
     NEW_RECIPS_KEY,
     ORG,
     PASSWORD,
@@ -97,6 +95,11 @@ from api_server.apis.user_data import (  # noqa F401
     USER_ID,
     VALID_KEY,
 )
+from backendcore.api.user_data import ( # noqa F401
+    signup,
+    NEW_PW,
+)
+
 
 SWAG_AUTH_TYPE_FIELD = 'type'
 SWAG_AUTH_TYPE = 'apiKey'
