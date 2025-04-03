@@ -24,9 +24,9 @@
 {"_id":{"$oid":"669b2ba69a1ce565eeeee126"},"name":"Marek Hudik","affiliation":"University of Economics Prague","roles":["CE"]}
 {"_id":{"$oid":"669b2ba69a1ce565eeeee12b"},"name":"Paul Lewis","affiliation":"King’s College London","roles":["CE"]}
 {"_id":{"$oid":"669b2ba69a1ce565eeeee12c"},"name":"Ted G. Lewis","affiliation":"Technology Assessment Group, Salinas, CA","roles":["CE"]}
-{"_id":{"$oid":"669b2ba79a1ce565eeeee133"},"name":"Christian Onof","affiliation":"Imperial College London","roles":["CE"]}
+{"_id":{"$oid":"669b2ba79a1ce565eeeee133"},"name":"Christian Onof","affiliation":"Imperial College London","roles":["CE","RE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11a"},"name":"David Emanuel Andersson","affiliation":"National Sun Yat-sen University","roles":["CE"]}
-{"_id":{"$oid":"669b2ba59a1ce565eeeee11e"},"name":"Gene Callahan","affiliation":"New York University","roles":["CE"]}
+{"_id":{"$oid":"669b2ba59a1ce565eeeee11e"},"name":"Gene Callahan","affiliation":"New York University","roles":["CE","ED"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11f"},"name":"Chor-Yung Cheung","affiliation":"City University of Hong Kong","roles":["CE","RE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11c"},"name":"William N. Butos ","affiliation":"Trinity College","roles":["CE"]}
 {"_id":{"$oid":"669b2ba79a1ce565eeeee136"},"name":"Don Ross","affiliation":"University of Cape Town/Georgia State University/University College Cork","roles":["CE"]}
@@ -41,3 +41,6 @@
 {"_id":{"$oid":"67a17c1e4c5bf39e07f7805b"},"name":"Doug Tygar","roles":["RE"]}
 {"_id":{"$oid":"67a17c28df51ba54a3f78059"},"name":"Doug Tygar","roles":["RE"]}
 {"_id":{"$oid":"67a2c351ae3b13bdf0544ca8"},"name":"Kristian Nikolov","email":"kristian.d.nikolov@gmail.com","affiliation":"DMM","roles":["ED"]}
+{"_id":{"$oid":"67e1f247bedfa08f36cfbabf"},"name":"Boaz Kaufman","email":"bk1nyc@gmail.com","roles":["AU","RE"]}
+{"_id":{"$oid":"67e8531bfdef306a19642ac2"},"name":"Gene Callahan","email":"gcallah@mac.com","roles":["AU","ED"]}
+{"_id":{"$oid":"67e8531bfdef306a19642ac3"},"name":"Gene Callahan","email":"ejc369@nyu.edu","roles":["AU","ED"]}
