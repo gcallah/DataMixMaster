@@ -36,5 +36,4 @@
 {"_id":{"$oid":"669b2ba79a1ce565eeeee12f"},"name":"Alberto Mingardi","affiliation":"IULM University in Milan and Istituto Bruno Leoni","roles":["CE","RE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11b"},"name":"Theodore Burczak","affiliation":"Denison University","roles":["CE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee122"},"name":"Lenore T. Ealy","affiliation":"Universidad Francisco Marroquín ","roles":["CE"]}
-{"_id":{"$oid":"67a17c28df51ba54a3f78059"},"name":"Doug Tygar","roles":["RE"]}
 {"_id":{"$oid":"67a2c351ae3b13bdf0544ca8"},"name":"Kristian Nikolov","email":"kristian.d.nikolov@gmail.com","affiliation":"DMM","roles":["ED"]}
