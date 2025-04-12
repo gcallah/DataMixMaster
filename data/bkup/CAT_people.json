@@ -37,3 +37,4 @@
 {"_id":{"$oid":"669b2ba79a1ce565eeeee138"},"name":"Virgil Storr","affiliation":"George Mason University","roles":["CE"]}
 {"_id":{"$oid":"669b2ba79a1ce565eeeee139"},"name":"Stephen Turner","affiliation":"University of South Florida","roles":["CE"]}
 {"_id":{"$oid":"67a2c351ae3b13bdf0544ca8"},"name":"Kristian Nikolov","email":"kristian.d.nikolov@gmail.com","affiliation":"DMM","roles":["ED"]}
+{"_id":{"$oid":"67f7f60ea3232943cd399295"},"name":"Boaz Kaufman","email":"bk1nyc@gmail.com","roles":["AU"]}
