@@ -60,6 +60,9 @@ def is_authorized(request):
     return sm.is_permitted(INFRA, sm.READ, user_id=email, phrase=phrase)
 
 
+INFRA_PARAMS = {EMAIL: 'Email address', PASS_PHRASE: 'Pass phrase'}
+
+
 @api.route(f'/{SERVERS}/{MAP}')
 class ServerMap(Resource):
     """
@@ -67,7 +70,7 @@ class ServerMap(Resource):
     """
     @api.response(HTTPStatus.OK.value, 'Success')
     @api.response(HTTPStatus.FORBIDDEN.value, 'User has no access rights')
-    @api.doc(params={EMAIL: 'Email address'})
+    @api.doc(params=INFRA_PARAMS)
     def get(self):
         if not is_authorized(request):
             raise wz.Forbidden('Access forbidden')
@@ -82,7 +85,7 @@ class AccessLog(Resource):
     """
     @api.response(HTTPStatus.OK.value, 'Success')
     @api.response(HTTPStatus.FORBIDDEN.value, 'User has no access rights')
-    @api.doc(params={EMAIL: 'Email address', PASS_PHRASE: 'Pass phrase'})
+    @api.doc(params=INFRA_PARAMS)
     def get(self):
         if not is_authorized(request):
             raise wz.Forbidden('Access forbidden')
@@ -98,7 +101,7 @@ class ErrorLog(Resource):
     """
     @api.response(HTTPStatus.OK.value, 'Success')
     @api.response(HTTPStatus.FORBIDDEN.value, 'User has no access rights')
-    @api.doc(params={EMAIL: 'Email address', PASS_PHRASE: 'Pass phrase'})
+    @api.doc(params=INFRA_PARAMS)
     def get(self):
         if not is_authorized(request):
             raise wz.Forbidden('Access forbidden')
@@ -114,7 +117,7 @@ class ServerLog(Resource):
     """
     @api.response(HTTPStatus.OK.value, 'Success')
     @api.response(HTTPStatus.FORBIDDEN.value, 'User has no access rights')
-    @api.doc(params={EMAIL: 'Email address', PASS_PHRASE: 'Pass phrase'})
+    @api.doc(params=INFRA_PARAMS)
     def get(self):
         if not is_authorized(request):
             raise wz.Forbidden('Access forbidden')

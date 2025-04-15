@@ -18,7 +18,7 @@ FETCH_BY_KEY = 'api_data.api_query.fetch_by_key'
 
 
 @pytest.mark.skip('This test takes forever: must rewrite.')
-@patch(CAT_EXISTS, return_value=True)
+@patch(CAT_EXISTS, return_value=True, autospec=True)
 def test_apis_summary(mock_cat_exists):
     """
     Test returning an API dict.
@@ -40,7 +40,7 @@ def test_apis_summary_list():
     assert len(resp_json) > 0  # should have at least 1 ds!
 
 
-@patch(GET_DATA_SOURCE_DATA, return_value='Some data')
+@patch(GET_DATA_SOURCE_DATA, return_value='Some data', autospec=True)
 def test_get_api_data(mock_get_data_source_data):
     """
     Test that we can fetch the "raw" data from a data source.
@@ -49,7 +49,7 @@ def test_get_api_data(mock_get_data_source_data):
     assert resp.status_code == OK
 
 
-@patch(GET_DATA_SOURCE_DATA, return_value=None)
+@patch(GET_DATA_SOURCE_DATA, return_value=None, autospec=True)
 def test_get_api_data_bad_api(mock_get_data_source_data):
     """
     Test that we get the right error back fetching a 'bad' data source.
@@ -58,7 +58,7 @@ def test_get_api_data_bad_api(mock_get_data_source_data):
     assert resp.status_code == NOT_FOUND
 
 
-@patch(FETCH_BY_KEY, return_value={'Some json': {'fld': 1}})
+@patch(FETCH_BY_KEY, return_value={'Some json': {'fld': 1}}, autospec=True)
 def test_get_api_info(mock_fetch_by_key):
     """
     Test that we can fetch the info about a data source.
@@ -67,7 +67,7 @@ def test_get_api_info(mock_fetch_by_key):
     assert resp.status_code == OK
 
 
-@patch(FETCH_BY_KEY, return_value=None)
+@patch(FETCH_BY_KEY, return_value=None, autospec=True)
 def test_get_api_info_no_such_api(mock_fetch_by_key):
     """
     Test that we can fetch the info about a data source.

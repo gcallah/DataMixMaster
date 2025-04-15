@@ -15,6 +15,7 @@ from werkzeug.routing import Rule
 # We noqa this list because some of these constants are
 # not used here, but forwarded to the tests.
 from api_server.consts import (  # noqa F401
+    ACCESS,
     ADD,
     ADD_API,
     AGGR,
@@ -41,6 +42,7 @@ from api_server.consts import (  # noqa F401
     EDIT,
     ENDPOINTS,
     ENUMS,
+    ERROR,
     FIELDS,
     FORM,
     GEN_AI,
@@ -52,6 +54,7 @@ from api_server.consts import (  # noqa F401
     INFRA_DATA,
     IS_VALID,
     LIST,
+    LOG,
     LOGIN,
     MAP,
     MENUS,
@@ -63,6 +66,7 @@ from api_server.consts import (  # noqa F401
     SEC_MANAGER,
     SEC_MANAGER_KEY,
     SEM_SRCH_APIS,
+    SERVER,
     SERVERS,
     SERVERS_KEY,
     SERVICER_PERF,
@@ -210,6 +214,10 @@ STYPES_W_NS = f'/{ENUMS}/{STYPES}'
 
 # Infrastructure
 SERVERS_W_NS = f'/{INFRA_DATA}/{SERVERS}'
+SERVERS_MAP_W_NS = f'{SERVERS_W_NS}/{MAP}'
+SERVERS_ACCESS_LOG_W_NS = f'{SERVERS_W_NS}/{LOG}/{ACCESS}'
+SERVERS_ERROR_LOG_W_NS = f'{SERVERS_W_NS}/{LOG}/{ERROR}'
+SERVERS_SERVER_LOG_W_NS = f'{SERVERS_W_NS}/{LOG}/{SERVER}'
 
 # API data
 DATE_RANGE_W_NS = f'/{API_DATA}/{DATE_RANGE}'
@@ -354,7 +362,10 @@ ENDPOINTS_MAP = {
     'SaveReport': SAVE_RPT_W_NS,
     'Search': f'/{APISEARCH}',
     'SecurityManager': SEC_MANAGER_RETRIEVE_W_NS,
-    'ServerMap': f'{SERVERS_W_NS}/{MAP}',
+    'ServerMap': SERVERS_MAP_W_NS,
+    'ServerAccessLog': SERVERS_ACCESS_LOG_W_NS,
+    'ServerErrorLog': SERVERS_ERROR_LOG_W_NS,
+    'ServerLog': SERVERS_SERVER_LOG_W_NS,
     'Signup': SIGNUP_W_NS,
     'UNCountriesFields': UNCOUNTRIES_FIELDS_W_NS,
     'UNCountriesForm': UNCOUNTRIES_FORM_W_NS,
