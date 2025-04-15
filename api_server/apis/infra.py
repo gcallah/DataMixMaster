@@ -12,6 +12,7 @@ import werkzeug.exceptions as wz
 
 from backendcore.emailer.user_email import normalize_email
 import backendcore.security.sec_manager2 as sm
+from backendcore.security.constants import INFRA
 
 import backendcore.api.common as acmn
 from common.constants import EMAIL
@@ -56,7 +57,7 @@ def is_authorized(request):
     email = args.get(EMAIL, '')
     email = normalize_email(email)
     phrase = args.get(PASS_PHRASE, '')
-    return sm.is_permitted(sm.INFRA, sm.READ, user_id=email, phrase=phrase)
+    return sm.is_permitted(INFRA, sm.READ, user_id=email, phrase=phrase)
 
 
 @api.route(f'/{SERVERS}/{MAP}')
