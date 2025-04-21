@@ -90,11 +90,11 @@ UN_REGION_BASE = f'/{GEO_DATA}/{UN_REGION}'
 UN_SUBREGION_BASE = f'/{GEO_DATA}/{UNSUBREGION}'
 
 GEO_ITEMS = [
-    {
-        URL: AMI_BASE,
-        KEY: AMIS,
-        RETURN: LIST,
-    },
+    # {
+    #     URL: AMI_BASE,
+    #     KEY: AMIS,
+    #     RETURN: LIST,
+    # },
     {
         URL: CENSUS_TRACT_BASE,
         KEY: 'Census Tracts',
