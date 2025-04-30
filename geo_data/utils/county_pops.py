@@ -6,7 +6,7 @@ import csv
 
 import backendcore.data.db_connect as dbc
 
-import datasource.data_repos.state_repo as srepo
+import geo_data.state_query as sqry
 
 from geo_data.county_query import COUNTY_DB, COUNTY_COLLECT
 from geo_data.county_fields import (
@@ -16,6 +16,8 @@ from geo_data.county_fields import (
     AREA,
     CSA,
 )
+
+from geo_data.utils.check_if_prod import check_db
 
 MAND_ARGS = 2
 USAGE = 'county_pops.py [2-LETTER STATE] [CSV_FILE]'
@@ -86,12 +88,13 @@ def insert_new_flds(state, counties):
 
 
 def main():
+    check_db()
     if len(sys.argv) < MAND_ARGS + 1:
         print(USAGE)
         exit(1)
     state = sys.argv[STATE_ARG]
     print(f'Running county load for {state=}')
-    assert srepo.state_exists(state)
+    assert sqry.exists(state)
     filenm = sys.argv[FILENM_ARG]
     counties = parse_input(filenm)
     # print(f'{counties=}')
