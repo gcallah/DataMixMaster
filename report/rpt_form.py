@@ -4,6 +4,11 @@ What a client needs to send to get a report.
 import backendcore.data.form_filler as ff
 
 from common.constants import FREQ
+from common.api_consts import (  # noqa F401
+    API_IDS,
+    DATE_RANGE,
+    STYPES,
+)
 
 import data.freq as frq
 
@@ -12,14 +17,11 @@ import datasource.missing_data as md
 URL_NAME = 'url_name'
 
 
-API_IDS = 'api_ids'
-DATE_RANGE = 'DateRange'
 FMT = 'fmt'
 FORMAT = 'fmt'
 MISSING_DATA = 'missing-data'
 PAGE = 'page'
 SPEC_FILE_NM = 'spec_file_nm'
-STYPES = 'STypes'
 TITLE = 'title'
 
 NO_PAGE = -1

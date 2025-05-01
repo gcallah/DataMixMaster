@@ -6,24 +6,23 @@ import backendcore.data.db_connect as dbc
 import backendcore.users.query as uqry
 
 import backendcore.api.common as acmn
-from common.api_consts import NAME
+from common.api_consts import NAME, USER
 
 import data.rpt_dest as rd
 
 EDIT_GRP = uqry.EDIT_GRP_FLD
 
+COL_FORMULA = 'expression'
+COL_NAME = 'name'
+CREATE_DATE = 'create_date'
+EXPIRE_DATE = 'expire_date'
+QRY_PARAMS = 'qry_params'
 RPT_COLLECT = 'reports'
 RPT_ID = '_id'
 RPT_TEXT = 'rpt_text'
 RPT_TITLE = 'rpt_title'
-USER = 'user'
-CREATE_DATE = 'create_date'
-EXPIRE_DATE = 'expire_date'
-QRY_PARAMS = 'qry_params'
 SECTIONS = 'sections'
 USER_COLS = 'user_cols'
-COL_NAME = 'name'
-COL_FORMULA = 'expression'
 
 # hide the rd module from the outside world:
 RPT_DEST = rd.DEST_NM
