@@ -4,11 +4,12 @@ Read county populations and areas per state into our DB.
 import sys
 import csv
 
-import backendcore.data.db_connect as dbc
+"""
+# import backendcore.data.db_connect as dbc
 
-import geo_data.state_query as sqry
+# import geo_data.state_query as sqry
 
-from geo_data.county_query import COUNTY_DB, COUNTY_COLLECT
+# from geo_data.county_query import COUNTY_DB, COUNTY_COLLECT
 from geo_data.county_fields import (
     STATE,
     COUNTY_NM,
@@ -80,21 +81,23 @@ def insert_new_flds(state, counties):
             AREA: fix_area(county[AREA]),
             CSA: county[CSA],
         }
-        print(f'Going to update {COUNTY_DB=}, '
-              + f'{COUNTY_COLLECT=}, with {filters=} and {update_dict=}')
-        ret = dbc.update_doc(COUNTY_DB, COUNTY_COLLECT, filters, update_dict)
-        print(f'{ret.matched_count=}')
-        print(f'{ret.modified_count=}')
+        # print(f'Going to update {COUNTY_DB=}, '
+        #       + f'{COUNTY_COLLECT=}, with {filters=} and {update_dict=}')
+        # ret = dbc.update_doc(COUNTY_DB, COUNTY_COLLECT, filters, update_dict)
+        # print(f'{ret.matched_count=}')
+        # print(f'{ret.modified_count=}')
+"""
 
 
 def main():
-    check_db()
+    # check_db()
+    # exit(1)
     if len(sys.argv) < MAND_ARGS + 1:
         print(USAGE)
         exit(1)
     state = sys.argv[STATE_ARG]
     print(f'Running county load for {state=}')
-    assert sqry.exists(state)
+    # assert sqry.exists(state)
     filenm = sys.argv[FILENM_ARG]
     counties = parse_input(filenm)
     # print(f'{counties=}')
