@@ -12,6 +12,8 @@ from geo_data.can_prov_fields import (
     POP2022,
 )
 
+from geo_data.utils.check_if_prod import check_db
+
 CAN_PROV_POS = 0
 GDP_POS = 1
 POP_POS = 3
@@ -31,6 +33,9 @@ def parse_input(filenm):
 
 
 def fix_fld(fld: str) -> int:
+    """
+    This was necessary but our new data doesn't need it.
+    """
     fixed = fld.strip("'")
     fixed = fixed.replace(',', '')
     return int(fixed)
@@ -40,6 +45,7 @@ def insert_new_flds(provinces):
     db_nm = dbc.setup_connection(CAN_PROV_DB)
     for province in provinces:
         filters = {CAN_PROV_CODE: province[CAN_PROV_CODE]}
+        # Do we need to call fix_fld?
         update_dict = {
             POP2022: fix_fld(province[POP2022]),
             GDP: fix_fld(province[GDP]),
@@ -48,14 +54,13 @@ def insert_new_flds(provinces):
               + f'{db_nm=}, with {filters=} and {update_dict=}')
         ret = dbc.update_doc(CAN_PROV_DB, CAN_PROV_COLLECT,
                              filters, update_dict)
-        # print(f'{ret.matched_count=}')
-        # print(f'{ret.modified_count=}')
 
 
 filenm = '../raw_data/CanProvinces.csv'
 
 
 def main():
+    check_db()  # give the user a chance to exit and use local db
     print('Running province load.')
     provinces = parse_input(filenm)
     print(f'{provinces=}')
