@@ -3,17 +3,15 @@ consts.py: constants for the api_server package.
 """
 from backendcore.common.constants import EMAIL  # noqa F401
 from common.constants import CODE  # noqa F401
+
 from common.api_consts import (  # noqa F401
+    API_IDS,
     AUTH_KEY,
+    DATE_RANGE,
     PASS_PHRASE,
     STYPE,
     STYPES,
     USER,
-)
-
-from report.rpt_form import (  # noqa F401
-    API_IDS,
-    DATE_RANGE,
 )
 
 # We should (but don't completely at present!) put

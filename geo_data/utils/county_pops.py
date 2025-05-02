@@ -4,11 +4,12 @@ Read county populations and areas per state into our DB.
 import sys
 import csv
 
-import backendcore.data.db_connect as dbc
+# import backendcore.data.db_connect as dbc
 
-import geo_data.state_query as sqry
+# import geo_data.state_query as sqry
 
-from geo_data.county_query import COUNTY_DB, COUNTY_COLLECT
+import geo_data.county_fields
+"""
 from geo_data.county_fields import (
     STATE,
     COUNTY_NM,
@@ -16,8 +17,14 @@ from geo_data.county_fields import (
     AREA,
     CSA,
 )
+"""
 
 from geo_data.utils.check_if_prod import check_db
+
+"""
+
+COUNTY_DB = 'foo'  # dbc.GEO_DB
+COUNTY_COLLECT = 'USCounties'
 
 MAND_ARGS = 2
 USAGE = 'county_pops.py [2-LETTER STATE] [CSV_FILE]'
@@ -86,11 +93,13 @@ def insert_new_flds(state, counties):
         # ret = dbc.update_doc(COUNTY_DB, COUNTY_COLLECT, filters, update_dict)
         # print(f'{ret.matched_count=}')
         # print(f'{ret.modified_count=}')
+"""
 
 
 def main():
     check_db()
-    # exit(1)
+    exit(1)
+"""
     if len(sys.argv) < MAND_ARGS + 1:
         print(USAGE)
         exit(1)
@@ -101,6 +110,7 @@ def main():
     counties = parse_input(filenm)
     # print(f'{counties=}')
     # insert_new_flds(state, counties)
+"""
 
 
 if __name__ == '__main__':

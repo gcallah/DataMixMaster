@@ -1,9 +1,7 @@
-from backendcore.data.form_filler import (
-    DESCR,
-    DISP_NAME
-)
 import backendcore.data.fields as cflds
 from backendcore.data.fields import (
+    DESCR,
+    DISP_NAME,
     FLD_TYPE,
     FLOAT,
     HOVER,
@@ -15,6 +13,7 @@ from backendcore.data.fields import (
     MORE_INFO_DISP_NM,
     VAL,
 )
+
 
 from api_server.consts import (
     GEO_DATA,
