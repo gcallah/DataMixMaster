@@ -3,16 +3,15 @@ consts.py: constants for the api_server package.
 """
 from backendcore.common.constants import EMAIL  # noqa F401
 from common.constants import CODE  # noqa F401
-from common.api_consts import AUTH_KEY  # noqa F401
 
-from data.rpt_query import USER  # noqa F401
-
-import datasource.data_source as dsrc
-
-from report.rpt_form import (  # noqa F401
+from common.api_consts import (  # noqa F401
     API_IDS,
+    AUTH_KEY,
     DATE_RANGE,
+    PASS_PHRASE,
+    STYPE,
     STYPES,
+    USER,
 )
 
 # We should (but don't completely at present!) put
@@ -56,7 +55,6 @@ MAP = 'map'
 MESSAGE = 'message'
 MSA = 'MSA'
 MSAS = 'MSAs'
-PASS_PHRASE = dsrc.PASS_PHRASE
 REFRESH = 'refresh'
 REPLACE = 'replace'
 RETRIEVE = 'retrieve'
