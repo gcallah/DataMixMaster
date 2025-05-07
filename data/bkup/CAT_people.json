@@ -1,40 +1,40 @@
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11d"},"name":"Per Bylund","affiliation":"Oklahoma State University","roles":["CE"]}
+{"_id":{"$oid":"669aa5dd85e4a1e4d0ed35d4"},"name":"Leslie Marsh","email":"lesliemarsh@gmail.com","affiliation":"Cosmos and Taxis","roles":["ED"]}
+{"_id":{"$oid":"669b2ba69a1ce565eeeee125"},"name":"Lauren K. Hall","affiliation":"Rochester Institute of Technology","roles":["CE"]}
 {"_id":{"$oid":"669b2ba69a1ce565eeeee124"},"name":"Peter Gordon","affiliation":"University of Southern California","roles":["CE"]}
 {"_id":{"$oid":"669b2ba69a1ce565eeeee127"},"name":"Sanford Ikeda","affiliation":"Purchase College, State University of New York","roles":["CE"]}
+{"_id":{"$oid":"669b2ba69a1ce565eeeee126"},"name":"Marek Hudik","affiliation":"University of Economics Prague","roles":["CE"]}
 {"_id":{"$oid":"669b2ba69a1ce565eeeee129"},"name":"Byron Kaldis","affiliation":"The Hellenic Open University","roles":["CE"]}
+{"_id":{"$oid":"669b276e85e4a1e4d0ed35d7"},"name":"Laurent Dobuzinskis","email":"","affiliation":"Simon Fraser University","roles":["DE"]}
+{"_id":{"$oid":"669b2ba69a1ce565eeeee128"},"name":"Andrew David Irvine","affiliation":"The University of British Columbia","roles":["CE"]}
+{"_id":{"$oid":"669b2ba69a1ce565eeeee12b"},"name":"Paul Lewis","affiliation":"King’s College London","roles":["CE"]}
+{"_id":{"$oid":"669b2ba69a1ce565eeeee12a"},"name":"Peter G. Klein","affiliation":"Baylor University","roles":["CE"]}
+{"_id":{"$oid":"669b2ba69a1ce565eeeee12e"},"name":"Jacky Mallett","affiliation":"Reykjavik University","roles":["CE"]}
 {"_id":{"$oid":"669b2ba79a1ce565eeeee130"},"name":"Stefano Moroni","affiliation":"Milan Polytechnic","roles":["CE"]}
 {"_id":{"$oid":"669b2ba69a1ce565eeeee12d"},"name":"Joseph Isaac Lifshitz","affiliation":"The Shalem College","roles":["CE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee119"},"name":"Nurit Alfasi","affiliation":"Ben Gurion University of the Negev","roles":["CE"]}
+{"_id":{"$oid":"669b2ba69a1ce565eeeee12c"},"name":"Ted G. Lewis","affiliation":"Technology Assessment Group, Salinas, CA","roles":["CE"]}
+{"_id":{"$oid":"669b2ba79a1ce565eeeee12f"},"name":"Alberto Mingardi","affiliation":"IULM University in Milan and Istituto Bruno Leoni","roles":["CE","RE"]}
 {"_id":{"$oid":"669b2ba79a1ce565eeeee131"},"name":"Edmund Neill","affiliation":"The New College of the Humanities at Northeastern University","roles":["CE"]}
 {"_id":{"$oid":"669b279985e4a1e4d0ed35d8"},"name":"Giovanni B. Grandi","email":"","affiliation":"The University of British Columbia","roles":["DE"]}
 {"_id":{"$oid":"669b2ba79a1ce565eeeee132"},"name":"Mikayla Novak","affiliation":"Australian National University","roles":["CE"]}
-{"_id":{"$oid":"669b2ba59a1ce565eeeee120"},"name":"Francesco Di Iorio","affiliation":"Nankai University","roles":["CE","RE"]}
-{"_id":{"$oid":"669b27fa85e4a1e4d0ed35d9"},"name":"Thierry Aimar","email":"","affiliation":"Sciences Po Paris","roles":["CE"]}
-{"_id":{"$oid":"669b2ba69a1ce565eeeee128"},"name":"Andrew David Irvine","affiliation":"The University of British Columbia","roles":["CE"]}
-{"_id":{"$oid":"669b2ba69a1ce565eeeee12a"},"name":"Peter G. Klein","affiliation":"Baylor University","roles":["CE"]}
-{"_id":{"$oid":"669b2ba69a1ce565eeeee12e"},"name":"Jacky Mallett","affiliation":"Reykjavik University","roles":["CE"]}
 {"_id":{"$oid":"669b2ba79a1ce565eeeee135"},"name":"Jason Potts","affiliation":"RMIT University","roles":["CE"]}
-{"_id":{"$oid":"669b2ba79a1ce565eeeee134"},"name":"Mark Pennington","affiliation":"King’s College London","roles":["CE"]}
-{"_id":{"$oid":"669b2ba69a1ce565eeeee123"},"name":"Péter Érdi","affiliation":"Kalamazoo College","roles":["CE"]}
-{"_id":{"$oid":"669b2ba59a1ce565eeeee121"},"name":"Gus diZerega","affiliation":"Taos, NM","roles":["CE"]}
-{"_id":{"$oid":"669b2ba79a1ce565eeeee137"},"name":"Scott Scheall","affiliation":"Arizona State University","roles":["CE"]}
-{"_id":{"$oid":"669b2ba79a1ce565eeeee139"},"name":"Stephen Turner","affiliation":"University of South Florida","roles":["CE"]}
-{"_id":{"$oid":"669aa5dd85e4a1e4d0ed35d4"},"name":"Leslie Marsh","email":"lesliemarsh@gmail.com","affiliation":"Cosmos and Taxis","roles":["ED"]}
-{"_id":{"$oid":"669b2ba69a1ce565eeeee125"},"name":"Lauren K. Hall","affiliation":"Rochester Institute of Technology","roles":["CE"]}
-{"_id":{"$oid":"669b2ba69a1ce565eeeee126"},"name":"Marek Hudik","affiliation":"University of Economics Prague","roles":["CE"]}
-{"_id":{"$oid":"669b2ba69a1ce565eeeee12b"},"name":"Paul Lewis","affiliation":"King’s College London","roles":["CE"]}
-{"_id":{"$oid":"669b2ba69a1ce565eeeee12c"},"name":"Ted G. Lewis","affiliation":"Technology Assessment Group, Salinas, CA","roles":["CE"]}
 {"_id":{"$oid":"669b2ba79a1ce565eeeee133"},"name":"Christian Onof","affiliation":"Imperial College London","roles":["CE","RE"]}
+{"_id":{"$oid":"669b2ba79a1ce565eeeee134"},"name":"Mark Pennington","affiliation":"King’s College London","roles":["CE"]}
+{"_id":{"$oid":"669b2ba59a1ce565eeeee11b"},"name":"Theodore Burczak","affiliation":"Denison University","roles":["CE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11a"},"name":"David Emanuel Andersson","affiliation":"National Sun Yat-sen University","roles":["CE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11e"},"name":"Gene Callahan","affiliation":"New York University","roles":["CE","ED","RE"],"email":"gcallah@mac.com"}
+{"_id":{"$oid":"669b2ba69a1ce565eeeee123"},"name":"Péter Érdi","affiliation":"Kalamazoo College","roles":["CE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11f"},"name":"Chor-Yung Cheung","affiliation":"City University of Hong Kong","roles":["CE","RE"]}
+{"_id":{"$oid":"669b2ba59a1ce565eeeee120"},"name":"Francesco Di Iorio","affiliation":"Nankai University","roles":["CE","RE"]}
+{"_id":{"$oid":"669b2ba59a1ce565eeeee122"},"name":"Lenore T. Ealy","affiliation":"Universidad Francisco Marroquín ","roles":["CE"]}
+{"_id":{"$oid":"669b2ba59a1ce565eeeee121"},"name":"Gus diZerega","affiliation":"Taos, NM","roles":["CE"]}
 {"_id":{"$oid":"669b2ba59a1ce565eeeee11c"},"name":"William N. Butos ","affiliation":"Trinity College","roles":["CE"]}
+{"_id":{"$oid":"669b27fa85e4a1e4d0ed35d9"},"name":"Thierry Aimar","email":"","affiliation":"Sciences Po Paris","roles":["CE"]}
 {"_id":{"$oid":"669b2ba79a1ce565eeeee136"},"name":"Don Ross","affiliation":"University of Cape Town/Georgia State University/University College Cork","roles":["CE"]}
+{"_id":{"$oid":"669b2ba79a1ce565eeeee137"},"name":"Scott Scheall","affiliation":"Arizona State University","roles":["CE"]}
 {"_id":{"$oid":"669b2ba79a1ce565eeeee13a"},"name":"Nikolai G. Wenzel","affiliation":"Fayetteville State University","roles":["CE"]}
 {"_id":{"$oid":"669b2ba79a1ce565eeeee138"},"name":"Virgil Storr","affiliation":"George Mason University","roles":["CE"]}
-{"_id":{"$oid":"669b276e85e4a1e4d0ed35d7"},"name":"Laurent Dobuzinskis","email":"","affiliation":"Simon Fraser University","roles":["DE"]}
-{"_id":{"$oid":"669b2ba79a1ce565eeeee12f"},"name":"Alberto Mingardi","affiliation":"IULM University in Milan and Istituto Bruno Leoni","roles":["CE","RE"]}
-{"_id":{"$oid":"669b2ba59a1ce565eeeee11b"},"name":"Theodore Burczak","affiliation":"Denison University","roles":["CE"]}
-{"_id":{"$oid":"669b2ba59a1ce565eeeee122"},"name":"Lenore T. Ealy","affiliation":"Universidad Francisco Marroquín ","roles":["CE"]}
+{"_id":{"$oid":"669b2ba79a1ce565eeeee139"},"name":"Stephen Turner","affiliation":"University of South Florida","roles":["CE"]}
 {"_id":{"$oid":"67a2c351ae3b13bdf0544ca8"},"name":"Kristian Nikolov","email":"kristian.d.nikolov@gmail.com","affiliation":"DMM","roles":["ED"]}
 {"_id":{"$oid":"67f7f60ea3232943cd399295"},"name":"Boaz Kaufman","email":"bk1nyc@gmail.com","roles":["AU"]}
