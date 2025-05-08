@@ -2,7 +2,7 @@
 This file should contain all constants for dealing with APIs that need to
 be shared amongst multiple modules.
 """
-from backendcore.api.constants import (  # noqa F401
+from backendcore.common.constants import (  # noqa F401
     AUTH,
 )
 
