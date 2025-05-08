@@ -7,7 +7,7 @@ touch rebuild
 echo "Rebuilding $PA_DOMAIN"
 
 echo "Pulling code from master"
-git pull origin plaster  # master; deliberate error!
+git pull origin master
 
 echo "Activate the virtual env $VENV for user $PA_USER"
 source /home/$PA_USER/.virtualenvs/$VENV/bin/activate
