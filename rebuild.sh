@@ -7,7 +7,7 @@ touch rebuild
 echo "Rebuilding $PA_DOMAIN"
 
 echo "Pulling code from master"
-git pull origin master
+git pull origin plaster  # master; deliberate error!
 
 echo "Activate the virtual env $VENV for user $PA_USER"
 source /home/$PA_USER/.virtualenvs/$VENV/bin/activate
@@ -17,9 +17,6 @@ yes | pip uninstall backendcore
 
 echo "Install packages"
 pip install --upgrade -r requirements.txt
-
-echo "Getting proper journal version"
-git submodule update
 
 echo "Going to reboot the webserver using $API_TOKEN"
 pa_reload_webapp.py $PA_DOMAIN
