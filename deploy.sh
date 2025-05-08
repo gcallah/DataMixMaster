@@ -1,9 +1,10 @@
 #!/bin/bash
-# This shell script deploys a new version to a server.
+# This shell script deploys a new version to a server by
+# ssh'ing there an running `rebuild.sh`
+set -e  # exit on errors
 
 PROJ_DIR=APIMixMaster
 DMM_ENV=APIMixMaster
-SFA_ENV=sfa
 STAGING_ENV=dmmstaging
 
 if [ -z "$1" ]
@@ -16,10 +17,6 @@ else
     then
         VENV=$DMM_ENV
         PA_DOMAIN="api.datamixmaster.com"
-    elif [ "$TARGET" == "sfa" ]
-    then
-        VENV=$SFA_ENV
-        PA_DOMAIN="SFAKnowledgeHub.pythonanywhere.com"
     else
         VENV=$STAGING_ENV
         PA_DOMAIN="dmmstaging.pythonanywhere.com"
@@ -29,21 +26,10 @@ echo "Project dir = $PROJ_DIR"
 echo "PA domain = $PA_DOMAIN"
 echo "Virtual env = $VENV"
 
-if [ $TARGET == "sfa" ]
+if [ -z "$PA_PWD" ]
 then
-    if [ -z "$SFA_PWD" ]
-    then
-        echo "The PythonAnywhere password for SFA (SFA_PWD) must be set in the env."
-        exit 1
-    else
-        PA_PWD=$SFA_PWD
-    fi
-else
-    if [ -z "$PA_PWD" ]
-    then
-        echo "The PythonAnywhere password var (PA_PWD) must be set in the env."
-        exit 1
-    fi
+    echo "The PythonAnywhere password var (PA_PWD) must be set in the env."
+    exit 1
 fi
 
 if [ -z "$2" ]

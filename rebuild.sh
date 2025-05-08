@@ -1,6 +1,7 @@
 #!/bin/bash
 # This runs on PythonAnywhere servers: fetches new code,
 # Installs needed packages, and restarts the server.
+set -e  # exit on errors
 
 touch rebuild
 echo "Rebuilding $PA_DOMAIN"
