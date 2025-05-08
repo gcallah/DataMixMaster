@@ -1,6 +1,7 @@
 #!/bin/bash
 # This runs on PythonAnywhere servers: fetches new code,
 # Installs needed packages, and restarts the server.
+set -e  # exit on errors
 
 touch rebuild
 echo "Rebuilding $PA_DOMAIN"
@@ -16,9 +17,6 @@ yes | pip uninstall backendcore
 
 echo "Install packages"
 pip install --upgrade -r requirements.txt
-
-echo "Getting proper journal version"
-git submodule update
 
 echo "Going to reboot the webserver using $API_TOKEN"
 pa_reload_webapp.py $PA_DOMAIN
