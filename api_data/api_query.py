@@ -256,9 +256,8 @@ def select(filters, proj=[], active_only=True):
     This one is used mostly (?) in batch jobs, so not sure if it
     is worth bringing under the caching scheme.
     """
-    db_nm = dbc.setup_connection(API_DB)
     filters = _get_filters(active_only, None, other_filts=filters)
-    return dbc.select(db_nm, API_COLLECT, filters=filters,
+    return dbc.select(API_DB, API_COLLECT, filters=filters,
                       proj=proj, no_id=True)
 
 
