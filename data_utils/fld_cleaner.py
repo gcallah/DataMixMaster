@@ -16,12 +16,6 @@ BAD_PAT = '/'
 GOOD_PAT = '-'
 NUM_RECS_TO_DISP = 40
 
-db_nm = None
-
-
-def connect():
-    global db_nm
-    db_nm = dbc.setup_connection(DB)
 
 
 def create_filter():
@@ -29,12 +23,9 @@ def create_filter():
 
 
 def extract() -> list:
-    global db_nm
-    if not db_nm:
-        connect()
     filters = create_filter()
     print(f'{filters=}')
-    return dbc.select(db_nm, COLLECT, filters=filters)
+    return dbc.select(DB, COLLECT, filters=filters)
 
 
 def clean_func(rec):
@@ -50,16 +41,14 @@ def transform(recs):
 
 def load(recs):
     for count, rec in enumerate(recs):
-        dbc.update_fld(db_nm, COLLECT,
+        dbc.update_fld(DB, COLLECT,
                        {aqry.API_ID: rec[aqry.API_ID]},
                         FLD_TO_CLEAN, rec[FLD_TO_CLEAN])
     print(f'Updated {count} records')
 
 
 def main():
-    global db_nm
-    connect()
-    print(f'Cleaning {FLD_TO_CLEAN} in {db_nm}.{COLLECT}')
+    print(f'Cleaning {FLD_TO_CLEAN} in {DB}.{COLLECT}')
     input('If this is correct, press any key to continue, or ctrl-c to exit.')
     recs = extract()
     recs = transform(recs)

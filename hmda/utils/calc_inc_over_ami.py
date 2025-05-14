@@ -13,7 +13,7 @@ import ami.ami_query as aqry
 import geo_data.county_query as cqry
 
 import hmda.flds_descrs as fldsd
-
+HMDA_DB = dbc.HMDA_DB
 MAND_ARGS = 2
 USAGE = 'calc_inc_over_ami.py [state] [year]'
 STATE_ARG = 1
@@ -64,7 +64,6 @@ def calc(year: int, state: str, county: str = None):
     Calcs income / AMI for all HMDA data.
     """
     incomes_processed = {}
-    db_nm = dbc.setup_connection(dbc.HMDA_DB)
     filters = {fldsd.YEAR: year} | get_ami_filter()
     filters = filters | {fldsd.COUNTY: county}
     filters = filters | {fldsd.INCOME: {'$ne': 'NA'}}
@@ -74,7 +73,7 @@ def calc(year: int, state: str, county: str = None):
     if not ami:
         print(f'No AMI for {year=}, {state=}, {county=}')
         exit(1)
-    recs = dbc.select(db_nm, state, filters=filters)
+    recs = dbc.select(HMDA_DB, state, filters=filters)
     i = 0
     for rec in recs:
         print(CHAR_CHOICES[i % len(CHAR_CHOICES)], end='\r')
