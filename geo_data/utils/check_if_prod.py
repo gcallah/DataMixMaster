@@ -9,3 +9,6 @@ def check_db():
         proceed = input('You are running against the cloud db; continue (y/n)? ')
         if proceed != 'y':
             exit(1)
+    else:
+        print('You are running against local db, good!')
+        

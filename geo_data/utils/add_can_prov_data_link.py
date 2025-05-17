@@ -23,14 +23,13 @@ def create_link(prov_code):
 
 
 def insert_new_flds(provinces):
-    db_nm = dbc.setup_connection(CAN_PROV_DB)
     for prov_code in provinces:
         filters = {CAN_PROV_CODE: prov_code}
         link = create_link(prov_code)
         update_dict = {
             cflds.DSRC_LINK: f'[{LINK_TEXT}]({link})',
         }
-        print(f'Going to update {db_nm}.{CAN_PROV_COLLECT}, '
+        print(f'Going to update {CAN_PROV_DB}.{CAN_PROV_COLLECT}, '
               + f'with {filters=} and {update_dict=}')
         ret = dbc.update_doc(CAN_PROV_DB, CAN_PROV_COLLECT,
                              filters, update_dict)

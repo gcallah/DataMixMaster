@@ -60,7 +60,7 @@ import geo_data.country_query as cqry
 import datasource.dtype as dtyp
 import datasource.url_loader as uldr
 from datasource.repo_obj import RepoObj
-
+API_DB = dbc.API_DB
 RAND_ID_LEN = 12
 # guide number for front end forms:
 NAME_LEN = 80
@@ -376,8 +376,7 @@ class DataSource(RepoObj):
         """
         if ftpw.phrase_ok(type(self).__name__, pass_phrase,
                           user):
-            db_nm = dbc.setup_connection(dbc.API_DB)
-            return dbc.insert_doc(db_nm, API_COLLECT, self.to_json())
+            return dbc.insert_doc(API_DB, API_COLLECT, self.to_json())
         else:
             raise ValueError(NO_AUTH_MSG)
 

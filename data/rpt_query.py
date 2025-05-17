@@ -11,7 +11,7 @@ from common.api_consts import NAME, USER
 import data.rpt_dest as rd
 
 EDIT_GRP = uqry.EDIT_GRP_FLD
-
+API_DB = dbc.API_DB
 COL_FORMULA = 'expression'
 COL_NAME = 'name'
 CREATE_DATE = 'create_date'
@@ -61,7 +61,6 @@ def _get_rpt_fields(qry_params: str, user: str, sections: list,
 def create_rpt(qry_params: str, user: str, sections: list,
                rpt_title: str, exp_date=None, rpt_text=None,
                user_cols=None, rpt_dest=None):
-    db_nm = dbc.setup_connection(dbc.API_DB)
     rpt = _get_rpt_fields(qry_params, user, sections,
                           rpt_title, user_cols=user_cols,
                           exp_date=exp_date, rpt_text=rpt_text,
@@ -81,13 +80,13 @@ def create_rpt(qry_params: str, user: str, sections: list,
             # And we update, not insert, cause we want only one
             # of these! But set `upsert = True` in case it is the first
             # save
-            rpt_id = dbc.upsert_doc(db_nm, RPT_COLLECT,
+            rpt_id = dbc.upsert_doc(API_DB, RPT_COLLECT,
                                     {rd.DEST_NM: rpt_dest}, rpt)
     else:
         # We're going to update, not insert, because we need one
         # saved report per user/rpt_name combo.
         # upsert will insert the first one.
-        rpt_id = dbc.upsert_doc(db_nm, RPT_COLLECT,
+        rpt_id = dbc.upsert_doc(API_DB, RPT_COLLECT,
                                 {USER: user, RPT_TITLE: rpt_title},
                                 rpt)
 
@@ -95,10 +94,9 @@ def create_rpt(qry_params: str, user: str, sections: list,
 
 
 def del_rpt(rpt_id: str):
-    db_nm = dbc.setup_connection(dbc.API_DB)
     if not exists(rpt_id):
         raise ValueError(f'{rpt_id} is not in the database')
-    return dbc.del_by_id(db_nm, RPT_COLLECT, rpt_id)
+    return dbc.del_by_id(API_DB, RPT_COLLECT, rpt_id)
 
 
 def get_rpt_id(rpt: dict):
@@ -110,20 +108,18 @@ def fetch_rpt(rpt_key: str):
     rpt_key must be unique in our db, so we can fetch a unique
     record based on just rpt_key.
     """
-    db_nm = dbc.setup_connection(dbc.API_DB)
     if rd.exists(rpt_key):
-        return dbc.fetch_one(db_nm, RPT_COLLECT, {RPT_DEST: rpt_key})
+        return dbc.fetch_one(API_DB, RPT_COLLECT, {RPT_DEST: rpt_key})
     else:
         if not dbc.is_valid_id(rpt_key):
             return None
         else:
-            return dbc.fetch_by_id(db_nm, RPT_COLLECT, rpt_key)
+            return dbc.fetch_by_id(API_DB, RPT_COLLECT, rpt_key)
 
 
 def fetch_rpts_by(fld_nm: str, val: str):
-    db_nm = dbc.setup_connection(dbc.API_DB)
     rpt_list = []
-    rpts = dbc.select(db_nm, RPT_COLLECT, {fld_nm: val})
+    rpts = dbc.select(API_DB, RPT_COLLECT, {fld_nm: val})
     for rpt in rpts:
         # Don't return reports with missing or empty titles.
         if RPT_TITLE in rpt and rpt[RPT_TITLE]:

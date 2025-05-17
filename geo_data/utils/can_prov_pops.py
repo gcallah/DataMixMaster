@@ -42,7 +42,6 @@ def fix_fld(fld: str) -> int:
 
 
 def insert_new_flds(provinces):
-    db_nm = dbc.setup_connection(CAN_PROV_DB)
     for province in provinces:
         filters = {CAN_PROV_CODE: province[CAN_PROV_CODE]}
         # Do we need to call fix_fld?
@@ -50,8 +49,8 @@ def insert_new_flds(provinces):
             POP2022: fix_fld(province[POP2022]),
             GDP: fix_fld(province[GDP]),
         }
-        print(f'Going to update {db_nm=}, '
-              + f'{db_nm=}, with {filters=} and {update_dict=}')
+        print(f'Going to update {CAN_PROV_DB=}, '
+              + f'{CAN_PROV_DB=}, with {filters=} and {update_dict=}')
         ret = dbc.update_doc(CAN_PROV_DB, CAN_PROV_COLLECT,
                              filters, update_dict)
 

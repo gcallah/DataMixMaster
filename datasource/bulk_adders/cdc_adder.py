@@ -13,9 +13,8 @@ import datasource.ds_adder as dadd
 AUTH_KEY = dadd.AUTH_KEY
 
 source = dadd.FRED
-
+API_DB = dbc.API_DB
 # In the future, maybe we handle this differently.
-db_nm = dbc.setup_connection(dbc.API_DB)
 
 state_info = srepo.fetch_states()
 
@@ -73,8 +72,8 @@ def main():
         this_ds['params'] = {'state': abbrev}
         this_ds_str = json.dumps(this_ds, indent=4)
         print(this_ds_str)
-        ret = dbc.client[db_nm]['APIs'].insert_one(this_ds)
-        print(f'{db_nm=}')
+        ret = dbc.client[API_DB]['APIs'].insert_one(this_ds)
+        print(f'{API_DB=}')
         print(f'{ret.inserted_id=}')
         # break
 

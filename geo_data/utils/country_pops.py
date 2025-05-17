@@ -3,6 +3,7 @@ Read country populations and areas per state into our DB.
 """
 import sys
 import csv
+from geo_data.utils.check_if_prod import check_db
 
 import backendcore.data.db_connect as dbc
 
@@ -83,7 +84,6 @@ def parse_input(filenm):
 
 
 def insert_new_flds(countries):
-    db_nm = dbc.setup_connection(CNTRY_DB)
     for country in countries:
         country_nm = country[CNTRY_NM]
         filters = {CNTRY_NM: country_nm}
@@ -98,13 +98,14 @@ def insert_new_flds(countries):
 
 
 def main():
+    check_db()
     if len(sys.argv) < MAND_ARGS + 1:
         print(USAGE)
         exit(1)
     print(f'Running country pop fields load')
     filenm = sys.argv[FILENM_ARG]
     countries = parse_input(filenm)
-    # print(f'{countries=}')
+    print(f'{countries=}')
     insert_new_flds(countries)
 
 

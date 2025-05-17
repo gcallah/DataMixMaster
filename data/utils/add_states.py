@@ -3,6 +3,7 @@ one-time script to make state collection
 """
 import backendcore.data.db_connect as dbc
 
+API_DB = dbc.API_DB
 
 STATES = {
     "AL": "Alabama",
@@ -62,14 +63,11 @@ COLLECTION = 'states'
 
 
 # In the future, maybe we handle this differently.
-db_nm = dbc.setup_connection(dbc.API_DB)
-
-
 def main():
     for abbrev in STATES:
         state = {'code': abbrev, 'name': STATES[abbrev]}
         print(f'Going to insert {state=}')
-        dbc.insert_doc(db_nm, COLLECTION, state)
+        dbc.insert_doc(API_DB, COLLECTION, state)
 
 
 if __name__ == "__main__":

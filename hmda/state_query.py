@@ -123,7 +123,6 @@ def fetch_loans(state_code: str, year: str, limit: int = dbc.DOC_LIMIT,
         params = handle_special_params(params, opt_params)
         params = handle_range_params(params, opt_params)
         params = handle_int_params(params, opt_params)
-    db_nm = dbc.setup_connection(HMDA_DB)
-    loans = dbc.select(db_nm, collection, filters=params, limit=limit,
+    loans = dbc.select(HMDA_DB, collection, filters=params, limit=limit,
                        no_id=True, exclude_flds=EXCLUDE_FLDS)
     return loans

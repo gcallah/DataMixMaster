@@ -7,13 +7,11 @@ import backendcore.data.db_connect as dbc
 import data.rpt_dest as rd
 
 
+API_DB = dbc.API_DB
 TEST_DEST = 'TestDest'
 TEST_USER = 'test@test.com'
 TEST_USER2 = 'test2@test.com'
 TEST_RPT_DEST = {rd.NAME: TEST_DEST, rd.AUTH_USERS: TEST_USER}
-
-# We can do this globally here because it's not running on the server.
-db_nm = dbc.setup_connection(dbc.API_DB)
 
 
 @pytest.fixture(scope='function')
@@ -24,9 +22,9 @@ def a_rpt_dest():
     does not blow up other tests.
     """
     test_rpt = deepcopy(TEST_RPT_DEST)
-    dbc.insert_doc(db_nm, rd.RPT_DEST_COLLECT, test_rpt)
+    dbc.insert_doc(API_DB, rd.RPT_DEST_COLLECT, test_rpt)
     yield
-    dbc.del_one(db_nm, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
+    dbc.del_one(API_DB, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
 
 
 def test_exists(a_rpt_dest):
@@ -40,13 +38,13 @@ def test_not_exists(a_rpt_dest):
 def test_create_rpt_dest_w_user_str():
     ret = rd.create_rpt_dest(TEST_DEST, TEST_USER)
     assert ret is not None
-    dbc.del_one(db_nm, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
+    dbc.del_one(API_DB, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
 
 
 def test_create_rpt_dest_w_user_list():
     ret = rd.create_rpt_dest(TEST_DEST, [TEST_USER, TEST_USER2])
     assert ret is not None
-    dbc.del_one(db_nm, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
+    dbc.del_one(API_DB, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
 
 
 def test_create_dup_rpt_dest(a_rpt_dest):
