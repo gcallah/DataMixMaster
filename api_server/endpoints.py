@@ -59,6 +59,7 @@ from api_server.consts import (  # noqa F401
     MAP,
     MENUS,
     MESSAGE,
+    READ,
     REPLACE,
     REPORT,
     RETRIEVE,
@@ -73,6 +74,7 @@ from api_server.consts import (  # noqa F401
     SIGNUP,
     STATE,
     STYPES,
+    TEXT,
     UNCOUNTRIES,
     UNCOUNTRY,
     UNREGIONS,
@@ -304,6 +306,12 @@ UNCOUNTRIES_MAP_W_NS = f'/{GEO_DATA}/{UNCOUNTRY}/{MAP}'
 SEC_MANAGER_RETRIEVE_W_NS = f'/{SEC_MANAGER}/{RETRIEVE}'
 SEC_MANAGER_IS_VALID_W_NS = f'/{SEC_MANAGER}/{IS_VALID}'
 
+# Text Editing
+TEXT_READ_W_NS = f'/{TEXT}/{READ}'
+TEXT_UPDATE_W_NS = f'/{TEXT}/{UPDATE}'
+TEXT_FIELDS_W_NS = f'/{TEXT}/{FIELDS}'
+TEXT_FORM_W_NS = f'/{TEXT}/{FORM}'
+
 # Template
 TEMPLATE_ADD_FORM_W_NS = f'/{TEMPLATE}/{CREATE}/{FORM}'
 TEMPLATE_ADD_W_NS = f'/{TEMPLATE}/{CREATE}'
@@ -367,6 +375,10 @@ ENDPOINTS_MAP = {
     'ServerErrorLog': SERVERS_ERROR_LOG_W_NS,
     'ServerLog': SERVERS_SERVER_LOG_W_NS,
     'Signup': SIGNUP_W_NS,
+    'TextRead': TEXT_READ_W_NS,
+    'TextUpdate': TEXT_UPDATE_W_NS,
+    'TextForm': TEXT_FORM_W_NS,
+    'TextFields': TEXT_FIELDS_W_NS,
     'UNCountriesFields': UNCOUNTRIES_FIELDS_W_NS,
     'UNCountriesForm': UNCOUNTRIES_FORM_W_NS,
     'UNCountriesMap': UNCOUNTRIES_MAP_W_NS,
