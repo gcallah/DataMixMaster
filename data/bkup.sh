@@ -30,11 +30,6 @@ for collection in ${JournalCollections[@]}; do
     $EXP --collection=$collection --db=journalDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
 done
 
-for collection in ${SFACollections[@]}; do
-    echo "Backing up $collection"
-    $EXP --collection=$collection --db=sfaDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
-done
-
 for collection in ${TimeSeriesCollections[@]}; do
     echo "Backing up $collection"
     $EXP --collection=$collection --db=time_seriesDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
