@@ -24,4 +24,4 @@ declare -a APICollections=("categories" "factors" "APIs" "api_stats" "queries" "
 declare -a GeoCollections=("UNCountries" "USStates" "USCounties" "MSAs" "USDivisions" "USRegions" "UNRegions" "UNSubRegions" "USStatesYearly" "CanProvinces" "CanRegions" "USCensusTracts")
 declare -a TimeSeriesCollections=("time_series")
 declare -a UserCollections=("auth_keys" "users" "edit_groups" "logins" "security_protocols")
-
+declare -a TextCollections=("CAT_texts" "dmmText")
