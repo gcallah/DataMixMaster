@@ -20,21 +20,6 @@ for collection in ${GeoCollections[@]}; do
     $EXP --collection=$collection --db=geoDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --limit 4000 --username $USER --password $MONGO_PASSWD
 done
 
-for collection in ${HMDACollections[@]}; do
-    echo "Backing up $collection"
-    $EXP --collection=$collection --db=hmdaDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --limit 1000 --username $USER --password $MONGO_PASSWD
-done
-
-for collection in ${JournalCollections[@]}; do
-    echo "Backing up $collection"
-    $EXP --collection=$collection --db=journalDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
-done
-
-for collection in ${SFACollections[@]}; do
-    echo "Backing up $collection"
-    $EXP --collection=$collection --db=sfaDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
-done
-
 for collection in ${TimeSeriesCollections[@]}; do
     echo "Backing up $collection"
     $EXP --collection=$collection --db=time_seriesDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
@@ -43,6 +28,11 @@ done
 for collection in ${UserCollections[@]}; do
     echo "Backing up $collection"
     $EXP --collection=$collection --db=userDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
+done
+
+for collection in ${TextCollections[@]}; do
+    echo "Backing up $collection"
+    $EXP --collection=$collection --db=textDB --out=$BKUP_DIR/$collection.json $CONNECT_STR --username $USER --password $MONGO_PASSWD
 done
 
 $EXP --collection=USCensusTractsRaw --db=geoDB --out=$BKUP_DIR/USCensusTractsRaw.json $CONNECT_STR --limit 10 --username $USER --password $MONGO_PASSWD

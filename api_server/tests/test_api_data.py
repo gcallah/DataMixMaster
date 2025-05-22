@@ -5,16 +5,21 @@ from http.client import (
 
 import pytest
 from unittest.mock import patch
+from functools import wraps
+
 
 from test_common.patch_locs import CAT_EXISTS
+
+API_QUERY = 'api_data.api_query'
 
 from api_server.apis.api_data import NUM_RESULTS
 import api_server.endpoints as ep
 from api_server.tests.test_endpoints import KOUKOU_API
 
 TEST_CLIENT = ep.app.test_client()
-GET_DATA_SOURCE_DATA = 'api_data.api_query.get_data_source_data'
-FETCH_BY_KEY = 'api_data.api_query.fetch_by_key'
+GET_DATA_SOURCE_DATA = f'{API_QUERY}.get_data_source_data'
+GET_DATA_SOURCE_URL = f'{API_QUERY}.get_data_source_url'
+FETCH_BY_KEY = f'{API_QUERY}.fetch_by_key'
 
 
 @pytest.mark.skip('This test takes forever: must rewrite.')
@@ -40,15 +45,6 @@ def test_apis_summary_list():
     assert len(resp_json) > 0  # should have at least 1 ds!
 
 
-@patch(GET_DATA_SOURCE_DATA, return_value='Some data', autospec=True)
-def test_get_api_data(mock_get_data_source_data):
-    """
-    Test that we can fetch the "raw" data from a data source.
-    """
-    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{ep.DATA}/{KOUKOU_API}')
-    assert resp.status_code == OK
-
-
 @patch(GET_DATA_SOURCE_DATA, return_value=None, autospec=True)
 def test_get_api_data_bad_api(mock_get_data_source_data):
     """
@@ -56,6 +52,16 @@ def test_get_api_data_bad_api(mock_get_data_source_data):
     """
     resp = TEST_CLIENT.get(f'{ep.API_DATA}/{ep.DATA}/BadAPI')
     assert resp.status_code == NOT_FOUND
+
+
+@patch(GET_DATA_SOURCE_DATA, return_value='Some data', autospec=True)
+@patch(GET_DATA_SOURCE_URL, return_value='https://whoisearl.com', autospec=True)
+def test_get_api_data(mock_data, mock_url):
+    """
+    Test that we can fetch the "raw" data from a data source.
+    """
+    resp = TEST_CLIENT.get(f'{ep.API_DATA}/{ep.DATA}/{KOUKOU_API}')
+    assert resp.status_code == OK
 
 
 @patch(FETCH_BY_KEY, return_value={'Some json': {'fld': 1}}, autospec=True)

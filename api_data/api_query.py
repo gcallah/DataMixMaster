@@ -153,6 +153,7 @@ def needs_api_cache(fn):
     """
     @wraps(fn)
     def wrapper(*args, **kwargs):
+        print('In real needs_api_cache')
         if not is_registered(API_COLLECT):
             APICollection()  # self-registers
         return fn(*args, **kwargs)
@@ -323,6 +324,7 @@ def get_ds_end_date(dsrc_id: str) -> dict:
 
 @needs_api_cache
 def get_data_source_data(dsrc_id: str) -> dict:
+    print(f'{get_data_source_data=}')
     data_src = get_cache(API_COLLECT).fetch_obj_by_key(dsrc_id)
     if not data_src:
         return None
