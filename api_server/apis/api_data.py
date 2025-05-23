@@ -29,7 +29,7 @@ api = Namespace(API_DATA, 'Getting data about our stored APIs.')
 CAT = 'cat'
 DATE_RANGE_NM = "Date Range"
 SUBSET = 'subset'
-NUM_RESULTS = 'Number of Results'
+NUM_RESULTS = 'NumberOfResults'
 
 
 @api.route('')
@@ -45,7 +45,7 @@ class APIs(Resource):
     def get(self):
         """
         Responds with a full listing of all active APIs, or
-        or limited by Number of Results.
+        or limited by number of results.
         """
         args = acmn.get_args_from_req(request)
         limit = args.get(NUM_RESULTS)
@@ -67,6 +67,7 @@ class APISummary(Resource):
         """
         Responds with summary information on all APIs.
         """
+        print('In api summary')
         return {API_PRE: apisum.get_summary()}
 
 

@@ -194,6 +194,7 @@ def fetch_list(
                If a string, returns APIs only belonging to the subset.
     """
     filters = _get_filters(active_only, subset_nm)
+    print(f'{filters=}')
     return get_cache(API_COLLECT).fetch_list(filters=filters)
 
 
