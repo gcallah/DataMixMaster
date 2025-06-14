@@ -12,6 +12,11 @@ from flask_cors import CORS
 from flask_restx import Resource, Namespace
 from werkzeug.routing import Rule
 
+from backendcore.api.constants import (
+    CONTACT,
+    IS_PERMITTED,
+)
+
 # We noqa this list because some of these constants are
 # not used here, but forwarded to the tests.
 from api_server.consts import (  # noqa F401
@@ -196,6 +201,8 @@ VALID_KEY_W_NS = f'/{USER_DATA}/{VALID_KEY}'
 ADD_RECIP_W_NS = f'/{USER_DATA}/{RPT_RECIPS}/{ADD}'
 REPLACE_RECIPS_W_NS = f'/{USER_DATA}/{RPT_RECIPS}/{REPLACE}'
 LIST_RECIP_W_NS = f'/{USER_DATA}/{RPT_RECIPS}/{LIST}'
+CONTACT_FORM_W_NS = f'/{USER_DATA}/{CONTACT}/{FORM}'
+CONTACT_FORM_SUBMIT_W_NS = f'/{USER_DATA}/{CONTACT}'
 
 # Report
 CREATE_RPT_W_NS = f'/{REPORT}/{CREATE}'
@@ -304,7 +311,7 @@ UNCOUNTRIES_MAP_W_NS = f'/{GEO_DATA}/{UNCOUNTRY}/{MAP}'
 
 # Security Manager
 SEC_MANAGER_RETRIEVE_W_NS = f'/{SEC_MANAGER}/{RETRIEVE}'
-SEC_MANAGER_IS_VALID_W_NS = f'/{SEC_MANAGER}/{IS_VALID}'
+SEC_MANAGER_IS_PERMITTED_W_NS = f'/{SEC_MANAGER}/{IS_PERMITTED}'
 
 # Text Editing
 TEXT_READ_W_NS = f'/{TEXT}/{READ}'
@@ -340,6 +347,8 @@ ENDPOINTS_MAP = {
     'CensusTractFields': CENSUS_TRACT_FIELDS_W_NS,
     'CensusTractForm': CENSUS_TRACT_FORM_W_NS,
     'CensusTractRetrieve': CENSUS_TRACT_RETRIEVE_W_NS,
+    'ContactForm': CONTACT_FORM_W_NS,
+    'ContactFormSubmit': CONTACT_FORM_SUBMIT_W_NS,
     'CountryChoices': COUNTRY_CHOICES_W_NS,
     'CountryFields': COUNTRY_FIELDS_W_NS,
     'CountryForm': COUNTRY_FORM_W_NS,
@@ -352,7 +361,7 @@ ENDPOINTS_MAP = {
     'DeleteReport': DELETE_RPT_W_NS,
     'Factors': FACTS_W_NS,
     'GenAIChat': GEN_AI_CHAT_W_NS,
-    'IsValidUser': SEC_MANAGER_IS_VALID_W_NS,
+    'IsValidUser': SEC_MANAGER_IS_PERMITTED_W_NS,
     'ListRecips': LIST_RECIP_W_NS,
     'ListReports': LIST_RPT_W_NS,
     'Login': LOGIN_W_NS,

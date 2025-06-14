@@ -3,6 +3,13 @@ Aggregate all of the api namespaces.
 """
 from flask_restx import Api
 
+from backendcore.api.user_data import ( # noqa F401
+    signup,
+    NEW_PW,
+)
+from backendcore.api.text import api as text
+from backendcore.api.sec_manager import api as sec_manager
+
 from api_server.consts import AUTH_KEY
 
 from api_server.apis.add_api import api as add_api
@@ -16,7 +23,6 @@ from api_server.apis.geodata import api as geo_data
 from api_server.apis.infra import api as infra_struct
 from api_server.apis.menus import api as menu_data
 from api_server.apis.report import api as report
-from api_server.apis.sec_manager import api as sec_manager
 from api_server.apis.templates import api as templates
 from api_server.apis.user_data import api as user_data
 from api_server.apis.user_pay import api as user_pay
@@ -95,11 +101,6 @@ from api_server.apis.user_data import (  # noqa F401
     USER_ID,
     VALID_KEY,
 )
-from backendcore.api.user_data import ( # noqa F401
-    signup,
-    NEW_PW,
-)
-from backendcore.api.text import api as text
 
 SWAG_AUTH_TYPE_FIELD = 'type'
 SWAG_AUTH_TYPE = 'apiKey'
