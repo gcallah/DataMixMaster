@@ -12,7 +12,6 @@ import backendcore.data.db_connect as dbc
 import backendcore.data.form_filler as ff
 import backendcore.data.to_json as tjs
 import backendcore.common.time_fmts as tfmt
-import backendcore.security.feature_password as ftpw
 
 from common.api_consts import (
     ACTIVE,
@@ -82,10 +81,7 @@ DEF_FMT = JSON
 
 BAD_VAL_FOR = 'Bad value for'
 
-NO_AUTH_MSG = 'Pass phrase / user combination invalid'
-
 DEF_API_SUBSET = {'KouKou': 1, 'SFA': 1, 'Africa': 0, 'Test': 1}
-
 
 # some sample data for tests, etc.
 GOOD_COL_NM = 'a good name'
@@ -374,11 +370,7 @@ class DataSource(RepoObj):
         """
         This is going to write this source to our db.
         """
-        if ftpw.phrase_ok(type(self).__name__, pass_phrase,
-                          user):
-            return dbc.insert_doc(API_DB, API_COLLECT, self.to_json())
-        else:
-            raise ValueError(NO_AUTH_MSG)
+        return dbc.insert_doc(API_DB, API_COLLECT, self.to_json())
 
     def populate(self):
         """
