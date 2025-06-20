@@ -75,10 +75,6 @@ class AddNewDataSource(Resource):
         phrase = jdata.get(PASS_PHRASE, '')
         if phrase:
             del jdata[PASS_PHRASE]
-        print(ADD_DSRC)
-        print(sm2.CREATE)
-        print(user)
-        print(auth_key)
         if not sm2.is_permitted(ADD_DSRC, sm2.CREATE, user_id=user,
                                 auth_key=auth_key, phrase=phrase):
             raise wz.Forbidden(f'{user} does not have access to this feature.')
