@@ -6,12 +6,10 @@ from random import randint
 
 import backendcore.data.form_filler as ff
 import backendcore.data.to_json as tjs
-import backendcore.security.feature_password as ftpw
 
 from common.api_consts import (
     CREATOR, DATA, HDR_LINE_NO, USER
 )
-from common.constants import SUCCESS
 
 import datasource.data_source as dsrc
 import datasource.file_loader as fldr
@@ -59,16 +57,6 @@ class CsvFileSource(csvsrc.CsvSource):
         And 'auth_key' is private.
         """
         return tjs.to_json(self, excludes=[dsrc.PASS_PHRASE, dsrc.OBJ_ID_NM])
-
-    def to_db(self, pass_phrase, user):
-        """
-        We don't write user data files to our DB.
-        All we do here is check their passphrase.
-        """
-        if ftpw.phrase_ok(type(self).__name__, pass_phrase, user):
-            return SUCCESS
-        else:
-            raise ValueError(dsrc.NO_AUTH_MSG)
 
     def get_data(self):
         """

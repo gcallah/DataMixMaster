@@ -522,24 +522,3 @@ def test_404():
     """
     resp = TEST_CLIENT.get('/aCrazyURLWeWouldNeverUseForOurSite')
     assert resp.status_code == NOT_FOUND
-
-
-"""
-Adding an API.
-"""
-
-TEST_API_DATA = aqry.TEST_API_FLDS
-SEC_MANAGER2 = 'backendcore.security.sec_manager2'
-SEC_FEATURE_PW = 'backendcore.security.feature_password'
-
-
-@pytest.mark.skip('Test way too slow.')
-@patch(f'{SEC_FEATURE_PW}.phrase_ok', return_value=True, autospec=True)
-@patch(f'{SEC_MANAGER2}.is_permitted', return_value=True, autospec=True)
-@patch(CAT_EXISTS, return_value=True, autospec=True)
-def test_add_api(mock_exists, mock_is_permitted, mock_phrase_ok):
-    aqry.empty_cache()
-    resp = TEST_CLIENT.put(f'{ep.ADD_API_W_NS}/FRED',
-                           headers=create_auth_key_hdr('some key'),
-                           json=TEST_API_DATA)
-    assert resp.status_code == OK

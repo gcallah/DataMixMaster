@@ -12,7 +12,7 @@ from backendcore.api.sec_manager import api as sec_manager
 
 from api_server.consts import AUTH_KEY
 
-from api_server.apis.add_api import api as add_api
+from api_server.apis.add_api import api as add_api_api
 from api_server.apis.api_data import api as api_data
 from api_server.apis.dmm_data import api as dmm_data
 from api_server.apis.dsrcs import api as dsrcs
@@ -126,7 +126,7 @@ api = Api(
     authorizations=authorizations,
 )
 
-api.add_namespace(add_api)
+api.add_namespace(add_api_api)
 api.add_namespace(api_data)
 api.add_namespace(dmm_data)
 api.add_namespace(dsrcs)

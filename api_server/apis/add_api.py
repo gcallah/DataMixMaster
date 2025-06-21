@@ -14,6 +14,7 @@ import werkzeug.exceptions as wz
 from backendcore.api.common import get_auth_key_from_request
 from backendcore.common.constants import AUTH
 import backendcore.security.sec_manager2 as sm2
+from backendcore.security.constants import ADD_DSRC
 
 import api_data.api_query as aqry
 
@@ -33,6 +34,9 @@ from api_server.consts import (
 api = Namespace(ADD_API, 'Endpoints about adding an API.')
 parser = api.parser()
 parser.add_argument(AUTH, location='headers')
+
+
+TEST_SOURCE = 'FRED'
 
 
 # This is a sample: other fields are possible.
@@ -71,8 +75,8 @@ class AddNewDataSource(Resource):
         phrase = jdata.get(PASS_PHRASE, '')
         if phrase:
             del jdata[PASS_PHRASE]
-        if not sm2.is_permitted(sm2.ADD_DSRC, sm2.CREATE, user_id=user,
-                                auth_key=auth_key):
+        if not sm2.is_permitted(ADD_DSRC, sm2.CREATE, user_id=user,
+                                auth_key=auth_key, phrase=phrase):
             raise wz.Forbidden(f'{user} does not have access to this feature.')
         new_dsrc = None
         try:

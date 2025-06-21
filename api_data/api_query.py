@@ -114,6 +114,10 @@ class APICollection(DataCollection):
             self.short_dsrcs[api_id] = rm_extra_flds(aflds.get_flds(),
                                                      api_info)
 
+    def test_init(self):
+        super().__init__(API_DB, API_COLLECT, key_fld=API_ID, sort_fld=API_NM)
+        self.dsrcs = {}
+
     def _create_dsrc(self, api_info):
         """
         If API_ID not present, KeyError will be raised.
