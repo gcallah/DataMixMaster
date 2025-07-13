@@ -128,6 +128,6 @@
 {"_id":{"$oid":"674df9283f170beb8cd8c09c"},"email":"subha.tasnim@dentons.com","logins":["2024-12-02"]}
 {"_id":{"$oid":"6737668a72f07b86c16cd0e3"},"email":"esolomon@jefferies.com","logins":["2024-11-15","2024-11-15"]}
 {"_id":{"$oid":"67a125728b874f966984a4a0"},"email":"ma6700@nyu.edu","logins":["2025-02-03","2025-02-03","2025-02-03","2025-02-04","2025-02-05","2025-02-06"]}
-{"_id":{"$oid":"67ddd7bcbdbc7c242d092cbe"},"email":"aodiallo324@gmail.com","logins":["2025-03-21","2025-04-06","2025-04-15","2025-04-16","2025-06-20"]}
+{"_id":{"$oid":"67ddd7bcbdbc7c242d092cbe"},"email":"aodiallo324@gmail.com","logins":["2025-03-21","2025-04-06","2025-04-15","2025-04-16","2025-06-20","2025-07-12"]}
 {"_id":{"$oid":"67ef1e3389f4e2fc3f22ab25"},"email":"testing@test.com","logins":["2025-04-03"]}
 {"_id":{"$oid":"67f92ac4cbe70ace8fa8bc04"},"email":"test23@testeer.com","logins":["2025-04-11"]}
