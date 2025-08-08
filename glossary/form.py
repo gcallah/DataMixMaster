@@ -6,6 +6,8 @@ import backendcore.data.form_filler as ff
 
 from backendcore.data.form_filler import FLD_NM
 
+from lib_common.shared_flds import INSTRUCTIONS_FLD
+
 from glossary.fields import (
     ACRONYM,
     DEFINITION,
@@ -13,10 +15,6 @@ from glossary.fields import (
     SOURCE,
     TERM,
 )
-
-INSTRUCTIONS_FLD = {
-    FLD_NM: 'instructions',
-}
 
 TERM_PROMPT = 'Term:'
 ACRO_PROMPT = 'Acronym:'
