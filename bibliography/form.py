@@ -30,14 +30,11 @@ from bibliography.fields import (
     REVIEWEES,
     TITLE,
     TRANSLATORS,
-    URL,
     VOLUME,
 )
 
 from lib_common.shared_flds import (
-    CREATE_SEC_FORM_FLD,
     INSTRUCTIONS_FLD,
-    SEC_SRCH_FORM_FLD,
 )
 
 PUB_TYPE_DEFAULT = 'WWW'
@@ -77,7 +74,6 @@ BIBLIO_FORM_FLDS = [
         PARAM_TYPE: ff.QUERY_STR,
         OPT: True,
     },
-    SEC_SRCH_FORM_FLD,
 ]
 
 
@@ -92,12 +88,6 @@ BIBLIO_CREATE_FORM_FLDS = [
         FLD_NM: AUTHORS,
         QSTN: AUTHORS_PROMPT,
         OPT: False,
-    },
-    CREATE_SEC_FORM_FLD,
-    {
-        FLD_NM: URL,
-        QSTN: 'URL:',
-        OPT: True,
     },
     {
         FLD_NM: KEYWORDS,

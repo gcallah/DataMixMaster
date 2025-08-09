@@ -13,11 +13,6 @@ from backendcore.data.form_filler import (
 )
 from common.constants import OBJ_ID_NM
 
-from lib_common.shared_flds import (
-    SEC_TYPE,
-    SEC_TYPE_FLD
-)
-
 ABSTRACT = 'abstract'
 AUTHORS = 'authors'
 CITY = 'city'
@@ -51,7 +46,6 @@ BIBLIO_FIELDS = {
     AUTHORS: {
         DISP_NAME: 'Authors',
     },
-    SEC_TYPE: SEC_TYPE_FLD,
     JOURNAL: {
         DISP_NAME: 'Journal',
     },

@@ -10,7 +10,6 @@ from bibliography.fields import (
     AUTHORS,
     KEYWORDS,
     OBJ_ID_NM,
-    SEC_TYPE,
     TITLE,
     URL,
 )
@@ -91,24 +90,14 @@ def search_by_keyword(keyword):
     return qry.regex_search(KEYWORDS, keyword, fetch_dict())
 
 
-def search_by_sec_type(sec_type):
-    return qry.fetch_by_fld_val(SEC_TYPE, sec_type, fetch_dict())
-
-
 def search(authors: str = '',
            keywords: str = '',
-           title: str = '',
-           sec_type: list = []) -> list:
+           title: str = '') -> list:
     """
     This function is too complex and will be eliminated!
     """
     curr_dict = {}
-    if sec_type:
-        for sec in sec_type:
-            new_dict = qry.fetch_by_fld_val(SEC_TYPE, sec, fetch_dict(), True)
-            curr_dict.update(new_dict)
-    else:
-        curr_dict = fetch_dict()
+    curr_dict = fetch_dict()
     REGEX_FLDS_DICT = {
         AUTHORS: authors,
         KEYWORDS: keywords,
