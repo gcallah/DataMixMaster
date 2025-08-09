@@ -329,7 +329,7 @@ def get_ds_end_date(dsrc_id: str) -> dict:
 
 @needs_api_cache
 def get_data_source_data(dsrc_id: str) -> dict:
-    print(f'{get_data_source_data=}')
+    print("In get_data_source_data")
     data_src = get_cache(API_COLLECT).fetch_obj_by_key(dsrc_id)
     if not data_src:
         return None
