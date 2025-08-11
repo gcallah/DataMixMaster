@@ -21,6 +21,7 @@ from api_server.apis.enums import api as enums
 from api_server.apis.geodata import api as geo_data
 # had to change module name for tests to work:
 from api_server.apis.glossary import api as glossary
+from api_server.apis.bibliography import api as bibliography
 from api_server.apis.infra import api as infra_struct
 from api_server.apis.menus import api as menu_data
 from api_server.apis.report import api as report
@@ -103,6 +104,18 @@ from api_server.apis.user_data import (  # noqa F401
     VALID_KEY,
 )
 
+from api_server.apis.bibliography import ( # noqa F401
+    BIBLIO_FIELDS,
+    BIBLIO_FORM,
+    BIBLIO_MAP,
+)
+
+from api_server.apis.glossary import (  # noqa F401
+    GLOSSARY_FIELDS,
+    GLOSSARY_FORM,
+    GLOSSARY_MAP,
+)
+
 SWAG_AUTH_TYPE_FIELD = 'type'
 SWAG_AUTH_TYPE = 'apiKey'
 SWAG_AUTH_LOC_FIELD = 'in'
@@ -129,6 +142,7 @@ api = Api(
 
 api.add_namespace(add_api_api)
 api.add_namespace(api_data)
+api.add_namespace(bibliography)
 api.add_namespace(dmm_data)
 api.add_namespace(dsrcs)
 api.add_namespace(enums)
@@ -139,9 +153,9 @@ api.add_namespace(menu_data)
 api.add_namespace(report)
 api.add_namespace(sec_manager)
 api.add_namespace(templates)
+api.add_namespace(text)
 api.add_namespace(user_data)
 api.add_namespace(user_pay)
-api.add_namespace(text)
 
 
 def get_api_obj():

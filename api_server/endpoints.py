@@ -106,9 +106,11 @@ import report.data_set as ds
 
 from api_server.apis import (  # noqa F401
     api,
-    signup,
     AUTH_USERS,
     BALANCE,
+    BIBLIO_FIELDS,
+    BIBLIO_FORM,
+    BIBLIO_MAP,
     CAN_PROV_FIELDS,
     CAN_PROV_FORM,
     CAN_REGION_FIELDS,
@@ -120,16 +122,19 @@ from api_server.apis import (  # noqa F401
     DATE_RANGE_NM,
     DEBT,
     DELIQ,
+    DOMAINS,
     DSRC_FIELDS,
     DSRC_FORM,
-    DOMAINS,
     EMAIL,
-    FACTS,
     FACTORS,
+    FACTS,
     FIRST_NAME,
+    GLOSSARY_FIELDS,
+    GLOSSARY_FORM,
+    GLOSSARY_MAP,
     IS_VALID_ED,
-    KEY_TYPES,
     KEYTYPE_MAP,
+    KEY_TYPES,
     LAST_NAME,
     MDATA_EP,
     MISSING_DATA_MAP,
@@ -139,21 +144,22 @@ from api_server.apis import (  # noqa F401
     PASSWORD,
     PW_RESET_TOK,
     RECIP_EMAIL,
-    RES_BALANCE,
     RESET_PW,
+    RES_BALANCE,
     RPT_DESTS,
-    RPT_RECIPS,
     RPT_DEST_STR,
     RPT_ID,
+    RPT_RECIPS,
     SAMPLE_PASSWORD,
     SAMPLE_SIGNUP_FLDS,
     STYPE_MAP,
     TEMPLATE,
     USDIVISION_FIELDS,
+    USER_ID,
     USREGION_FIELDS,
     USSTATE_FIELDS,
-    USER_ID,
     VALID_KEY,
+    signup,
 )
 
 app = Flask(__name__)
@@ -328,6 +334,24 @@ TEMPLATE_FIELDS_W_NS = f'/{TEMPLATE}/{FIELDS}'
 TEMPLATE_MAP_W_NS = f'/{TEMPLATE}/{MAP}'
 TEMPLATE_FORM_W_NS = f'/{TEMPLATE}/{FORM}'
 
+# Bibliography
+BIBLIO_CREATE_FORM_W_NS = f'/{BIBLIO}/{CREATE}/{FORM}'
+BIBLIO_CREATE_W_NS = f'/{BIBLIO}/{CREATE}'
+BIBLIO_DELETE_W_NS = f'/{BIBLIO}/{DELETE}'
+BIBLIO_FIELDS_W_NS = f'/{BIBLIO}/{FIELDS}'
+BIBLIO_FORM_W_NS = f'/{BIBLIO}/{FORM}'
+BIBLIO_MAP_W_NS = f'/{BIBLIO}/{MAP}'
+BIBLIO_UPDATE_W_NS = f'/{BIBLIO}/{UPDATE}'
+
+# Glossary
+GLOSSARY_CREATE_FORM_W_NS = f'/{GLOSSARY}/{CREATE}/{FORM}'
+GLOSSARY_CREATE_W_NS = f'/{GLOSSARY}/{CREATE}'
+GLOSSARY_DELETE_W_NS = f'/{GLOSSARY}/{DELETE}'
+GLOSSARY_FIELDS_W_NS = f'/{GLOSSARY}/{FIELDS}'
+GLOSSARY_FORM_W_NS = f'/{GLOSSARY}/{FORM}'
+GLOSSARY_MAP_W_NS = f'/{GLOSSARY}/{MAP}'
+GLOSSARY_UPDATE_W_NS = f'/{GLOSSARY}/{UPDATE}'
+
 MENUS_W_NS = f'{MENUS}'
 
 # For the frontend:
@@ -414,6 +438,21 @@ ENDPOINTS_MAP = {
     'USStateMap': USSTATE_MAP_W_NS,
     'USStateRetrieve': USSTATE_RETRIEVE_W_NS,
     'ValidEditor': IS_VALID_ED_W_NS,
+    'GlossaryAdd': GLOSSARY_CREATE_W_NS,
+    'GlossaryAddForm': GLOSSARY_CREATE_FORM_W_NS,
+    'GlossaryUpdate': GLOSSARY_UPDATE_W_NS,
+    'GlossaryFields': GLOSSARY_FIELDS_W_NS,
+    'GlossaryForm': GLOSSARY_FORM_W_NS,
+    'GlossaryMAP': GLOSSARY_MAP_W_NS,
+    'GlossaryDelete': GLOSSARY_DELETE_W_NS,
+    'BibliographyAdd': BIBLIO_CREATE_W_NS,
+    'BibliographyAddForm': BIBLIO_CREATE_FORM_W_NS,
+    'BibliographyUpdate': BIBLIO_UPDATE_W_NS,
+    'BibliographyDelete': BIBLIO_DELETE_W_NS,
+    'BibliographyFields': BIBLIO_FIELDS_W_NS,
+    'BibliographyForm': BIBLIO_FORM_W_NS,
+    'BibliographyMap': BIBLIO_MAP_W_NS,
+
 }
 
 # The following is for our tests... don't put an endpoint
