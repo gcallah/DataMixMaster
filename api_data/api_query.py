@@ -157,7 +157,6 @@ def needs_api_cache(fn):
     """
     @wraps(fn)
     def wrapper(*args, **kwargs):
-        print('In real needs_api_cache')
         if not is_registered(API_COLLECT):
             APICollection()  # self-registers
         return fn(*args, **kwargs)
