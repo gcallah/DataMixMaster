@@ -21,7 +21,6 @@ def run_aql_prog(dsrc_ids: list,
                       title,
                       missing_data,
                       freq)
-    print("About to exec AQL program.")
     return prog.exec()
 
 
