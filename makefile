@@ -72,7 +72,7 @@ db_local_restore:
 	cd $(DATA_DIR); ./restore.sh
 
 new_core:
-	pip uninstall backendcore
+	pip uninstall backendcore -y
 	pip install git+ssh://git@github.com/AthenaKouKou/BackEndCore.git
 
 local_core:
