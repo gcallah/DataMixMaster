@@ -23,7 +23,7 @@ def get_rand_api_id(base: str):
 
 @patch(CAT_EXISTS, return_value=True)
 @patch(f'{SECURITY}.feature_password.phrase_ok', return_value=True, autospec=True)
-def create_test_api(mock_cat_exists, mock_phrase_ok) -> str:
+def create_test_api(mock_phrase_ok, mock_cat_exists) -> str:
     """
     Inserts an API into our database. Returns the API's id.
     """

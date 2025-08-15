@@ -2,6 +2,8 @@ from unittest.mock import patch
 
 import pytest
 
+from test_common.patch_locs import CAT_EXISTS
+
 import report.data_set as ds
 
 import aql.aql_entities as aent
@@ -19,9 +21,10 @@ def test_source_id_init():
 
 # @pytest.mark.skip('Need to be able to construct a fake cache')
 @patch.object(adata_qry.APICollection, '__init__', adata_qry.APICollection.test_init)
+@patch(CAT_EXISTS, return_value=True)
 @patch('api_data.api_query.get_data_source_data', return_value=TEST_API_DATA,
        autospec=True)
-def test_source_id_exec_good_id(mock_source_data):
+def test_source_id_exec_good_id(mock_source_data, mock_cat_exists):
     """
     We should get a DataSet back!
     """
