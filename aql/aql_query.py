@@ -2,7 +2,6 @@
 """
 Holds AQL classes related to the query section.
 """
-
 import api_data.api_query as aqry
 
 import report.data_set as ds

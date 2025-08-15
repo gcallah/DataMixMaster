@@ -65,6 +65,98 @@ SUCCESS = True
 # API fields
 IS_SUBSET_MBR = 1  # marks API a member of an API subset
 
+# For testing:
+TEST_SERIES_ID = "PSAVERT"
+
+TEST_SUBSET = 'KouKou'
+TEST_API_ID = '9999999999999'
+TEST_API_NM = 'Personal Saving Rate'
+TEST_DESCR = 'Personal Saving Rate'
+TEST_DTYPE = 'time series'
+TEST_STYPE = '1M'
+TEST_COL_HDR_PATH = [
+    {
+        "struct": "dict",
+        "type": "value",
+        "pos_type": "single",
+        "pos": "observations"
+    },
+    {
+        "struct": "list",
+        "pos_type": "any"
+    },
+    {
+        "struct": "dict",
+        "type": "key",
+        "pos_type": "all"
+    }
+]
+TEST_DATA_PATH = [
+    {
+        "struct": "dict",
+        "type": "value",
+        "pos_type": "single",
+        "pos": "observations"
+    },
+    {
+        "struct": "list",
+        "pos_type": "all"
+    },
+    {
+        "struct": "dict",
+        "type": "value",
+        "pos_type": "all"
+    }
+]
+TEST_URL = 'https://api.stlouisfed.org/fred/series/observations'
+TEST_PARAMS = {
+    fsrc.SERIES_ID: TEST_SERIES_ID,
+    API_KEY_FLD: "26892ccbc0c367e7cbd799c6181ee8d6",
+    fsrc.FILE_TYPE_FLD: JSON
+}
+TEST_CAT_CODE = 'MACRO'
+
+
+TEST_API_FLDS = {
+    ACTIVE: True,
+    API_ID: TEST_API_ID,
+    API_SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
+    API_NM: TEST_API_NM,
+    DESCR: TEST_DESCR,
+    DOMAIN: TOTAL,
+    CAT_CODE: TEST_CAT_CODE,
+    DTYPE: TEST_DTYPE,
+    STYPE: TEST_STYPE,
+    COL_HDR_PATH: TEST_COL_HDR_PATH,
+    DATA_PATH: TEST_DATA_PATH,
+    PARAMS: TEST_PARAMS,
+    fsrc.SERIES_ID: TEST_SERIES_ID,
+    URL: TEST_URL,
+    DATA_COL: 'value',
+}
+
+TEST_API_DATA = {
+    'realtime_start': '2025-01-14',
+    'realtime_end': '2025-01-14',
+    'observation_start': '1600-01-01',
+    'observation_end': '9999-12-31',
+    'units': 'lin', 'output_type': 1,
+    'file_type': 'json',
+    'order_by': 'observation_date',
+    'sort_order': 'asc',
+    'count': 791,
+    'offset': 0,
+    'limit': 10000,
+    'observations': [
+        {'realtime_start': '2025-01-14', 'realtime_end': '2025-01-14',
+         'date': '1959-01-01', 'value': '11.3'},
+        {'realtime_start': '2025-01-14', 'realtime_end': '2025-01-14',
+         'date': '1959-02-01', 'value': '10.6'},
+        {'realtime_start': '2025-01-14', 'realtime_end': '2025-01-14',
+         'date': '1959-03-01', 'value': '10.3'}
+    ]
+}
+
 """
 Here we use the factory pattern to create the sub-class of DataSource
 we need based on the CREATOR field in the api_info.
@@ -117,6 +209,7 @@ class APICollection(DataCollection):
     def test_init(self):
         super().__init__(API_DB, API_COLLECT, key_fld=API_ID, sort_fld=API_NM)
         self.dsrcs = {}
+        self.dsrcs[TEST_API_ID] = self._create_dsrc(TEST_API_FLDS)
 
     def _create_dsrc(self, api_info):
         """
@@ -197,7 +290,6 @@ def fetch_list(
                If a string, returns APIs only belonging to the subset.
     """
     filters = _get_filters(active_only, subset_nm)
-    print(f'{filters=}')
     return get_cache(API_COLLECT).fetch_list(filters=filters)
 
 
@@ -328,7 +420,6 @@ def get_ds_end_date(dsrc_id: str) -> dict:
 
 @needs_api_cache
 def get_data_source_data(dsrc_id: str) -> dict:
-    print("In get_data_source_data")
     data_src = get_cache(API_COLLECT).fetch_obj_by_key(dsrc_id)
     if not data_src:
         return None
@@ -358,97 +449,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
-
-# For Testing:
-
-TEST_SERIES_ID = "PSAVERT"
-
-TEST_SUBSET = 'KouKou'
-TEST_API_ID = '9999999999999'
-TEST_API_NM = 'Personal Saving Rate'
-TEST_DESCR = 'Personal Saving Rate'
-TEST_DTYPE = 'time series'
-TEST_STYPE = '1M'
-TEST_COL_HDR_PATH = [
-    {
-        "struct": "dict",
-        "type": "value",
-        "pos_type": "single",
-        "pos": "observations"
-    },
-    {
-        "struct": "list",
-        "pos_type": "any"
-    },
-    {
-        "struct": "dict",
-        "type": "key",
-        "pos_type": "all"
-    }
-]
-TEST_DATA_PATH = [
-    {
-        "struct": "dict",
-        "type": "value",
-        "pos_type": "single",
-        "pos": "observations"
-    },
-    {
-        "struct": "list",
-        "pos_type": "all"
-    },
-    {
-        "struct": "dict",
-        "type": "value",
-        "pos_type": "all"
-    }
-]
-TEST_URL = 'https://api.stlouisfed.org/fred/series/observations'
-TEST_PARAMS = {
-    fsrc.SERIES_ID: TEST_SERIES_ID,
-    API_KEY_FLD: "26892ccbc0c367e7cbd799c6181ee8d6",
-    fsrc.FILE_TYPE_FLD: JSON
-}
-TEST_CAT_CODE = 'MACRO'
-
-
-TEST_API_FLDS = {
-    ACTIVE: True,
-    API_ID: TEST_API_ID,
-    API_SUBSET: {TEST_SUBSET: IS_SUBSET_MBR},
-    API_NM: TEST_API_NM,
-    DESCR: TEST_DESCR,
-    DOMAIN: TOTAL,
-    CAT_CODE: TEST_CAT_CODE,
-    DTYPE: TEST_DTYPE,
-    STYPE: TEST_STYPE,
-    COL_HDR_PATH: TEST_COL_HDR_PATH,
-    DATA_PATH: TEST_DATA_PATH,
-    PARAMS: TEST_PARAMS,
-    fsrc.SERIES_ID: TEST_SERIES_ID,
-    URL: TEST_URL,
-    DATA_COL: 'value',
-}
-
-TEST_API_DATA = {
-    'realtime_start': '2025-01-14',
-    'realtime_end': '2025-01-14',
-    'observation_start': '1600-01-01',
-    'observation_end': '9999-12-31',
-    'units': 'lin', 'output_type': 1,
-    'file_type': 'json',
-    'order_by': 'observation_date',
-    'sort_order': 'asc',
-    'count': 791,
-    'offset': 0,
-    'limit': 10000,
-    'observations': [
-        {'realtime_start': '2025-01-14', 'realtime_end': '2025-01-14',
-         'date': '1959-01-01', 'value': '11.3'},
-        {'realtime_start': '2025-01-14', 'realtime_end': '2025-01-14',
-         'date': '1959-02-01', 'value': '10.6'},
-        {'realtime_start': '2025-01-14', 'realtime_end': '2025-01-14',
-         'date': '1959-03-01', 'value': '10.3'}
-    ]
-}

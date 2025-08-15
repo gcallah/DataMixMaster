@@ -6,8 +6,8 @@ import report.data_set as ds
 
 import aql.aql_entities as aent
 import aql.aql_query as aqry
-from api_data.tests.test_api_query import api
-from api_data.api_query import TEST_API_DATA
+import api_data.api_query as adata_qry
+from api_data.api_query import TEST_API_DATA, TEST_API_FLDS, TEST_API_ID
 
 API_QUERY_LOC = 'api_data.api_query'
 
@@ -17,13 +17,17 @@ def test_source_id_init():
     assert isinstance(aqry.SourceID('Some API ID'), aqry.SourceID)
 
 
-@pytest.mark.skip('Need to be able to construct a fake cache')
-def test_source_id_exec_good_id(api):
+# @pytest.mark.skip('Need to be able to construct a fake cache')
+@patch.object(adata_qry.APICollection, '__init__', adata_qry.APICollection.test_init)
+@patch('api_data.api_query.get_data_source_data', return_value=TEST_API_DATA,
+       autospec=True)
+def test_source_id_exec_good_id(mock_source_data):
     """
     We should get a DataSet back!
     """
-    src_id = aqry.SourceID(api)
+    src_id = aqry.SourceID(TEST_API_ID)
     assert isinstance(src_id.exec(), ds.DataSet)
+    # assert False
 
 
 @patch(f'{API_QUERY_LOC}.fetch_obj_by_key', return_value=None,
