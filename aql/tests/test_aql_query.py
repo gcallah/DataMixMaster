@@ -19,7 +19,6 @@ def test_source_id_init():
     assert isinstance(aqry.SourceID('Some API ID'), aqry.SourceID)
 
 
-# @pytest.mark.skip('Need to be able to construct a fake cache')
 @patch.object(adata_qry.APICollection, '__init__', adata_qry.APICollection.test_init)
 @patch(CAT_EXISTS, return_value=True)
 @patch('api_data.api_query.get_data_source_data', return_value=TEST_API_DATA,

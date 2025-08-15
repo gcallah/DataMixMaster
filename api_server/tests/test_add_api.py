@@ -48,13 +48,12 @@ TEST_API_DATA = {
     "country": "USA"}
 
 
+@patch.object(aqry.APICollection, '__init__', aqry.APICollection.test_init)
 @patch(f'{SEC_MANAGER2}.is_permitted', return_value=True, autospec=True)
 @patch(CAT_EXISTS, return_value=True, autospec=True)
 @patch('geo_data.country_query.exists', return_value=True, autospec=True)
 def test_add_api(mock_country_exists, mock_exists, mock_is_permitted):
-    # Monkey patch:
-    aqry.APICollection.__init__ = aqry.APICollection.test_init
-    aqry.empty_cache()
+    # aqry.empty_cache()
     resp = TEST_CLIENT.put(f'{ep.ADD_API_W_NS}/FRED',
                            headers=create_auth_key_hdr('some key'),
                            json=TEST_API_DATA)
