@@ -13,6 +13,5 @@ pypandoc
 python-dateutil
 pyyaml
 requests
-sendgrid
 stripe
 validators
