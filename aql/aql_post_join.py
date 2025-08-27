@@ -81,7 +81,6 @@ class Sort(aent.AQLField):
         """
         Returns a sorted DataSet.
         """
-        print('Sorting in aql_post_join')
         dset = aent._check_for_data_set(self.name, kwargs)
         dset.sort(self.value)
         return dset
