@@ -19,6 +19,7 @@ TEST_ENTRY = {
     qry.URL: TEST_URL,
 }
 
+
 def add_test_entry():
     return qry.add(TEST_ENTRY)
 
@@ -62,7 +63,7 @@ def test_fetch_dict(temp_entry):
 
 def test_delete_term(new_entry):
     del_ret = qry.delete(new_entry)
-    assert dbc.delete_success(del_ret) == True
+    assert dbc.delete_success(del_ret)
     ret = qry.search(title=TEST_TITLE)
     assert len(ret) == 0
 
@@ -120,6 +121,5 @@ def test_update(temp_entry):
     update_dict = {qry.TITLE: NEW_TITLE}
     mongo_id = temp_entry
     assert qry.fetch_by_key(mongo_id)[qry.TITLE] != NEW_TITLE
-    ret = qry.update(mongo_id, update_dict)
+    qry.update(mongo_id, update_dict)
     assert qry.fetch_by_key(mongo_id)[qry.TITLE] == NEW_TITLE
-

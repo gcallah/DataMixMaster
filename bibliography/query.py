@@ -2,9 +2,10 @@
 Our Bibliography repo.
 We are using the mongodb is as our unique key.
 """
-import backendcore.data.db_connect as dbc
 import backendcore.data.query as qry
 from backendcore.data.caching import needs_cache, get_cache
+
+from lib_common.shared_flds import PCREDIT_DB
 
 from bibliography.fields import (
     AUTHORS,
@@ -14,7 +15,7 @@ from bibliography.fields import (
     URL,
 )
 
-BIB_DB = dbc.SFA_DB
+BIB_DB = PCREDIT_DB
 BIB_COLLECT = 'bibliography'
 
 

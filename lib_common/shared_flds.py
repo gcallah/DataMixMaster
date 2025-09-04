@@ -1,7 +1,9 @@
 from api_server.consts import PASS_PHRASE
 
 import backendcore.data.form_filler as ff
-import backendcore.data.fields as flds
+
+
+PCREDIT_DB = 'pcreditDB'
 
 
 INSTRUCTIONS_FLD = {

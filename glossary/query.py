@@ -6,13 +6,15 @@ This module assumes that there is only one entry per term.
 import backendcore.data.query as qry
 from backendcore.data.caching import needs_cache, get_cache
 
+from lib_common.shared_flds import PCREDIT_DB
+
 from glossary.fields import (  # noqa 401
     ACRONYM,
     DEFINITION,
     TERM,
 )
 
-PCREDIT_DB = 'pcreditDB'
+GLOSS_DB = PCREDIT_DB
 GLOSS_COLLECT = 'glossary'
 
 
@@ -20,7 +22,7 @@ def needs_gloss_cache(fn):
     """
     Should be used to decorate any function that uses datacollection methods.
     """
-    return needs_cache(fn, GLOSS_COLLECT, PCREDIT_DB,
+    return needs_cache(fn, GLOSS_COLLECT, GLOSS_DB,
                        GLOSS_COLLECT, key_fld=TERM)
 
 
