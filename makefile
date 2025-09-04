@@ -55,15 +55,15 @@ integration_tests:
 	cd $(SERVER_DIR); make tests
 
 # GitHub Actions deploys the staging branch for us.
-staging: all_tests github
+staging: pull all_tests github
 
 # Prod we must deploy ourselves (for now).
 prod_deploy: github
 	./deploy.sh prod athenakoukou
 
-prod: all_tests prod_deploy
+prod: pull all_tests prod_deploy
 
-all_prod: all_tests prod_deploy
+all_prod: pull all_tests prod_deploy
 
 db_bkup:
 	cd $(DATA_DIR); ./bkup.sh
