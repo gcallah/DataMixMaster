@@ -52,7 +52,7 @@ NO_SUCH_TERM = 'Term not found'
 @api.route(f'/{FIELDS}')
 class GlossaryFields(Resource):
     """
-    Returns all glossary entries in a list
+    Returns a description of glossary fields.
     """
     def get(self):
         return {GLOSSARY_FIELDS: gflds.get_flds()}
