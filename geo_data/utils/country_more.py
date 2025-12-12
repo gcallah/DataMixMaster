@@ -13,7 +13,6 @@ from geo_data.country_query import (
     CNTRY_CODE,
     CNTRY_COLLECT,
     CNTRY_DB,
-    CNTRY_NM,
     get_choices,
 )
 
@@ -25,7 +24,6 @@ MORE_INFO_VAL = 'More Info'
 
 def insert_more_info(countries):
     for code in countries:
-        country_nm = countries[code]
         more_info_url = f'{BASE_URL}/{code}'
         more_info_val = f'[{MORE_INFO_VAL}]({more_info_url})'
         print(f'{more_info_val=}')

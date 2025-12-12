@@ -29,4 +29,3 @@ def test_fetch_dict(temp_reg):
     regs = rqry.fetch_dict()
     assert isinstance(regs, dict)
     assert len(regs) > 0
-

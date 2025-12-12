@@ -3,8 +3,6 @@ Read county populations and areas per state into our DB.
 """
 import backendcore.data.db_connect as dbc
 
-from backendcore.data.fields import ORIGIN
-
 import geo_data.state_query as sqry
 
 USAGE = 'state_county_link.py'

@@ -1,5 +1,3 @@
-import pytest
-
 import geo_data.ami_form as aform
 
 

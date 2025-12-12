@@ -63,7 +63,8 @@ COUNTRY_FIELDS = {
     },
     FERT_RATE: {
         cflds.DISP_NAME: 'Fertility Rate',
-        cflds.DESCR: 'The average number of children per female over a lifetime',
+        cflds.DESCR:
+            'The average number of children per female over a lifetime',
         FLD_TYPE: FLOAT,
         DEC_PLACES: 2,
     },

@@ -8,7 +8,7 @@ DATA_TYPE = 3
 
 def is_header(row):
     try:
-        i = int(row[FLD_NUM])
+        int(row[FLD_NUM])
         return False
     except ValueError:
         return True
@@ -54,6 +54,7 @@ def add_type(fld_nm, census_type, row_num):
 
 
 flds_seen = {}
+
 
 def seen_fld(fld_nm):
     if fld_nm in flds_seen:

@@ -1,6 +1,5 @@
 from common.constants import (
     CODE,
-    ERROR,
     SUCCESS,
 )
 

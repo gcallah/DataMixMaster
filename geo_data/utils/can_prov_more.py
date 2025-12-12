@@ -1,8 +1,6 @@
 """
 Read state populations and areas per state into our DB.
 """
-import sys
-
 import backendcore.data.db_connect as dbc
 
 import geo_data.can_prov_query as cpqry

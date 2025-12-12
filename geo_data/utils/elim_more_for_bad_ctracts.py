@@ -34,7 +34,6 @@ def elim_links(gtracts: dict, dtracts: dict):
                            MORE_INFO, '')
 
 
-
 def main():
     if len(sys.argv) < 2:
         print('USAGE: elim_more_for_bad_ctracts.py [TRACT_FILE]')

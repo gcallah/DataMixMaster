@@ -20,7 +20,6 @@ from geo_data.country_fields import (
 )
 
 from geo_data.country_query import (
-    CNTRY_CODE,
     CNTRY_COLLECT,
     CNTRY_DB,
     CNTRY_NM,
@@ -102,7 +101,7 @@ def main():
     if len(sys.argv) < MAND_ARGS + 1:
         print(USAGE)
         exit(1)
-    print(f'Running country pop fields load')
+    print('Running country pop fields load')
     filenm = sys.argv[FILENM_ARG]
     countries = parse_input(filenm)
     print(f'{countries=}')

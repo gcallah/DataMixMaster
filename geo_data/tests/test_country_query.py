@@ -7,8 +7,8 @@ import geo_data.country_query as cqry
 
 
 def is_valid_country_dict(countries):
-    assert(isinstance(countries, dict))
-    assert(len(countries) > 0)
+    assert isinstance(countries, dict)
+    assert (len(countries) > 0)
     for country in countries:
         assert isinstance(countries[country], dict)
 
@@ -33,8 +33,8 @@ def test_not_exists(temp_country):
 
 def test_fetch_list(temp_country):
     countries = cqry.fetch_list()
-    assert(isinstance(countries, list))
-    assert(len(countries) > 0)
+    assert isinstance(countries, list)
+    assert (len(countries) > 0)
     for country in countries:
         assert isinstance(country, dict)
 
@@ -46,8 +46,8 @@ def test_fetch_dict(temp_country):
 
 def test_get_choices(temp_country):
     choices = cqry.get_choices()
-    assert(isinstance(choices, dict))
-    assert(len(choices) > 0)
+    assert isinstance(choices, dict)
+    assert (len(choices) > 0)
     for choice in choices:
         assert isinstance(choices[choice], str)
 

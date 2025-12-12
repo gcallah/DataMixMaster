@@ -14,7 +14,6 @@ from geo_data.county_query import COUNTY_DB, COUNTY_COLLECT
 from geo_data.county_fields import (
     FIPS,
     MORE_INFO,
-    STATE,
 )
 
 MAND_ARGS = 1
