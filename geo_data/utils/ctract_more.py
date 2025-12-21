@@ -1,8 +1,6 @@
 """
 Read ctract populations and areas per state into our DB.
 """
-import sys
-
 import backendcore.data.db_connect as dbc
 
 from geo_data.consts import MORE_INFO_URL

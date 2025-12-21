@@ -2,11 +2,8 @@
 This script and the add state data link script should share abstractions.
 """
 from common.constants import (
-    ERROR,
     SUCCESS,
 )
-
-import backendcore.data.db_connect as dbc
 
 import geo_data.country_fields as cfld
 import geo_data.country_query as cqry

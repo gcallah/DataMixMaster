@@ -1,15 +1,9 @@
 """
 Read county populations and areas per state into our DB.
 """
-import sys
-import csv
-
-# import backendcore.data.db_connect as dbc
-
-# import geo_data.state_query as sqry
-
-import geo_data.county_fields
+from geo_data.utils.check_if_prod import check_db
 """
+import geo_data.county_fields
 from geo_data.county_fields import (
     STATE,
     COUNTY_NM,
@@ -19,7 +13,6 @@ from geo_data.county_fields import (
 )
 """
 
-from geo_data.utils.check_if_prod import check_db
 
 """
 
@@ -99,7 +92,7 @@ def insert_new_flds(state, counties):
 def main():
     check_db()
     exit(1)
-"""
+    """
     if len(sys.argv) < MAND_ARGS + 1:
         print(USAGE)
         exit(1)
@@ -110,7 +103,7 @@ def main():
     counties = parse_input(filenm)
     # print(f'{counties=}')
     # insert_new_flds(state, counties)
-"""
+    """
 
 
 if __name__ == '__main__':

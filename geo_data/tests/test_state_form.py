@@ -1,7 +1,3 @@
-import pytest
-
-import backendcore.data.form_filler as ff
-
 import geo_data.state_form as sform
 
 

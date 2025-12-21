@@ -1,5 +1,3 @@
-import pytest
-
 import hmda.utils.aggr_util_flds as agf
 
 from geo_data.consts import COUNTRIES

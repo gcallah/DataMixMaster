@@ -16,7 +16,6 @@ from geo_data.ami_query import AMI_DB, AMI_COLLECT
 from geo_data.ami_fields import (
     COUNTY_NM,
     FIPS,
-    STATE,
 )
 
 MAND_ARGS = 1

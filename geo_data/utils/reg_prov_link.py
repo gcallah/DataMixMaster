@@ -1,8 +1,6 @@
 """
 Read county populations and areas per state into our DB.
 """
-import backendcore.data.db_connect as dbc
-
 from backendcore.data.fields import ORIGIN
 
 from geo_data.can_prov_fields import REGION

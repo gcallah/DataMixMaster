@@ -50,7 +50,7 @@ def test_get_state_nm(temp_state):
 
 
 def test_get_state_nm_bad_code(temp_state):
-    assert sqry.get_state_nm('A bogus state code') == None
+    assert sqry.get_state_nm('A bogus state code') is None
 
 
 def test_state_exists(temp_state):
@@ -77,19 +77,19 @@ def test_fetch_by_code_not_there(temp_state):
 
 def test_fetch_list(temp_state):
     states = sqry.fetch_list()
-    assert(isinstance(states, list))
-    assert(len(states) > 0)
+    assert isinstance(states, list)
+    assert (len(states) > 0)
 
 
 def test_fetch_dict(temp_state):
     states = sqry.fetch_dict()
-    assert(isinstance(states, dict))
-    assert(len(states) > 0)
+    assert isinstance(states, dict)
+    assert (len(states) > 0)
 
 
 def test_fetch_codes(temp_state):
     states = sqry.fetch_codes()
-    assert type(states) == list
+    assert isinstance(states, list)
     assert len(states) > 0
 
 
