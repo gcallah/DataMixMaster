@@ -279,14 +279,14 @@
 {"_id":{"$oid":"63fb32fe49cbc27e34baf19d"},"API_ID":"FLSLOAS","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63fd9012dcb9884b9796a720"},"API_ID":"PCU325325","fetches":4,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63fb337202e99ccdb7baf19d"},"API_ID":"RUS.GE.EST","fetches":128,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63fd7ffa9bb842887ddebdbe"},"API_ID":"WPU0613020T1","fetches":24,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63fd9012dcb9884b9796a721"},"API_ID":"PCU3251993251991","fetches":26,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63fd7ffa9bb842887ddebdbe"},"API_ID":"WPU0613020T1","fetches":25,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63fd9012dcb9884b9796a721"},"API_ID":"PCU3251993251991","fetches":27,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63fb337302e99ccdb7baf19f"},"API_ID":"RUS.NE.IMP.GNFS.CD","fetches":120,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63fea27ed70a358b4b0f2692"},"API_ID":"197","fetches":8,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63fea378d70a358b4b0f2694"},"API_ID":"196","fetches":8,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63fea1fad70a358b4b0f2690"},"API_ID":"198","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63fea542d70a358b4b0f269b"},"API_ID":"194","fetches":7,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"63fea16e326c9295dd45a002"},"API_ID":"199","fetches":670090,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"63fea16e326c9295dd45a002"},"API_ID":"199","fetches":704808,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63feafd0915e83c04728c2cc"},"API_ID":"WB1889289","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63f3bd62caa10c9834fd0c11"},"API_ID":"USPHCI","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"63fea5ddd70a358b4b0f269d"},"API_ID":"193","fetches":9,"errors":0,"consec_errors":0}
@@ -336,7 +336,7 @@
 {"_id":{"$oid":"6408ca1647aacfa929bdf89b"},"API_ID":"DGS30","fetches":29,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"640e4b73798f1b059b0292c8"},"API_ID":"AIRRPMTSID11","fetches":139,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6408ca1747aacfa929bdf89c"},"API_ID":"DGS3","fetches":30,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"640ffd52d4cab453a3ffa148"},"API_ID":"WPU0614","fetches":15,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"640ffd52d4cab453a3ffa148"},"API_ID":"WPU0614","fetches":16,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"64082cdca24c3239437e92f1"},"API_ID":"AUS.AG.LND.AGRI.K2","fetches":7,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"641005e6d4cab453a3ffa14a"},"API_ID":"USA.NY.GDP.MKTP.KD.ZG","fetches":12,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"641109b1863e7f932af85b88"},"API_ID":"DEXINUS","fetches":13,"errors":0,"consec_errors":0}
@@ -752,7 +752,7 @@
 {"_id":{"$oid":"6521f5fdcfe9e1fa7534ea26"},"API_ID":"ACTLISCOUMI","fetches":9,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6525bff5b773318360526058"},"API_ID":"MEHOINUSALA646N","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6525c3f44201c575bd526060"},"API_ID":"USA.IS.AIR.GOOD.MT.K1","fetches":4,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"651ec96cdb5e83255f0dbeea"},"API_ID":"ACTLISCOUNY","fetches":6,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"651ec96cdb5e83255f0dbeea"},"API_ID":"ACTLISCOUNY","fetches":7,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6525c3f44201c575bd52605f"},"API_ID":"CES4348100001","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6512f67e08835c4c25549848"},"API_ID":"ARE.MS.MIL.TOTL.TF.ZS","fetches":12,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6525c4414201c575bd526062"},"API_ID":"GCT1502FL","fetches":3,"errors":0,"consec_errors":0}
@@ -3475,7 +3475,7 @@
 {"_id":{"$oid":"6570be0f8eef022f44b48690"},"API_ID":"GRC.VA.EST","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570bdda8eef022f44b48674"},"API_ID":"BWA.VA.EST","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570bdd68eef022f44b48672"},"API_ID":"BEL.VA.EST","fetches":2,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6570bdc68eef022f44b4866a"},"API_ID":"WPU06130271","fetches":7,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6570bdc68eef022f44b4866a"},"API_ID":"WPU06130271","fetches":8,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570bdc78eef022f44b4866b"},"API_ID":"IHLIDXNSAUS","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570bdd38eef022f44b48671"},"API_ID":"BRB.VA.EST","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570be1c8eef022f44b48697"},"API_ID":"ISR.VA.EST","fetches":2,"errors":0,"consec_errors":0}
@@ -3996,7 +3996,7 @@
 {"_id":{"$oid":"6570c1ff8eef022f44b4888c"},"API_ID":"LASTHPI","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570c2018eef022f44b4888d"},"API_ID":"MESTHPI","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570c2088eef022f44b48892"},"API_ID":"MSSTHPI","fetches":5,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6570c2138eef022f44b48899"},"API_ID":"NYSTHPI","fetches":5,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6570c2138eef022f44b48899"},"API_ID":"NYSTHPI","fetches":6,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570c2098eef022f44b48893"},"API_ID":"MOSTHPI","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570c2108eef022f44b48898"},"API_ID":"NJSTHPI","fetches":5,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570c20c8eef022f44b48895"},"API_ID":"NESTHPI","fetches":5,"errors":0,"consec_errors":0}
@@ -7428,7 +7428,7 @@
 {"_id":{"$oid":"6570da478eef022f44b495f4"},"API_ID":"MOHVAC","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570da4b8eef022f44b495f7"},"API_ID":"NVHVAC","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570da4e8eef022f44b495f9"},"API_ID":"NJHVAC","fetches":2,"errors":0,"consec_errors":0}
-{"_id":{"$oid":"6570da518eef022f44b495fb"},"API_ID":"NYHVAC","fetches":2,"errors":0,"consec_errors":0}
+{"_id":{"$oid":"6570da518eef022f44b495fb"},"API_ID":"NYHVAC","fetches":3,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570da528eef022f44b495fc"},"API_ID":"NCHVAC","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570da558eef022f44b495fe"},"API_ID":"OHHVAC","fetches":2,"errors":0,"consec_errors":0}
 {"_id":{"$oid":"6570da588eef022f44b49600"},"API_ID":"ORHVAC","fetches":2,"errors":0,"consec_errors":0}
