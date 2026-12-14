@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How DataMixMaster works</title>
+  <meta name="description" content="The pipeline from many sources to one table: fetch, shape, convert frequency by domain, join, finish and deliver.">
+  <meta property="og:title" content="How DataMixMaster works">
+  <meta property="og:description" content="The pipeline from many sources to one table: fetch, shape, convert frequency by domain, join, finish and deliver.">
+  <meta property="og:image" content="https://gcallah.github.io/DataMixMaster/og.png">
+  <meta property="og:url" content="https://gcallah.github.io/DataMixMaster/how-it-works.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><img src="logo.png" alt="DataMixMaster" width="238" height="28"></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html" aria-current="page">How it works</a>
+      <a href="aql.html">AQL guide</a>
+      <a href="sources.html">Sources</a>
+      <a href="https://github.com/gcallah/DataMixMaster">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section>
+  <p class="eyebrow">How it works</p>
+  <h1>From many sources to one table</h1>
+  <p class="lede">Every report runs the same pipeline: fetch each data set,
+  shape it, convert it to a common frequency, join everything on the date, then
+  finish and deliver the result.</p>
+</section>
+
+<section>
+  <h2>The pipeline</h2>
+  <ol class="steps">
+    <li><h3>Fetch</h3>
+      <p>Each data set in the catalogue records where its data comes from (a
+      FRED series, a World Bank indicator, a CSV URL, and so on). It also
+      records which column holds the values, how often the data is published,
+      and what kind of quantity it is. <a href="sources.html">See the sources</a>.</p></li>
+    <li><h3>Shape</h3>
+      <p>Optionally keep only the rows you want (for example
+      <code>statefips == 48</code>), set column types, shift the dates, and
+      rename or format columns.</p></li>
+    <li><h3>Convert the frequency</h3>
+      <p>Every column is converted to the report's frequency. The default rule
+      comes from the column's domain (below). An AQL program can override it
+      for any column with its own function, and say which end of each period
+      is closed and which end labels it.</p></li>
+    <li><h3>Join</h3>
+      <p>The data sets are joined on their date key with an outer join, so a
+      date that appears in any source is kept. The join needs the data sets to
+      share a frequency and at least one date. If two data sets use the same
+      column name, each copy gets <em>(from &lt;data set name&gt;)</em> added.</p></li>
+    <li><h3>Finish</h3>
+      <p>Set a title, drop rows before a start date, handle missing values,
+      and sort.</p></li>
+    <li><h3>Deliver</h3>
+      <p>Return the table as JSON, CSV, or an HTML table with footnotes, or
+      save it as a report to view again later.</p></li>
+  </ol>
+</section>
+
+<section id="domains">
+  <h2>Conversion follows meaning</h2>
+  <p>Converting a series to another frequency is only correct if the
+  conversion suits what the numbers measure. Each column's <em>domain</em>
+  picks the rule:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Domain</th><th>To a longer period (e.g. month → quarter)</th><th>To a shorter period (e.g. quarter → month)</th></tr></thead>
+    <tbody>
+      <tr><td>total</td><td>Sum the shorter periods</td><td>Divide the longer period's value evenly</td></tr>
+      <tr><td>cumulative</td><td>Take the last value</td><td>Interpolate linearly between periods</td></tr>
+      <tr><td>percent change</td><td>Compound the changes</td><td>Divide evenly, as for totals</td></tr>
+      <tr><td>percentage, price, index, average, rate, ratio, rating, ranking</td><td>Average the shorter periods</td><td>Repeat the longer period's value</td></tr>
+    </tbody>
+  </table></div>
+  <p>Here is one quarter of monthly figures converted under four
+  domains:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Domain</th><th class="num">Jan</th><th class="num">Feb</th><th class="num">Mar</th><th class="num">Q1</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>total</td><td class="num">1</td><td class="num">2</td><td class="num">4</td><td class="num">7</td><td>sum</td></tr>
+      <tr><td>rate</td><td class="num">1</td><td class="num">2</td><td class="num">4</td><td class="num">2.33</td><td>mean</td></tr>
+      <tr><td>cumulative</td><td class="num">1</td><td class="num">2</td><td class="num">4</td><td class="num">4</td><td>last</td></tr>
+      <tr><td>percent change</td><td class="num">1%</td><td class="num">2%</td><td class="num">4%</td><td class="num">7.14%</td><td>1.01 × 1.02 × 1.04 − 1</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Summing a monthly rate into a quarter, or averaging monthly
+  totals, gives a number that looks plausible and is wrong. Setting the domain
+  once on the data set prevents that in every report that uses it.</p>
+</section>
+
+<section>
+  <h2>Frequencies</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Code</th><th>Frequency</th></tr></thead>
+    <tbody>
+      <tr><td><code>1D</code></td><td>Daily</td></tr>
+      <tr><td><code>7D</code></td><td>Weekly</td></tr>
+      <tr><td><code>1M</code></td><td>Monthly (the default)</td></tr>
+      <tr><td><code>1Q</code></td><td>Quarterly</td></tr>
+      <tr><td><code>1Y</code></td><td>Annual</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Missing data</h2>
+  <p>After the join, some dates will have values in one column and not in
+  another. Choose what happens:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Setting</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td><code>REMOVE</code></td><td>Drop any row with a missing value (the default)</td></tr>
+      <tr><td><code>LEAVE</code></td><td>Keep the row with the gap</td></tr>
+      <tr><td><code>ZERO</code></td><td>Fill the gap with zero</td></tr>
+      <tr><td><code>PREV</code></td><td>Use the previous row's value</td></tr>
+      <tr><td><code>NEXT</code></td><td>Use the next row's value</td></tr>
+    </tbody>
+  </table></div>
+  <p>AQL also accepts <code>strip_nan</code> (same as <code>REMOVE</code>)
+  and <code>no_filter</code> (same as <code>LEAVE</code>).</p>
+</section>
+
+<section>
+  <h2>Output</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th><code>fmt</code></th><th>You get</th></tr></thead>
+    <tbody>
+      <tr><td><code>json</code></td><td>The table as JSON (the default)</td></tr>
+      <tr><td><code>csv</code></td><td>A CSV file, ready for a spreadsheet</td></tr>
+      <tr><td><code>html</code></td><td>An HTML table with footnotes</td></tr>
+      <tr><td><code>ptml</code></td><td>A complete HTML page around that table</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <span>DataMixMaster is open source: <a href="https://github.com/gcallah/DataMixMaster">gcallah/DataMixMaster</a></span>
+    <span>By <a href="https://gcallah.github.io/">Gene Callahan</a></span>
+  </div>
+</footer>
+</body>
+</html>

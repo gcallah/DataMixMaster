@@ -1,0 +1,122 @@
+/* DataMixMaster site. Colours come from the logo: green #26ce78, indigo #6b7dd5. */
+:root {
+  --green: #26ce78;
+  --green-deep: #0f7a45;     /* green dark enough for text on white */
+  --indigo: #6b7dd5;
+  --indigo-deep: #3546b0;    /* links and headings accents */
+  --ink: #161b3d;            /* body text */
+  --muted: #545a7a;
+  --paper: #ffffff;
+  --wash: #f4f6fd;           /* panels */
+  --line: #dde1f0;
+  --code-bg: #f1f3fa;
+  --radius: 6px;
+  --measure: 68ch;
+  --wide: 72rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 17px/1.6 var(--font);
+  color: var(--ink);
+  background: var(--paper);
+}
+a { color: var(--indigo-deep); text-underline-offset: 2px; }
+a:hover { color: var(--green-deep); }
+img { max-width: 100%; height: auto; }
+
+/* ---- header / nav ---- */
+.site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.site-header .inner {
+  max-width: var(--wide); margin: 0 auto; padding: .9rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+}
+.brand img { display: block; height: 30px; width: auto; }
+.site-nav { display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: .95rem; }
+.site-nav a { color: var(--muted); text-decoration: none; padding: .2rem 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover { color: var(--ink); }
+.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--green); }
+
+/* ---- layout ---- */
+main { max-width: var(--wide); margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+main > section { margin-top: 3.5rem; }
+main > section:first-child { margin-top: 0; }
+p, li { max-width: var(--measure); }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 4.2vw, 3rem); margin: 0 0 1rem; }
+h2 { font-size: 1.65rem; margin: 0 0 .9rem; }
+h3 { font-size: 1.15rem; margin: 1.8rem 0 .5rem; }
+.lede { font-size: 1.2rem; color: var(--muted); max-width: 58ch; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 600; color: var(--green-deep); margin: 0 0 .5rem; }
+
+/* ---- hero ---- */
+.hero { padding: 1.5rem 0 .5rem; }
+.hero h1 { max-width: 20ch; }
+.hero h1 .hl { color: var(--green-deep); }
+.actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.6rem; }
+.btn {
+  display: inline-block; padding: .65rem 1.15rem; border-radius: var(--radius);
+  font-weight: 600; text-decoration: none; border: 2px solid var(--indigo-deep);
+}
+.btn.primary { background: var(--indigo-deep); color: #fff; }
+.btn.primary:hover { background: #2a388f; border-color: #2a388f; color: #fff; }
+.btn.secondary { color: var(--indigo-deep); }
+.btn.secondary:hover { background: var(--wash); }
+
+/* ---- cards ---- */
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.card { background: var(--wash); border-radius: var(--radius); padding: 1.15rem 1.25rem; border-top: 3px solid var(--indigo); }
+.card.fix { border-top-color: var(--green); }
+.card h3 { margin-top: 0; }
+.card p { margin: .4rem 0 0; font-size: .97rem; }
+.pair { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+
+/* ---- figures ---- */
+figure { margin: 1.5rem 0; }
+figcaption { font-size: .9rem; color: var(--muted); margin-top: .5rem; max-width: var(--measure); }
+.diagram { overflow-x: auto; }
+.diagram svg { display: block; min-width: 40rem; width: 100%; height: auto; }
+
+/* ---- tables ---- */
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: .55rem .9rem .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 1.2rem; }
+
+/* ---- code ---- */
+code { font-family: var(--mono); font-size: .88em; background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre {
+  font-family: var(--mono); font-size: .86rem; line-height: 1.5;
+  background: var(--code-bg); border-left: 3px solid var(--indigo);
+  padding: 1rem 1.2rem; border-radius: var(--radius); overflow-x: auto;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+.yaml .k { color: var(--indigo-deep); font-weight: 600; }
+.yaml .c { color: var(--muted); font-style: italic; }
+
+/* ---- steps ---- */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 3rem; margin-bottom: 1.4rem; }
+ol.steps > li::before {
+  content: counter(step); position: absolute; left: 0; top: .05rem;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--green); color: #06331c; font-weight: 700;
+  display: grid; place-items: center;
+}
+ol.steps h3 { margin: 0 0 .25rem; }
+
+.note { background: var(--wash); border-left: 3px solid var(--green); padding: .8rem 1rem; border-radius: var(--radius); max-width: var(--measure); }
+
+/* ---- footer ---- */
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.site-footer .inner { max-width: var(--wide); margin: 0 auto; padding: 1.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: space-between; }
+
+@media (max-width: 40rem) {
+  body { font-size: 16px; }
+  main { padding-top: 1.5rem; }
+}

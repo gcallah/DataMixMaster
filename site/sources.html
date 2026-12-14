@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data sources · DataMixMaster</title>
+  <meta name="description" content="FRED, World Bank, Statistics Canada, NOAA, Intrinio and CSV sources, plus geographic reference data.">
+  <meta property="og:title" content="Data sources · DataMixMaster">
+  <meta property="og:description" content="FRED, World Bank, Statistics Canada, NOAA, Intrinio and CSV sources, plus geographic reference data.">
+  <meta property="og:image" content="https://gcallah.github.io/DataMixMaster/og.png">
+  <meta property="og:url" content="https://gcallah.github.io/DataMixMaster/sources.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><img src="logo.png" alt="DataMixMaster" width="238" height="28"></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="aql.html">AQL guide</a>
+      <a href="sources.html" aria-current="page">Sources</a>
+      <a href="https://github.com/gcallah/DataMixMaster">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section>
+  <p class="eyebrow">Sources</p>
+  <h1>Where the data comes from</h1>
+  <p class="lede">The catalogue is a list of data sets. Each one records where
+  its numbers come from and how to read them, so any of them can be joined with
+  any other.</p>
+</section>
+
+<section>
+  <h2>Source types</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Type</th><th>What it reads</th></tr></thead>
+    <tbody>
+      <tr><td><code>FRED</code></td><td>Economic series from the Federal Reserve Bank of St. Louis: rates, employment, prices, claims and more.</td></tr>
+      <tr><td><code>WBANK</code></td><td>World Bank indicators by country.</td></tr>
+      <tr><td><code>STATCAN</code></td><td>Statistics Canada tables.</td></tr>
+      <tr><td><code>NCEI</code></td><td>Climate and weather data from NOAA's National Centers for Environmental Information.</td></tr>
+      <tr><td><code>Intrinio</code></td><td>Financial market data from Intrinio.</td></tr>
+      <tr><td><code>CSVURL</code></td><td>Any CSV published at a URL.</td></tr>
+      <tr><td><code>CSVFILE</code></td><td>A CSV file of your own.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Adding a data set means filling in the form for its type: the source's ID
+  for the series, which column holds the values, how often it is published and
+  its domain. From then on it can be used in any report.</p>
+</section>
+
+<section>
+  <h2>What each data set records</h2>
+  <div class="grid">
+    <div class="card"><h3>Where</h3><p>Source type and the series ID or URL.</p></div>
+    <div class="card"><h3>What</h3><p>Which column holds the data, its units, and its domain (total, rate, percent change…).</p></div>
+    <div class="card"><h3>When</h3><p>How often it is published, and how its dates are written.</p></div>
+    <div class="card"><h3>Context</h3><p>A category, so the catalogue can be browsed by topic.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Reference data</h2>
+  <p>Combining data often means combining geographies too. DataMixMaster
+  includes reference tables that link codes to places. These are served by the
+  <code>/GeoData</code> endpoints:</p>
+  <ul>
+    <li>US regions, divisions, states, counties, metropolitan statistical
+    areas and census tracts, with the links between them.</li>
+    <li>Canadian regions and provinces.</li>
+    <li>UN regions, subregions and countries.</li>
+  </ul>
+  <p>Area median income figures are served by <code>/DMMData</code>.</p>
+  <p>The job-postings example uses this kind of data: it filters a national
+  data set to one state by its FIPS code.</p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <span>DataMixMaster is open source: <a href="https://github.com/gcallah/DataMixMaster">gcallah/DataMixMaster</a></span>
+    <span>By <a href="https://gcallah.github.io/">Gene Callahan</a></span>
+  </div>
+</footer>
+</body>
+</html>

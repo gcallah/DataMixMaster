@@ -93,3 +93,7 @@ create_heroku: FORCE
 pull: new_core
 	git pull
 	git submodule update
+
+# Rebuild the GitHub Pages site in site/ (content lives in bin/build_site.py).
+site: FORCE
+	python3 bin/build_site.py

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataMixMaster: combine data sets that don’t line up</title>
+  <meta name="description" content="DataMixMaster joins series from FRED, the World Bank, Statistics Canada, NOAA and your own files into one table, converting each to a common frequency by what it measures.">
+  <meta property="og:title" content="DataMixMaster: combine data sets that don’t line up">
+  <meta property="og:description" content="DataMixMaster joins series from FRED, the World Bank, Statistics Canada, NOAA and your own files into one table, converting each to a common frequency by what it measures.">
+  <meta property="og:image" content="https://gcallah.github.io/DataMixMaster/og.png">
+  <meta property="og:url" content="https://gcallah.github.io/DataMixMaster/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><img src="logo.png" alt="DataMixMaster" width="238" height="28"></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="aql.html">AQL guide</a>
+      <a href="sources.html">Sources</a>
+      <a href="https://github.com/gcallah/DataMixMaster">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <p class="eyebrow">Open-source data combining</p>
+  <h1>Combine data sets that were <span class="hl">never meant to fit together</span>.</h1>
+  <p class="lede">DataMixMaster pulls series from FRED, the World Bank, Statistics
+  Canada, NOAA, Intrinio and your own CSV files. It puts them all on one
+  calendar, converts each value in the way that suits what it measures, and joins
+  them into a single table.</p>
+  <div class="actions">
+    <a class="btn primary" href="how-it-works.html">See how it works</a>
+    <a class="btn secondary" href="aql.html">Read the AQL guide</a>
+  </div>
+</section>
+
+<section>
+  <h2>Why combining data is hard</h2>
+  <p>The question is usually simple: did jobless claims rise with Covid cases?
+  Do housing starts follow interest rates? The work of answering it is not,
+  because no two sources agree on how to publish a number.</p>
+  <div class="grid">
+    <div class="card"><h3>Different frequencies</h3>
+      <p>Cases are daily, claims are weekly, unemployment is monthly, GDP is
+      quarterly. Rows don't line up, so you can't simply put the columns side by side.</p></div>
+    <div class="card"><h3>Different meanings</h3>
+      <p>A monthly total should be summed into a quarter. A rate should be
+      averaged. A running total should take its last value. Treat them all the
+      same and the numbers come out wrong.</p></div>
+    <div class="card"><h3>Different calendars</h3>
+      <p>One source dates a week by its first day, another by its last. A
+      one-day offset is enough to make every row miss its partner.</p></div>
+    <div class="card"><h3>Different names and gaps</h3>
+      <p>Two sources both call their column <code>value</code>. One has gaps
+      the other doesn't. Somebody has to decide what goes in the holes.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What DataMixMaster does about it</h2>
+  <div class="grid">
+    <div class="card fix"><h3>One target frequency</h3>
+      <p>Pick daily, weekly, monthly, quarterly or annual. Every series is
+      converted to it, whether it starts out more or less frequent.</p></div>
+    <div class="card fix"><h3>Conversion by meaning</h3>
+      <p>Each column carries a <em>domain</em>, such as total, cumulative,
+      percent change or rate. The domain decides how its values are summed,
+      averaged, compounded, divided or carried forward.
+      <a href="how-it-works.html#domains">See the rules</a>.</p></div>
+    <div class="card fix"><h3>Aligned dates</h3>
+      <p>Choose where periods start, shift a series' dates, and say whether
+      each period is labelled by its first or last day.</p></div>
+    <div class="card fix"><h3>Clean joins</h3>
+      <p>Series are joined on their dates. Clashing column names are told
+      apart automatically. Missing values are dropped, kept, zeroed or filled
+      from a neighbouring row, whichever you choose.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>An example: Covid and jobs in Texas</h2>
+  <p>This example program ships in the repository. It combines three
+  sources that share nothing but the calendar: daily Covid case and death
+  counts from the CDC, weekly initial jobless claims from FRED, and a daily
+  job-postings index covering every state.</p>
+  <figure class="diagram">
+<svg viewBox="0 0 960 300" role="img" aria-labelledby="pipe-title pipe-desc">
+  <title id="pipe-title">Three mismatched series become one weekly table</title>
+  <desc id="pipe-desc">A daily case count, a weekly claims series and a daily
+  job-postings index each pass through an alignment step and are joined on
+  their dates into one weekly table.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+            markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#545a7a"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, sans-serif" font-size="14" fill="#161b3d">
+    <!-- sources -->
+    <g>
+      <rect x="10" y="20" width="230" height="64" rx="6" fill="#f4f6fd" stroke="#6b7dd5"/>
+      <text x="24" y="46" font-weight="600">Covid cases (CDC)</text>
+      <text x="24" y="68" fill="#545a7a">daily · counts</text>
+      <rect x="10" y="118" width="230" height="64" rx="6" fill="#f4f6fd" stroke="#6b7dd5"/>
+      <text x="24" y="144" font-weight="600">Jobless claims (FRED)</text>
+      <text x="24" y="166" fill="#545a7a">weekly · counts</text>
+      <rect x="10" y="216" width="230" height="64" rx="6" fill="#f4f6fd" stroke="#6b7dd5"/>
+      <text x="24" y="242" font-weight="600">Job postings, all states</text>
+      <text x="24" y="264" fill="#545a7a">daily · % change</text>
+    </g>
+    <!-- align -->
+    <rect x="330" y="20" width="300" height="260" rx="8" fill="#ffffff" stroke="#26ce78" stroke-width="2"/>
+    <text x="350" y="52" font-weight="700" font-size="15">Align each series</text>
+    <text x="350" y="86">Sum daily counts into weeks</text>
+    <text x="350" y="114">Keep claims as they are</text>
+    <text x="350" y="142">Keep only Texas rows</text>
+    <text x="350" y="170">Shift dates one day to line up</text>
+    <text x="350" y="198">Cast types, rename, format</text>
+    <text x="350" y="242" fill="#545a7a">all on a 7-day calendar</text>
+    <text x="350" y="262" fill="#545a7a">starting 2020-02-01</text>
+    <!-- arrows in -->
+    <line x1="240" y1="52" x2="326" y2="100" stroke="#545a7a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="240" y1="150" x2="326" y2="150" stroke="#545a7a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="240" y1="248" x2="326" y2="200" stroke="#545a7a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <!-- join -->
+    <line x1="630" y1="150" x2="706" y2="150" stroke="#545a7a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="640" y="140" fill="#545a7a" font-size="12">join on date</text>
+    <rect x="710" y="60" width="240" height="180" rx="6" fill="#f4f6fd" stroke="#6b7dd5"/>
+    <text x="726" y="88" font-weight="700">One weekly table</text>
+    <line x1="726" y1="102" x2="934" y2="102" stroke="#dde1f0"/>
+    <text x="726" y="124" fill="#545a7a" font-size="13">week · cases · deaths ·</text>
+    <text x="726" y="144" fill="#545a7a" font-size="13">claims · postings</text>
+    <rect x="726" y="160" width="208" height="12" rx="2" fill="#dde1f0"/>
+    <rect x="726" y="180" width="208" height="12" rx="2" fill="#dde1f0"/>
+    <rect x="726" y="200" width="208" height="12" rx="2" fill="#dde1f0"/>
+    <text x="726" y="230" fill="#0f7a45" font-size="13">CSV · JSON · HTML</text>
+  </g>
+</svg>
+
+    <figcaption>Each series is shaped on its own. The results are then joined on
+    their dates into one weekly table. Change <code>STATE_ABBR</code>,
+    <code>FULL_STATE</code> and <code>FIPS</code> to run the same report for
+    another state.</figcaption>
+  </figure>
+  <p>The whole program is about thirty lines of YAML. The
+  <a href="aql.html#example">AQL guide walks through it line by line</a>.</p>
+</section>
+
+<section>
+  <h2>Two ways to use it</h2>
+  <div class="pair">
+    <div>
+      <h3>Ask the API</h3>
+      <p>Pass the catalogue IDs of the data sets you want, plus a frequency, a
+      missing-data rule and a format. You get back the joined table:</p>
+<pre><code>GET /Reports/create?api_ids=&lt;id&gt;,&lt;id&gt;
+    &amp;freq=1Q&amp;missing-data=PREV&amp;fmt=csv</code></pre>
+      <p><code>GET /APIData/list</code> lists the catalogue.</p>
+    </div>
+    <div>
+      <h3>Write an AQL program</h3>
+      <p>For full control, describe the report in AQL. AQL is a small YAML
+      language: filter rows, convert columns one by one, rename and format them,
+      shift dates, then set what happens after the join.</p>
+      <p><a href="aql.html">Learn AQL</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <span>DataMixMaster is open source: <a href="https://github.com/gcallah/DataMixMaster">gcallah/DataMixMaster</a></span>
+    <span>By <a href="https://gcallah.github.io/">Gene Callahan</a></span>
+  </div>
+</footer>
+</body>
+</html>
