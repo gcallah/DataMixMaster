@@ -14,8 +14,8 @@ on:
 
 env:
   LOCAL_MONGO: 1
-  KOUKOU_HOME: /home/runner/work/APIMixMaster/APIMixMaster/
-  PYTHONPATH: /home/runner/work/APIMixMaster/APIMixMaster/:/home/runner/work/APIMixMaster/APIMixMaster/journal/
+  KOUKOU_HOME: ${{ github.workspace }}/
+  PYTHONPATH: ${{ github.workspace }}/:${{ github.workspace }}/journal/
   SENDGRID_API_KEY: ${{secrets.SENDGRID_API_KEY}}
   DS_ADDER_KEY: ${{secrets.DS_ADDER_KEY}}
 
