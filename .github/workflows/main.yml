@@ -27,7 +27,8 @@ jobs:
     # We REALLY don't want to switch envs by changing code!
     runs-on: ubuntu-latest
     # environment: heroku-deploy
-    environment: pa-deploy
+    # Deployment disabled until a cloud deploy target is set up.
+    # environment: pa-deploy
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -48,8 +49,9 @@ jobs:
       - name: Run Python tests.
         run: make all_tests
 
-      # Deploy to PythonAnywhere
-      - name: Deploy to PythonAnywhere
-        run: ./deploy.sh staging
-        env:
-          PA_PWD: ${{secrets.PA_PWD}}
+      # Deployment disabled until a cloud deploy target is set up.
+      # # Deploy to PythonAnywhere
+      # - name: Deploy to PythonAnywhere
+      #   run: ./deploy.sh staging
+      #   env:
+      #     PA_PWD: ${{secrets.PA_PWD}}
