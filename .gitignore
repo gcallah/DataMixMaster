@@ -192,3 +192,7 @@ dashboards/sfa/static/
 # Paradev workspace state
 .paradev/server.pid
 .paradev/config.local.json
+
+# The website's images are committed.
+!site/*.png
+!site-src/*.png
