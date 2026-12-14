@@ -23,12 +23,12 @@ def create_rpt_dest(dest_nm: str, auth_users):
     rpt_dest = {NAME: dest_nm, AUTH_USERS: auth_users}
     if exists(dest_nm):
         raise ValueError(f'{dest_nm} already exists in {RPT_DEST_COLLECT}')
-    return dbc.insert_doc(API_DB, RPT_DEST_COLLECT, rpt_dest)
+    return dbc.create(API_DB, RPT_DEST_COLLECT, rpt_dest)
 
 
 def fetch_rpt_dests():
-    raw_rpt_dest_list = dbc.fetch_all(API_DB, RPT_DEST_COLLECT,
-                                      sort=dbc.ASC, sort_fld=NAME)
+    raw_rpt_dest_list = dbc.read(API_DB, RPT_DEST_COLLECT,
+                                 sort=dbc.ASC, sort_fld=NAME)
     rpt_dest_list = []
     for dest in raw_rpt_dest_list:
         rpt_dest_list.append(dest.get(NAME, ''))
@@ -36,8 +36,8 @@ def fetch_rpt_dests():
 
 
 def fetch_rpt_dests_w_auth():
-    raw_rpt_dest_list = dbc.fetch_all(API_DB, RPT_DEST_COLLECT,
-                                      sort=dbc.ASC, sort_fld=NAME)
+    raw_rpt_dest_list = dbc.read(API_DB, RPT_DEST_COLLECT,
+                                 sort=dbc.ASC, sort_fld=NAME)
     rpt_dest_list = []
     for dest in raw_rpt_dest_list:
         dest_rec = {NAME: dest.get(NAME, ''),
@@ -52,7 +52,7 @@ def fetch_rpt_dest(dest_nm: str):
     record based on just dest_nm.
     """
     try:
-        return dbc.fetch_one(API_DB, RPT_DEST_COLLECT, {NAME: dest_nm})
+        return dbc.read_one(API_DB, RPT_DEST_COLLECT, {NAME: dest_nm})
     except Exception as err:
         print(err)
     return None

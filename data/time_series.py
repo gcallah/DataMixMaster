@@ -7,6 +7,7 @@ from common.constants import (
     NAME,
 )
 import backendcore.data.db_connect as dbc
+from backendcore.common.constants import OBJ_ID_NM
 import data.data_fmts as dfmt
 import data.domain as dom
 import data.freq as frq
@@ -48,10 +49,10 @@ def fetch_time_series(name, fmt=dfmt.CSV):
     """
     db_nm = dbc.TIME_SERIES_DB
     print(f'fetching time series from {db_nm=} and {TIME_SERIES_COLLECT=}')
-    rec = dbc.fetch_one(db_nm, TIME_SERIES_COLLECT, filters={NAME: name})
+    rec = dbc.read_one(db_nm, TIME_SERIES_COLLECT, filters={NAME: name})
     if rec is not None:
         if fmt == dfmt.JSON:
-            rec[dbc.DB_ID] = str(rec[dbc.DB_ID])
+            rec[OBJ_ID_NM] = str(rec[OBJ_ID_NM])
             return rec
         elif fmt == dfmt.CSV:
             return time_series_to_csv(rec)
@@ -81,12 +82,12 @@ def create_time_series(tseries_flds):
         raise ValueError(f'Invalid data type: {tseries_flds[DATA_TYPE]=}')
     else:
         db_nm = dbc.TIME_SERIES_DB
-        return dbc.insert_doc(db_nm, TIME_SERIES_COLLECT, tseries_flds)
+        return dbc.create(db_nm, TIME_SERIES_COLLECT, tseries_flds)
 
 
 def del_time_series(name):
     db_nm = dbc.TIME_SERIES_DB
-    return dbc.del_one(db_nm, TIME_SERIES_COLLECT, {NAME: name})
+    return dbc.delete(db_nm, TIME_SERIES_COLLECT, {NAME: name})
 
 
 def main():

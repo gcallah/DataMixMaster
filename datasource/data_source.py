@@ -156,7 +156,7 @@ class DataSource(RepoObj):
         """
         if not isinstance(flds[NAME], str):
             raise TypeError('Source name must be a string; '
-                            + 'is {type(flds[NAME])=}')
+                            + f'is {type(flds[NAME])=}')
         if not cat_qry.exists(flds[CAT_CODE]):
             raise ValueError(f'{BAD_VAL_FOR} {CAT_CODE}: {flds[CAT_CODE]=}')
         if DTYPE in flds:
@@ -366,11 +366,11 @@ class DataSource(RepoObj):
             self.populate()
         return self.data
 
-    def to_db(self, pass_phrase, user):
+    def to_db(self, pass_phrase, user=None):
         """
         This is going to write this source to our db.
         """
-        return dbc.insert_doc(API_DB, API_COLLECT, self.to_json())
+        return dbc.create(API_DB, API_COLLECT, self.to_json())
 
     def populate(self):
         """

@@ -33,7 +33,7 @@ def test_list_api_form():
     assert len(resp_json) > 0  # should have at least 1 ds!
 
 
-SEC_MANAGER2 = 'backendcore.security.sec_manager2'
+SEC_MANAGER2 = 'backendcore.security.sec_manager'
 
 TEST_API_DATA = {
     "user": "kristian.d.nikolov@gmail.com",

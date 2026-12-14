@@ -53,7 +53,7 @@ def load(recs: list, fltr_func, update_func, db, collect) -> int:
     for rec in recs:
         fltr = fltr_func(rec)
         update = update_func(rec)
-        ret = dbc.update_doc(db, collect, fltr, update)
+        ret = dbc.update(db, collect, fltr, update)
         if not ret:
             return ERROR
     return SUCCESS

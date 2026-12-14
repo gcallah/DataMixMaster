@@ -79,7 +79,7 @@ class MultiKeyCollection(DataCollection):
             print('key exists')
             raise ValueError(f'Attempt to add an existing {primary_key_val=},'
                              f' {secondary_key_val=}')
-        ret = dbc.insert_doc(self.db_nm, self.collect_nm, rec)
+        ret = dbc.create(self.db_nm, self.collect_nm, rec)
         print(f'Inserted record: {ret=}')
         if clear_cache:
             self.clear_cache()
@@ -95,12 +95,13 @@ class MultiKeyCollection(DataCollection):
             raise ValueError(f'Attempt to delete a non-existent'
                              f' {primary_key_val=}, {secondary_key_val=}.')
         if by_id:
-            ret = dbc.del_by_id(self.db_nm, self.collect_nm, primary_key_val)
+            ret = dbc.delete_by_id(self.db_nm, self.collect_nm,
+                                   primary_key_val)
         else:
-            ret = dbc.del_one(self.db_nm,
-                              self.collect_nm,
-                              {self.key_fld: primary_key_val,
-                               self.secondary_key_fld: secondary_key_val})
+            ret = dbc.delete(self.db_nm,
+                             self.collect_nm,
+                             {self.key_fld: primary_key_val,
+                              self.secondary_key_fld: secondary_key_val})
         self.clear_cache()
         return ret
 

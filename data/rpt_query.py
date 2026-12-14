@@ -41,7 +41,7 @@ def _get_rpt_fields(qry_params: str, user: str, sections: list,
     # We will validate the query string with this:
     acmn.get_args_from_str(qry_params)  # will throw exception if invalid
     rpt[QRY_PARAMS] = qry_params
-    if not uqry.user_exists(user):
+    if not uqry.exists(user):
         raise ValueError(f'Invalid {user=}')
     rpt[USER] = user
     rpt[CREATE_DATE] = tfmt.get_today()
@@ -71,7 +71,7 @@ def create_rpt(qry_params: str, user: str, sections: list,
             raise ValueError(f'{rpt_dest} is not a valid report dest')
         elif not rd.is_valid_user(rpt_dest, user):
             raise PermissionError(f'{user} does not have permission '
-                                  + 'to save {rpt_dest}')
+                                  + f'to save {rpt_dest}')
         else:
             edit_grp_nm = uqry.get_users_edit_grp(user)
             if edit_grp_nm is not None:
@@ -80,15 +80,15 @@ def create_rpt(qry_params: str, user: str, sections: list,
             # And we update, not insert, cause we want only one
             # of these! But set `upsert = True` in case it is the first
             # save
-            rpt_id = dbc.upsert_doc(API_DB, RPT_COLLECT,
-                                    {rd.DEST_NM: rpt_dest}, rpt)
+            rpt_id = dbc.upsert(API_DB, RPT_COLLECT,
+                                {rd.DEST_NM: rpt_dest}, rpt)
     else:
         # We're going to update, not insert, because we need one
         # saved report per user/rpt_name combo.
         # upsert will insert the first one.
-        rpt_id = dbc.upsert_doc(API_DB, RPT_COLLECT,
-                                {USER: user, RPT_TITLE: rpt_title},
-                                rpt)
+        rpt_id = dbc.upsert(API_DB, RPT_COLLECT,
+                            {USER: user, RPT_TITLE: rpt_title},
+                            rpt)
 
     return rpt_id
 
@@ -96,7 +96,7 @@ def create_rpt(qry_params: str, user: str, sections: list,
 def del_rpt(rpt_id: str):
     if not exists(rpt_id):
         raise ValueError(f'{rpt_id} is not in the database')
-    return dbc.del_by_id(API_DB, RPT_COLLECT, rpt_id)
+    return dbc.delete_by_id(API_DB, RPT_COLLECT, rpt_id)
 
 
 def get_rpt_id(rpt: dict):
@@ -109,7 +109,7 @@ def fetch_rpt(rpt_key: str):
     record based on just rpt_key.
     """
     if rd.exists(rpt_key):
-        return dbc.fetch_one(API_DB, RPT_COLLECT, {RPT_DEST: rpt_key})
+        return dbc.read_one(API_DB, RPT_COLLECT, {RPT_DEST: rpt_key})
     else:
         if not dbc.is_valid_id(rpt_key):
             return None

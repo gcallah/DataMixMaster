@@ -28,7 +28,7 @@ def fetch_price(price_id: str):
     record based on just email.
     """
     db_nm = dbc.USER_DB
-    return dbc.fetch_one(db_nm, PRICE_COLLECT, filters={PRICE_ID: price_id})
+    return dbc.read_one(db_nm, PRICE_COLLECT, filters={PRICE_ID: price_id})
 
 
 def price_exists(price_id: str):
@@ -46,8 +46,8 @@ def del_price(price_id: str):
         return PRICE_DOESNT_EXIST
     else:
         db_nm = dbc.USER_DB
-        dbc.del_one(db_nm, PRICE_COLLECT,
-                    {PRICE_ID: price_id})
+        dbc.delete(db_nm, PRICE_COLLECT,
+                   {PRICE_ID: price_id})
         return SUCCESS
 
 
@@ -61,8 +61,8 @@ def create_price(price_id: str, amt_cents: int, payment_provider_id: str):
         return PRICE_EXISTS
     else:
         db_nm = dbc.USER_DB
-        dbc.insert_doc(db_nm, PRICE_COLLECT,
-                       {PRICE_ID: price_id,
-                        AMT_CENTS: amt_cents,
-                        PAY_PROV_ID: payment_provider_id})
+        dbc.create(db_nm, PRICE_COLLECT,
+                   {PRICE_ID: price_id,
+                    AMT_CENTS: amt_cents,
+                    PAY_PROV_ID: payment_provider_id})
         return SUCCESS

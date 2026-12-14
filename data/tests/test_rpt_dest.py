@@ -22,9 +22,9 @@ def a_rpt_dest():
     does not blow up other tests.
     """
     test_rpt = deepcopy(TEST_RPT_DEST)
-    dbc.insert_doc(API_DB, rd.RPT_DEST_COLLECT, test_rpt)
+    dbc.create(API_DB, rd.RPT_DEST_COLLECT, test_rpt)
     yield
-    dbc.del_one(API_DB, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
+    dbc.delete(API_DB, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
 
 
 def test_exists(a_rpt_dest):
@@ -38,13 +38,13 @@ def test_not_exists(a_rpt_dest):
 def test_create_rpt_dest_w_user_str():
     ret = rd.create_rpt_dest(TEST_DEST, TEST_USER)
     assert ret is not None
-    dbc.del_one(API_DB, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
+    dbc.delete(API_DB, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
 
 
 def test_create_rpt_dest_w_user_list():
     ret = rd.create_rpt_dest(TEST_DEST, [TEST_USER, TEST_USER2])
     assert ret is not None
-    dbc.del_one(API_DB, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
+    dbc.delete(API_DB, rd.RPT_DEST_COLLECT, filters=TEST_RPT_DEST)
 
 
 def test_create_dup_rpt_dest(a_rpt_dest):

@@ -20,7 +20,7 @@ MOCK_PRICE = {
 def user():
     usr.create_test_user()
     yield usr.fetch_user(usr.TEST_EMAIL)
-    usr.del_user(usr.TEST_EMAIL)
+    usr.delete(usr.TEST_EMAIL)
 
 
 @pytest.mark.skip(
@@ -64,7 +64,7 @@ def test_checkout_success_webhook():
     user = usr.fetch_user(usr.TEST_EMAIL)
     assert user[usr.PAY_PROV_USER_ID] == sp.TEST_CUST_ID
     assert user[usr.PAY_PROV_SID] is None
-    usr.del_user(usr.TEST_EMAIL)
+    usr.delete(usr.TEST_EMAIL)
 
 
 @pytest.mark.skip(

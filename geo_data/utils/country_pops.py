@@ -89,7 +89,7 @@ def insert_new_flds(countries):
         del country[CNTRY_NM]
         # print(f'Going to update {CNTRY_DB=}, '
         #       + f'{CNTRY_COLLECT=}, with {filters=} and {country=}')
-        ret = dbc.update_doc(CNTRY_DB, CNTRY_COLLECT, filters, country)
+        ret = dbc.update(CNTRY_DB, CNTRY_COLLECT, filters, country)
         if ret.matched_count == 0:
             print(country_nm)
         # print(f'{ret.matched_count=}')

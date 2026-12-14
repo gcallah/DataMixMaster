@@ -51,8 +51,8 @@ def insert_new_flds(provinces):
         }
         print(f'Going to update {CAN_PROV_DB=}, '
               + f'{CAN_PROV_DB=}, with {filters=} and {update_dict=}')
-        dbc.update_doc(CAN_PROV_DB, CAN_PROV_COLLECT,
-                       filters, update_dict)
+        dbc.update(CAN_PROV_DB, CAN_PROV_COLLECT,
+                   filters, update_dict)
 
 
 filenm = '../raw_data/CanProvinces.csv'

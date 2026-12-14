@@ -37,12 +37,12 @@ def add_stats_for_api(api_id: str):
     db_nm = dbc.API_DB
     if stats_exist_for_api(api_id):
         raise ValueError(f"Can't insert duplicate stats for {api_id}")
-    return dbc.insert_doc(db_nm, API_STATS_COLLECT, new_stats_dict(api_id))
+    return dbc.create(db_nm, API_STATS_COLLECT, new_stats_dict(api_id))
 
 
 def fetch_stats_for_api(api_id: str):
     db_nm = dbc.API_DB
-    return dbc.fetch_one(db_nm, API_STATS_COLLECT, {API_ID: api_id})
+    return dbc.read_one(db_nm, API_STATS_COLLECT, {API_ID: api_id})
 
 
 def update_stats_for_api(api_id: str, error=False):
@@ -66,8 +66,8 @@ def update_stats_for_api(api_id: str, error=False):
         update_dict[CONSEC_ERRORS] = prev_totals[CONSEC_ERRORS] + 1
     else:
         update_dict[CONSEC_ERRORS] = 0
-    return dbc.update_doc(db_nm, API_STATS_COLLECT,
-                          {API_ID: api_id}, update_dict)
+    return dbc.update(db_nm, API_STATS_COLLECT,
+                      {API_ID: api_id}, update_dict)
 
 
 def del_stats_for_api(api_id: str):
@@ -75,4 +75,4 @@ def del_stats_for_api(api_id: str):
     We will delete an API from the stats.
     """
     db_nm = dbc.API_DB
-    return dbc.del_one(db_nm, API_STATS_COLLECT, {API_ID: api_id})
+    return dbc.delete(db_nm, API_STATS_COLLECT, {API_ID: api_id})

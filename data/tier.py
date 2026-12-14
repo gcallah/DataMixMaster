@@ -23,8 +23,8 @@ def fetch_tier(tier_id: str):
     record based on just email.
     """
     db_nm = dbc.USER_DB
-    return dbc.fetch_one(db_nm, TIER_COLLECT,
-                         filters={TIER_ID: tier_id})
+    return dbc.read_one(db_nm, TIER_COLLECT,
+                        filters={TIER_ID: tier_id})
 
 
 def fetch_price_by_tier(tier_id: str):
@@ -49,8 +49,8 @@ def del_tier(tier_id: str):
         return TIER_DOESNT_EXIST
     else:
         db_nm = dbc.USER_DB
-        dbc.del_one(db_nm, TIER_COLLECT,
-                    {TIER_ID: tier_id})
+        dbc.delete(db_nm, TIER_COLLECT,
+                   {TIER_ID: tier_id})
         return SUCCESS
 
 
@@ -64,8 +64,8 @@ def create_tier(tier_id: str, price_id: str, pay_prov_id: str, tier_nm: str):
         return TIER_EXISTS
     else:
         db_nm = dbc.USER_DB
-        return dbc.insert_doc(db_nm, TIER_COLLECT,
-                              {TIER_ID: tier_id,
-                               PRICE_ID: price_id,
-                               PAY_PROV_ID: pay_prov_id,
-                               TIER_NM: tier_nm})
+        return dbc.create(db_nm, TIER_COLLECT,
+                          {TIER_ID: tier_id,
+                           PRICE_ID: price_id,
+                           PAY_PROV_ID: pay_prov_id,
+                           TIER_NM: tier_nm})

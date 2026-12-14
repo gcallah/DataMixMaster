@@ -83,7 +83,7 @@ def insert_new_flds(state, counties):
         }
         # print(f'Going to update {COUNTY_DB=}, '
         #       + f'{COUNTY_COLLECT=}, with {filters=} and {update_dict=}')
-        # ret = dbc.update_doc(COUNTY_DB, COUNTY_COLLECT, filters, update_dict)
+        # ret = dbc.update(COUNTY_DB, COUNTY_COLLECT, filters, update_dict)
         # print(f'{ret.matched_count=}')
         # print(f'{ret.modified_count=}')
 """

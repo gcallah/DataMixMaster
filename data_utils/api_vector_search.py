@@ -73,7 +73,7 @@ def needs_api_embeds_collection(fn):
   #   except:
   #     print(item['name'], 'has no key', key)
   #   try:
-  #    dbc.upsert_doc(db, collection_embeddings_name, {'name': item['name']}, item)
+  #    dbc.upsert(db, collection_embeddings_name, {'name': item['name']}, item)
   #   except Exception as inst:
   #     print('\nSomething up with this one:', item['name'])
   #     print('Error type', type(inst), inst.args)

@@ -13,7 +13,7 @@ import werkzeug.exceptions as wz
 
 from backendcore.api.common import get_auth_key_from_request
 from backendcore.common.constants import AUTH
-import backendcore.security.sec_manager2 as sm2
+import backendcore.security.sec_manager as sm2
 from backendcore.security.constants import ADD_DSRC
 
 import api_data.api_query as aqry

@@ -11,7 +11,7 @@ from flask_restx import Namespace, Resource
 import werkzeug.exceptions as wz
 
 from backendcore.emailer.user_email import normalize_email
-import backendcore.security.sec_manager2 as sm
+import backendcore.security.sec_manager as sm
 from backendcore.security.constants import INFRA
 
 import backendcore.api.common as acmn

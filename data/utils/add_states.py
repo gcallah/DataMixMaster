@@ -67,7 +67,7 @@ def main():
     for abbrev in STATES:
         state = {'code': abbrev, 'name': STATES[abbrev]}
         print(f'Going to insert {state=}')
-        dbc.insert_doc(API_DB, COLLECTION, state)
+        dbc.create(API_DB, COLLECTION, state)
 
 
 if __name__ == "__main__":

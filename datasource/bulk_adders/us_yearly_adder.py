@@ -144,8 +144,8 @@ def add_datasource():
             source[URL] = DEBT_URL + st_cd
             source[DOMAIN] = CUMULATIVE
             source[UNITS] = '$ per household'
-            dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
-                           doc=source, with_date=False)
+            dbc.create(db_nm=dbc.API_DB, clct_nm=apis.API_COLLECT,
+                       doc=source, with_date=False)
         for fld in DELIQ_COLS_DICT:
             api_nm = st_nm + ": " + DELIQ_COLS_DICT.get(fld).get(NAME)
             api_id = "US_" + DELIQ_COLS_DICT.get(fld).get(CODE) + "_" + st_cd
@@ -157,8 +157,8 @@ def add_datasource():
             source[URL] = DELINQ_URL + st_cd
             source[DOMAIN] = PERCENT
             source[UNITS] = '% of households'
-            dbc.insert_doc(db_nm=dbc.API_DB, collect_nm=apis.API_COLLECT,
-                           doc=source, with_date=False)
+            dbc.create(db_nm=dbc.API_DB, clct_nm=apis.API_COLLECT,
+                       doc=source, with_date=False)
 
 
 def main():

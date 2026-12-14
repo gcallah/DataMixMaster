@@ -28,7 +28,7 @@ def add_query(query: dict):
     """
     qry_doc = {QUERY: query}
     db_nm = dbc.API_DB
-    return dbc.insert_doc(db_nm, QUERIES_COLLECT, qry_doc, with_date=True)
+    return dbc.create(db_nm, QUERIES_COLLECT, qry_doc, with_date=True)
 
 
 def del_query(query_id: str):
@@ -36,4 +36,4 @@ def del_query(query_id: str):
     We will delete a query from the collection.
     """
     db_nm = dbc.API_DB
-    return dbc.del_by_id(db_nm, QUERIES_COLLECT, query_id)
+    return dbc.delete_by_id(db_nm, QUERIES_COLLECT, query_id)

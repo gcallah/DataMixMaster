@@ -74,11 +74,11 @@ def a_rpt():
     does not blow up other tests.
     """
     # clear out other reports for the test user:
-    dbc.del_many(API_DB, rqry.RPT_COLLECT, filters={rqry.USER: GOOD_USER})
+    dbc.delete_many(API_DB, rqry.RPT_COLLECT, filters={rqry.USER: GOOD_USER})
     test_rpt = deepcopy(TEST_RPT)
-    rpt_id = dbc.insert_doc(API_DB, rqry.RPT_COLLECT, test_rpt)
+    rpt_id = dbc.create(API_DB, rqry.RPT_COLLECT, test_rpt)
     yield rpt_id
-    dbc.del_by_id(API_DB, rqry.RPT_COLLECT, rpt_id)
+    dbc.delete_by_id(API_DB, rqry.RPT_COLLECT, rpt_id)
 
 
 @pytest.fixture(scope='function')
@@ -90,7 +90,7 @@ def add_rpt():
     does not blow up other tests.
     """
     test_rpt = deepcopy(TEST_RPT)
-    return dbc.insert_doc(API_DB, rqry.RPT_COLLECT, test_rpt)
+    return dbc.create(API_DB, rqry.RPT_COLLECT, test_rpt)
 
 
 def test_is_valid_editor(a_rpt):
@@ -145,8 +145,8 @@ def test_create_rpt(mock_user_exists, mock_is_valid_user, sample_sects):
                           TEST_TITLE,
                           exp_date='2022/10/10')
     assert dbc.is_valid_id(ret)
-    dbc.del_one(API_DB, rqry.RPT_COLLECT,
-                filters={rqry.QRY_PARAMS: TEST_RPT[rqry.QRY_PARAMS]})
+    dbc.delete(API_DB, rqry.RPT_COLLECT,
+               filters={rqry.QRY_PARAMS: TEST_RPT[rqry.QRY_PARAMS]})
 
 
 @patch(USER_EXISTS, return_value=True)
@@ -160,8 +160,8 @@ def test_update_rpt(mock_user_exists, mock_is_valid_user, a_rpt, sample_sects):
                         TEST_TITLE,
                         exp_date='2023/10/10')
     assert dbc.is_valid_id(ret)
-    dbc.del_one(API_DB, rqry.RPT_COLLECT,
-                filters={rqry.QRY_PARAMS: TEST_RPT[rqry.QRY_PARAMS]})
+    dbc.delete(API_DB, rqry.RPT_COLLECT,
+               filters={rqry.QRY_PARAMS: TEST_RPT[rqry.QRY_PARAMS]})
 
 
 def test_is_section_in_rpt(a_rpt):
@@ -180,8 +180,8 @@ def test_create_rpt_otiose_section(mock_user_exists):
                              exp_date='2028/10/10')
     rpt = rqry.fetch_rpt(rpt_id)
     assert not rqry.is_section_in_rpt(rpt, OTIOSE)
-    dbc.del_one(API_DB, rqry.RPT_COLLECT,
-                filters={rqry.QRY_PARAMS: TEST_RPT[rqry.QRY_PARAMS]})
+    dbc.delete(API_DB, rqry.RPT_COLLECT,
+               filters={rqry.QRY_PARAMS: TEST_RPT[rqry.QRY_PARAMS]})
 
 
 @patch(RPT_DEST_EXISTS, return_value=False)
@@ -219,7 +219,7 @@ def test_create_rpt_w_good_dest(mock_user_exists, mock_rpt_dest_exists,
 
 
 def test_fetch_rpt(a_rpt):
-    rec1 = dbc.fetch_one(API_DB, rqry.RPT_COLLECT)
+    rec1 = dbc.read_one(API_DB, rqry.RPT_COLLECT)
     rpt_id = rqry.get_rpt_id(rec1)
     rec2 = rqry.fetch_rpt(rpt_id)
     assert rec1 == rec2
@@ -237,7 +237,7 @@ def test_fetch_report_by_dest_nm(mock_rpt_dest_exists, mock_fetch_rpt_dest,
 
 
 def test_del_rpt(add_rpt):
-    rec1 = dbc.fetch_one(API_DB, rqry.RPT_COLLECT)
+    rec1 = dbc.read_one(API_DB, rqry.RPT_COLLECT)
     rpt_id = rqry.get_rpt_id(rec1)
     rqry.del_rpt(rpt_id)
     assert dbc.fetch_by_id(API_DB, rqry.RPT_COLLECT, rpt_id) is None

@@ -29,8 +29,8 @@ def insert_new_flds(provinces):
         }
         print(f'Going to update {CAN_PROV_DB}.{CAN_PROV_COLLECT}, '
               + f'with {filters=} and {update_dict=}')
-        dbc.update_doc(CAN_PROV_DB, CAN_PROV_COLLECT,
-                       filters, update_dict)
+        dbc.update(CAN_PROV_DB, CAN_PROV_COLLECT,
+                   filters, update_dict)
         # print(f'{ret.matched_count=}')
         # print(f'{ret.modified_count=}')
 

@@ -11,7 +11,7 @@ import werkzeug.exceptions as wz
 
 from backendcore.common.constants import AUTH
 from backendcore.security.constants import NOT_PERMITTED
-import backendcore.security.sec_manager2 as sm2
+import backendcore.security.sec_manager as sm2
 import backendcore.security.constants as smc
 import backendcore.api.common as acmn
 

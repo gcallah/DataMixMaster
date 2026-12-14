@@ -69,14 +69,14 @@ def create_rollup_aggrs(field=None, level=None, years=fldsd.YEARS):
             print(f'{yearly_aggregate=}')
             if field is not None:
                 filters = {fldsd.YEAR: year, level: curr_level}
-                dbc.update_doc(db_nm=dbc.HMDA_DB,
-                               collect_nm=agq.AGGR_COLLECTION,
-                               filters=filters,
-                               update_dict=yearly_aggregate)
+                dbc.update(db_nm=dbc.HMDA_DB,
+                           collect_nm=agq.AGGR_COLLECTION,
+                           filters=filters,
+                           update_dict=yearly_aggregate)
             else:
-                dbc.insert_doc(db_nm=dbc.HMDA_DB,
-                               collect_nm=agq.AGGR_COLLECTION,
-                               doc=yearly_aggregate)
+                dbc.create(db_nm=dbc.HMDA_DB,
+                           collect_nm=agq.AGGR_COLLECTION,
+                           doc=yearly_aggregate)
 
 
 def main():

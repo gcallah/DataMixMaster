@@ -169,7 +169,7 @@ def test_rpt_dest_list_w_auth():
     assert isinstance(resp_json[ep.RPT_DEST_STR], list)
 
 
-SEC_MANAGER = 'backendcore.security.sec_manager2'
+SEC_MANAGER = 'backendcore.security.sec_manager'
 
 
 @patch(f'api_server.apis.infra.is_authorized', autospec=True, return_value=True)
