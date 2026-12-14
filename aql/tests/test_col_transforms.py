@@ -1,5 +1,8 @@
 import pytest
 
+import data.freq as frq
+import report.data_set as ds
+
 import aql.aql_entities as aent
 import aql.col_transforms as ctrn
 
@@ -230,3 +233,15 @@ def test_parse_col_specs(valid_specs):
 
 def test_parse_col_specs_len(valid_specs):
     assert len(ctrn.parse_col_specs(valid_specs)) == len(valid_specs)
+
+
+def test_resample_ti_exec():
+    """
+    Does a column's `resample:` instruction actually resample? Monthly
+    totals for one quarter should sum to a single quarterly value.
+    """
+    monthly = ds.make_test_dset(['total'], [[1.0], [2.0], [4.0]],
+                                freq=frq.MONTHLY, start_date='2021-01-01')
+    resample_ti = ctrn.parse_resamples({ctrn.FUNC: 'sum'})
+    qtrly = resample_ti.exec(**{aent.DS: monthly, aent.FREQ: frq.QUARTERLY})
+    assert list(qtrly.get_data().pd_df['total']) == [7.0]

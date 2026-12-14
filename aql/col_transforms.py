@@ -97,7 +97,7 @@ class ResampleColTI(aent.AQLDict):
         dset = aent._check_for_data_set(self.name, kwargs)
         dset = ds.new_ds(dset)
         dset.adj_freq(
-            period=kwargs.get(aent.FREQ),
+            new_freq=kwargs.get(aent.FREQ),
             func=kwargs.get(FUNC),
             origin=kwargs.get(aent.ORIGIN, aent.DEF_ORIGIN),
             label=kwargs.get(aent.LABEL),
