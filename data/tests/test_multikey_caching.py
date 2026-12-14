@@ -48,7 +48,8 @@ def new_dcollect():
     return deepcopy(TEST_DCOLLECT)
 
 
-FETCH_ALL = 'backendcore.data.db_connect.fetch_all'
+# DataCollection reads through db_connect.read (fetch_all is deprecated).
+FETCH_ALL = 'backendcore.data.db_connect.read'
 
 
 @patch(FETCH_ALL, autospec=True, return_value=TEST_LIST)
