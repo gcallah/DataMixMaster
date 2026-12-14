@@ -1,7 +1,7 @@
 flask-cors
 flask-restx==1.3.0
 flask==3.0.3
-git+https://github.com/gcallah/BackEndCore.git
+git+https://github.com/gcallah/BackEndCore.git@c896905a0300af0ff85ec61a0807e31e691ba20f
 icecream
 lxml
 markupsafe==2.1.1
