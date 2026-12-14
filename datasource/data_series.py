@@ -50,6 +50,18 @@ def sample_func():
     return random.choice(VALID_SAMPLING_FUNCS)
 
 
+def get_by_label_or_pos(series: pd.Series, key):
+    """
+    Look up `key` in `series`: an int is a position unless the index holds
+    ints, in which case it is a label; anything else is a label.
+    (pandas used to guess this itself, but that is deprecated.)
+    """
+    is_int_key = isinstance(key, int) and not isinstance(key, bool)
+    if is_int_key and not pd.api.types.is_integer_dtype(series.index):
+        return series.iloc[key]
+    return series[key]
+
+
 class DataSeries():
     """
     Our wrapper around a pandas (for now) Series.
@@ -72,7 +84,11 @@ class DataSeries():
         return self.series.equals(other.series)
 
     def __getitem__(self, key):
-        return self.series[key]
+        """
+        An int key is a position unless the index itself holds ints;
+        anything else (e.g. a date) is a label.
+        """
+        return get_by_label_or_pos(self.series, key)
 
     def __iter__(self):
         for x in self.series:
@@ -129,6 +145,8 @@ class DataSeries():
     def resample(self, freq, origin=DEF_ORIGIN, label=None, closed=None):
         if not frq.is_valid_freq(freq):
             raise ValueError(f'Bad frequency in to_period: {freq=}')
+        if isinstance(self.series.index, pd.DatetimeIndex):
+            freq = frq.to_resample_offset(freq)
         return self.series.resample(freq, origin=origin, label=label,
                                     closed=closed)
 
@@ -152,7 +170,12 @@ class DataSeries():
         self.series.index = self.series.index.to_timestamp()
 
     def fill_missing(self, method=FWD_FILL):
-        self.series.fillna(method=method, inplace=True)
+        if method in (FWD_FILL, 'pad'):
+            self.series = self.series.ffill()
+        elif method in (BACK_FILL, 'bfill'):
+            self.series = self.series.bfill()
+        else:
+            raise ValueError(f'Unknown fill method: {method=}')
 
     def apply_func(self, func):
         self.series = self.series.map(func)

@@ -8,6 +8,7 @@ pandas DataFrame) should be hidden from all the rest of the code.
 import random
 from copy import deepcopy
 from datetime import timedelta
+from io import StringIO
 import json
 import numpy as np
 import pandas as pd
@@ -91,7 +92,7 @@ class DataFrame():
         Pandas returns a list of DataFrames, one for each
         table. We grab the first one.
         """
-        return cls(pd_df=pd.read_html(text)[table_num])
+        return cls(pd_df=pd.read_html(StringIO(text))[table_num])
 
     @classmethod
     def from_csv(cls, path, header=CSV_HDR_DEFAULT, index_col=None):
@@ -164,9 +165,9 @@ class DataFrame():
         if method == md.ZERO:
             self.pd_df.fillna(value=0.0, inplace=True)
         elif method == md.PREV:
-            self.pd_df.fillna(method='ffill', inplace=True)
+            self.pd_df.ffill(inplace=True)
         elif method == md.NEXT:
-            self.pd_df.fillna(method='bfill', inplace=True)
+            self.pd_df.bfill(inplace=True)
         elif method == md.REMOVE:
             self.pd_df.dropna(inplace=True)
         elif method == md.LEAVE:
@@ -240,7 +241,7 @@ class DataFrame():
         return isinstance(self.pd_df.index, pd.DatetimeIndex)
 
     def get_val(self, col_nm, row_idx):
-        return self.pd_df[col_nm][row_idx]
+        return dsrs.get_by_label_or_pos(self.pd_df[col_nm], row_idx)
 
     def get_first_date(self):
         return tfmt.np_dt_to_str(self.get_first_np_date())

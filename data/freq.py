@@ -123,6 +123,21 @@ def is_valid(freq: str) -> bool:
     return freq in VALID_FREQS
 
 
+# pandas >= 2.2 wants month/quarter/year-END offsets spelled 'ME', 'QE',
+# 'YE' when resampling a DatetimeIndex ('M', 'Q', 'Y' are deprecated there,
+# but remain the right spelling for periods, e.g. to_period('Q')).
+END_OFFSET_RE = re.compile(r'^(\d*)([MQY])$')
+
+
+def to_resample_offset(freq: str) -> str:
+    """
+    Translate one of our frequencies (e.g. '1Q') into the offset alias
+    pandas expects for resampling a DatetimeIndex (e.g. '1QE').
+    Others ('7D', '1MS', '1W', ...) pass through unchanged.
+    """
+    return END_OFFSET_RE.sub(r'\1\2E', freq)
+
+
 def is_valid_freq(freq: str) -> bool:
     """
     For backwards compatibility: should be eliminated.

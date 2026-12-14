@@ -492,7 +492,8 @@ def test_div_completed(new_dseries):
     rev_series = dsrs.div_completed(new_dseries, frq.MONTHLY,
                                     frq.Freq(frq.QUARTERLY))
     for i in range(len(dsrs.TEST_DATA_LIST)):
-        assert rev_series[i] == pytest.approx(new_dseries[i] / MONTHS_PER_QTR)
+        assert rev_series.iloc[i] == pytest.approx(new_dseries[i] /
+                                                   MONTHS_PER_QTR)
 
 
 # @pytest.mark.skip('Cannot figure out how to make this pass!')
@@ -513,5 +514,5 @@ def test_div_partial(new_dseries):
     rough_portion_through = 2 / 3  # We're about 2/3 of the way through the qtr
     rough_result_adj = (1 / MONTHS_PER_QTR) / rough_portion_through
     for i in range(len(dsrs.TEST_DATA_LIST)):
-        assert rev_series[i] == pytest.approx(new_dseries[i] *
-                                              rough_result_adj, .1)
+        assert rev_series.iloc[i] == pytest.approx(new_dseries[i] *
+                                                   rough_result_adj, .1)
