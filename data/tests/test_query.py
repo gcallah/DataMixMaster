@@ -56,9 +56,8 @@ TEST_RECS = [
     {'x': 19, 'y': 20},
 ]
 
-@patch('backendcore.data.db_connect.setup_connection', autospec=True, return_value='Some_DB_name')
 @patch('backendcore.data.db_connect.read', autospec=True, return_value=TEST_LIST)
-def test_fetch_list(mock_setup, mock_fetch):
+def test_fetch_list(mock_fetch):
     ret = qry.fetch_list('Some_DB_name', 'Some collection name')
     assert isinstance(ret, list)
     assert len(ret) == len(TEST_LIST)

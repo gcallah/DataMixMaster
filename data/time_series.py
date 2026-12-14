@@ -46,7 +46,7 @@ def fetch_time_series(name, fmt=dfmt.CSV):
     """
     Fetch a time series by name.
     """
-    db_nm = dbc.setup_connection(dbc.TIME_SERIES_DB)
+    db_nm = dbc.TIME_SERIES_DB
     print(f'fetching time series from {db_nm=} and {TIME_SERIES_COLLECT=}')
     rec = dbc.fetch_one(db_nm, TIME_SERIES_COLLECT, filters={NAME: name})
     if rec is not None:
@@ -80,12 +80,12 @@ def create_time_series(tseries_flds):
     elif not dom.is_valid(tseries_flds[DATA_TYPE]):
         raise ValueError(f'Invalid data type: {tseries_flds[DATA_TYPE]=}')
     else:
-        db_nm = dbc.setup_connection(dbc.TIME_SERIES_DB)
+        db_nm = dbc.TIME_SERIES_DB
         return dbc.insert_doc(db_nm, TIME_SERIES_COLLECT, tseries_flds)
 
 
 def del_time_series(name):
-    db_nm = dbc.setup_connection(dbc.TIME_SERIES_DB)
+    db_nm = dbc.TIME_SERIES_DB
     return dbc.del_one(db_nm, TIME_SERIES_COLLECT, {NAME: name})
 
 
