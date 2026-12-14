@@ -188,3 +188,7 @@ dashboards/**/templates/sidebar.txt
 # web build output
 dashboards/africa/static/
 dashboards/sfa/static/
+
+# Paradev workspace state
+.paradev/server.pid
+.paradev/config.local.json
