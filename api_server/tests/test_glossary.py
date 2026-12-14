@@ -1,15 +1,19 @@
 from http.client import (
-    # FORBIDDEN,
+    FORBIDDEN,
     NOT_ACCEPTABLE,
     NOT_FOUND,
     OK,
+    UNAUTHORIZED,
 )
 
 from unittest.mock import patch
 
+import pytest
+
 from backendcore.security.auth_key import create_auth_key_hdr
 
 from test_common.patch_locs import (
+    FETCH_ID_BY_AUTH_KEY,
     IS_PERMITTED,
     IS_VALID_AUTH_KEY,
 )
@@ -46,6 +50,7 @@ def test_glossary_create_form():
 GLOSS_QUERY = 'glossary.query'
 
 
+@pytest.mark.usefixtures('known_caller')
 @patch(f'{GLOSS_QUERY}.delete', autospec=True, return_value=True)
 @patch(IS_PERMITTED, autospec=True, return_value=True)
 def test_del_glossary_entry(mock_is_permitted, mock_del_entry):
@@ -80,6 +85,7 @@ TEST_GLOSSARY_ENTRY = {
 }
 
 
+@pytest.mark.usefixtures('known_caller')
 @patch(IS_PERMITTED, autospec=True, return_value=True)
 def test_create_glossary(mock_is_permitted):
     """
@@ -100,6 +106,7 @@ def test_glossary_map(mock_fetch_dict):
     assert isinstance(resp.json[ep.GLOSSARY_MAP], dict)
 
 
+@pytest.mark.usefixtures('known_caller')
 @patch(IS_PERMITTED, autospec=True, return_value=True)
 @patch(f'{GLOSS_QUERY}.update', autospec=True, return_value=True)
 def test_update_glossary(mock_is_permitted, mock_update_entry):
@@ -112,6 +119,7 @@ def test_update_glossary(mock_is_permitted, mock_update_entry):
     assert resp.status_code == OK
 
 
+@pytest.mark.usefixtures('known_caller')
 @patch(IS_PERMITTED, autospec=True, return_value=True)
 @patch(f'{GLOSS_QUERY}.update', autospec=True, return_value=False)
 def test_update_glossary_no_match(mock_is_permitted, mock_update_entry):
@@ -124,3 +132,37 @@ def test_update_glossary_no_match(mock_is_permitted, mock_update_entry):
                            json=TEST_JSON,
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_FOUND
+
+
+def test_update_glossary_no_auth_key():
+    """
+    Is a write without an auth key refused with 401 (not a 500)?
+    """
+    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_UPDATE_W_NS}/term',
+                           json={DEFINITION: 'New def'})
+    assert resp.status_code == UNAUTHORIZED
+
+
+@patch(FETCH_ID_BY_AUTH_KEY, autospec=True, return_value=None)
+def test_create_glossary_unknown_auth_key(mock_fetch_id):
+    """
+    Is an auth key that belongs to no user refused with 401, without
+    echoing the key back?
+    """
+    resp = TEST_CLIENT.put(f'{ep.GLOSSARY_CREATE_W_NS}',
+                           json=TEST_GLOSSARY_ENTRY,
+                           headers=create_auth_key_hdr('secret key'))
+    assert resp.status_code == UNAUTHORIZED
+    assert 'secret key' not in resp.get_data(as_text=True)
+
+
+@pytest.mark.usefixtures('known_caller')
+@patch(IS_PERMITTED, autospec=True, return_value=False)
+def test_del_glossary_not_permitted(mock_is_permitted):
+    """
+    Is a known caller without permission refused with 403? DELETE sends no
+    JSON body, which must not matter.
+    """
+    resp = TEST_CLIENT.delete(f'{ep.GLOSSARY_DELETE_W_NS}/fake_term',
+                              headers=create_auth_key_hdr('fake auth'))
+    assert resp.status_code == FORBIDDEN

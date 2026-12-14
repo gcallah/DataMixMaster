@@ -13,7 +13,6 @@ from backendcore.api.user_data import (
     parser,
 )
 from backendcore.emailer.user_email import normalize_email
-import backendcore.security.auth_key as ak
 import backendcore.users.edit_groups as egrp
 import backendcore.users.query as uqry
 
@@ -26,9 +25,9 @@ from backendcore.users.query import (
 )
 
 import backendcore.api.common as acmn
-from backendcore.api.common import get_auth_key_from_request
 from common.constants import EMAIL
 
+from api_server.auth import require_key_for
 from api_server.consts import (
     ADD,
     LIST,
@@ -94,9 +93,7 @@ class AddRecip(Resource):
     def post(self):
         user_id = request.json[USER_ID]
         new_recip = normalize_email(request.json[RECIP_EMAIL])
-        auth_key = get_auth_key_from_request(request)
-        if not ak.is_valid_key(user_id, auth_key):
-            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
+        require_key_for(user_id)
         try:
             if not uqry.add_rpt_recip(user_id, new_recip):
                 raise wz.NotAcceptable('The user email does not exit.')
@@ -125,9 +122,7 @@ class ReplaceRecips(Resource):
     def post(self):
         user_id = request.json[USER_ID]
         new_recips = request.json.get(NEW_RECIPS, [])
-        auth_key = get_auth_key_from_request(request)
-        if not ak.is_valid_key(user_id, auth_key):
-            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
+        require_key_for(user_id)
         if new_recips:
             new_recips = acmn.list_from_sep_args(new_recips)
         if not uqry.replace_rpt_recips(user_id, new_recips):
@@ -146,10 +141,8 @@ class ListRecips(Resource):
     @api.response(HTTPStatus.OK.value, 'Success')
     @api.response(HTTPStatus.NOT_FOUND.value, 'Not found')
     def get(self, user_id):
+        require_key_for(user_id)
         recips = uqry.get_rpt_recips(normalize_email(user_id))
-        auth_key = get_auth_key_from_request(request)
-        if not ak.is_valid_key(user_id, auth_key):
-            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
         if recips is None:
             raise wz.NotFound(f'{user_id=} not found')
         else:

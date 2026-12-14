@@ -207,3 +207,15 @@ def test_invalid_key(a_user_email):
                            headers=create_auth_key_hdr('invalid key'),
                            json={ep.USER_ID: a_user_email})
     assert resp.status_code == HTTPStatus.UNAUTHORIZED
+
+
+@pytest.mark.parametrize('url', [ep.LIST_RECIP_W_NS, ep.LIST_RPT_W_NS])
+def test_bad_key_not_echoed(url):
+    """
+    Is a bad auth key refused with 401, without the key appearing in the
+    error message?
+    """
+    resp = TEST_CLIENT.get(f'{url}/someone@example.com',
+                           headers=create_auth_key_hdr('secret key'))
+    assert resp.status_code == HTTPStatus.UNAUTHORIZED
+    assert 'secret key' not in resp.get_data(as_text=True)

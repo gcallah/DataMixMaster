@@ -11,9 +11,10 @@ import werkzeug.exceptions as wz
 
 import backendcore.api.common as acmn
 from backendcore.common.constants import AUTH
-from backendcore.security.constants import NOT_PERMITTED
-import backendcore.security.sec_manager as sm2
+import backendcore.security.sec_manager as sm
 import backendcore.security.constants as smc
+
+from api_server.auth import requires
 
 from api_server.consts import (
     BIBLIO,
@@ -41,7 +42,6 @@ parser.add_argument(AUTH, location='headers')
 
 
 BIBLIO_FORM = 'Bibliography Form'
-ACTION_NOT_PERM = 'Action not permitted.'
 
 
 @api.route(f'/{FORM}')
@@ -145,16 +145,13 @@ class BibliographyCreate(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(NEW_BIBLIO_FLDS)
+    @requires(smc.BIBLIO, sm.CREATE)
     def put(self):
         """
         Add a new biblio entry.
         Should be idempotent!
         """
         jdata = request.json
-        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
-        if not sm2.is_permitted(smc.BIBLIO, sm2.CREATE,
-                                user_id=user_id, auth_key=auth_key):
-            raise wz.Forbidden(NOT_PERMITTED)
         try:
             qry.add(jdata)
         except Exception as err:
@@ -173,12 +170,9 @@ class BibliographyDelete(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @requires(smc.BIBLIO, sm.DELETE)
     def delete(self, entry_id):
-        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
         try:
-            if not sm2.is_permitted(smc.BIBLIO, sm2.DELETE,
-                                    user_id=user_id, auth_key=auth_key):
-                raise wz.Forbidden(NOT_PERMITTED)
             if not qry.delete(entry_id):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')
         except ValueError as e:
@@ -221,12 +215,9 @@ class BibliographyUpdate(Resource):
     @api.response(HTTPStatus.NOT_FOUND, 'Entry not found')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(UPDATE_BIBLIO_FLDS)
+    @requires(smc.BIBLIO, sm.UPDATE)
     def put(self, entry_id):
         jdata = request.json
-        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
-        if not sm2.is_permitted(smc.BIBLIO, sm2.UPDATE,
-                                user_id=user_id, auth_key=auth_key):
-            raise wz.Forbidden(NOT_PERMITTED)
         try:
             if not qry.update(entry_id, jdata):
                 raise wz.NotFound(f'Entry with id {entry_id=} not found')

@@ -1,10 +1,13 @@
 from http.client import (
-    # FORBIDDEN,
+    FORBIDDEN,
     NOT_FOUND,
     OK,
+    UNAUTHORIZED,
 )
 
 from unittest.mock import patch
+
+import pytest
 
 from backendcore.security.auth_key import create_auth_key_hdr
 
@@ -54,6 +57,7 @@ def test_bibliography_create_form():
     assert resp.status_code == OK
 
 
+@pytest.mark.usefixtures('known_caller')
 @patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=True)
 @patch(IS_PERMITTED, autospec=True, return_value=True)
 def test_del_bibliography_entry(mock_is_permitted, mock_del_entry):
@@ -67,6 +71,7 @@ def test_del_bibliography_entry(mock_is_permitted, mock_del_entry):
     assert resp.status_code == OK
 
 
+@pytest.mark.usefixtures('known_caller')
 @patch(f'{BIBLIO_QUERY}.delete', autospec=True, return_value=False)
 @patch(IS_PERMITTED, autospec=True, return_value=True)
 def test_del_bibliography_bad_entry(mock_is_permitted, mock_del_entry):
@@ -91,6 +96,7 @@ TEST_BIBLIO_ENTRY = {
 }
 
 
+@pytest.mark.usefixtures('known_caller')
 @patch(IS_PERMITTED, autospec=True, return_value=True)
 def test_create_bibliography(mock_valid_auth_key):
     """
@@ -107,6 +113,7 @@ TEST_BIBLIO_UPDATE_JSON = {ep.PASSWORD: 'Does not matter!',
                            bqry.TITLE: 'Fake title'}
 
 
+@pytest.mark.usefixtures('known_caller')
 @patch(f'{BIBLIO_QUERY}.update', autospec=True, return_value=True)
 @patch(IS_PERMITTED, autospec=True, return_value=True)
 def test_update_bibliography(mock_is_permitted, mock_update_entry):
@@ -119,6 +126,7 @@ def test_update_bibliography(mock_is_permitted, mock_update_entry):
     assert resp.status_code == OK
 
 
+@pytest.mark.usefixtures('known_caller')
 @patch(IS_PERMITTED, autospec=True, return_value=True)
 @patch(f'{BIBLIO_QUERY}.update', autospec=True, return_value=False)
 def test_update_bibliography_no_match(mock_is_permitted, mock_update_entry):
@@ -130,3 +138,24 @@ def test_update_bibliography_no_match(mock_is_permitted, mock_update_entry):
                            json=TEST_BIBLIO_UPDATE_JSON,
                            headers=create_auth_key_hdr('fake auth'))
     assert resp.status_code == NOT_FOUND
+
+
+def test_update_bibliography_no_auth_key():
+    """
+    Is a write without an auth key refused with 401 (not a 500)?
+    """
+    resp = TEST_CLIENT.put(f'{ep.BIBLIO_UPDATE_W_NS}/fake_id',
+                           json=TEST_BIBLIO_UPDATE_JSON)
+    assert resp.status_code == UNAUTHORIZED
+
+
+@pytest.mark.usefixtures('known_caller')
+@patch(IS_PERMITTED, autospec=True, return_value=False)
+def test_del_bibliography_not_permitted(mock_is_permitted):
+    """
+    Is a known caller without permission refused with 403 (it used to be
+    406)? DELETE sends no JSON body, which must not matter.
+    """
+    resp = TEST_CLIENT.delete(f'{ep.BIBLIO_DELETE_W_NS}/fake_id',
+                              headers=create_auth_key_hdr('fake auth'))
+    assert resp.status_code == FORBIDDEN

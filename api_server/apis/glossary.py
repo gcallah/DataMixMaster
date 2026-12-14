@@ -10,10 +10,11 @@ from flask_restx import fields, Namespace, Resource
 import werkzeug.exceptions as wz
 
 from backendcore.common.constants import AUTH
-from backendcore.security.constants import NOT_PERMITTED
-import backendcore.security.sec_manager as sm2
+import backendcore.security.sec_manager as sm
 import backendcore.security.constants as smc
 import backendcore.api.common as acmn
+
+from api_server.auth import requires
 
 from api_server.consts import (
     CREATE,
@@ -126,15 +127,12 @@ class GlossaryCreate(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(NEW_GLSRY_FLDS)
+    @requires(smc.GLOSSARY, sm.CREATE)
     def put(self):
         """
         Add a new glossary entry.
         Should be idempotent!
         """
-        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
-        if not sm2.is_permitted(smc.GLOSSARY, sm2.CREATE,
-                                user_id=user_id, auth_key=auth_key):
-            raise wz.Forbidden(NOT_PERMITTED)
         try:
             gqry.add(request.json)
         except Exception as err:
@@ -152,11 +150,8 @@ class GlossaryDelete(Resource):
     @api.response(HTTPStatus.OK, 'Success')
     @api.response(HTTPStatus.NOT_FOUND, NO_SUCH_TERM)
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
+    @requires(smc.GLOSSARY, sm.DELETE)
     def delete(self, term):
-        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
-        if not sm2.is_permitted(smc.GLOSSARY, sm2.DELETE,
-                                user_id=user_id, auth_key=auth_key):
-            raise wz.Forbidden(NOT_PERMITTED)
         try:
             gqry.delete(term)
             return {MESSAGE: 'Glossary term deleted!'}
@@ -199,12 +194,9 @@ class GlossaryUpdate(Resource):
     @api.response(HTTPStatus.NOT_FOUND, NO_SUCH_TERM)
     @api.response(HTTPStatus.NOT_ACCEPTABLE, 'Not acceptable')
     @api.expect(UPDATE_GLSRY_FLDS)
+    @requires(smc.GLOSSARY, sm.UPDATE)
     def put(self, term):
         jdata = request.json
-        (auth_key, user_id) = acmn.get_auth_key_and_user(request)
-        if not sm2.is_permitted(smc.GLOSSARY, sm2.UPDATE,
-                                user_id=user_id, auth_key=auth_key):
-            raise wz.Forbidden(NOT_PERMITTED)
         try:
             if not gqry.update(term, jdata):
                 raise wz.NotFound(f'{term=} not found for updating')

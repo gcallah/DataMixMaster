@@ -15,7 +15,6 @@ from backendcore.emailer.user_email import normalize_email
 import backendcore.security.auth_key as ak
 
 import backendcore.api.common as acmn
-from backendcore.api.common import get_auth_key_from_request
 
 import data.data_fmts as dfmt
 import data.freq as frq
@@ -36,6 +35,7 @@ from report.rpt_form import (
     TITLE,
 )
 
+from api_server.auth import require_key_for
 from api_server.consts import (
     CREATE,
     CSV_REP,
@@ -69,9 +69,7 @@ class ListReports(Resource):
         Retrieves all reports for `user_id`.
         Note: Email normalization is used because user_id is email currently
         """
-        auth_key = get_auth_key_from_request(request)
-        if not ak.is_valid_key(user_id, auth_key):
-            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
+        require_key_for(user_id)
         reports = rqry.fetch_rpts_by_user(normalize_email(user_id))
         return {RPT_LIST_STR: reports}
 
@@ -222,9 +220,7 @@ class SaveReport(Resource):
         """
         params = request.json  # just to reduce clutter!
         user = params[rqry.USER]
-        auth_key = get_auth_key_from_request(request)
-        if not ak.is_valid_key(user, auth_key):
-            raise wz.Unauthorized(f'Invalid login key: {auth_key=}')
+        require_key_for(user)
         try:
             return rqry.create_rpt(
                 params[rqry.QRY_PARAMS], user,
