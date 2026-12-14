@@ -152,7 +152,7 @@ so don't need tests themselves.
 
 @needs_state_cache
 def clear_cache():
-    return get_cache(STATE_COLLECT).clear_collection()
+    return get_cache(STATE_COLLECT).clear_cache()
 
 
 @needs_state_cache

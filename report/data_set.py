@@ -1220,6 +1220,7 @@ S2L_METHODS = {
     dom.INDEX: dsrs.MEAN,
     dom.AVERAGE: dsrs.MEAN,
     dom.RATING: dsrs.MEAN,
+    dom.RANKING: dsrs.MEAN,
     dom.RATE: dsrs.MEAN,
     dom.RATIO: dsrs.MEAN,
     None: dsrs.MEAN,

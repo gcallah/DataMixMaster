@@ -261,7 +261,7 @@ def test_is_not_same_freq(new_qtrly_dset, new_yearly_dset):
     assert not ds.is_same_freq([new_qtrly_dset, new_yearly_dset])
 
 
-def test_exists_index_overlap(new_dset, new_dset2):
+def test_exists_index_overlap_common_dates(new_dset, new_dset2):
     assert ds.exists_index_overlap([new_dset, new_dset2])
 
 

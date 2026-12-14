@@ -69,7 +69,7 @@ def main():
         del this_ds[AUTH_KEY]
         ret = dsrc.to_db(pass_phrase=auth_key)
         print(f'{ret=}')
-        if ret != 0:
+        if not ret:
             print(f"Stopping due to error adding: {this_ds['name']=}")
             exit(1)
 

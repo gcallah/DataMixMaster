@@ -67,7 +67,7 @@ TEST_MSA = {
 
 @needs_msa_cache
 def clear_cache():
-    return get_cache(MSA_COLLECT).clear_collections()
+    return get_cache(MSA_COLLECT).clear_cache()
 
 
 @needs_msa_cache

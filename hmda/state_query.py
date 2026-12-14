@@ -1,4 +1,5 @@
 import backendcore.data.db_connect as dbc
+from backendcore.data.databases.mongo_connect import GTE, LTE
 
 import geo_data.state_query as sqry
 
@@ -76,7 +77,7 @@ def handle_range_params(params, opt_params):
         if fldsi.is_range_fld(param):
             low_val = fldsi.get_low_val(param, opt_params[param])
             hi_val = fldsi.get_high_val(param, opt_params[param])
-            params[param] = {dbc.GTE: low_val, dbc.LTE: hi_val}
+            params[param] = {GTE: low_val, LTE: hi_val}
             del_list.append(param)
     for param in del_list:
         del opt_params[param]
