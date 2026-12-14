@@ -15,7 +15,7 @@ echo "setup: creating .venv with $($PY --version)"
 
 [ -d .venv ] || "$PY" -m venv .venv
 .venv/bin/pip install --quiet --upgrade pip
-# requirements.txt pulls BackEndCore over git+ssh, so a GitHub ssh key is needed.
+# requirements.txt pulls BackEndCore from https://github.com/gcallah/BackEndCore (public).
 .venv/bin/pip install --quiet -r requirements-dev.txt
 
 # Only the public utils submodule; 'web' (ssh) and 'sfa/utils' aren't in the index.

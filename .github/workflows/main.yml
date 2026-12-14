@@ -41,12 +41,6 @@ jobs:
       - name: Install MongoDB
         uses: supercharge/mongodb-github-action@1.8.0
 
-      # Set up ssh so that GH Actions VMs can install the private Core repo
-      - name: webfactory/ssh-agent
-        uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.BACKENDCORE_KEY }}
-
       - name: Install necessary packages.
         run:
           make dev_env

@@ -73,11 +73,13 @@ db_local_restore:
 
 new_core:
 	pip uninstall backendcore -y
-	pip install git+ssh://git@github.com/AthenaKouKou/BackEndCore.git
+	pip install git+https://github.com/gcallah/BackEndCore.git
+
+BACKENDCORE_HOME ?= $(MIX_HOME)/BackEndCore
 
 local_core:
 	pip uninstall backendcore
-	pip install git+file://$(MIX_HOME)/BackEndCore/
+	pip install git+file://$(BACKENDCORE_HOME)/
 
 jupdate:
 	cd $(JOURNAL_DIR); git pull origin main
