@@ -38,14 +38,6 @@ def test_bad_init():
         dsrs.DataSeries(17)
 
 
-def test_is_valid_sampling_func():
-    assert dsrs.is_valid_sampling_func(dsrs.sample_func())
-
-
-def test_is_not_valid_sampling_func():
-    assert not dsrs.is_valid_sampling_func(test_is_not_valid_sampling_func)
-
-
 def test_get_time_unit(new_dseries):
     assert new_dseries.get_time_unit() == frq.get_unit(dsrs.TEST_TIME_UNIT)
 

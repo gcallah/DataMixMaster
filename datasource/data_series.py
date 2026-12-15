@@ -1,6 +1,5 @@
 import copy
 import functools
-import random
 
 import warnings
 warnings.simplefilter(action='ignore', category=FutureWarning)
@@ -33,21 +32,11 @@ FLOAT64 = col.FLOAT64
 FWD_FILL = 'ffill'
 BACK_FILL = 'backfill'
 
-VALID_SAMPLING_FUNCS = [LINEAR, MEAN, LAST, FIRST, SUM]
-
 NORMALIZED_YEAR_LEN = 4
 NORMALIZED_MONTH_LEN = 2
 NORMALIZED_DAY_LEN = 2
 
 DONT_NEED_FLOOR = [frq.DAILY, frq.WEEKLY]
-
-
-def is_valid_sampling_func(f):
-    return f in VALID_SAMPLING_FUNCS
-
-
-def sample_func():
-    return random.choice(VALID_SAMPLING_FUNCS)
 
 
 def get_by_label_or_pos(series: pd.Series, key):

@@ -131,7 +131,7 @@ class DataSet(object):
     descr: str
         A description of the DataSet.
     tag: str
-        An identifying tag used to refer to a DataSet in an AQL statement
+        An identifying tag; set to the data source's ID
     cols: List[Col]
         A list of the DataSet's columns and metadata about the columns.
         The column's name is unique per DataSet.
@@ -452,9 +452,6 @@ class DataSet(object):
         """
         return self.get_name()
 
-    def get_tag(self) -> str:
-        return self.tag if self.tag else self.name
-
     def get_data(self):
         return self.dframe
 
@@ -466,12 +463,6 @@ class DataSet(object):
 
     def set_name(self, new_name):
         self.name = new_name
-
-    def select_rows(self, cond):
-        """
-        Alters this DataSet to contain only data rows meeting cond.
-        """
-        self.dframe.select_rows(cond)
 
     def select_col(self, name):
         """
@@ -488,9 +479,6 @@ class DataSet(object):
             raise IndexError(f'In rename_col {old_nm} not found.')
         colmn.set_name(new_nm)
         self.dframe.rename_col(old_nm, new_nm)
-
-    def format_col(self, col_nm, fmt):
-        self.dframe.format_col(col_nm, fmt)
 
     def shift_dates(self, period: str):
         """
@@ -541,23 +529,8 @@ class DataSet(object):
             df=self.dframe.copy()
         )
 
-    def filter_start(self, start):
-        """
-        Filter DataSet's rows where index >= start.
-        We must return self to use this as a filter!
-        """
-        assert start is not None
-        self.dframe.filter_start(start)
-        return self
-
     def fill_missing_data(self, method):
         self.dframe.fill_missing_data(method)
-
-    def orient(self, orientation: str):
-        """
-        Orient the DataSet.
-        """
-        self.orientation = orientation
 
     def sort(self, order: str):
         """
@@ -1046,27 +1019,6 @@ def from_csv_file(file_path: typing.Union[str, pathlib.Path]) -> DataSet:
                 col_type=col.UNKNOWN) for col_nm in df
         ]
     )
-
-
-def join_rows(dss: List[DataSet], tags: List[str]) -> List[DataSet]:
-    """
-    Vertically joins any DataSet with a tag in the tags list. Other DataSets
-    are returned unaffected.
-    """
-    rj_dss, dss = _split(dss, tags)
-    rj_ds = concat(rj_dss)
-    dss.append(rj_ds)
-    return dss
-
-
-def _split(dss: List[DataSet],
-           tags: List[str]) -> (List[DataSet], List[DataSet]):
-    """
-    Takes a list of DataSets. Sorts them into two lists: the first
-    list contains those with tags in the tags parameter.
-    """
-    return ([ds for ds in dss if ds.get_tag() in tags],
-            [ds for ds in dss if ds.get_tag() not in tags])
 
 
 def concat(dss: List[DataSet]) -> DataSet:

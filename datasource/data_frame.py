@@ -5,12 +5,10 @@ a DataSet's data, and the underlying representation (e.g., a
 pandas DataFrame) should be hidden from all the rest of the code.
 """
 
-import random
 from copy import deepcopy
 from datetime import timedelta
 from io import StringIO
 import json
-import numpy as np
 import pandas as pd
 
 from common.api_consts import (
@@ -51,26 +49,12 @@ STATS_SEP = '\t'
 
 DEF_DF_JSON_ORIENT = 'index'
 # Write constants for the rest of these as needed:
-VALID_ORIENTS = ['split', 'records', DEF_DF_JSON_ORIENT,
-                 'columns', 'values', 'table']
 
 
 ROW_WISE_RESULT_COL_NM = 'row-wise-result'
 
 # some nonsense pandas sticks at the beginning of some stats:
 CHARS_TO_TRIM = '\t0\n'
-
-
-def sample_valid_close():
-    return random.choice(VALID_CLOSED)
-
-
-def is_valid_close(close):
-    return close in VALID_CLOSED
-
-
-def is_valid_orient(orient):
-    return orient in VALID_ORIENTS
 
 
 def clean_csv(csv_data: str):
@@ -155,12 +139,6 @@ class DataFrame():
         # TODO: We should hide Pandas knowledge here.
         return self.pd_df.iterrows()
 
-    def select_rows(self, cond):
-        """
-        Alters this DataFrame to contain only data rows meeting cond.
-        """
-        self.pd_df.query(cond, inplace=True)
-
     def fill_missing_data(self, method):
         if method == md.ZERO:
             self.pd_df.fillna(value=0.0, inplace=True)
@@ -174,27 +152,8 @@ class DataFrame():
             # just leave the data as-is!
             pass
 
-    def filter_start(self, start):
-        """
-        Filter out rows where index < start.
-        """
-        self.pd_df = self.pd_df[self.pd_df.index >= start]
-
     def rename_col(self, old_nm, new_nm):
         self.pd_df.rename(columns={old_nm: new_nm}, inplace=True)
-
-    def _adj_fmt(self, fmt_str):
-        def _col_formatter(cell):
-            if cell is None or np.isnan(cell) or cell == '':
-                print('in NaN branch')
-                return ''
-            else:
-                return fmt_str.format(cell)
-        return _col_formatter
-
-    def format_col(self, col_nm, fmt):
-        fmt_str = '{:,' + fmt + '}'
-        self.pd_df[col_nm] = self.pd_df[col_nm].map(self._adj_fmt(fmt_str))
 
     def reduce_to_1_col(self, name):
         self.pd_df = self.pd_df[[name]]
