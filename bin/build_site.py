@@ -4,14 +4,12 @@ Build the DataMixMaster GitHub Pages site into site/.
 
 The pages explain how DataMixMaster combines data sets that don't line up.
 Their text lives in PAGES below; shared assets (style.css, logo, share image)
-live in site-src/. The AQL example is read from queries/ so the site always
-shows the program that is in the repo.
+live in site-src/.
 
 Run from the repo root:  python3 bin/build_site.py   (or: make site)
 """
 import html
 import os
-import re
 import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,33 +19,8 @@ REPO_URL = 'https://github.com/gcallah/DataMixMaster'
 SITE_URL = 'https://gcallah.github.io/DataMixMaster/'
 AUTHOR = 'Gene Callahan'
 AUTHOR_URL = 'https://gcallah.github.io/'
-EXAMPLE_AQL = os.path.join(ROOT, 'queries', 'covid_jobless_claims.yaml')
 
 ASSETS = ['style.css', 'logo.png', 'og.png']
-
-
-def yaml_html(text: str) -> str:
-    """
-    Escape YAML for a <pre> block and lightly highlight keys and comments.
-    """
-    out = []
-    for line in text.splitlines():
-        esc = html.escape(line)
-        if esc.lstrip().startswith('#'):
-            out.append(f'<span class="c">{esc}</span>')
-            continue
-        esc = re.sub(r'^(\s*(?:-\s+)?)([\w-]+):',
-                     r'\1<span class="k">\2</span>:', esc)
-        out.append(esc)
-    return '\n'.join(out)
-
-
-def example_aql() -> str:
-    with open(EXAMPLE_AQL) as f:
-        lines = f.read().splitlines()
-    # drop the copyright header line; keep the program itself
-    body = [ln for ln in lines if not ln.startswith('# Copyright')]
-    return yaml_html('\n'.join(body).strip())
 
 
 PIPELINE_SVG = """
@@ -115,7 +88,7 @@ INDEX = f"""
   them into a single table.</p>
   <div class="actions">
     <a class="btn primary" href="how-it-works.html">See how it works</a>
-    <a class="btn secondary" href="aql.html">Read the AQL guide</a>
+    <a class="btn secondary" href="sources.html">See the data sources</a>
   </div>
 </section>
 
@@ -174,8 +147,8 @@ INDEX = f"""
     <code>FULL_STATE</code> and <code>FIPS</code> to run the same report for
     another state.</figcaption>
   </figure>
-  <p>The whole program is about thirty lines of YAML. The
-  <a href="aql.html#example">AQL guide walks through it line by line</a>.</p>
+  <p>The whole program is about thirty lines of YAML:
+  <a href="REPO_URL/blob/master/queries/covid_jobless_claims.yaml">queries/covid_jobless_claims.yaml</a>.</p>
 </section>
 
 <section>
@@ -194,7 +167,6 @@ INDEX = f"""
       <p>For full control, describe the report in AQL. AQL is a small YAML
       language: filter rows, convert columns one by one, rename and format them,
       shift dates, then set what happens after the join.</p>
-      <p><a href="aql.html">Learn AQL</a></p>
     </div>
   </div>
 </section>
@@ -316,127 +288,6 @@ HOW = """
 </section>
 """
 
-AQL = """
-<section>
-  <p class="eyebrow">AQL guide</p>
-  <h1>Describe a combined data set in YAML</h1>
-  <p class="lede">An AQL program says which data sets to fetch, how to shape
-  and convert each one, and what to do with the joined result. It has three
-  sections, run in order.</p>
-</section>
-
-<section>
-  <h2>Program structure</h2>
-<pre class="yaml"><code><span class="k">before-queries</span>:   <span class="c"># settings for the whole report</span>
-  <span class="k">freq</span>: 7D
-  <span class="k">origin</span>: '2020-02-01'
-<span class="k">queries</span>:          <span class="c"># one entry per data set</span>
-  - <span class="k">id</span>: "&lt;catalogue id&gt;"
-    <span class="k">rows</span>: [...]
-    <span class="k">cols</span>: [...]
-    <span class="k">index</span>: {...}
-<span class="k">post-join</span>:        <span class="c"># applied to the joined table</span>
-  <span class="k">title</span>: ...
-  <span class="k">missing-data</span>: ...</code></pre>
-
-  <h3><code>before-queries</code></h3>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
-    <tbody>
-      <tr><td><code>freq</code></td><td>The report's frequency: <code>1D</code>, <code>7D</code>, <code>1M</code>, <code>1Q</code> or <code>1Y</code>. Every data set is converted to it.</td></tr>
-      <tr><td><code>origin</code></td><td>The date that periods are counted from, e.g. <code>'2020-02-01'</code>.</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3><code>queries</code></h3>
-  <p>A list with one entry per data set. Only <code>id</code> is required.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
-    <tbody>
-      <tr><td><code>id</code></td><td>The data set's ID in the catalogue.</td></tr>
-      <tr><td><code>rows</code></td><td>A list of conditions; only rows that meet them are kept. Example: <code>"statefips == 48"</code>.</td></tr>
-      <tr><td><code>cols</code></td><td>A list of column instructions (below).</td></tr>
-      <tr><td><code>index</code></td><td><code>shift</code>: move every date by an amount, e.g. <code>'1D'</code>.</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>Column instructions</h3>
-  <p>These run in the order listed.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
-    <tbody>
-      <tr><td><code>name</code></td><td>The column, as the source names it.</td></tr>
-      <tr><td><code>type</code></td><td><code>float64</code>, <code>int64</code>, <code>Int64</code> (an integer type that allows gaps) or <code>object</code>.</td></tr>
-      <tr><td><code>resample</code></td><td>Overrides the domain rule for this column.
-        <code>func</code>: <code>sum</code>, <code>mean</code>, <code>first</code>, <code>last</code> or <code>linear</code>.
-        <code>closed</code> and <code>label</code>: <code>left</code> or <code>right</code>, i.e. which end of each period is included and which end names it.</td></tr>
-      <tr><td><code>format</code></td><td>A Python format string, e.g. <code>".1%"</code>.</td></tr>
-      <tr><td><code>rename</code></td><td>The column's name in the report.</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3><code>post-join</code></h3>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
-    <tbody>
-      <tr><td><code>title</code></td><td>The report's title.</td></tr>
-      <tr><td><code>start</code></td><td>Drop rows before this date.</td></tr>
-      <tr><td><code>missing-data</code></td><td><code>REMOVE</code>, <code>LEAVE</code>, <code>ZERO</code>, <code>PREV</code>, <code>NEXT</code> (or <code>strip_nan</code> / <code>no_filter</code>). See <a href="how-it-works.html">how it works</a>.</td></tr>
-      <tr><td><code>sort</code></td><td><code>asc</code> or <code>desc</code> by date.</td></tr>
-      <tr><td><code>orient</code></td><td>Shape of JSON output: <code>split</code>, <code>records</code>, <code>index</code>, <code>columns</code>, <code>values</code> or <code>table</code>.</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>Variables</h3>
-  <p>Write <code>${NAME}</code> anywhere in a program and supply
-  <code>NAME</code> when you run it. <code>${NAME:default}</code> uses the
-  default if you don't supply one. One program can then serve every state,
-  country or ticker.</p>
-</section>
-
-<section id="example">
-  <h2>Worked example</h2>
-  <p>This is <code>queries/covid_jobless_claims.yaml</code> from the
-  repository, as it stands today:</p>
-<pre class="yaml"><code>EXAMPLE_AQL</code></pre>
-  <ol class="steps">
-    <li><h3>A weekly calendar</h3>
-      <p><code>freq: 7D</code> with <code>origin: '2020-02-01'</code> puts every
-      series on 7-day periods counted from 1 February 2020.</p></li>
-    <li><h3>Daily counts become weekly totals</h3>
-      <p>The CDC data is daily. <code>func: sum</code> adds each week's days
-      together, and <code>closed: right</code> / <code>label: right</code> date
-      each week by its last day. <code>Int64</code> keeps the counts whole
-      while allowing gaps.</p></li>
-    <li><h3>Weekly claims need no conversion</h3>
-      <p>FRED's initial claims series for the state is already weekly. It only
-      gets a type and a friendlier name.</p></li>
-    <li><h3>One state out of many</h3>
-      <p>The job-postings data set covers every state. <code>rows</code> keeps
-      Texas (FIPS 48). <code>format: ".1%"</code> shows the values as
-      percentages, and <code>shift: '1D'</code> moves its dates so they fall on
-      the same week boundaries as the other two.</p></li>
-    <li><h3>Finish</h3>
-      <p>After the join, the report gets a title, starts on 1 February 2020,
-      and drops any week that is missing a value.</p></li>
-  </ol>
-  <p class="note">Every <code>${...}</code> has a default, so the program
-  runs for Texas as written. To run it for another state, pass
-  <code>STATE_ABBR</code>, <code>FULL_STATE</code> and <code>FIPS</code> as
-  keyword arguments to <code>aql.parse.parse_aql()</code>.</p>
-</section>
-
-<section>
-  <h2>Running a program</h2>
-  <p>From a checkout with its environment set up (see the
-  <a href="REPO_URL#readme">README</a>):</p>
-<pre><code>python3 aql/run_prog.py queries/covid_jobless_claims.yaml</code></pre>
-  <p>For the common case of joining whole data sets at one frequency, the
-  <code>/Reports/create</code> endpoint builds the AQL program for you from
-  <code>api_ids</code>, <code>freq</code>, <code>missing-data</code>,
-  <code>title</code> and <code>fmt</code>.</p>
-</section>
-"""
 
 SOURCES = """
 <section>
@@ -502,8 +353,6 @@ PAGES = [
     ('how-it-works.html', 'How it works', 'How DataMixMaster works',
      'The pipeline from many sources to one table: fetch, shape, convert '
      'frequency by domain, join, finish and deliver.', HOW),
-    ('aql.html', 'AQL guide', 'AQL guide · DataMixMaster',
-     'AQL is a small YAML language for describing a combined data set.', AQL),
     ('sources.html', 'Sources', 'Data sources · DataMixMaster',
      'FRED, World Bank, Statistics Canada, NOAA, Intrinio and CSV sources, '
      'plus geographic reference data.', SOURCES),
@@ -559,7 +408,6 @@ def main():
     for asset in ASSETS:
         shutil.copy2(os.path.join(SITE_SRC, asset), os.path.join(OUT, asset))
     for fname, _label, title, descr, body in PAGES:
-        body = body.replace('EXAMPLE_AQL', example_aql())
         body = body.replace('REPO_URL', REPO_URL)
         with open(os.path.join(OUT, fname), 'w') as f:
             f.write(page(fname, title, descr, body))

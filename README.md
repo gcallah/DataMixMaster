@@ -29,8 +29,7 @@ If you are running MongoDB locally, `./all_local.sh` will connect to that local 
 The project website, https://gcallah.github.io/DataMixMaster/, explains how
 DataMixMaster combines data sets. It is built into `site/` by
 `bin/build_site.py`, which holds the page text; the stylesheet, logo and share
-image are in `site-src/`. The AQL example on the site is read from
-`queries/covid_jobless_claims.yaml`. After a change, run `make site` and commit
+image are in `site-src/`. After a change, run `make site` and commit
 `site/`: pushing it to `master` publishes it through
 `.github/workflows/pages.yml`.
 
