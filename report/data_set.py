@@ -567,68 +567,43 @@ class DataSet(object):
             colmn = self.get_col_by_nm(col_nm)
             colmn.retype(colmn.get_type(), self.dframe)
 
-    def _l2s_col(self, col_nm: str,
-                 freq_str: str, func=None, origin=None,
+    def _l2s_col(self, col_nm: str, freq_str: str, origin=None,
                  rolling=True):
         """
-        Convert column from a longer to a shorter period column.
+        Convert a column to a shorter period, by the method for its domain.
 
         Parameters
         ----------
         col_nm: str
             the name of the column we are converting
-        dtype: str
-            the DataSet's dtype
-        func: str
-            the name of the func we wish to use to resample (if none is given
-            we try to apply an appropriate default.)
         freq_str: str
             the desired frequency
         """
         col = self.get_col_by_nm(col_nm)
         series = self.dframe[col_nm]
-        if func is None:
-            func = L2S_METHODS[col.get_domain()]
+        func = L2S_METHODS[col.get_domain()]
         return func(series, freq_str, self.freq, origin, rolling)
 
-    def longer_time_to_shorter(
-            self,
-            freq_str: str,
-            func=None,
-            origin=None,
-            rolling=True
-    ):
+    def longer_time_to_shorter(self, freq_str: str, origin=None,
+                               rolling=True):
         """
         Breakout data to fit a shorter time frame.
         """
         self.dframe = dfr.concat([
-            self._l2s_col(
-                col_nm,
-                freq_str,
-                func,
-                origin,
-                rolling
-            )
+            self._l2s_col(col_nm, freq_str, origin, rolling)
             for col_nm in self.dframe
         ], axis=dfr.COL_AXIS)
         self.freq = frq.Freq(freq_str)
 
-    def _s2l_col(self,  # noqa CFQ002
-                 col_nm: str,
-                 freq: str,
-                 func: str = None,
-                 origin: str = DEF_ORIGIN,
-                 label: str = None,
-                 closed: str = None):
+    def _s2l_col(self, col_nm: str, freq: str,
+                 origin: str = DEF_ORIGIN):
         """
-        Convert column from a shorter to a longer period column.
-        I don't have any idea what this nonsense is with try and except
-        stuff, but I aim to find out!
+        Convert a column to a longer period, by the method for its domain.
+        A column that can't be made numeric takes each period's first value.
         """
         col = self.get_col_by_nm(col_nm)
         series = self.dframe[col_nm]
-        if not func:
-            func = S2L_METHODS[col.get_domain()]
+        func = S2L_METHODS[col.get_domain()]
         try:
             series.typecast(dfr.FLOAT64)
             col.set_type(dfr.FLOAT64)
@@ -636,8 +611,7 @@ class DataSet(object):
             resampler = series.resample(freq, origin=DEF_ORIGIN)
             func = dsrs.FIRST
         else:
-            resampler = series.resample(freq, origin=origin,
-                                        label=label, closed=closed)
+            resampler = series.resample(freq, origin=origin)
         return series.aggregate(resampler, func)
 
     def _prepare_origin(self, origin: str):
@@ -656,25 +630,16 @@ class DataSet(object):
                                              ref_date=first_date)
         return origin
 
-    def shorter_time_to_longer(self,
-                               freq_str: str,
-                               func: str = None,
-                               origin: str = DEF_ORIGIN,
-                               label: str = None,
-                               closed: str = None):
+    def shorter_time_to_longer(self, freq_str: str,
+                               origin: str = DEF_ORIGIN):
         """
         Combine data to fit a longer time frame.
         """
-        if label is not None:
-            assert label in dfr.VALID_LABELS
-        if closed is not None:
-            assert closed in dfr.VALID_CLOSED
         self.freq = frq.Freq(freq_str)
         origin = self._prepare_origin(origin)
-        self.dframe = dfr.concat([self._s2l_col(col_nm, freq_str,
-                                                func, origin,
-                                                label, closed) for
-                                  col_nm in self.dframe], axis=dfr.COL_AXIS)
+        self.dframe = dfr.concat([self._s2l_col(col_nm, freq_str, origin)
+                                  for col_nm in self.dframe],
+                                 axis=dfr.COL_AXIS)
         self.floor()
 
     def set_period(self, freq):
@@ -732,19 +697,15 @@ class DataSet(object):
             func = FLOOR_METHODS[self.get_time_unit()]
             func(self)
 
-    def adj_freq(self, new_freq: str, func: str = None,
-                 origin: str = DEF_ORIGIN, label: str = None,
-                 closed: str = None):
+    def adj_freq(self, new_freq: str, origin: str = DEF_ORIGIN):
         diff = tfmt.freq_diff(self.get_time_unit(),
                               self.get_time_freq(),
                               frq.get_unit(new_freq),
                               frq.get_freq(new_freq))
         if diff < 0:
-            # customers requested more features for s2l
-            self.shorter_time_to_longer(new_freq, func, origin, label, closed)
+            self.shorter_time_to_longer(new_freq, origin)
         elif diff > 0:
-            # than they have for l2s, thus fewer params here:
-            self.longer_time_to_shorter(new_freq, func, origin)
+            self.longer_time_to_shorter(new_freq, origin)
         if tfmt.is_our_date_fmt(origin):
             # Why do we need to restrict this to one date format?
             self.shift_align_origin(origin)

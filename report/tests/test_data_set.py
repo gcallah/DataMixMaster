@@ -604,44 +604,6 @@ def test_reading_cols_from_apis_db():
     assert True
 
 
-@pytest.mark.skip('Investigating why this is broken.')
-def test_label_right(new_date_shift_dset):
-    """
-    Test that we can adjust which end of the interval will serve to label
-    the index.
-    """
-    new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, label='right')
-    assert new_date_shift_dset.is_date_in_index(ds.TEST_Q1_END_DATE)
-    assert new_date_shift_dset.is_date_in_index(ds.TEST_Q2_END_DATE)
-
-
-def test_label_left(new_date_shift_dset):
-    """
-    Test that we can adjust which end of the interval will be serve to label
-    the index.
-    """
-    new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, label='left')
-    assert new_date_shift_dset.is_date_in_index(ds.TEST_START_DATE_MINUS_1Q)
-    assert new_date_shift_dset.is_date_in_index(ds.TEST_START_DATE)
-
-
-def test_closed_right(new_date_shift_dset):
-    """
-    Test that we can adjust which end interval will be closed as we downsample.
-    """
-    new_date_shift_dset.shorter_time_to_longer(frq.QUARTERLY, closed='right')
-    assert new_date_shift_dset.is_date_in_index(ds.TEST_START_DATE)
-    assert new_date_shift_dset.is_date_in_index(ds.TEST_Q2_START_DATE)
-
-
-@pytest.mark.skip("This test is broken after moving to new test dset setup")
-def test_closed_left():
-    """
-    Test that we can adjust which end interval will be closed as we downsample.
-    """
-    pass
-
-
 def test_remove_missing_data(new_dset_w_nan):
     """
     Remove NaN rows.
