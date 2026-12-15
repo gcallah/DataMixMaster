@@ -35,7 +35,7 @@ img { max-width: 100%; height: auto; }
   max-width: var(--wide); margin: 0 auto; padding: .9rem 1.5rem;
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
 }
-.brand img { display: block; height: 30px; width: auto; }
+.brand img { display: block; height: 40px; width: auto; }
 .site-nav { display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: .95rem; }
 .site-nav a { color: var(--muted); text-decoration: none; padding: .2rem 0; border-bottom: 2px solid transparent; }
 .site-nav a:hover { color: var(--ink); }
@@ -66,6 +66,26 @@ h3 { font-size: 1.15rem; margin: 1.8rem 0 .5rem; }
 .btn.primary:hover { background: #2a388f; border-color: #2a388f; color: #fff; }
 .btn.secondary { color: var(--indigo-deep); }
 .btn.secondary:hover { background: var(--wash); }
+
+/* ---- photo heroes ---- */
+.hero.photo {
+  color: #fff; border-radius: 10px; padding: clamp(2rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 3.5rem);
+  background-color: #141a4a; background-size: cover; background-position: center;
+}
+.hero-data { background-image: linear-gradient(90deg, rgba(14,19,58,.92) 0%, rgba(14,19,58,.75) 55%, rgba(14,19,58,.25) 100%), url(hero.jpg); }
+.hero-globe { background-image: linear-gradient(90deg, rgba(14,19,58,.92) 0%, rgba(14,19,58,.7) 60%, rgba(14,19,58,.3) 100%), url(globe.jpg); background-position: 70% 30%; }
+.hero.photo h1 { color: #fff; }
+.hero.photo h1 .hl { color: var(--green); }
+.hero.photo .eyebrow { color: var(--green); }
+.hero.photo .lede { color: #dfe3f7; }
+.hero.photo .btn.primary { background: var(--green); border-color: var(--green); color: #06331c; }
+.hero.photo .btn.primary:hover { background: #5fe09d; border-color: #5fe09d; color: #06331c; }
+.hero.photo .btn.secondary { color: #fff; border-color: #fff; }
+.hero.photo .btn.secondary:hover { background: rgba(255,255,255,.12); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; margin-bottom: 1.5rem; }
+.split img { width: min(318px, 100%); }
+@media (max-width: 48rem) { .split { grid-template-columns: 1fr; } .split img { justify-self: center; } }
 
 /* ---- cards ---- */
 .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }

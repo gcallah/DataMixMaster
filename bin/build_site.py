@@ -20,7 +20,8 @@ SITE_URL = 'https://gcallah.github.io/DataMixMaster/'
 AUTHOR = 'Gene Callahan'
 AUTHOR_URL = 'https://gcallah.github.io/'
 
-ASSETS = ['style.css', 'logo.png', 'og.png']
+ASSETS = ['style.css', 'logo.png', 'og.png', 'hero.jpg', 'globe.jpg',
+          'combine.png']
 
 
 PIPELINE_SVG = """
@@ -74,7 +75,7 @@ PIPELINE_SVG = """
 """
 
 INDEX = f"""
-<section class="hero">
+<section class="hero photo hero-data">
   <p class="eyebrow">Open-source data combining</p>
   <h1>Combine data sets that were <span class="hl">never meant to fit together</span>.</h1>
   <p class="lede">DataMixMaster pulls series from FRED, the World Bank, Statistics
@@ -110,7 +111,16 @@ INDEX = f"""
 </section>
 
 <section>
-  <h2>What DataMixMaster does about it</h2>
+  <div class="split">
+    <div>
+      <h2>What DataMixMaster does about it</h2>
+      <p>Each data set in the catalogue says where its numbers come from,
+      how often they are published and what they measure. With that,
+      DataMixMaster can bring any of them onto a common footing and merge
+      them into one table.</p>
+    </div>
+    <img src="combine.png" alt="Several data sources feeding into a single combined table" width="318" height="249">
+  </div>
   <div class="grid">
     <div class="card fix"><h3>One target frequency</h3>
       <p>Pick daily, weekly, monthly, quarterly or annual. Every series is
@@ -268,7 +278,7 @@ HOW = """
 
 
 SOURCES = """
-<section>
+<section class="hero photo hero-globe">
   <p class="eyebrow">Sources</p>
   <h1>Where the data comes from</h1>
   <p class="lede">The catalogue is a list of data sets. Each one records where
@@ -359,7 +369,7 @@ def page(fname, title, descr, body):
 <body>
 <header class="site-header">
   <div class="inner">
-    <a class="brand" href="index.html"><img src="logo.png" alt="DataMixMaster" width="238" height="28"></a>
+    <a class="brand" href="index.html"><img src="logo.png" alt="DataMixMaster" width="198" height="40"></a>
     <nav class="site-nav" aria-label="Main">
 {nav}
     </nav>
