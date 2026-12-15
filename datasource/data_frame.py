@@ -520,7 +520,7 @@ TEST_DFR_DROP_COLS = DataFrame(cols=[TEST_COL_NM, TEST_COL_NM2],
                                index=deepcopy(TEST_DATE_INDEX))
 
 
-# We return this from an empty AQL program:
+# An empty DataFrame:
 EMPTY_DATA_FRAME = DataFrame()
 
 

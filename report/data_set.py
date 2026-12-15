@@ -941,7 +941,7 @@ TEST_DS1 = DataSet(TEST_DS1_NM, dfr.TEST_DFR, TEST_DS1_FREQ,
                    cols=[Col(name=TEST_COL_NM,
                              col_type=dfr.FLOAT64,
                              footnotes=dict())])
-# An empty AQL program will return this:
+# An empty DataSet:
 EMPTY_DS_NAME = 'Empty DataSet'
 EMPTY_DATA_SET = DataSet(EMPTY_DS_NAME, dfr.EMPTY_DATA_FRAME, frq.MONTHLY)
 

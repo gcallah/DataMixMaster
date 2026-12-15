@@ -19,8 +19,6 @@ dev_container: Dockerfile  $(REQ_DIR)/requirements-dev.txt
 	docker build -t apimm-dev $(PROJ_DIR)
 
 all_tests: FORCE
-	@echo "\n$(HEADER)\n$(MSG) $(AQL_DIR)\n$(FOOTER)\n"
-	cd $(AQL_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(BIB_DIR)\n$(FOOTER)\n"
 	cd $(BIB_DIR); make tests
 	@echo "\n$(HEADER)\n$(MSG) $(CONV_DIR)\n$(FOOTER)\n"
@@ -45,7 +43,7 @@ tests: FORCE
 
 docs: $(PYTHONFILES)
 	rm -rf $(HTML_DOCS_DIR)
-	pydoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(AQL_DIR) $(SERVER_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
+	pydoc3 -f --html -o $(DOCS_DIR) -c show_source_code=False --skip-errors $(SERVER_DIR) $(LIB_DIR) $(SCRIPTS_DIR)
 
 github:
 	-git commit -a

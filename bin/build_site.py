@@ -25,10 +25,10 @@ ASSETS = ['style.css', 'logo.png', 'og.png']
 
 PIPELINE_SVG = """
 <svg viewBox="0 0 960 300" role="img" aria-labelledby="pipe-title pipe-desc">
-  <title id="pipe-title">Three mismatched series become one weekly table</title>
-  <desc id="pipe-desc">A daily case count, a weekly claims series and a daily
-  job-postings index each pass through an alignment step and are joined on
-  their dates into one weekly table.</desc>
+  <title id="pipe-title">Three mismatched series become one quarterly table</title>
+  <desc id="pipe-desc">Monthly retail sales, a monthly unemployment rate and
+  quarterly GDP growth are each converted to quarters according to what they
+  measure, then joined on their dates into one quarterly table.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
             markerHeight="7" orient="auto-start-reverse">
@@ -37,39 +37,34 @@ PIPELINE_SVG = """
   </defs>
   <g font-family="system-ui, sans-serif" font-size="14" fill="#161b3d">
     <!-- sources -->
-    <g>
-      <rect x="10" y="20" width="230" height="64" rx="6" fill="#f4f6fd" stroke="#6b7dd5"/>
-      <text x="24" y="46" font-weight="600">Covid cases (CDC)</text>
-      <text x="24" y="68" fill="#545a7a">daily · counts</text>
-      <rect x="10" y="118" width="230" height="64" rx="6" fill="#f4f6fd" stroke="#6b7dd5"/>
-      <text x="24" y="144" font-weight="600">Jobless claims (FRED)</text>
-      <text x="24" y="166" fill="#545a7a">weekly · counts</text>
-      <rect x="10" y="216" width="230" height="64" rx="6" fill="#f4f6fd" stroke="#6b7dd5"/>
-      <text x="24" y="242" font-weight="600">Job postings, all states</text>
-      <text x="24" y="264" fill="#545a7a">daily · % change</text>
-    </g>
-    <!-- align -->
+    <rect x="10" y="20" width="230" height="64" rx="6" fill="#f4f6fd" stroke="#6b7dd5"/>
+    <text x="24" y="46" font-weight="600">Retail sales</text>
+    <text x="24" y="68" fill="#545a7a">monthly · total</text>
+    <rect x="10" y="118" width="230" height="64" rx="6" fill="#f4f6fd" stroke="#6b7dd5"/>
+    <text x="24" y="144" font-weight="600">Unemployment rate</text>
+    <text x="24" y="166" fill="#545a7a">monthly · rate</text>
+    <rect x="10" y="216" width="230" height="64" rx="6" fill="#f4f6fd" stroke="#6b7dd5"/>
+    <text x="24" y="242" font-weight="600">GDP growth</text>
+    <text x="24" y="264" fill="#545a7a">quarterly · % change</text>
+    <!-- convert -->
     <rect x="330" y="20" width="300" height="260" rx="8" fill="#ffffff" stroke="#26ce78" stroke-width="2"/>
-    <text x="350" y="52" font-weight="700" font-size="15">Align each series</text>
-    <text x="350" y="86">Sum daily counts into weeks</text>
-    <text x="350" y="114">Keep claims as they are</text>
-    <text x="350" y="142">Keep only Texas rows</text>
-    <text x="350" y="170">Shift dates one day to line up</text>
-    <text x="350" y="198">Cast types, rename, format</text>
-    <text x="350" y="242" fill="#545a7a">all on a 7-day calendar</text>
-    <text x="350" y="262" fill="#545a7a">starting 2020-02-01</text>
+    <text x="350" y="52" font-weight="700" font-size="15">Convert to quarters</text>
+    <text x="350" y="92">Sum each quarter's sales</text>
+    <text x="350" y="150">Average each quarter's rate</text>
+    <text x="350" y="208">Already quarterly: keep it</text>
+    <text x="350" y="252" fill="#545a7a">each quarter dated by its first day</text>
     <!-- arrows in -->
-    <line x1="240" y1="52" x2="326" y2="100" stroke="#545a7a" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <line x1="240" y1="150" x2="326" y2="150" stroke="#545a7a" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <line x1="240" y1="248" x2="326" y2="200" stroke="#545a7a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="240" y1="52" x2="326" y2="88" stroke="#545a7a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="240" y1="150" x2="326" y2="146" stroke="#545a7a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="240" y1="248" x2="326" y2="204" stroke="#545a7a" stroke-width="1.5" marker-end="url(#arrow)"/>
     <!-- join -->
     <line x1="630" y1="150" x2="706" y2="150" stroke="#545a7a" stroke-width="1.5" marker-end="url(#arrow)"/>
     <text x="640" y="140" fill="#545a7a" font-size="12">join on date</text>
     <rect x="710" y="60" width="240" height="180" rx="6" fill="#f4f6fd" stroke="#6b7dd5"/>
-    <text x="726" y="88" font-weight="700">One weekly table</text>
+    <text x="726" y="88" font-weight="700">One quarterly table</text>
     <line x1="726" y1="102" x2="934" y2="102" stroke="#dde1f0"/>
-    <text x="726" y="124" fill="#545a7a" font-size="13">week · cases · deaths ·</text>
-    <text x="726" y="144" fill="#545a7a" font-size="13">claims · postings</text>
+    <text x="726" y="124" fill="#545a7a" font-size="13">quarter · sales ·</text>
+    <text x="726" y="144" fill="#545a7a" font-size="13">unemployment · GDP growth</text>
     <rect x="726" y="160" width="208" height="12" rx="2" fill="#dde1f0"/>
     <rect x="726" y="180" width="208" height="12" rx="2" fill="#dde1f0"/>
     <rect x="726" y="200" width="208" height="12" rx="2" fill="#dde1f0"/>
@@ -126,8 +121,8 @@ INDEX = f"""
       averaged, compounded, divided or carried forward.
       <a href="how-it-works.html#domains">See the rules</a>.</p></div>
     <div class="card fix"><h3>Aligned dates</h3>
-      <p>Choose where periods start, shift a series' dates, and say whether
-      each period is labelled by its first or last day.</p></div>
+      <p>Converted series are put on the same period boundaries, with each
+      period dated by its first day, so rows from different sources meet.</p></div>
     <div class="card fix"><h3>Clean joins</h3>
       <p>Series are joined on their dates. Clashing column names are told
       apart automatically. Missing values are dropped, kept, zeroed or filled
@@ -136,39 +131,31 @@ INDEX = f"""
 </section>
 
 <section>
-  <h2>An example: Covid and jobs in Texas</h2>
-  <p>This example program ships in the repository. It combines three
-  sources that share nothing but the calendar: daily Covid case and death
-  counts from the CDC, weekly initial jobless claims from FRED, and a daily
-  job-postings index covering every state.</p>
+  <h2>An example</h2>
+  <p>Say you want to compare retail sales, unemployment and GDP growth
+  quarter by quarter. Sales are a monthly total, unemployment is a monthly
+  rate, and GDP growth is a quarterly percent change. One request lines them
+  up:</p>
+<pre><code>GET /Reports/create?api_ids=&lt;sales&gt;,&lt;unemployment&gt;,&lt;gdp&gt;
+    &amp;freq=1Q&amp;fmt=csv</code></pre>
   <figure class="diagram">{PIPELINE_SVG}
-    <figcaption>Each series is shaped on its own. The results are then joined on
-    their dates into one weekly table. Change <code>STATE_ABBR</code>,
-    <code>FULL_STATE</code> and <code>FIPS</code> to run the same report for
-    another state.</figcaption>
+    <figcaption>An illustration: each series is converted to quarters
+    according to what it measures, then the three are joined on their
+    dates.</figcaption>
   </figure>
-  <p>The whole program is about thirty lines of YAML:
-  <a href="REPO_URL/blob/master/queries/covid_jobless_claims.yaml">queries/covid_jobless_claims.yaml</a>.</p>
 </section>
 
 <section>
-  <h2>Two ways to use it</h2>
-  <div class="pair">
-    <div>
-      <h3>Ask the API</h3>
-      <p>Pass the catalogue IDs of the data sets you want, plus a frequency, a
-      missing-data rule and a format. You get back the joined table:</p>
-<pre><code>GET /Reports/create?api_ids=&lt;id&gt;,&lt;id&gt;
-    &amp;freq=1Q&amp;missing-data=PREV&amp;fmt=csv</code></pre>
-      <p><code>GET /APIData/list</code> lists the catalogue.</p>
-    </div>
-    <div>
-      <h3>Write an AQL program</h3>
-      <p>For full control, describe the report in AQL. AQL is a small YAML
-      language: filter rows, convert columns one by one, rename and format them,
-      shift dates, then set what happens after the join.</p>
-    </div>
-  </div>
+  <h2>Using it</h2>
+  <p>Pass the catalogue IDs of the data sets you want to
+  <code>/Reports/create</code>, along with:</p>
+  <ul>
+    <li><code>freq</code>: the report's frequency (<a href="how-it-works.html#frequencies">codes</a>);</li>
+    <li><code>missing-data</code>: what to do about gaps (<a href="how-it-works.html#missing">options</a>);</li>
+    <li><code>fmt</code>: <code>json</code>, <code>csv</code> or <code>html</code>;</li>
+    <li><code>title</code>: a title for the table.</li>
+  </ul>
+  <p><code>GET /APIData/list</code> lists the catalogue.</p>
 </section>
 """
 
@@ -177,8 +164,8 @@ HOW = """
   <p class="eyebrow">How it works</p>
   <h1>From many sources to one table</h1>
   <p class="lede">Every report runs the same pipeline: fetch each data set,
-  shape it, convert it to a common frequency, join everything on the date, then
-  finish and deliver the result.</p>
+  convert it to a common frequency, join everything on the date, then finish
+  and deliver the result.</p>
 </section>
 
 <section>
@@ -189,23 +176,16 @@ HOW = """
       FRED series, a World Bank indicator, a CSV URL, and so on). It also
       records which column holds the values, how often the data is published,
       and what kind of quantity it is. <a href="sources.html">See the sources</a>.</p></li>
-    <li><h3>Shape</h3>
-      <p>Optionally keep only the rows you want (for example
-      <code>statefips == 48</code>), set column types, shift the dates, and
-      rename or format columns.</p></li>
     <li><h3>Convert the frequency</h3>
-      <p>Every column is converted to the report's frequency. The default rule
-      comes from the column's domain (below). An AQL program can override it
-      for any column with its own function, and say which end of each period
-      is closed and which end labels it.</p></li>
+      <p>Numeric columns are read as numbers, then every column is converted
+      to the report's frequency by the rule for its domain (below).</p></li>
     <li><h3>Join</h3>
       <p>The data sets are joined on their date key with an outer join, so a
       date that appears in any source is kept. The join needs the data sets to
       share a frequency and at least one date. If two data sets use the same
       column name, each copy gets <em>(from &lt;data set name&gt;)</em> added.</p></li>
     <li><h3>Finish</h3>
-      <p>Set a title, drop rows before a start date, handle missing values,
-      and sort.</p></li>
+      <p>Set the title, handle missing values, and sort by date.</p></li>
     <li><h3>Deliver</h3>
       <p>Return the table as JSON, CSV, or an HTML table with footnotes, or
       save it as a report to view again later.</p></li>
@@ -242,7 +222,7 @@ HOW = """
   once on the data set prevents that in every report that uses it.</p>
 </section>
 
-<section>
+<section id="frequencies">
   <h2>Frequencies</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Code</th><th>Frequency</th></tr></thead>
@@ -256,7 +236,7 @@ HOW = """
   </table></div>
 </section>
 
-<section>
+<section id="missing">
   <h2>Missing data</h2>
   <p>After the join, some dates will have values in one column and not in
   another. Choose what happens:</p>
@@ -270,8 +250,6 @@ HOW = """
       <tr><td><code>NEXT</code></td><td>Use the next row's value</td></tr>
     </tbody>
   </table></div>
-  <p>AQL also accepts <code>strip_nan</code> (same as <code>REMOVE</code>)
-  and <code>no_filter</code> (same as <code>LEAVE</code>).</p>
 </section>
 
 <section>
@@ -339,8 +317,6 @@ SOURCES = """
     <li>UN regions, subregions and countries.</li>
   </ul>
   <p>Area median income figures are served by <code>/DMMData</code>.</p>
-  <p>The job-postings example uses this kind of data: it filters a national
-  data set to one state by its FIPS code.</p>
 </section>
 """
 

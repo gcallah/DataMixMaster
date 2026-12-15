@@ -1,7 +1,6 @@
 # common make vars and targets:
 export PROJ_DIR = $(KOUKOU_HOME)
 export REQ_DIR = $(PROJ_DIR)
-export AQL_DIR = $(PROJ_DIR)/aql
 export BIB_DIR = $(PROJ_DIR)/bibliography
 export CONV_DIR = $(REPORT_DIR)/converters
 export CSS_DIR = $(PROJ_DIR)/static/css

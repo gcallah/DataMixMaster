@@ -1,0 +1,117 @@
+[
+  {
+    "ids": [
+      "monthly_totals"
+    ],
+    "freq": "1M",
+    "mdata": "REMOVE",
+    "cols": [
+      "sales",
+      "units"
+    ],
+    "csv": "date,sales,units\n2020-01,1,10\n2020-02,2,20\n2020-03,4,40\n2020-04,8,80\n2020-05,16,160\n2020-06,32,320\n"
+  },
+  {
+    "ids": [
+      "monthly_totals"
+    ],
+    "freq": "1Q",
+    "mdata": "REMOVE",
+    "cols": [
+      "sales",
+      "units"
+    ],
+    "csv": "date,sales,units\n2020-01,7.0,70.0\n2020-04,56.0,560.0\n"
+  },
+  {
+    "ids": [
+      "monthly_totals",
+      "monthly_rate"
+    ],
+    "freq": "1Q",
+    "mdata": "REMOVE",
+    "cols": [
+      "sales",
+      "units",
+      "rate"
+    ],
+    "csv": "date,sales,units,rate\n2020-01,7.0,70.0,2.3333333333333335\n2020-04,56.0,560.0,5.0\n"
+  },
+  {
+    "ids": [
+      "monthly_rate",
+      "qtrly_rate"
+    ],
+    "freq": "1M",
+    "mdata": "LEAVE",
+    "cols": [
+      "rate",
+      "qrate"
+    ],
+    "csv": "date,rate,qrate\n2020-01,1.0,2.5\n2020-02,2.0,2.5\n2020-03,4.0,2.75\n2020-04,3.0,3.0\n2020-05,5.0,3.25\n2020-06,7.0,3.5\n"
+  },
+  {
+    "ids": [
+      "qtrly_rate",
+      "monthly_totals"
+    ],
+    "freq": "1M",
+    "mdata": "PREV",
+    "cols": [
+      "qrate",
+      "sales",
+      "units"
+    ],
+    "csv": "date,qrate,sales,units\n2020-01,2.5,1,10\n2020-02,2.5,2,20\n2020-03,2.75,4,40\n2020-04,3.0,8,80\n2020-05,3.25,16,160\n2020-06,3.5,32,320\n"
+  },
+  {
+    "ids": [
+      "monthly_totals",
+      "qtrly_rate"
+    ],
+    "freq": "1Q",
+    "mdata": "NEXT",
+    "cols": [
+      "sales",
+      "units",
+      "qrate"
+    ],
+    "csv": "date,sales,units,qrate\n2020-01,7.0,70.0,2.5\n2020-04,56.0,560.0,3.5\n"
+  },
+  {
+    "ids": [
+      "with_gap"
+    ],
+    "freq": "1M",
+    "mdata": "ZERO",
+    "cols": [
+      "gappy"
+    ],
+    "csv": "date,gappy\n2020-01,1.0\n2020-02,0.0\n2020-03,3.0\n2020-04,4.0\n2020-05,0.0\n2020-06,6.0\n"
+  },
+  {
+    "ids": [
+      "with_gap",
+      "monthly_rate"
+    ],
+    "freq": "1M",
+    "mdata": "PREV",
+    "cols": [
+      "gappy",
+      "rate"
+    ],
+    "csv": "date,gappy,rate\n2020-01,1.0,1.0\n2020-02,1.0,2.0\n2020-03,3.0,4.0\n2020-04,4.0,3.0\n2020-05,4.0,5.0\n2020-06,6.0,7.0\n"
+  },
+  {
+    "ids": [
+      "text_col"
+    ],
+    "freq": "1M",
+    "mdata": "LEAVE",
+    "cols": [
+      "label",
+      "num"
+    ],
+    "csv": "date,label,num\n2020-01,a,1\n2020-02,b,2\n2020-03,c,3\n"
+  }
+]

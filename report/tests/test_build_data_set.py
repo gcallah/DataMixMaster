@@ -1,9 +1,13 @@
 """
-build_data_set() replaced the AQL parse tree on the /Reports/create path.
-The test_matches_aql cases check it produces exactly what AQL produced;
-they go when the aql package does.
+Tests for build_data_set(), which makes the joined DataSet for a report.
 The data source calls are patched so no database or network is needed.
+
+data/build_data_set_expected.json holds what the old AQL engine produced
+for each of CASES. build_data_set() replaced it and must give the same
+results.
 """
+import json
+import os
 from unittest.mock import patch
 
 import numpy as np
@@ -16,8 +20,6 @@ import datasource.col as col
 import datasource.data_frame as dfr
 import datasource.date_index as di
 import datasource.missing_data as md
-
-import aql.run_aql_prog as rap
 
 import report.create_report as crpt
 import report.data_set as ds
@@ -85,9 +87,8 @@ def _patched(func, *args):
         return func(*args)
 
 
-def _snapshot(dset):
-    return (dset.get_name(), dset.get_col_names(), dset.to_csv())
-
+EXPECTED_FILE = os.path.join(os.path.dirname(__file__), 'data',
+                             'build_data_set_expected.json')
 
 CASES = [
     ([MONTHLY_TOTALS], frq.MONTHLY, md.REMOVE),
@@ -102,12 +103,32 @@ CASES = [
 ]
 
 
+def _expected(ids, freq, mdata):
+    with open(EXPECTED_FILE) as f:
+        for case in json.load(f):
+            if (case['ids'], case['freq'], case['mdata']) == \
+                    (ids, freq, mdata):
+                return case
+    raise KeyError(f'No expected result for {ids=} {freq=} {mdata=}')
+
+
 @pytest.mark.parametrize('ids, freq, mdata', CASES)
-def test_matches_aql(ids, freq, mdata):
-    title = 'A title'
-    old = _patched(rap.run_aql_prog, ids, title, mdata, freq)
-    new = _patched(crpt.build_data_set, ids, title, mdata, freq)
-    assert _snapshot(new) == _snapshot(old)
+def test_matches_old_results(ids, freq, mdata):
+    dset = _patched(crpt.build_data_set, ids, 'A title', mdata, freq)
+    expected = _expected(ids, freq, mdata)
+    assert dset.get_col_names() == expected['cols']
+    assert dset.to_csv() == expected['csv']
+
+
+def test_totals_summed_rates_averaged():
+    """
+    A spot check that reads without the JSON file.
+    """
+    dset = _patched(crpt.build_data_set, [MONTHLY_TOTALS, MONTHLY_RATE],
+                    'T', md.REMOVE, frq.QUARTERLY)
+    lines = dset.to_csv().splitlines()
+    assert lines[0] == 'date,sales,units,rate'
+    assert lines[1].startswith('2020-01,7.0,70.0,2.333')
 
 
 def test_title_set():

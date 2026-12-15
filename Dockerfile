@@ -14,7 +14,6 @@ ENV project APIMixMaster
 ENV PYTHONPATH "/home/${project}:${PYTHONPATH}"
 ENV FLASK_ENV "development"
 ENV API_DATA "data/apis.json"
-ENV AQL_DIR "queries"
 ENV APIMM_HOST "0.0.0.0"
 
 WORKDIR /home/$project/

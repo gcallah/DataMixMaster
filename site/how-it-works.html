@@ -30,8 +30,8 @@
   <p class="eyebrow">How it works</p>
   <h1>From many sources to one table</h1>
   <p class="lede">Every report runs the same pipeline: fetch each data set,
-  shape it, convert it to a common frequency, join everything on the date, then
-  finish and deliver the result.</p>
+  convert it to a common frequency, join everything on the date, then finish
+  and deliver the result.</p>
 </section>
 
 <section>
@@ -42,23 +42,16 @@
       FRED series, a World Bank indicator, a CSV URL, and so on). It also
       records which column holds the values, how often the data is published,
       and what kind of quantity it is. <a href="sources.html">See the sources</a>.</p></li>
-    <li><h3>Shape</h3>
-      <p>Optionally keep only the rows you want (for example
-      <code>statefips == 48</code>), set column types, shift the dates, and
-      rename or format columns.</p></li>
     <li><h3>Convert the frequency</h3>
-      <p>Every column is converted to the report's frequency. The default rule
-      comes from the column's domain (below). An AQL program can override it
-      for any column with its own function, and say which end of each period
-      is closed and which end labels it.</p></li>
+      <p>Numeric columns are read as numbers, then every column is converted
+      to the report's frequency by the rule for its domain (below).</p></li>
     <li><h3>Join</h3>
       <p>The data sets are joined on their date key with an outer join, so a
       date that appears in any source is kept. The join needs the data sets to
       share a frequency and at least one date. If two data sets use the same
       column name, each copy gets <em>(from &lt;data set name&gt;)</em> added.</p></li>
     <li><h3>Finish</h3>
-      <p>Set a title, drop rows before a start date, handle missing values,
-      and sort.</p></li>
+      <p>Set the title, handle missing values, and sort by date.</p></li>
     <li><h3>Deliver</h3>
       <p>Return the table as JSON, CSV, or an HTML table with footnotes, or
       save it as a report to view again later.</p></li>
@@ -95,7 +88,7 @@
   once on the data set prevents that in every report that uses it.</p>
 </section>
 
-<section>
+<section id="frequencies">
   <h2>Frequencies</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Code</th><th>Frequency</th></tr></thead>
@@ -109,7 +102,7 @@
   </table></div>
 </section>
 
-<section>
+<section id="missing">
   <h2>Missing data</h2>
   <p>After the join, some dates will have values in one column and not in
   another. Choose what happens:</p>
@@ -123,8 +116,6 @@
       <tr><td><code>NEXT</code></td><td>Use the next row's value</td></tr>
     </tbody>
   </table></div>
-  <p>AQL also accepts <code>strip_nan</code> (same as <code>REMOVE</code>)
-  and <code>no_filter</code> (same as <code>LEAVE</code>).</p>
 </section>
 
 <section>
